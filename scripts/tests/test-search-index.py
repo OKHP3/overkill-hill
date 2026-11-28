@@ -131,6 +131,29 @@ class SearchIndexCheckTests(unittest.TestCase):
         self.assertEqual(report["affectedRoutes"], [])
         self.assertEqual(self.index_path.read_bytes(), original)
 
+    def test_failed_report_replacement_preserves_report_and_finding(self) -> None:
+        stale = copy.deepcopy(self.payload)
+        stale["entries"][0]["title"] = "Old title"
+        previous_report = {"status": "previous-complete"}
+        previous_bytes = json.dumps(previous_report).encode("utf-8")
+        cases = (
+            (json.dumps(stale).encode("utf-8"), "Search index is stale"),
+            (b'{"entries": [broken', "Search index is malformed"),
+        )
+        for index_bytes, finding in cases:
+            with self.subTest(finding=finding):
+                self.index_path.write_bytes(index_bytes)
+                self.report_path.write_bytes(previous_bytes)
+                with patch.object(builder.os, "replace", side_effect=PermissionError("replacement blocked")):
+                    result, _, stderr, report = self.run_check()
+
+                self.assertEqual(result, 1)
+                self.assertIn(finding, stderr)
+                self.assertIn("replacement blocked", stderr)
+                self.assertEqual(report, previous_report)
+                self.assertEqual(self.report_path.read_bytes(), previous_bytes)
+                self.assertEqual(list(self.root.glob(f".{self.report_path.name}.*.tmp")), [])
+
     def test_duplicate_route_cannot_hide_a_stale_entry(self) -> None:
         committed = copy.deepcopy(self.payload)
         stale = copy.deepcopy(committed["entries"][0])

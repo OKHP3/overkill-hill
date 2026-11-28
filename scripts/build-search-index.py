@@ -26,6 +26,8 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
+from contextlib import suppress
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -564,10 +566,21 @@ def print_summary(payload: dict, action: str, output: Path = OUT) -> None:
 
 def write_check_report(report: dict, report_path: Path) -> None:
     report_path.parent.mkdir(parents=True, exist_ok=True)
-    report_path.write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    rendered = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
+    temporary_path = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=report_path.parent,
+            prefix=f".{report_path.name}.", suffix=".tmp", delete=False,
+        ) as temporary:
+            temporary_path = Path(temporary.name)
+            temporary.write(rendered)
+        os.replace(temporary_path, report_path)
+        temporary_path = None
+    finally:
+        if temporary_path is not None:
+            with suppress(OSError):
+                temporary_path.unlink(missing_ok=True)
 
 
 def affected_routes(committed: dict, generated: dict) -> list[str]:
@@ -655,18 +668,18 @@ def main(argv: list[str] | None = None) -> int:
                 "inputProblem": problem,
                 "affectedRoutes": routes if routes is not None else [],
             }
+            if diagnostic:
+                print(diagnostic, file=sys.stderr)
             if parsed.report is not None:
                 try:
                     write_check_report(report, parsed.report)
-                except OSError as exc:
+                except (OSError, UnicodeError) as exc:
                     print(
                         f"Could not write search-index report "
                         f"{parsed.report}: {exc}",
                         file=sys.stderr,
                     )
                     return 1
-            if diagnostic:
-                print(diagnostic, file=sys.stderr)
             return exit_status
 
         try:

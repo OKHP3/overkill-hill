@@ -11,8 +11,10 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import textwrap
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -470,6 +472,34 @@ class ReleasePackageTests(unittest.TestCase):
         self.assertIn("run: python3 tests/test-release-package.py", validation_workflow)
         self.assertIn("--output site-release", validation_workflow)
         self.assertIn("validated-site-${{ github.sha }}", validation_workflow)
+
+    def test_pages_requires_workflow_publishing_before_download(self) -> None:
+        pages = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+        marker = "      - name: Require workflow-based GitHub Pages publishing\n"
+        self.assertIn(marker, pages)
+        self.assertLess(pages.index(marker), pages.index("uses: actions/download-artifact"))
+        step = pages.split(marker, 1)[1].split("\n      - name:", 1)[0]
+        self.assertIn("shell: python", step)
+        script = textwrap.dedent(step.split("        run: |\n", 1)[1])
+        request = ["gh", "api", "repos/owner/repository/pages", "--jq", ".build_type"]
+        cases = (
+            (0, "workflow\n", None),
+            (0, "legacy\n", "must use workflow publishing"),
+            (0, "", "must use workflow publishing"),
+            (1, "workflow\n", "Could not read the GitHub Pages publishing configuration"),
+        )
+        for exit_code, output, error in cases:
+            with (
+                self.subTest(exit_code=exit_code, output=output),
+                patch.dict(os.environ, {"GITHUB_REPOSITORY": "owner/repository"}),
+                patch.object(subprocess, "run", return_value=subprocess.CompletedProcess(request, exit_code, output)) as api,
+            ):
+                if error:
+                    with self.assertRaisesRegex(SystemExit, error):
+                        exec(script, {})
+                else:
+                    exec(script, {})
+                api.assert_called_once_with(request, capture_output=True, text=True)
 
 
 if __name__ == "__main__":
