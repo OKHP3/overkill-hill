@@ -676,7 +676,7 @@ def main(argv: list[str] | None = None) -> int:
                 except (OSError, UnicodeError) as exc:
                     print(
                         f"Could not write search-index report "
-                        f"{parsed.report}: {exc}",
+                        f"{parsed.report}: {exc}. No new report was written.",
                         file=sys.stderr,
                     )
                     return 1

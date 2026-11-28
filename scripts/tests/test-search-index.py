@@ -150,6 +150,7 @@ class SearchIndexCheckTests(unittest.TestCase):
                 self.assertEqual(result, 1)
                 self.assertIn(finding, stderr)
                 self.assertIn("replacement blocked", stderr)
+                self.assertIn("No new report was written.", stderr)
                 self.assertEqual(report, previous_report)
                 self.assertEqual(self.report_path.read_bytes(), previous_bytes)
                 self.assertEqual(list(self.root.glob(f".{self.report_path.name}.*.tmp")), [])
