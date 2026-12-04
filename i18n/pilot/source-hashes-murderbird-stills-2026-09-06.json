@@ -12,7 +12,7 @@
     "release": "v1.0",
     "scope": "The site-wide release notice now uses the owner-approved English Final Cut announcement. Locale links explicitly carry lang=en-US. Localized labels, navigation, reviewed translation snapshots, noindex draft boundaries, and approval status are preserved. Capability transition notice, modal and footer link added; regional drafts retain noindex and draft status, with explicit English fallback in es-MX. This active source baseline also includes the guarded early theme-storage read and regenerated CSP hashes, reviewed as a runtime-only change with no translation, route, draft-boundary, or approval change. See i18n/pilot/regional-runtime-metadata-review-2026-10-01.json; no human/native approval or release acceptance is implied. English Atom feed discovery added to canonical heads only; body content and regional draft boundaries unchanged.",
     "normalized_routes": {
-      "/": "f48c30ce7828d365f52b01dcb56a3a987712b3fe3dacd6ac2eaa2b861b1ac394",
+      "/": "5db04e9af39ab92681689a150ec65f4324ddeb54c57bfabe2f73af4d8da3c813",
       "/about/": "40b3f575108e324ea7b8e559d3d6cbd60d97c752bbf4988ebfee7c5335e953d2",
       "/projects/": "f08ea637dabe1567cf1a80ca7a41d4f8800eedd62d1ce091f72913a19b8db666",
       "/contact/": "0eb42fcb3e50df2d8419316d3b07db6aa2b34d36dd7264f2d8511307541eb484"
