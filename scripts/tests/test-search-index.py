@@ -10,7 +10,7 @@ import json
 import sys
 import tempfile
 import unittest
-from contextlib import redirect_stderr, redirect_stdout
+from contextlib import contextmanager, redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -154,6 +154,34 @@ class SearchIndexCheckTests(unittest.TestCase):
                 self.assertEqual(report, previous_report)
                 self.assertEqual(self.report_path.read_bytes(), previous_bytes)
                 self.assertEqual(list(self.root.glob(f".{self.report_path.name}.*.tmp")), [])
+
+    def test_partial_report_write_keeps_previous_bytes_and_index_finding(self) -> None:
+        previous = b'{ "status": "previous-complete" }\n'
+        self.report_path.write_bytes(previous)
+        self.index_path.write_bytes(b'{"entries": [broken')
+        create_temporary = tempfile.NamedTemporaryFile
+
+        @contextmanager
+        def interrupted_temporary(*args, **kwargs):
+            with create_temporary(*args, **kwargs) as temporary:
+                write = temporary.write
+
+                def partial_write(content):
+                    write(content[:8])
+                    temporary.flush()
+                    raise OSError("interrupted during report write")
+
+                with patch.object(temporary, "write", side_effect=partial_write):
+                    yield temporary
+
+        with patch.object(builder.tempfile, "NamedTemporaryFile", interrupted_temporary):
+            result, _, stderr, _ = self.run_check()
+
+        self.assertEqual(result, 1)
+        self.assertIn("Search index is malformed", stderr)
+        self.assertIn("interrupted during report write", stderr)
+        self.assertEqual(self.report_path.read_bytes(), previous)
+        self.assertEqual(list(self.root.glob(f".{self.report_path.name}.*.tmp")), [])
 
     def test_duplicate_route_cannot_hide_a_stale_entry(self) -> None:
         committed = copy.deepcopy(self.payload)
