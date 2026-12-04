@@ -3,8 +3,8 @@
   "base_revision": "git:08fdc3c3170a97576e19bfcab3b522937aa34eeb",
   "route": "/",
   "previous_normalized_sha256": "5db04e9af39ab92681689a150ec65f4324ddeb54c57bfabe2f73af4d8da3c813",
-  "normalized_sha256": "41d9d80a8d7bca04dad83d76715be0cedfbfbffdf7101c63cbcd4c17124c0269",
-  "scope": "Remove the capability-transition dialog from the homepage. The inline notice and transition page remain. Existing reviewed locale artifacts are retained; regional outputs remain noindex drafts.",
+  "normalized_sha256": "dc6d60fb8f0647a6b0398167f47671e292ec2dbbbccf4e0ac36f8b72ad8b91d8",
+  "scope": "Remove the capability-transition dialog from the homepage. The inline notice and transition page remain. Existing reviewed locale artifacts are retained; regional outputs remain noindex drafts. The US Blueprint social card is retained. The homepage grid moved into the shared theme with selectors scoped to this route. Shared stylesheet fingerprints changed across generated pages.",
   "review_status": "source-change-reviewed",
   "human_native_approved": false,
   "release_accepted": false
