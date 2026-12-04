@@ -31,6 +31,24 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
+      - name: Require workflow-based GitHub Pages publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import os
+          import subprocess
+
+          repository = os.environ["GITHUB_REPOSITORY"]
+          settings = subprocess.run(
+              ["gh", "api", f"repos/{repository}/pages", "--jq", ".build_type"],
+              capture_output=True, text=True,
+          )
+          if settings.returncode:
+              raise SystemExit("Could not read the GitHub Pages publishing configuration. Refusing to deploy.")
+          if settings.stdout.strip() != "workflow":
+              raise SystemExit("GitHub Pages must use workflow publishing. Refusing to deploy.")
+
       - name: Checkout the revision validated by this workflow
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
