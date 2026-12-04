@@ -8516,19 +8516,3 @@ html[data-theme="light"] .askjamie-main .site-footer h4 { color: var(--color-fg)
   .askjamie-main .askjamie-hero-copy { padding-inline: 0; }
   .askjamie-main .primary-nav .submenu { min-width: 0; }
 }
-
-/* Keep this grid on the OverKill Hill home page. The shared theme also serves sibling brands. */
-html[lang="en"] #forge:has(.brand-stripes--okh) ~ section.stripe-bg,
-html[lang="en"][data-theme="light"] #forge:has(.brand-stripes--okh) ~ section.stripe-bg {
-  --blueprint-grid-line: rgb(148 163 184 / 0.09);
-  background-color: #020617;
-  background-image:
-    linear-gradient(to right, var(--blueprint-grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--blueprint-grid-line) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-html[lang="en"][data-theme="light"] #forge:has(.brand-stripes--okh) ~ section.stripe-bg {
-  --blueprint-grid-line: rgb(28 58 52 / 0.09);
-  background-color: transparent;
-}

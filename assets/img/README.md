@@ -25,4 +25,4 @@ across a striped blueprint.” For the square, use “A riveted MurderBird perch
 on a green CRT.” For the foreground, use “A mechanical bird raises one talon
 as it approaches a CRT computer.” If the illustration is decorative in
 context, use `alt="" role="presentation"`. Keep visible typography in HTML.
-The US homepage `.stripe-bg` grid uses CSS gradients.
+The US homepage `.stripe-bg` section uses the existing canonical shared theme.
