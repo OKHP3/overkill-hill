@@ -1834,7 +1834,8 @@
         "Make it explorable",
         "The prompt became a set of decisions.",
         "Listen to Iron Verdict",
-        "Since September"
+        "Since September",
+        "December 4: a separate v2 study"
       ],
       "body": "Availability: Creative production journal. Maturity: Final at v1.1 (November 27, 2026): original study complete at v1.0, Living Plates added in v1.1; final model likeness parked. Evidence: The v1.0 study is closed, the v1.1 Living Plates release presents reference art through depth and camera effects, and the owner kept v1.1 final with the First Choice candidate published as a separate study; none of these establishes final model likeness. Delivery: unknown. overkillhill.com / projects / murderbird-uncaged MurderBird: Uncaged It started with better pictures. Then the bird needed to move."
     },
@@ -1853,7 +1854,7 @@
       "category": "Project",
       "description": "02 / Motion studies A convincing still has nowhere to hide when it moves. The new images became the starting point for video experiments in Adobe Firefly , with GPT-5.6 SOL helping drive the workflow.",
       "headings": [],
-      "body": "02 / Motion studies A convincing still has nowhere to hide when it moves. The new images became the starting point for video experiments in Adobe Firefly , with GPT-5.6 SOL helping drive the workflow. Motion introduced a different set of problems: where the weight goes, which joint moves first, what stays fixed, and whether the action has a visible cause. The First Choice pilots made that concrete. One version moved the feet when they should have stayed planted. Another moved the entire stand when only its saddle should turn. The correction became specific: anchor the base and shaft, keep both feet planted, then let the torso shift and the head lower in response. Your browser does not support embedded video. Watch the motion study . The published eight-second silent study.",
+      "body": "02 / Motion studies A convincing still has nowhere to hide when it moves. The new images became the starting point for video experiments in Adobe Firefly , with GPT-5.6 SOL helping drive the workflow. Motion introduced a different set of problems: where the weight goes, which joint moves first, what stays fixed, and whether the action has a visible cause. The First Choice pilots made that concrete. One version moved the feet when they should have stayed planted. Another moved the entire stand when only its saddle should turn. The correction became specific: anchor the base and shaft, keep both feet planted, then let the torso shift and the head lower in response. The published clip below is the later controlled 2D correction, rendered from the existing still with Python and FFmpeg.",
       "parent": "/projects/murderbird-uncaged/"
     },
     {
