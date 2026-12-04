@@ -84,7 +84,13 @@
       "body_sha256": "eea087bbe287e94a5b5c19eff6787ff56798c3f22dbe0965e02a58eaf1264738",
       "scope": "US homepage head only: Blueprint Edition social card and alternate text, plus the fingerprinted decorative stylesheet. Canonical body bytes and locale files matched main. Regional drafts keep their published metadata, copy, noindex and draft status.",
       "native_or_human_approval": false,
-      "release_accepted": false
+      "release_accepted": false,
+      "follow_up_2026_12_04": {
+        "base_revision": "git:73398a5088fd4ada336a7d9f5d2fbccd29646453",
+        "scope": "Retain the Blueprint social card and all four delivery images. Restore the existing canonical shared stylesheet bytes and fingerprints; defer the decorative homepage grid. Homepage body, locale content, indexing boundaries, and approval records remain unchanged.",
+        "native_or_human_approval": false,
+        "release_accepted": false
+      }
     }
   },
   "fallback_metadata_update": "PNG fallback only; unchanged editorial text verified against d112ca4e by tests/test-murderbird-fallback-editorial.py; prior review limitations retained.",
