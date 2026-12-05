@@ -147,7 +147,7 @@ def duplicate_article_jsonld_root_url(raw: str, value: str) -> str:
     raise AssertionError("top-level Article JSON-LD block not found")
 
 
-def article_graph_with_conflicting_modified_date(raw: str, value: str) -> str:
+def article_graph_with_conflicting_date(raw: str, field: str, value: str) -> str:
     pattern = re.compile(
         r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>.*?</script>',
         re.IGNORECASE | re.DOTALL,
@@ -169,7 +169,7 @@ def article_graph_with_conflicting_modified_date(raw: str, value: str) -> str:
         article_id = first.get("@id") or f'{first["url"]}#article'
         first["@id"] = article_id
         second = copy.deepcopy(first)
-        second["dateModified"] = value
+        second[field] = value
         graph_payload = {
             "@context": payload.get("@context", "https://schema.org"),
             "@graph": [first, second],
@@ -3134,8 +3134,9 @@ class SEOFixtureTests(unittest.TestCase):
         original_articles = article_jsonld_nodes(original_raw)
         self.assertEqual(len(original_articles), 1)
 
-        mutated_raw = article_graph_with_conflicting_modified_date(
+        mutated_raw = article_graph_with_conflicting_date(
             original_raw,
+            "dateModified",
             mutation["value"],
         )
         mutated_articles = article_jsonld_nodes(mutated_raw)
@@ -3189,6 +3190,94 @@ class SEOFixtureTests(unittest.TestCase):
         with patch.object(Path, "read_text", read_source):
             findings = validator.validate_article_jsonld_source([page])
         self.assert_rejected(findings, mutation["expected"])
+
+    def test_graph_duplicate_article_published_date_rejected_in_source_extras(self) -> None:
+        mutation = self.fixture_data[
+            "duplicate_article_graph_published_date_mismatch"
+        ]
+        page = self.pages_by_route[mutation["route"]]
+        path = (ROOT / "site-src" / "pages" / page["path"]).with_suffix(
+            ".extras.html"
+        )
+        original_raw = path.read_text(encoding="utf-8")
+        original_parser = parse_html(original_raw)
+        original_articles = article_jsonld_nodes(original_raw)
+        self.assertEqual(len(original_articles), 1)
+        source_body_path = path.with_name("index.main.html")
+        original_source_body = source_body_path.read_text(encoding="utf-8")
+
+        mutated_raw = article_graph_with_conflicting_date(
+            original_raw,
+            "datePublished",
+            mutation["value"],
+        )
+        mutated_parser = parse_html(mutated_raw)
+        mutated_articles = article_jsonld_nodes(mutated_raw)
+        self.assertEqual(len(mutated_articles), 2)
+        self.assertEqual(
+            mutated_articles[0]["@id"],
+            mutated_articles[1]["@id"],
+            "source graph fixture must duplicate the Article identity",
+        )
+        self.assertEqual(
+            {article["datePublished"] for article in mutated_articles},
+            {original_articles[0]["datePublished"], mutation["value"]},
+        )
+        for article in mutated_articles:
+            self.assertEqual(
+                article["headline"],
+                original_articles[0]["headline"],
+                "source graph fixture changed Article headline prose",
+            )
+            self.assertEqual(
+                article["description"],
+                original_articles[0]["description"],
+                "source graph fixture changed Article description prose",
+            )
+        self.assertEqual(
+            original_parser.meta,
+            mutated_parser.meta,
+            "source graph fixture changed page metadata",
+        )
+        self.assertEqual(
+            original_parser.is_noindex,
+            mutated_parser.is_noindex,
+            "source graph fixture changed the indexing boundary",
+        )
+
+        indexing_fields = {
+            key: value
+            for key, value in page.items()
+            if key in ("meta:robots", "meta:googlebot", "meta:bingbot")
+        }
+        self.assertEqual(
+            indexing_fields,
+            {
+                "meta:robots": (
+                    "index, follow, max-image-preview:large, max-snippet:-1, "
+                    "max-video-preview:-1"
+                ),
+                "meta:googlebot": "index, follow",
+                "meta:bingbot": "index, follow",
+            },
+            "source graph fixture changed the manifest robots/indexing fields",
+        )
+
+        original_read_text = Path.read_text
+
+        def read_source(path_to_read, *args, **kwargs):
+            if path_to_read == path:
+                return mutated_raw
+            return original_read_text(path_to_read, *args, **kwargs)
+
+        with patch.object(Path, "read_text", read_source):
+            findings = validator.validate_article_jsonld_source([page])
+        self.assert_rejected(findings, mutation["expected"])
+        self.assertEqual(
+            source_body_path.read_text(encoding="utf-8"),
+            original_source_body,
+            "source graph fixture changed the article body",
+        )
 
     def test_duplicate_article_jsonld_root_url_rejected_in_source_extras(self) -> None:
         mutation = self.fixture_data["duplicate_article_url_mismatch"]

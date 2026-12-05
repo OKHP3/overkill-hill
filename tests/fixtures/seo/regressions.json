@@ -179,6 +179,11 @@
     "value": "2026-04-08",
     "expected": "conflicting duplicate Article JSON-LD datePublished values"
   },
+  "duplicate_article_graph_published_date_mismatch": {
+    "route": "/writings/first-diagram-is-a-liar/",
+    "value": "2026-04-09",
+    "expected": "conflicting duplicate Article JSON-LD datePublished values"
+  },
   "duplicate_article_modified_date_mismatch": {
     "route": "/writings/first-diagram-is-a-liar/",
     "value": "2026-05-23",
