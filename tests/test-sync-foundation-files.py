@@ -404,7 +404,7 @@ class SyncFoundationSafetyTests(unittest.TestCase):
             self.assertIsNone(site["bytes"])
             self.assertTrue(site["error"])
 
-    def test_verify_saved_report_preserves_every_pinned_mismatch(self):
+    def test_verify_mismatch_order_is_stable_across_site_pin_argument_orders(self):
         drift = {
             ("glee-fullytools", FILES[1]): "Glee app drift\n",
             ("askjamie", FILES[0]): "AskJamie theme drift\n",
@@ -443,8 +443,25 @@ class SyncFoundationSafetyTests(unittest.TestCase):
         report = json.loads(report_path.read_text(encoding="utf-8"))
         self.assertEqual(json.loads(result.stdout), report)
 
+        reversed_report_path = self.root / "reversed-multiple-mismatches-report.json"
+        reversed_result = self.invoke(
+            "--verify",
+            "--source-repo", "overkill-hill",
+            "--source-revision", source_revision,
+            *sum((["--site-revision", pin] for pin in reversed(pins)), []),
+            "--report-file", str(reversed_report_path),
+        )
+        self.assertEqual(reversed_result.returncode, 1, reversed_result.stdout + reversed_result.stderr)
+        reversed_report = json.loads(reversed_report_path.read_text(encoding="utf-8"))
+        self.assertEqual(json.loads(reversed_result.stdout), reversed_report)
+
         mismatches = report["verification"]["mismatches"]
         self.assertEqual(len(mismatches), len(drift))
+        self.assertEqual(mismatches, reversed_report["verification"]["mismatches"])
+        self.assertEqual(
+            [(item["site"], item["asset"]) for item in mismatches],
+            [("AskJamie", FILES[0]), ("Glee", FILES[1])],
+        )
         actual_mismatches = {
             (item["site"], item["revision"], item["asset"]): (
                 item["expected_fingerprint"],
