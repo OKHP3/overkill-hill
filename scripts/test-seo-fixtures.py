@@ -9,6 +9,7 @@ unchanged so this suite cannot pass by changing the content contract itself.
 from __future__ import annotations
 
 import copy
+import io
 import importlib.util
 import json
 import os
@@ -17,6 +18,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from contextlib import ExitStack, redirect_stdout
 from unittest.mock import patch
 from collections.abc import Iterable
 from pathlib import Path
@@ -3083,6 +3085,105 @@ class SEOFixtureTests(unittest.TestCase):
                     generated_text,
                 )
                 self.assertIn(later_generated_page["path"], generated_text)
+
+    def test_full_release_report_includes_localized_subpage_boundary_mismatch(self) -> None:
+        with tempfile.TemporaryDirectory(
+            prefix=".seo-release-report-",
+            dir=ROOT / "de",
+        ) as directory:
+            localized_path = Path(directory) / "projects" / "example" / "index.html"
+            localized_path.parent.mkdir(parents=True)
+            localized_path.write_text(
+                "<!doctype html><html lang=\"de\"><head>"
+                "<title>Localized release fixture</title>"
+                "<meta name=\"description\" content=\"Release validation fixture\">"
+                "<meta name=\"robots\" content=\"noindex, follow\">"
+                "</head><body><h1>Localized release fixture</h1></body></html>",
+                encoding="utf-8",
+            )
+            relative_path = localized_path.relative_to(ROOT).as_posix()
+            output = io.StringIO()
+
+            with ExitStack() as stack:
+                stack.enter_context(
+                    patch.object(validator, "load_sitemap_entries", return_value={})
+                )
+                stack.enter_context(
+                    patch.object(
+                        validator,
+                        "find_html_files",
+                        return_value=[localized_path],
+                    )
+                )
+                stack.enter_context(
+                    patch.object(
+                        validator,
+                        "load_source_manifest",
+                        return_value=([], []),
+                    )
+                )
+                stack.enter_context(
+                    patch.object(
+                        validator,
+                        "load_locale_seo_contract",
+                        return_value=(
+                            {
+                                relative_path: {
+                                    "indexable": True,
+                                    "metadata_source": "localized-page",
+                                }
+                            },
+                            [],
+                        ),
+                    )
+                )
+                for function_name in (
+                    "validate_generated_theme_controls",
+                    "validate_sitemap_duplicates",
+                    "validate_sitemap_lastmod_dates",
+                    "validate_source_seo_contract",
+                    "validate_article_jsonld_source",
+                    "validate_organization_source",
+                    "validate_heat_guide_chain",
+                    "validate_writing_release_alignment",
+                    "validate_atom_feed",
+                    "validate_sitemap_inventory",
+                    "validate_csp_hashes",
+                    "validate_mermaid_csp_alignment",
+                    "validate_mermaid_runtime",
+                    "validate_mermaid_version_pin",
+                ):
+                    stack.enter_context(
+                        patch.object(validator, function_name, return_value=[])
+                    )
+                stack.enter_context(
+                    patch.object(
+                        validator,
+                        "current_content_hashed_url",
+                        side_effect=lambda path: f"{path}?v=fixture",
+                    )
+                )
+                for function_name in (
+                    "run_mtb_version_check",
+                    "run_banner_check",
+                    "run_voice_lint",
+                ):
+                    stack.enter_context(
+                        patch.object(validator, function_name, return_value=0)
+                    )
+
+                with redirect_stdout(output):
+                    exit_code = validator.main()
+
+            report = output.getvalue()
+            self.assertEqual(exit_code, 1, report)
+            self.assertIn("ERRORS (", report)
+            self.assertIn(relative_path, report)
+            self.assertIn(
+                "robots indexing boundary mismatch: "
+                "manifest=indexable, rendered=noindex",
+                report,
+            )
 
     def test_promoted_article_shared_brand_image_rejected_in_source(self) -> None:
         fixture, _, promoted_page = self._promoted_article_social_image_case()
