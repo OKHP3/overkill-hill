@@ -3006,6 +3006,60 @@ class SEOFixtureTests(unittest.TestCase):
                         f"({url})",
                     )
 
+    def test_promoted_article_shared_brand_image_reports_both_source_fields(self) -> None:
+        fixture, _, promoted_page = self._promoted_article_social_image_case()
+        shared_url = fixture["absolute_url"]
+        mutated_page = copy.deepcopy(promoted_page)
+        mutated_page["meta:og:image"] = shared_url
+        mutated_page["meta:twitter:image"] = shared_url
+
+        findings = validator.validate_source_seo_contract([mutated_page])
+        messages = findings_text(findings)
+        self.assertIn(
+            f"{fixture['expected_source']}: meta:og:image ({shared_url})",
+            messages,
+        )
+        self.assertIn(
+            f"{fixture['expected_source']}: meta:twitter:image ({shared_url})",
+            messages,
+        )
+        article_image_findings = [
+            finding for finding in findings
+            if fixture["expected_source"] in finding.msg
+        ]
+        self.assertEqual(len(article_image_findings), 2, messages)
+
+    def test_promoted_article_shared_brand_image_reports_both_generated_fields(self) -> None:
+        fixture, _, promoted_page = self._promoted_article_social_image_case()
+        shared_url = fixture["absolute_url"]
+        generated_path = GENERATED_FIXTURE / "article.html.fixture"
+        original_raw = generated_path.read_text(encoding="utf-8")
+        mutated_raw = mutate_meta(
+            mutate_meta(original_raw, "meta:og:image", shared_url),
+            "meta:twitter:image",
+            shared_url,
+        )
+
+        findings = validator.validate_generated_seo(
+            generated_path,
+            parse_html(mutated_raw),
+            promoted_page,
+        )
+        messages = findings_text(findings)
+        self.assertIn(
+            f"{fixture['expected_generated']}: meta:og:image ({shared_url})",
+            messages,
+        )
+        self.assertIn(
+            f"{fixture['expected_generated']}: meta:twitter:image ({shared_url})",
+            messages,
+        )
+        article_image_findings = [
+            finding for finding in findings
+            if fixture["expected_generated"] in finding.msg
+        ]
+        self.assertEqual(len(article_image_findings), 2, messages)
+
     def assert_rejected(self, findings: list, expected: str) -> None:
         self.assertTrue(findings, "mutation unexpectedly passed")
         self.assertIn(expected, findings_text(findings))
