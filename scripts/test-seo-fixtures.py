@@ -1948,6 +1948,77 @@ class SEOFixtureTests(unittest.TestCase):
         )
         self.assertNotIn(distinct_url, diagnostic)
 
+    def test_conflicting_article_groups_on_one_page_have_separate_diagnostics(self) -> None:
+        first_id = "https://overkillhill.com/writings/first-group/#article"
+        second_id = "https://overkillhill.com/writings/second-group/#article"
+        first_urls = [
+            "https://overkillhill.com/writings/first-group/",
+            "https://overkillhill.com/writings/first-group-copy/",
+        ]
+        second_urls = [
+            "https://overkillhill.com/writings/second-group/",
+            "https://overkillhill.com/writings/second-group-copy/",
+        ]
+        shared_fields = {
+            "@type": "Article",
+            "datePublished": "2026-04-07",
+            "dateModified": "2026-05-24",
+        }
+        articles = [
+            {
+                **shared_fields,
+                "@id": first_id,
+                "headline": "First duplicate identity",
+                "url": first_urls[0],
+            },
+            {
+                **shared_fields,
+                "@id": first_id,
+                "headline": "First duplicate identity",
+                "url": first_urls[1],
+            },
+            {
+                **shared_fields,
+                "@id": second_id,
+                "headline": "Second duplicate identity",
+                "url": second_urls[0],
+            },
+            {
+                **shared_fields,
+                "@id": second_id,
+                "headline": "Second duplicate identity",
+                "url": second_urls[1],
+            },
+        ]
+        parser = parse_html(
+            '<script type="application/ld+json">'
+            + json.dumps({"@graph": articles})
+            + "</script>"
+        )
+
+        findings = validator.validate_article_jsonld_dates(
+            "two-conflicting-article-groups.fixture",
+            parser,
+        )
+
+        self.assertEqual(len(findings), 2, findings_text(findings))
+        for identity, own_urls, other_urls in (
+            (first_id, first_urls, second_urls),
+            (second_id, second_urls, first_urls),
+        ):
+            matching = [finding for finding in findings if identity in finding.msg]
+            self.assertEqual(
+                len(matching),
+                1,
+                f"{identity} should have exactly one isolated diagnostic: {findings_text(findings)}",
+            )
+            message = matching[0].msg
+            self.assertIn("conflicting duplicate Article JSON-LD url values", message)
+            self.assertIn(identity, message)
+            self.assertIn(repr(own_urls), message)
+            for other_url in other_urls:
+                self.assertNotIn(other_url, message)
+
     def test_duplicate_article_urls_conflict_for_content_identity_without_id(self) -> None:
         first_url = "https://overkillhill.com/writings/content-identity/"
         conflicting_url = "https://overkillhill.com/writings/other-destination/"
