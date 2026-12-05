@@ -1641,6 +1641,48 @@ class SEOFixtureTests(unittest.TestCase):
                     {valid_before: None, valid_after: None},
                 )
 
+    def test_sitemap_metadata_outside_url_entries_is_reported(self) -> None:
+        outside_location = "https://overkillhill.com/stray/"
+        valid_location = "https://overkillhill.com/about/"
+        outside_lastmod = "2026-05-23"
+        with tempfile.TemporaryDirectory() as directory:
+            sitemap_path = Path(directory) / "sitemap.xml"
+            sitemap_path.write_text(
+                '<sm:urlset xmlns:sm="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                f"<sm:loc>{outside_location}</sm:loc>"
+                f"<sm:lastmod>{outside_lastmod}</sm:lastmod>"
+                f"<sm:url><sm:loc>{valid_location}</sm:loc>"
+                "<sm:lastmod>2026-05-24</sm:lastmod></sm:url>"
+                "</sm:urlset>",
+                encoding="utf-8",
+            )
+
+            text = findings_text(validator.validate_sitemap_duplicates(sitemap_path))
+            self.assertIn(
+                f"sitemap <loc> element must be inside a <url> entry; found {outside_location!r}",
+                text,
+            )
+            self.assertIn(
+                f"sitemap <lastmod> element must be inside a <url> entry; found {outside_lastmod!r}",
+                text,
+            )
+            self.assertEqual(
+                validator._sitemap_entries_from_path(sitemap_path),
+                [(valid_location, "2026-05-24")],
+                "misplaced metadata must not change the valid URL-entry inventory",
+            )
+
+            sitemap_path.write_text(
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                f"<url><loc>{valid_location}</loc><lastmod>2026-05-24</lastmod></url>"
+                "</urlset>",
+                encoding="utf-8",
+            )
+            self.assertFalse(
+                validator.validate_sitemap_duplicates(sitemap_path),
+                "a correctly wrapped sitemap with valid URL metadata must pass",
+            )
+
     def test_unclosed_final_sitemap_url_is_reported(self) -> None:
         valid = f"{validator.SITE_ORIGIN}/about/"
         with tempfile.TemporaryDirectory() as directory:

@@ -32,6 +32,7 @@ class SitemapDocument:
     entries: tuple[SitemapUrlEntry, ...]
     has_urlset_root: bool
     locations_outside_entries: tuple[str, ...]
+    lastmods_outside_entries: tuple[str, ...]
 
 
 def _local_name(tag: str) -> str:
@@ -61,6 +62,12 @@ def parse_sitemap_xml(text: str) -> SitemapDocument:
         for element in url_node.iter()
         if element is not url_node and _is_sitemap_tag(element.tag, "loc")
     }
+    entry_lastmod_ids = {
+        id(element)
+        for url_node in url_nodes
+        for element in url_node.iter()
+        if element is not url_node and _is_sitemap_tag(element.tag, "lastmod")
+    }
     locations = tuple(
         element.text.strip()
         for element in root.iter()
@@ -73,6 +80,12 @@ def parse_sitemap_xml(text: str) -> SitemapDocument:
         for element in root.iter()
         if _is_sitemap_tag(element.tag, "loc")
         and id(element) not in entry_location_ids
+    )
+    lastmods_outside_entries = tuple(
+        (element.text or "").strip()
+        for element in root.iter()
+        if _is_sitemap_tag(element.tag, "lastmod")
+        and id(element) not in entry_lastmod_ids
     )
 
     entries: list[SitemapUrlEntry] = []
@@ -120,4 +133,5 @@ def parse_sitemap_xml(text: str) -> SitemapDocument:
         tuple(entries),
         _is_sitemap_tag(root.tag, "urlset"),
         locations_outside_entries,
+        lastmods_outside_entries,
     )

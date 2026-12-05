@@ -532,6 +532,20 @@ def _sitemap_entries_with_positions_and_findings_from_path(
         text,
         well_formed=document is not None,
     )
+    if document is not None:
+        for field, values in (
+            ("loc", document.locations_outside_entries),
+            ("lastmod", document.lastmods_outside_entries),
+        ):
+            for value in values:
+                findings.append(Finding(
+                    "ERROR",
+                    "sitemap.xml",
+                    (
+                        f"sitemap <{field}> element must be inside a <url> entry; "
+                        f"found {value!r}"
+                    ),
+                ))
     url_blocks = _sitemap_url_blocks(text)
     for position, block, boundary_error in url_blocks:
         if block is None or boundary_error is not None:
