@@ -137,6 +137,8 @@ def sitemap_locations(path: Path) -> list[str]:
         raise ValueError(f"sitemap {path} is not valid UTF-8") from exc
     except (OSError, ElementTree.ParseError) as exc:
         raise ValueError(f"cannot read sitemap {path}: {exc}") from exc
+    if not document.has_urlset_root:
+        raise ValueError(f"sitemap {path} document root must be <urlset>")
     return list(document.locations)
 
 

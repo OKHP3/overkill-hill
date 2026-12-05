@@ -30,6 +30,7 @@ class SitemapDocument:
 
     locations: tuple[str, ...]
     entries: tuple[SitemapUrlEntry, ...]
+    has_urlset_root: bool
 
 
 def _local_name(tag: str) -> str:
@@ -101,4 +102,8 @@ def parse_sitemap_xml(text: str) -> SitemapDocument:
         )
         entries.append(SitemapUrlEntry(position, location, lastmod, None))
 
-    return SitemapDocument(locations, tuple(entries))
+    return SitemapDocument(
+        locations,
+        tuple(entries),
+        _is_sitemap_tag(root.tag, "urlset"),
+    )

@@ -1382,6 +1382,7 @@ class SEOFixtureTests(unittest.TestCase):
                 self.assertEqual(document.entries[0].location, location)
                 self.assertEqual(document.entries[0].lastmod, "2026-05-24")
                 self.assertIsNone(document.entries[0].issue)
+                self.assertTrue(document.has_urlset_root)
 
         foreign_location = f"{validator.SITE_ORIGIN}/foreign/route/"
         raw = (
@@ -4703,6 +4704,41 @@ class SEOFixtureTests(unittest.TestCase):
                 f"unpublished target route is in sitemap.xml: {page['target_route']}",
             ],
         )
+
+    def test_locale_checker_rejects_non_urlset_document_roots(self) -> None:
+        location = "https://overkillhill.com/fr/about/"
+        sitemap_namespace = "http://www.sitemaps.org/schemas/sitemap/0.9"
+        invalid_sitemaps = (
+            (
+                "unqualified sitemap root",
+                f"<sitemap><url><loc>{location}</loc></url></sitemap>",
+            ),
+            (
+                "prefixed sitemap root",
+                (
+                    f'<sm:sitemap xmlns:sm="{sitemap_namespace}">'
+                    f"<sm:url><sm:loc>{location}</sm:loc></sm:url></sm:sitemap>"
+                ),
+            ),
+            (
+                "nested urlset under wrong root",
+                (
+                    f'<sm:container xmlns:sm="{sitemap_namespace}">'
+                    f"<sm:urlset><sm:url><sm:loc>{location}</sm:loc></sm:url>"
+                    "</sm:urlset></sm:container>"
+                ),
+            ),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            sitemap_path = Path(directory) / "sitemap.xml"
+            for label, raw in invalid_sitemaps:
+                with self.subTest(root=label):
+                    sitemap_path.write_text(raw, encoding="utf-8")
+                    with self.assertRaisesRegex(
+                        ValueError,
+                        "document root must be <urlset>",
+                    ):
+                        locale_checker.sitemap_locations(sitemap_path)
 
     def test_locale_and_site_sitemap_inventories_use_distinct_location_boundaries(self) -> None:
         stray_location = "https://overkillhill.com/stray-loc/"
