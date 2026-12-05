@@ -1256,6 +1256,31 @@ class SEOFixtureTests(unittest.TestCase):
                 "duplicate parsing must not let a later lastmod silently win",
             )
 
+    def test_sitemap_lastmod_dates_are_validated_for_non_article_routes(self) -> None:
+        valid_date_only_url = "https://overkillhill.com/about/"
+        invalid_date_url = "https://overkillhill.com/projects/"
+        valid_offset_url = "https://overkillhill.com/contact/"
+        with tempfile.TemporaryDirectory() as directory:
+            sitemap_path = Path(directory) / "sitemap.xml"
+            sitemap_path.write_text(
+                "<urlset>"
+                f"<url><loc>{valid_date_only_url}</loc><lastmod>2026-06-12</lastmod></url>"
+                f"<url><loc>{invalid_date_url}</loc><lastmod>2026-02-30</lastmod></url>"
+                f"<url><loc>{valid_offset_url}</loc>"
+                "<lastmod>2026-06-12T23:30:00-04:00</lastmod></url>"
+                "</urlset>",
+                encoding="utf-8",
+            )
+
+            findings = validator.validate_sitemap_lastmod_dates(sitemap_path)
+            self.assertEqual(len(findings), 1, findings_text(findings))
+            text = findings_text(findings)
+            self.assertIn("sitemap lastmod is not ISO 8601", text)
+            self.assertIn("sitemap entry position 2", text)
+            self.assertIn(invalid_date_url, text)
+            self.assertNotIn(valid_date_only_url, text)
+            self.assertNotIn(valid_offset_url, text)
+
     def test_sitemap_recovery_rejects_mismatched_element_prefixes(self) -> None:
         location = f"{validator.SITE_ORIGIN}/about/"
         with tempfile.TemporaryDirectory() as directory:

@@ -1237,6 +1237,32 @@ def _article_date_parse_message(label: str, value: str, error: ValueError) -> st
     return f"{label} is not ISO 8601: {value!r}"
 
 
+def validate_sitemap_lastmod_dates(
+    sitemap_path: Path = SITEMAP,
+) -> list[Finding]:
+    """Validate every readable sitemap update date, including non-Article pages."""
+    findings: list[Finding] = []
+    for position, location, lastmod in _sitemap_entries_with_positions_from_path(
+        sitemap_path
+    ):
+        if lastmod in (None, ""):
+            continue
+        try:
+            _parse_article_date(lastmod)
+        except ValueError as exc:
+            findings.append(
+                Finding(
+                    "ERROR",
+                    "sitemap.xml",
+                    (
+                        f"{_article_date_parse_message('sitemap lastmod', lastmod, exc)} "
+                        f"at sitemap entry position {position} for {location}"
+                    ),
+                )
+            )
+    return findings
+
+
 def _article_datetime_instant_parts(
     value: str,
     parsed: datetime,
@@ -2791,6 +2817,7 @@ def main() -> int:
     all_findings.extend(manifest_findings)
     all_findings.extend(locale_findings)
     all_findings.extend(validate_sitemap_duplicates())
+    all_findings.extend(validate_sitemap_lastmod_dates())
     all_findings.extend(validate_source_seo_contract(manifest_pages))
     all_findings.extend(validate_article_jsonld_source(manifest_pages, sitemap_entries))
     all_findings.extend(validate_organization_source())
