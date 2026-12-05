@@ -1,9 +1,17 @@
-"""Shared XML parsing for locale and site-wide sitemap validation."""
+"""Shared XML parsing for locale and site-wide sitemap validation.
+
+Unqualified sitemap tags remain accepted for legacy fixtures. Tags in the
+official sitemap namespace are accepted whether that namespace is default or
+prefixed. Matching local names in every other namespace are ignored.
+"""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from xml.etree import ElementTree
+
+SITEMAP_NAMESPACE = "http://www.sitemaps.org/schemas/sitemap/0.9"
+ACCEPTED_NAMESPACES = frozenset(("", SITEMAP_NAMESPACE))
 
 
 @dataclass(frozen=True)
@@ -28,13 +36,23 @@ def _local_name(tag: str) -> str:
     return tag.rsplit("}", 1)[-1]
 
 
+def _namespace(tag: str) -> str:
+    if tag.startswith("{"):
+        return tag[1:].split("}", 1)[0]
+    return ""
+
+
+def _is_sitemap_tag(tag: str, name: str) -> bool:
+    return _local_name(tag) == name and _namespace(tag) in ACCEPTED_NAMESPACES
+
+
 def parse_sitemap_xml(text: str) -> SitemapDocument:
     """Parse a well-formed sitemap, preserving duplicate order and first lastmod."""
     root = ElementTree.fromstring(text)
     locations = tuple(
         element.text.strip()
         for element in root.iter()
-        if _local_name(element.tag) == "loc"
+        if _is_sitemap_tag(element.tag, "loc")
         and element.text
         and element.text.strip()
     )
@@ -42,12 +60,12 @@ def parse_sitemap_xml(text: str) -> SitemapDocument:
     entries: list[SitemapUrlEntry] = []
     url_nodes = [
         element for element in root.iter()
-        if _local_name(element.tag) == "url"
+        if _is_sitemap_tag(element.tag, "url")
     ]
     for position, url_node in enumerate(url_nodes, start=1):
         loc_nodes = [
             element for element in url_node.iter()
-            if element is not url_node and _local_name(element.tag) == "loc"
+            if element is not url_node and _is_sitemap_tag(element.tag, "loc")
         ]
         if len(loc_nodes) != 1:
             entries.append(SitemapUrlEntry(
@@ -71,7 +89,7 @@ def parse_sitemap_xml(text: str) -> SitemapDocument:
 
         lastmod_nodes = [
             element for element in url_node.iter()
-            if element is not url_node and _local_name(element.tag) == "lastmod"
+            if element is not url_node and _is_sitemap_tag(element.tag, "lastmod")
         ]
         lastmod_node = lastmod_nodes[0] if lastmod_nodes else None
         lastmod = (

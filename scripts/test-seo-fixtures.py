@@ -27,6 +27,8 @@ GENERATED_FIXTURE = FIXTURE_ROOT / "generated"
 HEAT_FIXTURE = GENERATED_FIXTURE / "heat-guides"
 
 sys.path.insert(0, str(ROOT / "scripts"))
+from sitemap_xml import parse_sitemap_xml
+
 validator_spec = importlib.util.spec_from_file_location(
     "validate_site", ROOT / "scripts" / "validate-site.py"
 )
@@ -1345,6 +1347,69 @@ class SEOFixtureTests(unittest.TestCase):
                 "position 1: '2026-05-24'; position 3: '2026-05-28'",
                 text,
             )
+
+    def test_sitemap_parser_accepts_only_unqualified_or_protocol_namespace_tags(self) -> None:
+        location = f"{validator.SITE_ORIGIN}/fr/about/"
+        protocol = "http://www.sitemaps.org/schemas/sitemap/0.9"
+        sitemap_variants = (
+            (
+                "default namespace",
+                (
+                    f'<urlset xmlns="{protocol}"><url><loc>{location}</loc>'
+                    "<lastmod>2026-05-24</lastmod></url></urlset>"
+                ),
+            ),
+            (
+                "prefixed namespace",
+                (
+                    f'<sm:urlset xmlns:sm="{protocol}"><sm:url><sm:loc>{location}</sm:loc>'
+                    "<sm:lastmod>2026-05-24</sm:lastmod></sm:url></sm:urlset>"
+                ),
+            ),
+            (
+                "unqualified tags",
+                (
+                    f"<urlset><url><loc>{location}</loc>"
+                    "<lastmod>2026-05-24</lastmod></url></urlset>"
+                ),
+            ),
+        )
+        for label, raw in sitemap_variants:
+            with self.subTest(namespace=label):
+                document = parse_sitemap_xml(raw)
+                self.assertEqual(document.locations, (location,))
+                self.assertEqual(len(document.entries), 1)
+                self.assertEqual(document.entries[0].location, location)
+                self.assertEqual(document.entries[0].lastmod, "2026-05-24")
+                self.assertIsNone(document.entries[0].issue)
+
+        foreign_location = f"{validator.SITE_ORIGIN}/foreign/route/"
+        raw = (
+            f'<sm:urlset xmlns:sm="{protocol}" xmlns:foreign="urn:unrelated">'
+            f"<sm:url><sm:loc>{location}</sm:loc>"
+            f"<foreign:loc>{foreign_location}</foreign:loc>"
+            "<sm:lastmod>2026-05-24</sm:lastmod></sm:url>"
+            f"<sm:url><foreign:loc>{foreign_location}</foreign:loc></sm:url>"
+            f"<foreign:url><foreign:loc>{foreign_location}</foreign:loc>"
+            "</foreign:url></sm:urlset>"
+        )
+        document = parse_sitemap_xml(raw)
+        self.assertEqual(
+            document.locations,
+            (location,),
+            "unrelated namespace loc tags must not add routes",
+        )
+        self.assertEqual(
+            [entry.location for entry in document.entries],
+            [location, None],
+            "foreign url tags must not add entries or hide a valid sitemap route",
+        )
+        self.assertEqual(document.entries[0].lastmod, "2026-05-24")
+        self.assertIsNone(document.entries[0].issue)
+        self.assertEqual(
+            document.entries[1].issue,
+            "must contain exactly one <loc> element; found 0",
+        )
 
     def test_namespace_prefixed_sitemap_tags_survive_malformed_xml_recovery(self) -> None:
         valid_before = f"{validator.SITE_ORIGIN}/about/"
