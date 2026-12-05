@@ -93,6 +93,7 @@ jobs:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Verify live edge matches validated release
+        id: live_edge_verification
         env:
           DEPLOYED_ORIGIN: ${{ steps.deployment.outputs.page_url }}
           VALIDATED_COMMIT: ${{ github.sha }}
@@ -105,7 +106,7 @@ jobs:
             --report assets/audit/live-edge-report.json
 
       - name: Upload live-edge release evidence
-        if: always()
+        if: always() && steps.live_edge_verification.outcome != 'skipped' && steps.live_edge_verification.outcome != ''
         id: upload-live-edge-report
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -115,5 +116,37 @@ jobs:
           retention-days: 30
 
       - name: Summarize content delivery and edge policy
-        if: always()
+        if: always() && steps.live_edge_verification.outcome != 'skipped' && steps.live_edge_verification.outcome != ''
         run: python3 scripts/write-actions-summary.py --kind edge --report assets/audit/live-edge-report.json --artifact-url "${{ steps.upload-live-edge-report.outputs.artifact-url }}"
+
+      - name: Explain skipped live-edge verification
+        if: always() && (steps.live_edge_verification.outcome == 'skipped' || steps.live_edge_verification.outcome == '')
+        env:
+          DEPLOYMENT_OUTCOME: ${{ steps.deployment.outcome }}
+          PRIOR_JOB_STATUS: ${{ job.status }}
+        shell: python
+        run: |
+          import os
+          from pathlib import Path
+
+          lines = [
+              '## Site delivery evidence',
+              '',
+              f"Workflow SHA: {os.environ['GITHUB_SHA']}",
+              f"Run / attempt: {os.environ['GITHUB_RUN_ID']} / {os.environ['GITHUB_RUN_ATTEMPT']}",
+              f"Deployment step outcome: {os.environ.get('DEPLOYMENT_OUTCOME') or 'not run'}",
+              f"Prior job status: {os.environ.get('PRIOR_JOB_STATUS') or 'unknown'}",
+              '',
+              '| Area | State | Evidence |',
+              '| --- | --- | --- |',
+              '| Content delivery | NOT RUN | Live-edge verification did not execute. |',
+              '| Edge policy | NOT RUN | No live response headers or policies were checked. |',
+              '',
+              'Review preceding publishing steps to determine why live-edge verification did not run. No live-edge report is available from this skipped verification.',
+          ]
+          rendered = '\n'.join(lines) + '\n'
+          with Path(os.environ['GITHUB_STEP_SUMMARY']).open('a', encoding='utf-8') as summary:
+              summary.write(rendered)
+          print(rendered, end='')
+          if os.environ.get('PRIOR_JOB_STATUS') not in {'failure', 'cancelled'}:
+              raise SystemExit('Live-edge verification did not run; delivery and edge policy remain unverified.')

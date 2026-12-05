@@ -1307,6 +1307,113 @@ class SummaryTests(unittest.TestCase):
             source,
         )
 
+    def test_pages_report_consumers_require_an_attempted_verifier(self):
+        source = (ROOT / '.github/workflows/pages.yml').read_text(encoding='utf-8')
+
+        def step(name):
+            match = re.search(
+                rf'(?ms)^      - name: {re.escape(name)}\n'
+                r'(.*?)(?=^      - name: |\Z)', source,
+            )
+            self.assertIsNotNone(match, f'missing Pages step: {name}')
+            return match.group(1)
+
+        verifier = step('Verify live edge matches validated release')
+        upload = step('Upload live-edge release evidence')
+        summary = step('Summarize content delivery and edge policy')
+        skipped = step('Explain skipped live-edge verification')
+        self.assertIn('id: live_edge_verification', verifier)
+        self.assertIn('if-no-files-found: error', upload)
+        for body in (step('Deploy to GitHub Pages'), verifier, upload, summary, skipped):
+            self.assertNotIn('continue-on-error', body)
+
+        # Bounded evaluation of these workflow guards, not a hosted Actions run.
+        def enabled(body, outcome):
+            match = re.search(r'^        if: (.+)$', body, re.M)
+            self.assertIsNotNone(match, 'missing outcome guard')
+            expression = match.group(1).replace('always()', 'True')
+            expression = expression.replace('steps.live_edge_verification.outcome', repr(outcome))
+            expression = expression.replace('&&', 'and').replace('||', 'or')
+
+            def evaluate(node):
+                if isinstance(node, ast.Constant):
+                    self.assertIsInstance(node.value, (str, bool))
+                    return node.value
+                if isinstance(node, ast.BoolOp):
+                    values = [evaluate(value) for value in node.values]
+                    if isinstance(node.op, ast.And):
+                        return all(values)
+                    if isinstance(node.op, ast.Or):
+                        return any(values)
+                if isinstance(node, ast.Compare) and len(node.ops) == 1:
+                    left, right = evaluate(node.left), evaluate(node.comparators[0])
+                    if isinstance(node.ops[0], ast.Eq):
+                        return left == right
+                    if isinstance(node.ops[0], ast.NotEq):
+                        return left != right
+                self.fail(f'unsupported workflow guard in fixture: {ast.dump(node)}')
+
+            return evaluate(ast.parse(expression, mode='eval').body)
+
+        for outcome in ('success', 'failure', 'cancelled', 'skipped', ''):
+            with self.subTest(outcome=outcome):
+                attempted = outcome not in ('skipped', '')
+                self.assertEqual(enabled(upload, outcome), attempted)
+                self.assertEqual(enabled(summary, outcome), attempted)
+                self.assertEqual(enabled(skipped, outcome), not attempted)
+
+    def test_skipped_pages_verification_summary_does_not_read_stale_report(self):
+        source = (ROOT / '.github/workflows/pages.yml').read_text(encoding='utf-8')
+        match = re.search(
+            r'(?ms)^      - name: Explain skipped live-edge verification\n'
+            r'(.*?)(?=^      - name: |\Z)', source,
+        )
+        self.assertIsNotNone(match, 'missing skipped-verification explanation')
+        body = match.group(1)
+        self.assertIn('shell: python', body)
+        self.assertIn('PRIOR_JOB_STATUS: ${{ job.status }}', body)
+        run = re.search(r'(?ms)^        run: \|\n(.*)', body)
+        self.assertIsNotNone(run, 'missing Python summary command')
+        script = '\n'.join(line[10:] for line in run.group(1).splitlines())
+
+        report_data = self.load_fixture('live-edge-pass.json')
+        VERIFY.validate_report_shape(report_data)
+        rendered_code, rendered_summary = self.run_summary(report_data)
+        self.assertEqual(rendered_code, 0)
+        self.assertIn('| Content delivery | PASS |', rendered_summary)
+        self.assertIn('| Edge policy | PASS |', rendered_summary)
+        stale = (json.dumps(report_data) + '\n').encode('utf-8')
+
+        for deployment_outcome, prior_job_status in (
+            (deployment, prior)
+            for deployment in ('success', 'failure', 'skipped', 'cancelled', '')
+            for prior in ('failure', 'cancelled', 'success', 'unknown', '')
+        ):
+            with self.subTest(deployment_outcome=deployment_outcome, prior_job_status=prior_job_status), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                report = root / 'assets/audit/live-edge-report.json'
+                report.parent.mkdir(parents=True)
+                report.write_bytes(stale)
+                summary_path = root / 'summary.md'
+                env = dict(os.environ, GITHUB_SHA='abc123', GITHUB_RUN_ID='100',
+                           GITHUB_RUN_ATTEMPT='2', GITHUB_STEP_SUMMARY=str(summary_path),
+                           DEPLOYMENT_OUTCOME=deployment_outcome,
+                           PRIOR_JOB_STATUS=prior_job_status)
+                result = subprocess.run([sys.executable, '-c', script], cwd=root,
+                                        env=env, capture_output=True, text=True)
+                expected_code = 0 if prior_job_status in {'failure', 'cancelled'} else 1
+                self.assertEqual(result.returncode, expected_code, result.stdout + result.stderr)
+                summary = summary_path.read_text(encoding='utf-8')
+                self.assertIn('| Content delivery | NOT RUN |', summary)
+                self.assertIn('| Edge policy | NOT RUN |', summary)
+                self.assertIn('Run / attempt: 100 / 2', summary)
+                self.assertIn(f"Prior job status: {prior_job_status or 'unknown'}", summary)
+                self.assertIn('Review preceding publishing steps to determine why live-edge verification did not run.', summary)
+                self.assertNotIn('confirmed first-party', (result.stdout + result.stderr).lower())
+                self.assertNotIn('| PASS |', summary)
+                self.assertNotIn('Full route evidence artifact:', summary)
+                self.assertEqual(report.read_bytes(), stale)
+
     def test_external_upload_or_report_failure_still_reaches_summary(self):
         source = (ROOT / '.github/workflows/validate.yml').read_text(encoding='utf-8')
         job_match = re.search(
