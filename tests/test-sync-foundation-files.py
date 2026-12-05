@@ -450,6 +450,47 @@ class SyncFoundationSafetyTests(unittest.TestCase):
             self.assertIsNone(site["bytes"])
             self.assertTrue(site["error"])
 
+    def test_verify_reports_omitted_site_pin_in_every_asset_fingerprint(self):
+        pins = [
+            f"{name}={git(repo, 'rev-parse', 'HEAD')}"
+            for name, repo in self.repos.items()
+            if name != "glee-fullytools"
+        ]
+        source_revision = git(self.repos["overkill-hill"], "rev-parse", "HEAD")
+        report_path = self.root / "omitted-site-pin-report.json"
+
+        result = self.invoke(
+            "--verify",
+            "--source-repo", "overkill-hill",
+            "--source-revision", source_revision,
+            *sum((["--site-revision", pin] for pin in pins), []),
+            "--report-file", str(report_path),
+        )
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(json.loads(report_path.read_text(encoding="utf-8")), report)
+
+        verification = report["verification"]
+        omitted = verification["sites"]["glee-fullytools"]
+        self.assertEqual(omitted["site"], "Glee")
+        self.assertEqual(omitted["status"], "unavailable")
+        self.assertIsNone(omitted["revision"])
+        self.assertIsNone(omitted["pinned_revision"])
+        self.assertEqual(omitted["error"], "missing pinned commit revision")
+        self.assertIn("Glee: missing pinned commit revision", report["problems"])
+
+        fingerprints = verification["fingerprints"]
+        self.assertEqual([item["asset"] for item in fingerprints], FILES)
+        for fingerprint in fingerprints:
+            site = fingerprint["sites"]["glee-fullytools"]
+            self.assertEqual(site["site"], "Glee")
+            self.assertEqual(site["status"], "unavailable")
+            self.assertIsNone(site["revision"])
+            self.assertIsNone(site["pinned_revision"])
+            self.assertIsNone(site["sha256"])
+            self.assertIsNone(site["bytes"])
+            self.assertEqual(site["error"], omitted["error"])
+
     def test_verify_lists_unavailable_asset_comparisons_when_source_pin_is_unavailable(self):
         unavailable_source_pin = "f" * 40
         pins = [
