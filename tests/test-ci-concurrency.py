@@ -462,8 +462,26 @@ class ConcurrencyTests(unittest.TestCase):
         self.assertEqual(len(set(groups)), len(groups))
 
     def test_summaries_run_even_after_check_failure(self):
-        for source, kind in ((job(PAGES, 'deploy'), 'edge'),
-                             (job(VALIDATE, 'monitor-live-edge'), 'edge'),
+        pages = job(PAGES, 'deploy')
+        attempted_guard = (
+            "if: always() && steps.live_edge_verification.outcome != 'skipped' "
+            "&& steps.live_edge_verification.outcome != ''"
+        )
+        self.assertRegex(
+            step(pages, 'Summarize content delivery and edge policy'),
+            r'(?m)^        ' + re.escape(attempted_guard)
+            + r'\n        run: python3 scripts/write-actions-summary.py --kind edge',
+        )
+        skipped_guard = (
+            "if: always() && (steps.live_edge_verification.outcome == 'skipped' "
+            "|| steps.live_edge_verification.outcome == '')"
+        )
+        self.assertRegex(
+            step(pages, 'Explain skipped live-edge verification'),
+            r'(?m)^        ' + re.escape(skipped_guard) + r'$',
+        )
+
+        for source, kind in ((job(VALIDATE, 'monitor-live-edge'), 'edge'),
                              (job(VALIDATE, 'monitor-third-party-runtime'), 'external')):
             self.assertRegex(source, rf'if: always\(\)\n        run: python3 scripts/write-actions-summary.py --kind {kind}')
 
