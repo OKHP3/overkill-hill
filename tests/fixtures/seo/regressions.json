@@ -20,6 +20,20 @@
     "later_page_route": "/about/",
     "later_page_expected": "social image dimensions must be integers"
   },
+  "malformed_locale_indexability": {
+    "locale": "fr",
+    "expected": "locale 'fr' must declare boolean indexable state",
+    "cases": [
+      {
+        "id": "missing",
+        "remove": true
+      },
+      {
+        "id": "string-value",
+        "value": "true"
+      }
+    ]
+  },
   "image_contract": [
     {
       "id": "dimensions",

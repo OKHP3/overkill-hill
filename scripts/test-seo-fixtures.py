@@ -2146,6 +2146,53 @@ class SEOFixtureTests(unittest.TestCase):
                 )
                 self.assertIn(expected_finding, findings_text(findings))
 
+    def test_locale_level_indexability_must_be_declared_as_a_boolean(self) -> None:
+        fixture = self.fixture_data["malformed_locale_indexability"]
+        locale = fixture["locale"]
+        source_routes = {"/", "/about/", "/projects/", "/contact/"}
+        locale_routes = {f"/{locale}/", f"/{locale}/about/", f"/{locale}/projects/"}
+
+        for case in fixture["cases"]:
+            with self.subTest(case=case["id"]), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                manifest_path, sitemap_path, index_path = self._write_mixed_locale_fixture(
+                    root,
+                    source_routes | locale_routes,
+                    locale_routes,
+                )
+                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+                locale_entry = manifest["locales"][locale]
+                for key in ("indexable",):
+                    locale_entry.pop(key, None)
+                for page in locale_entry["pages"]:
+                    page.pop("indexable", None)
+                if "value" in case:
+                    locale_entry["indexable"] = case["value"]
+                manifest_path.write_text(
+                    json.dumps(manifest),
+                    encoding="utf-8",
+                )
+
+                locale_findings = locale_checker.validate(
+                    manifest_path=manifest_path,
+                    sitemap_path=sitemap_path,
+                    index_path=index_path,
+                    root=root,
+                )
+                self.assertIn(fixture["expected"], "\n".join(locale_findings))
+
+                with patch.object(validator, "LOCALE_MANIFEST", manifest_path):
+                    contract, seo_findings = validator.load_locale_seo_contract()
+                self.assertIn(fixture["expected"], findings_text(seo_findings))
+                self.assertEqual(
+                    set(contract),
+                    {page["target_path"] for page in locale_entry["pages"]},
+                )
+                self.assertTrue(
+                    all(not page_contract["indexable"] for page_contract in contract.values()),
+                    "invalid locale policy must not silently become an accepted boundary",
+                )
+
     def test_indexable_locale_keeps_localized_metadata_ownership(self) -> None:
         relative_path = "fr/index.html"
         path = ROOT / relative_path
