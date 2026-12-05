@@ -644,23 +644,55 @@ def load_sitemap_entries(sitemap_path: Path = SITEMAP) -> dict[str, str | None]:
 
 
 def _normalize_sitemap_location_for_duplicates(location: str) -> str:
-    """Normalize equivalent percent-encoding without decoding reserved bytes.
+    """Normalize equivalent URL spellings without collapsing route structure.
 
     RFC 3986 treats percent-encoded unreserved characters as equivalent to
-    their literal spelling. Reserved characters such as an encoded slash are
-    retained because decoding them can change the route structure.
+    their literal spelling. Literal Unicode and its valid UTF-8 percent-encoded
+    spelling are also equivalent. Reserved ASCII escapes stay encoded because
+    decoding them can change route structure; Unicode normalization is not
+    applied, so canonically equivalent code-point sequences remain distinct.
     """
     def normalize_component(value: str) -> str:
-        def replace_escape(match: re.Match[str]) -> str:
-            byte = int(match.group(1), 16)
-            character = chr(byte)
-            if character.isascii() and (
-                character.isalnum() or character in "-._~"
-            ):
-                return character
-            return f"%{byte:02X}"
+        def normalize_escape_run(match: re.Match[str]) -> str:
+            encoded = bytes(
+                int(match.group(0)[index + 1:index + 3], 16)
+                for index in range(0, len(match.group(0)), 3)
+            )
+            normalized: list[str] = []
+            index = 0
+            while index < len(encoded):
+                byte = encoded[index]
+                if byte < 0x80:
+                    character = chr(byte)
+                    if character.isalnum() or character in "-._~":
+                        normalized.append(character)
+                    else:
+                        normalized.append(f"%{byte:02X}")
+                    index += 1
+                    continue
 
-        return re.sub(r"%([0-9a-fA-F]{2})", replace_escape, value)
+                if 0xC2 <= byte <= 0xDF:
+                    sequence_length = 2
+                elif 0xE0 <= byte <= 0xEF:
+                    sequence_length = 3
+                elif 0xF0 <= byte <= 0xF4:
+                    sequence_length = 4
+                else:
+                    sequence_length = 0
+                candidate = encoded[index:index + sequence_length]
+                try:
+                    character = candidate.decode("utf-8") if sequence_length else ""
+                except UnicodeDecodeError:
+                    character = ""
+                if character:
+                    normalized.append(character)
+                    index += sequence_length
+                else:
+                    normalized.append(f"%{byte:02X}")
+                    index += 1
+            return "".join(normalized)
+
+        return re.sub(r"(?:%[0-9a-fA-F]{2})+", normalize_escape_run, value)
 
     parsed = urlparse(location)
     return parsed._replace(

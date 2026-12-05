@@ -1555,6 +1555,65 @@ class SEOFixtureTests(unittest.TestCase):
                 "an encoded slash must not be collapsed into a route separator",
             )
 
+    def test_utf8_percent_encoded_unicode_sitemap_aliases_are_duplicates(self) -> None:
+        literal_route = "https://overkillhill.com/café/"
+        encoded_route = "https://overkillhill.com/caf%C3%A9/"
+        with tempfile.TemporaryDirectory() as directory:
+            sitemap_path = Path(directory) / "sitemap.xml"
+            sitemap_path.write_text(
+                "<urlset>"
+                f"<url><loc>{literal_route}</loc></url>"
+                f"<url><loc>{encoded_route}</loc></url>"
+                "</urlset>",
+                encoding="utf-8",
+            )
+
+            text = findings_text(
+                validator.validate_sitemap_duplicates(sitemap_path)
+            )
+            self.assertIn(
+                "duplicate sitemap location after percent-encoding "
+                f"normalization: {literal_route} appears 2 times at sitemap "
+                "entry positions 1, 2",
+                text,
+            )
+            self.assertIn(literal_route, text)
+            self.assertIn(encoded_route, text)
+
+            literal_supplementary = "https://overkillhill.com/guide-🦉/"
+            encoded_supplementary = "https://overkillhill.com/guide-%F0%9F%A6%89/"
+            sitemap_path.write_text(
+                "<urlset>"
+                f"<url><loc>{literal_supplementary}</loc></url>"
+                f"<url><loc>{encoded_supplementary}</loc></url>"
+                "</urlset>",
+                encoding="utf-8",
+            )
+            supplementary_text = findings_text(
+                validator.validate_sitemap_duplicates(sitemap_path)
+            )
+            self.assertIn(literal_supplementary, supplementary_text)
+            self.assertIn(encoded_supplementary, supplementary_text)
+
+    def test_unicode_normalization_forms_remain_distinct_sitemap_routes(self) -> None:
+        composed_route = "https://overkillhill.com/café/"
+        decomposed_route = "https://overkillhill.com/cafe%CC%81/"
+        with tempfile.TemporaryDirectory() as directory:
+            sitemap_path = Path(directory) / "sitemap.xml"
+            sitemap_path.write_text(
+                "<urlset>"
+                f"<url><loc>{composed_route}</loc></url>"
+                f"<url><loc>{decomposed_route}</loc></url>"
+                "</urlset>",
+                encoding="utf-8",
+            )
+
+            self.assertEqual(
+                validator.validate_sitemap_duplicates(sitemap_path),
+                [],
+                "URL duplicate normalization must not apply Unicode normalization",
+            )
+
     def test_sitemap_url_blocks_require_exactly_one_usable_location(self) -> None:
         valid_before = f"{validator.SITE_ORIGIN}/about/"
         valid_after = f"{validator.SITE_ORIGIN}/contact/"
