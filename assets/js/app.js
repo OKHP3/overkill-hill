@@ -389,6 +389,16 @@ document.addEventListener("DOMContentLoaded", () => {
         writeStorage(schemeKey, schemeState);
       }
     });
+
+    window.addEventListener("storage", (event) => {
+      if (event.key !== schemeKey) return;
+
+      schemeState = schemeStates.includes(event.newValue) ? event.newValue : "auto";
+      schemeToggle.dataset.state = schemeState;
+      schemeToggle.setAttribute("aria-label", schemeLabels[schemeState]);
+      schemeToggle.innerHTML = schemeIcons[schemeState];
+      applySchemeState(schemeState);
+    });
   }
 
   // Language switcher dropdown (i18n pilot pages only -- the markup only

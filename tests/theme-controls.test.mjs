@@ -294,6 +294,76 @@ test("brand fixtures restore and persist the supplied storage preference", async
   }
 });
 
+test("brand color preferences synchronize across tabs without crossing brands", async () => {
+  const server = createServer((request, response) => {
+    const pathname = new URL(request.url || "/", "http://theme-controls.test").pathname;
+    const bodyClass = pathname.startsWith("/glee")
+      ? BRAND_EXPECTATIONS.glee.bodyClass
+      : BRAND_EXPECTATIONS.askjamie.bodyClass;
+    response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    response.end(fixtureMarkup(bodyClass));
+  });
+  await new Promise((resolveListen, reject) => {
+    server.once("error", reject);
+    server.listen(0, "127.0.0.1", resolveListen);
+  });
+
+  const context = await browser.newContext();
+  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+  const gleeWriter = await context.newPage();
+  const gleeReader = await context.newPage();
+  const askJamieTab = await context.newPage();
+
+  try {
+    await Promise.all([
+      gleeWriter.goto(`${baseUrl}/glee/writings/`),
+      gleeReader.goto(`${baseUrl}/glee/projects/`),
+      askJamieTab.goto(`${baseUrl}/askjamie/`),
+    ]);
+
+    await askJamieTab.locator(".glee-color-toggle").click();
+    await askJamieTab.locator(".glee-color-toggle").click();
+    await gleeWriter.locator(".glee-color-toggle").click();
+    await gleeReader.waitForFunction(
+      () => document.querySelector(".glee-color-toggle")?.dataset.state === "light",
+    );
+
+    const gleeLightState = await readState(gleeReader, ".glee-color-toggle");
+    const askJamieDarkState = await readState(askJamieTab, ".glee-color-toggle");
+    assert.equal(gleeLightState.state, "light");
+    assert.equal(gleeLightState.colorScheme, "light");
+    assert.ok(gleeLightState.colors.every(({ content }) => content === BRAND_EXPECTATIONS.glee.light));
+    assert.equal(askJamieDarkState.state, "dark");
+    assert.equal(askJamieDarkState.colorScheme, "dark");
+    assert.ok(
+      askJamieDarkState.colors.every(({ content }) => content === BRAND_EXPECTATIONS.askjamie.dark),
+    );
+    assert.equal(
+      await gleeReader.evaluate((key) => localStorage.getItem(key), BRAND_EXPECTATIONS.glee.storageKey),
+      "light",
+    );
+    assert.equal(
+      await gleeReader.evaluate(
+        (key) => localStorage.getItem(key),
+        BRAND_EXPECTATIONS.askjamie.storageKey,
+      ),
+      "dark",
+    );
+
+    await gleeWriter.locator(".glee-color-toggle").click();
+    await gleeWriter.locator(".glee-color-toggle").click();
+    await gleeReader.waitForFunction(
+      () => document.querySelector(".glee-color-toggle")?.dataset.state === "auto",
+    );
+    assert.equal((await readState(gleeReader, ".glee-color-toggle")).state, "auto");
+    assert.equal(await gleeReader.locator("html").getAttribute("data-color-scheme"), null);
+    assert.equal((await readState(askJamieTab, ".glee-color-toggle")).state, "dark");
+  } finally {
+    await context.close();
+    await new Promise((resolveClose) => server.close(resolveClose));
+  }
+});
+
 test("retained immutable theme runtime restores the reviewed brand preference", async () => {
   const workflow = await readFile(join(repositoryRoot, ".github", "workflows", "validate.yml"), "utf8");
   const siteRevision = workflow.match(/THEME_CONTROL_OKH_REVISION: ([a-f0-9]{40})/)?.[1];
@@ -604,7 +674,6 @@ test("allowlisted Pages package retains brand runtime values and a matching app.
     })) {
       await writeSource(path, contents);
     }
-    await writeSource("index.html", await readFile(join(repositoryRoot, "index.html")));
     const sourceApp = await readFile(join(repositoryRoot, "assets", "js", "app.js"), "utf8");
     const sourceCss = await readFile(join(repositoryRoot, "assets", "css", "theme.css"), "utf8");
     const sourceFingerprint = createHash("sha256")
@@ -615,6 +684,14 @@ test("allowlisted Pages package retains brand runtime values and a matching app.
       .update(sourceCss.replace(/\r\n/g, "\n"))
       .digest("hex")
       .slice(0, 8);
+    const sourceIndex = await readFile(join(repositoryRoot, "index.html"), "utf8");
+    await writeSource(
+      "index.html",
+      sourceIndex.replace(
+        /(\/assets\/js\/app\.js\?v=)[a-f0-9]{8}/,
+        `$1${sourceFingerprint}`,
+      ),
+    );
     await writeSource(
       "about/index.html",
       `<html><head><link rel="stylesheet" href="/assets/css/theme.css?v=${sourceCssFingerprint}"></head><body><script src="/assets/js/app.js?v=${sourceFingerprint}"></script></body></html>`,
