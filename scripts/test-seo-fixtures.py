@@ -268,6 +268,36 @@ class SEOFixtureTests(unittest.TestCase):
             ),
             "sub-microsecond instant differences must remain distinct",
         )
+        for first, second in (
+            ("0001-01-01T23:59:00-23:59", "0001-01-02T23:58:00Z"),
+            ("9999-12-31T00:01:00+23:59", "9999-12-30T00:02:00Z"),
+        ):
+            with self.subTest(first=first, second=second):
+                self.assertTrue(validator._article_date_values_match(first, second))
+
+    def test_extreme_article_date_offsets_are_reported_without_crashing(self) -> None:
+        fixture_path = GENERATED_FIXTURE / "article.html.fixture"
+        baseline_raw = fixture_path.read_text(encoding="utf-8")
+        cases = (
+            ("datePublished", "0001-01-01T00:00:00+23:59"),
+            ("dateModified", "9999-12-31T23:59:59-23:59"),
+        )
+
+        for field, value in cases:
+            with self.subTest(field=field, value=value):
+                raw = mutate_jsonld_field(baseline_raw, field, value)
+                parser = parse_html(raw)
+                findings = validator.validate_generated_seo(
+                    fixture_path,
+                    parser,
+                    self.pages_by_route["/writings/first-diagram-is-a-liar/"],
+                )
+                diagnostic = findings_text(findings)
+                self.assertIn(
+                    f"article JSON-LD {field} UTC instant is outside "
+                    "the supported calendar range",
+                    diagnostic,
+                )
 
     def test_article_sitemap_rejects_week_dates_in_source_and_generated_contracts(self) -> None:
         route = "/writings/first-diagram-is-a-liar/"

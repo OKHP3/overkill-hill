@@ -1219,7 +1219,22 @@ def _parse_article_date(value: str) -> datetime:
         value,
     ):
         raise ValueError("Article date requires extended calendar syntax")
-    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if parsed.utcoffset() is not None:
+        instant_seconds, _fraction = _article_datetime_instant_parts(value, parsed)
+        minimum_seconds = datetime.min.toordinal() * 86400
+        maximum_seconds = datetime.max.toordinal() * 86400 + 86399
+        if not minimum_seconds <= instant_seconds <= maximum_seconds:
+            raise ValueError(
+                "Article date-time UTC instant is outside the supported calendar range"
+            )
+    return parsed
+
+
+def _article_date_parse_message(label: str, value: str, error: ValueError) -> str:
+    if "outside the supported calendar range" in str(error):
+        return f"{label} UTC instant is outside the supported calendar range: {value!r}"
+    return f"{label} is not ISO 8601: {value!r}"
 
 
 def _article_datetime_instant_parts(
@@ -1403,11 +1418,15 @@ def validate_article_jsonld_dates(
                 continue
             try:
                 _parse_article_date(value)
-            except ValueError:
+            except ValueError as exc:
                 findings.append(Finding(
                     "ERROR",
                     location,
-                    f"article JSON-LD {field} is not ISO 8601: {value!r}",
+                    _article_date_parse_message(
+                        f"article JSON-LD {field}",
+                        value,
+                        exc,
+                    ),
                 ))
         if (
             published_time
@@ -1448,12 +1467,16 @@ def validate_article_sitemap_dates(
 
     try:
         _parse_article_date(sitemap_lastmod)
-    except ValueError:
+    except ValueError as exc:
         findings.append(
             Finding(
                 "ERROR",
                 location,
-                f"article sitemap lastmod is not ISO 8601: {sitemap_lastmod!r}",
+                _article_date_parse_message(
+                    "article sitemap lastmod",
+                    sitemap_lastmod,
+                    exc,
+                ),
             )
         )
         return findings
@@ -1703,8 +1726,16 @@ def validate_source_seo_contract(pages: list[dict]) -> list[Finding]:
             else:
                 try:
                     _parse_article_date(published)
-                except ValueError:
-                    findings.append(Finding("ERROR", rel, f"article:published_time is not ISO 8601: {published!r}"))
+                except ValueError as exc:
+                    findings.append(Finding(
+                        "ERROR",
+                        rel,
+                        _article_date_parse_message(
+                            "article:published_time",
+                            published,
+                            exc,
+                        ),
+                    ))
     return findings
 
 
@@ -1832,8 +1863,16 @@ def validate_generated_seo(
         else:
             try:
                 _parse_article_date(published)
-            except ValueError:
-                findings.append(Finding("ERROR", rel, f"article:published_time is not ISO 8601: {published!r}"))
+            except ValueError as exc:
+                findings.append(Finding(
+                    "ERROR",
+                    rel,
+                    _article_date_parse_message(
+                        "article:published_time",
+                        published,
+                        exc,
+                    ),
+                ))
         if sitemap_entries is not None:
             sitemap_url = str(manifest_page.get("canonical") or SITE_ORIGIN + html_to_route(path))
             if sitemap_url in sitemap_entries:
