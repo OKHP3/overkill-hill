@@ -4,6 +4,12 @@
     "field": "meta:og:image",
     "value": "https://overkillhill.com/assets/img/over-kill-hill-p3-sentinel-waiting-square-1024.png"
   },
+  "image_path_traversal": {
+    "route": "/",
+    "encoded_parent_segment": "%2e%2e",
+    "encoded_separator": "%2f",
+    "expected": "social image is not a local production asset"
+  },
   "image_contract": [
     {
       "id": "dimensions",

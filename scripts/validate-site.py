@@ -1057,7 +1057,13 @@ def _image_asset_path(url: str) -> Path | None:
             return None
     if not parsed.path:
         return None
-    return ROOT / unquote(parsed.path).lstrip("/")
+    root = ROOT.resolve()
+    try:
+        asset = (root / unquote(parsed.path).lstrip("/")).resolve()
+        asset.relative_to(root)
+    except (OSError, RuntimeError, ValueError):
+        return None
+    return asset
 
 def validate_social_card_consistency(location: str, values: dict[str, str]) -> list[Finding]:
     """Keep Open Graph and Twitter social-card metadata aligned."""

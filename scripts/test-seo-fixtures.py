@@ -11,6 +11,7 @@ from __future__ import annotations
 import copy
 import importlib.util
 import json
+import os
 import re
 import shutil
 import sys
@@ -2952,6 +2953,64 @@ class SEOFixtureTests(unittest.TestCase):
             generated_findings,
             findings_text(generated_findings),
         )
+
+    def test_social_image_paths_cannot_escape_site_root(self) -> None:
+        fixture = self.fixture_data["image_path_traversal"]
+        source_page = copy.deepcopy(
+            page_for_route(self.source_pages, fixture["route"])
+        )
+        original_image = validator._image_asset_path(source_page["meta:og:image"])
+        self.assertIsNotNone(original_image)
+
+        with tempfile.TemporaryDirectory() as directory:
+            external_image = Path(directory) / "outside-social-image.png"
+            shutil.copyfile(original_image, external_image)
+            relative_path = Path(os.path.relpath(external_image, ROOT)).as_posix()
+            encoded_segments = [
+                fixture["encoded_parent_segment"] if segment == ".." else segment
+                for segment in relative_path.split("/")
+            ]
+            encoded_path = fixture["encoded_separator"].join(encoded_segments)
+            image_urls = (
+                f"https://overkillhill.com/{relative_path}",
+                f"https://overkillhill.com/{encoded_path}",
+            )
+            generated_path = GENERATED_FIXTURE / "index.html.fixture"
+            original_generated = generated_path.read_text(encoding="utf-8")
+
+            for image_url in image_urls:
+                with self.subTest(image_url=image_url):
+                    self.assertIsNone(validator._image_asset_path(image_url))
+
+                    mutated_source = copy.deepcopy(source_page)
+                    mutated_source["meta:og:image"] = image_url
+                    mutated_source["meta:twitter:image"] = image_url
+                    source_findings = validator.validate_source_seo_contract(
+                        [mutated_source]
+                    )
+                    self.assertIn(
+                        f"{fixture['expected']}: {image_url}",
+                        findings_text(source_findings),
+                    )
+
+                    mutated_generated = mutate_meta(
+                        mutate_meta(
+                            original_generated,
+                            "meta:og:image",
+                            image_url,
+                        ),
+                        "meta:twitter:image",
+                        image_url,
+                    )
+                    generated_findings = validator.validate_generated_seo(
+                        generated_path,
+                        parse_html(mutated_generated),
+                        self.pages_by_route[fixture["route"]],
+                    )
+                    self.assertIn(
+                        f"{fixture['expected']}: {image_url}",
+                        findings_text(generated_findings),
+                    )
 
     def test_promoted_article_shared_brand_image_rejected_in_source(self) -> None:
         fixture, _, promoted_page = self._promoted_article_social_image_case()
