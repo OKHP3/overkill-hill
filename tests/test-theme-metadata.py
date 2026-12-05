@@ -120,6 +120,29 @@ class BrandThemeMetadataTests(unittest.TestCase):
         self.assertIn("JSON path /brands/glee/name", message)
         self.assertIn(f"line 5, column {duplicate_key_column}", message)
 
+    def test_duplicate_key_location_is_accurate_in_crlf_contract(self) -> None:
+        source = (
+            '{\r\n'
+            '  "brands": {\r\n'
+            '    "glee": {\r\n'
+            '      "name": "Glee",\r\n'
+            '      "name": "Hidden"\r\n'
+            '    }\r\n'
+            '  }\r\n'
+            '}'
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "brand-theme-contract.json"
+            path.write_text(source, encoding="utf-8")
+            self.assertEqual(path.read_bytes(), source.encode("utf-8"))
+            with self.assertRaises(ValueError) as raised:
+                validator.load_brand_theme_contract(path)
+
+        message = str(raised.exception)
+        self.assertIn("brand 'glee' has duplicate JSON key 'name'", message)
+        self.assertIn("JSON path /brands/glee/name", message)
+        self.assertIn("line 5, column 7", message)
+
     def test_contract_loader_reports_duplicate_key_at_contract_root(self) -> None:
         glee = json.dumps(BRAND_THEME_CONTRACT["glee"], separators=(",", ":"))
         source = (
