@@ -36,7 +36,7 @@ import struct
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -1222,6 +1222,34 @@ def _parse_article_date(value: str) -> datetime:
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
 
 
+def _article_datetime_instant_parts(
+    value: str,
+    parsed: datetime,
+) -> tuple[int, str]:
+    """Return whole UTC seconds and exact fractional digits for a qualified date-time."""
+    fraction_match = re.search(
+        r"T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.([0-9]+))?",
+        value,
+    )
+    fraction = (
+        (fraction_match.group(1) or "")
+        if fraction_match
+        else ""
+    )
+    fraction = fraction.rstrip("0")
+    offset = parsed.utcoffset()
+    if offset is None:
+        raise ValueError("Article date-time must include a timezone")
+    local_seconds = (
+        parsed.toordinal() * 86400
+        + parsed.hour * 3600
+        + parsed.minute * 60
+        + parsed.second
+    )
+    offset_seconds = offset.days * 86400 + offset.seconds
+    return local_seconds - offset_seconds, fraction
+
+
 def _article_date_values_match(article_date: str, published_time: str) -> bool:
     """Compare Article dates without losing either calendar or instant meaning.
 
@@ -1251,9 +1279,20 @@ def _article_date_values_match(article_date: str, published_time: str) -> bool:
     if article_offset is None or published_offset is None:
         return False
 
-    return (
-        article_datetime.astimezone(timezone.utc)
-        == published_datetime.astimezone(timezone.utc)
+    article_seconds, article_fraction = _article_datetime_instant_parts(
+        article_date,
+        article_datetime,
+    )
+    published_seconds, published_fraction = _article_datetime_instant_parts(
+        published_time,
+        published_datetime,
+    )
+    if article_seconds != published_seconds:
+        return False
+    fraction_width = max(len(article_fraction), len(published_fraction))
+    return article_fraction.ljust(fraction_width, "0") == published_fraction.ljust(
+        fraction_width,
+        "0",
     )
 
 
