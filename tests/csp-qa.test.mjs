@@ -891,6 +891,7 @@ test("keeps every browser diagnostic category visible in the focused summary", a
   const summaryPath = join(reportDirectory, "summary.md");
   const diagnostics = [
     ["CSP", "CSP: blocked | policy\nwith a second line"],
+    ["CSP", "CSP: inline script blocked"],
     ["PAGEERROR", "PAGEERROR: Error: page exploded"],
     ["CONSOLE", "CONSOLE: ERROR: console exploded"],
     [
@@ -909,7 +910,8 @@ test("keeps every browser diagnostic category visible in the focused summary", a
     errors: [
       ...diagnostics.map(([, message]) => message),
       diagnostics[0][1],
-      diagnostics[3][1],
+      diagnostics[1][1],
+      diagnostics[4][1],
     ],
   }, {
     path: "/unknown.html",
@@ -948,6 +950,7 @@ test("keeps every browser diagnostic category visible in the focused summary", a
       "| /combined.html | FAIL | CSP, PAGEERROR, CONSOLE, LOCAL REQUEST FAILED, " +
       "LOCAL HTTP ERROR, MERMAID | " +
       "CSP: blocked \\| policy with a second line (2 occurrences) / " +
+      "CSP: inline script blocked (2 occurrences) / " +
       "PAGEERROR: Error: page exploded / " +
       "CONSOLE: ERROR: console exploded / " +
       "LOCAL REQUEST FAILED: /app.js (net::ERR_FAILED) (2 occurrences) / " +
@@ -959,6 +962,11 @@ test("keeps every browser diagnostic category visible in the focused summary", a
       (combinedRow.match(/CSP: blocked/g) || []).length,
       1,
       "repeated CSP evidence should keep one representative message",
+    );
+    assert.equal(
+      (combinedRow.match(/CSP: inline script blocked/g) || []).length,
+      1,
+      "the distinct repeated CSP message should remain visible as its own evidence",
     );
     assert.equal(
       (combinedRow.match(/LOCAL REQUEST FAILED: \/app\.js/g) || []).length,
