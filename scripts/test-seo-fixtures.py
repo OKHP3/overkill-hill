@@ -1555,6 +1555,34 @@ class SEOFixtureTests(unittest.TestCase):
                 "an encoded slash must not be collapsed into a route separator",
             )
 
+    def test_percent_escape_case_duplicates_but_encoded_slash_stays_distinct(self) -> None:
+        literal_route = "https://overkillhill.com/a/b/"
+        lower_escape_route = "https://overkillhill.com/a%2fb/"
+        upper_escape_route = "https://overkillhill.com/a%2Fb/"
+        with tempfile.TemporaryDirectory() as directory:
+            sitemap_path = Path(directory) / "sitemap.xml"
+            sitemap_path.write_text(
+                "<urlset>"
+                f"<url><loc>{literal_route}</loc></url>"
+                f"<url><loc>{lower_escape_route}</loc></url>"
+                f"<url><loc>{upper_escape_route}</loc></url>"
+                "</urlset>",
+                encoding="utf-8",
+            )
+
+            findings = validator.validate_sitemap_duplicates(sitemap_path)
+            text = findings_text(findings)
+            self.assertEqual(len(findings), 1, text)
+            self.assertIn(
+                "duplicate sitemap location after percent-encoding "
+                "normalization: https://overkillhill.com/a%2Fb/ appears 2 "
+                "times at sitemap entry positions 2, 3",
+                text,
+            )
+            self.assertNotIn(literal_route, text)
+            self.assertIn(lower_escape_route, text)
+            self.assertIn(upper_escape_route, text)
+
     def test_utf8_percent_encoded_unicode_sitemap_aliases_are_duplicates(self) -> None:
         literal_route = "https://overkillhill.com/café/"
         encoded_route = "https://overkillhill.com/caf%C3%A9/"
