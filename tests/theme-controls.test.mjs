@@ -797,6 +797,16 @@ test("brand runtime audit reports missing and malformed generated blocks with si
       expectedDiagnostic: /generated BRAND_THEME_CONFIG is not valid JSON/,
     },
     {
+      name: "valid JSON array is not a brand map",
+      script: scriptWithBrands(["glee"]),
+      expectedDiagnostic: /generated BRAND_THEME_CONFIG is not an object/,
+    },
+    {
+      name: "valid JSON string is not a brand map",
+      script: scriptWithBrands("glee"),
+      expectedDiagnostic: /generated BRAND_THEME_CONFIG is not an object/,
+    },
+    {
       name: "missing brand",
       script: scriptWithBrands(missingBrand),
       expectedDiagnostic: /glee is missing or is not an object/,
