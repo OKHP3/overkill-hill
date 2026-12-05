@@ -155,10 +155,19 @@ class BrandThemeMetadataTests(unittest.TestCase):
             with self.assertRaises(ValueError) as raised:
                 validator.load_brand_theme_contract(path)
 
+        duplicate_key_offset = source.rfind('"version"')
+        duplicate_key_line = source.count("\n", 0, duplicate_key_offset) + 1
+        duplicate_key_column = duplicate_key_offset - source.rfind(
+            "\n", 0, duplicate_key_offset
+        )
         message = str(raised.exception)
         self.assertIn("duplicate JSON key 'version'", message)
         self.assertIn("at JSON root", message)
         self.assertIn("JSON path /version", message)
+        self.assertEqual((duplicate_key_line, duplicate_key_column), (3, 3))
+        self.assertIn(
+            f"line {duplicate_key_line}, column {duplicate_key_column}", message
+        )
 
     def test_contract_loader_reports_duplicate_key_in_non_brand_object(self) -> None:
         glee = json.dumps(BRAND_THEME_CONTRACT["glee"], separators=(",", ":"))
@@ -174,10 +183,19 @@ class BrandThemeMetadataTests(unittest.TestCase):
             with self.assertRaises(ValueError) as raised:
                 validator.load_brand_theme_contract(path)
 
+        duplicate_key_offset = source.rfind('"owner"')
+        duplicate_key_line = source.count("\n", 0, duplicate_key_offset) + 1
+        duplicate_key_column = duplicate_key_offset - source.rfind(
+            "\n", 0, duplicate_key_offset
+        )
         message = str(raised.exception)
         self.assertIn("duplicate JSON key 'owner'", message)
         self.assertIn("at metadata", message)
         self.assertIn("JSON path /metadata/owner", message)
+        self.assertEqual((duplicate_key_line, duplicate_key_column), (5, 5))
+        self.assertIn(
+            f"line {duplicate_key_line}, column {duplicate_key_column}", message
+        )
 
     def test_non_brand_duplicate_key_paths_escape_slashes_and_tildes(self) -> None:
         glee = json.dumps(BRAND_THEME_CONTRACT["glee"], separators=(",", ":"))
