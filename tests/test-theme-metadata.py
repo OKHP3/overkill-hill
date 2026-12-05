@@ -432,6 +432,30 @@ runpy.run_path(sys.argv[3], run_name="__main__")
         with self.assertRaisesRegex(ValueError, r"brand 'other'.*body class"):
             validator.validate_brand_theme_contract({"brands": contract})
 
+    def test_contract_lists_every_brand_in_three_brand_name_and_body_class_collisions(self) -> None:
+        contract = deepcopy(BRAND_THEME_CONTRACT)
+        shared_name = contract["glee"]["name"]
+        shared_body_class = contract["glee"]["bodyClass"]
+        contract["askjamie"]["name"] = shared_name
+        contract["askjamie"]["bodyClass"] = shared_body_class
+        third_brand = deepcopy(contract["glee"])
+        third_brand["storageKey"] = "third-theme"
+        contract["third"] = third_brand
+
+        with self.assertRaises(ValueError) as raised:
+            validator.validate_brand_theme_contract({"brands": contract})
+
+        errors = str(raised.exception).splitlines()
+        self.assertCountEqual(
+            errors,
+            [
+                f"brand 'askjamie' duplicates brand name {shared_name!r} from brand 'glee'",
+                f"brand 'askjamie' duplicates body class {shared_body_class!r} from brand 'glee'",
+                f"brand 'third' duplicates brand name {shared_name!r} from brand 'glee'",
+                f"brand 'third' duplicates body class {shared_body_class!r} from brand 'glee'",
+            ],
+        )
+
     def test_valid_brand_metadata_passes(self) -> None:
         for expected in BRAND_THEME_CONTRACT.values():
             with self.subTest(brand=expected["name"]):
