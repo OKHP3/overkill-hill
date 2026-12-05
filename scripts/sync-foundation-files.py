@@ -307,6 +307,27 @@ def verify_revisions(
     source_resolved, source_error = resolve_revision(repos[source_name], source_revision)
     if source_error:
         problems.append(f"approved source {SITE_LABELS[source_name]} revision {source_revision}: {source_error}")
+        report["source"].update({
+            "pinned_revision": source_revision,
+            "status": "unavailable",
+            "error": source_error,
+        })
+        report["fingerprints"] = [
+            {
+                "asset": relpath,
+                "status": "unavailable",
+                "error": source_error,
+                "expected": {
+                    "site": SITE_LABELS[source_name],
+                    "revision": source_revision,
+                    "sha256": None,
+                    "bytes": None,
+                },
+                "sites": {},
+            }
+            for relpath in files
+        ]
+        report["status"] = "unavailable"
         return report, problems
     report["source"]["revision"] = source_resolved
 

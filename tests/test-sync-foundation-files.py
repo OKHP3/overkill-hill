@@ -450,6 +450,47 @@ class SyncFoundationSafetyTests(unittest.TestCase):
             self.assertIsNone(site["bytes"])
             self.assertTrue(site["error"])
 
+    def test_verify_lists_unavailable_asset_comparisons_when_source_pin_is_unavailable(self):
+        unavailable_source_pin = "f" * 40
+        pins = [
+            f"{name}={git(repo, 'rev-parse', 'HEAD')}"
+            for name, repo in self.repos.items()
+        ]
+        report_path = self.root / "unavailable-source-report.json"
+
+        result = self.invoke(
+            "--verify",
+            "--source-repo", "overkill-hill",
+            "--source-revision", unavailable_source_pin,
+            *sum((["--site-revision", pin] for pin in pins), []),
+            "--report-file", str(report_path),
+        )
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(json.loads(report_path.read_text(encoding="utf-8")), report)
+
+        verification = report["verification"]
+        self.assertEqual(verification["status"], "unavailable")
+        source = verification["source"]
+        self.assertEqual(source["repository"], "overkill-hill")
+        self.assertEqual(source["revision"], unavailable_source_pin)
+        self.assertEqual(source["pinned_revision"], unavailable_source_pin)
+        self.assertEqual(source["status"], "unavailable")
+        self.assertTrue(source["error"])
+        self.assertIn(unavailable_source_pin, " ".join(report["problems"]))
+        self.assertIn(source["error"], " ".join(report["problems"]))
+
+        fingerprints = verification["fingerprints"]
+        self.assertEqual([item["asset"] for item in fingerprints], FILES)
+        for item in fingerprints:
+            self.assertEqual(item["status"], "unavailable")
+            self.assertEqual(item["error"], source["error"])
+            self.assertEqual(item["expected"]["site"], "OKH")
+            self.assertEqual(item["expected"]["revision"], unavailable_source_pin)
+            self.assertIsNone(item["expected"]["sha256"])
+            self.assertIsNone(item["expected"]["bytes"])
+            self.assertEqual(item["sites"], {})
+
     def test_verify_mismatch_order_is_stable_across_site_pin_argument_orders(self):
         drift = {
             ("glee-fullytools", FILES[1]): "Glee app drift\n",
