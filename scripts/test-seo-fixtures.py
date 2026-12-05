@@ -1948,6 +1948,78 @@ class SEOFixtureTests(unittest.TestCase):
         )
         self.assertNotIn(distinct_url, diagnostic)
 
+    def test_duplicate_article_urls_conflict_for_content_identity_without_id(self) -> None:
+        first_url = "https://overkillhill.com/writings/content-identity/"
+        conflicting_url = "https://overkillhill.com/writings/other-destination/"
+        shared_article = {
+            "@type": "Article",
+            "headline": "A content-identified article",
+            "description": "The same Article appears in two JSON-LD representations.",
+            "datePublished": "2026-04-07",
+            "dateModified": "2026-05-24",
+        }
+        articles = [
+            {**shared_article, "url": first_url},
+            {**shared_article, "url": conflicting_url},
+        ]
+        self.assertTrue(
+            all("@id" not in article for article in articles),
+            "fixture must exercise content identity rather than shared @id",
+        )
+        parser = parse_html(
+            '<script type="application/ld+json">'
+            + json.dumps({"@graph": articles})
+            + "</script>"
+        )
+
+        findings = validator.validate_article_jsonld_dates(
+            "content-identified-duplicate-articles.fixture",
+            parser,
+        )
+
+        self.assertEqual(len(findings), 1, findings_text(findings))
+        self.assert_rejected(
+            findings,
+            "conflicting duplicate Article JSON-LD url values",
+        )
+        diagnostic = findings_text(findings)
+        self.assertIn(repr([first_url, conflicting_url]), diagnostic)
+        self.assertNotIn("@id", diagnostic)
+
+    def test_distinct_content_identities_without_id_may_have_distinct_urls(self) -> None:
+        articles = [
+            {
+                "@type": "Article",
+                "headline": "First content-identified article",
+                "datePublished": "2026-04-07",
+                "dateModified": "2026-05-24",
+                "url": "https://overkillhill.com/writings/content-one/",
+            },
+            {
+                "@type": "Article",
+                "headline": "Second content-identified article",
+                "datePublished": "2026-04-07",
+                "dateModified": "2026-05-24",
+                "url": "https://overkillhill.com/writings/content-two/",
+            },
+        ]
+        self.assertTrue(
+            all("@id" not in article for article in articles),
+            "fixture must exercise distinct content identities without @id",
+        )
+        parser = parse_html(
+            '<script type="application/ld+json">'
+            + json.dumps({"@graph": articles})
+            + "</script>"
+        )
+
+        findings = validator.validate_article_jsonld_dates(
+            "distinct-content-identities.fixture",
+            parser,
+        )
+
+        self.assertFalse(findings, findings_text(findings))
+
     def test_noindex_duplicate_article_url_conflict_remains_exempt(self) -> None:
         page = self.pages_by_route["/writings/biases-as-constants/"]
         source_path = (ROOT / "site-src" / "pages" / page["path"]).with_suffix(".extras.html")
