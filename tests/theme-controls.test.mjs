@@ -762,9 +762,10 @@ test("brand runtime audit names site, revision, and changed contract values", ()
   assert.match(pinnedDrift[0], new RegExp(`Glee revision b{40}; contract revision ${contractRevision}`));
 });
 
-test("brand runtime audit reports missing and malformed generated blocks with site and immutable revision", () => {
+test("brand runtime audit reports generated-block failures with both immutable revisions", () => {
   const siteName = "Glee";
   const revision = "d".repeat(40);
+  const contractRevision = "e".repeat(40);
   const declarationPattern = /(const BRAND_THEME_CONFIG = Object\.freeze\()[\s\S]*?(\);)/;
   const declaration = appScript.match(declarationPattern);
   assert.ok(declaration, "fixture must contain a generated brand configuration");
@@ -822,6 +823,7 @@ test("brand runtime audit reports missing and malformed generated blocks with si
     const diagnostics = brandThemeContractDrift({
       name: siteName,
       revision,
+      contractRevision,
       script: testCase.script,
     });
     assert.ok(diagnostics.length > 0, `${testCase.name} must produce a diagnostic`);
@@ -833,7 +835,12 @@ test("brand runtime audit reports missing and malformed generated blocks with si
       assert.match(
         diagnostic,
         new RegExp(`${siteName} revision ${revision}`),
-        `${testCase.name} diagnostic should name the site and immutable revision`,
+        `${testCase.name} diagnostic should name the site revision`,
+      );
+      assert.match(
+        diagnostic,
+        new RegExp(`contract revision ${contractRevision}`),
+        `${testCase.name} diagnostic should name the reviewed contract revision`,
       );
     }
   }
