@@ -912,14 +912,18 @@ const DEFAULT_SITE_ROOTS = foundationSiteContract.map((site) => ({
   root: resolve(repositoryRoot, site.localPath),
 }));
 
-function configuredSiteInputs() {
+function configuredSiteInputs(projectRoot = repositoryRoot) {
+  const siteRoots = DEFAULT_SITE_ROOTS.map((site) => ({
+    ...site,
+    root: resolve(projectRoot, site.localPath),
+  }));
   if (process.env.THEME_CONTROL_SITES) {
     const configured = JSON.parse(process.env.THEME_CONTROL_SITES);
     assert.ok(Array.isArray(configured), "THEME_CONTROL_SITES must be a JSON array");
     const names = new Set();
     for (const site of configured) {
       if (names.has(site.name)) {
-        const expected = DEFAULT_SITE_ROOTS.find(({ name }) => name === site.name);
+        const expected = siteRoots.find(({ name }) => name === site.name);
         throw new Error(
           `duplicate THEME_CONTROL_SITES site ${site.name}; ` +
           `expected checkout path ${expected?.checkoutPath || site.root || "<unknown>"}`,
@@ -934,11 +938,11 @@ function configuredSiteInputs() {
     );
     assert.deepEqual(
       [...names].sort(),
-      DEFAULT_SITE_ROOTS.map(({ name }) => name).sort(),
+      siteRoots.map(({ name }) => name).sort(),
       `THEME_CONTROL_SITES must contain exactly ${FOUNDATION_SITE_NAMES.join(", ")}`,
     );
     for (const site of configured) {
-      const expected = DEFAULT_SITE_ROOTS.find(({ name }) => name === site.name);
+      const expected = siteRoots.find(({ name }) => name === site.name);
       assert.equal(
         site.root,
         expected?.checkoutPath,
@@ -952,16 +956,18 @@ function configuredSiteInputs() {
     }
     return configured.map((site) => ({
       ...site,
-      root: resolve(repositoryRoot, site.root),
+      root: resolve(projectRoot, site.root),
     }));
   }
 
-  const available = DEFAULT_SITE_ROOTS.filter((site) => site.root && directoryExists(site.root));
+  const available = siteRoots.filter((site) => site.root && directoryExists(site.root));
   if (available.length === 0) return [];
   if (available.length !== DEFAULT_SITE_ROOTS.length) {
     throw new Error(`Theme-control sync requires all three site checkouts; found ${available.map(({ name }) => name).join(", ")}`);
   }
-  return available;
+  throw new Error(
+    "THEME_CONTROL_SITES must pin all three site revisions; mutable sibling worktrees cannot be audit baselines",
+  );
 }
 
 test("configured foundation paths match the shared site contract", () => {
@@ -1050,6 +1056,44 @@ test("unknown configured sites are rejected against the shared site contract", (
   }
 });
 
+test("optional cross-site audit skips when no sibling checkouts are present", async () => {
+  const temporary = await mkdtemp(join(tmpdir(), "theme-controls-no-siblings-"));
+  const previous = process.env.THEME_CONTROL_SITES;
+  try {
+    delete process.env.THEME_CONTROL_SITES;
+    assert.deepEqual(configuredSiteInputs(temporary), []);
+  } finally {
+    if (previous === undefined) delete process.env.THEME_CONTROL_SITES;
+    else process.env.THEME_CONTROL_SITES = previous;
+    await rm(temporary, { recursive: true, force: true });
+  }
+});
+
+test("available sibling worktrees require immutable revision pins", async () => {
+  const temporary = await mkdtemp(join(tmpdir(), "theme-controls-unpinned-siblings-"));
+  const previous = process.env.THEME_CONTROL_SITES;
+  try {
+    delete process.env.THEME_CONTROL_SITES;
+    for (const site of foundationSiteContract) {
+      const root = join(temporary, site.localPath);
+      await mkdir(join(root, "assets", "css"), { recursive: true });
+      await mkdir(join(root, "assets", "js"), { recursive: true });
+      await writeFile(join(root, "index.html"), "<!doctype html>");
+      await writeFile(join(root, "assets", "css", "theme.css"), "/* mutable */");
+      await writeFile(join(root, "assets", "js", "app.js"), "// mutable");
+    }
+
+    assert.throws(
+      () => configuredSiteInputs(temporary),
+      /THEME_CONTROL_SITES must pin all three site revisions; mutable sibling worktrees cannot be audit baselines/,
+    );
+  } finally {
+    if (previous === undefined) delete process.env.THEME_CONTROL_SITES;
+    else process.env.THEME_CONTROL_SITES = previous;
+    await rm(temporary, { recursive: true, force: true });
+  }
+});
+
 function directoryExists(path) {
   return existsSync(join(path, "index.html")) &&
     existsSync(join(path, "assets", "css", "theme.css")) &&
@@ -1110,6 +1154,68 @@ async function loadConfiguredSite(site) {
 function sha256(buffer) {
   return createHash("sha256").update(buffer).digest("hex");
 }
+
+test("pinned foundation reads ignore modified sibling worktree files", async () => {
+  const temporary = await mkdtemp(join(tmpdir(), "theme-controls-pinned-baseline-"));
+  const siteRoot = join(temporary, "site");
+  await mkdir(join(siteRoot, "assets", "css"), { recursive: true });
+  await mkdir(join(siteRoot, "assets", "js"), { recursive: true });
+  const committed = {
+    "index.html": "<!doctype html><title>Committed</title>",
+    "assets/css/theme.css": "/* committed CSS */",
+    "assets/js/app.js": "// committed script",
+  };
+
+  try {
+    for (const [path, contents] of Object.entries(committed)) {
+      await writeFile(join(siteRoot, path), contents);
+    }
+    await execFileAsync("git", ["init", "--quiet"], { cwd: siteRoot });
+    await execFileAsync("git", ["add", "index.html", "assets/css/theme.css", "assets/js/app.js"], {
+      cwd: siteRoot,
+    });
+    await execFileAsync(
+      "git",
+      [
+        "-c",
+        "user.name=Theme Fixture",
+        "-c",
+        "user.email=theme-fixture@example.invalid",
+        "commit",
+        "--quiet",
+        "-m",
+        "pinned foundation fixture",
+      ],
+      { cwd: siteRoot },
+    );
+    const { stdout: revisionOutput } = await execFileAsync(
+      "git",
+      ["rev-parse", "HEAD"],
+      { cwd: siteRoot },
+    );
+    const revision = revisionOutput.trim();
+    assert.match(revision, /^[0-9a-f]{40}$/);
+
+    await writeFile(join(siteRoot, "index.html"), "<!doctype html><title>Dirty</title>");
+    await writeFile(join(siteRoot, "assets/css/theme.css"), "/* dirty CSS */");
+    await writeFile(join(siteRoot, "assets/js/app.js"), "// dirty script");
+    const { stdout: status } = await execFileAsync("git", ["status", "--short"], {
+      cwd: siteRoot,
+    });
+    assert.equal(status.trim().split("\n").length, 3, "the worktree is dirty before the audit");
+
+    const site = await loadConfiguredSite({ name: "Fixture", root: siteRoot, revision });
+    assert.equal(site.revision, revision);
+    assert.equal(site.markup, committed["index.html"]);
+    assert.equal(site.cssBuffer.toString("utf8"), committed["assets/css/theme.css"]);
+    assert.equal(site.scriptBuffer.toString("utf8"), committed["assets/js/app.js"]);
+    assert.match(await readFile(join(siteRoot, "index.html"), "utf8"), /Dirty/);
+    assert.match(await readFile(join(siteRoot, "assets/css/theme.css"), "utf8"), /dirty CSS/);
+    assert.match(await readFile(join(siteRoot, "assets/js/app.js"), "utf8"), /dirty script/);
+  } finally {
+    await rm(temporary, { recursive: true, force: true });
+  }
+});
 
 test("configured sites keep foundation bytes and run against actual markup hooks", async (t) => {
   const inputs = configuredSiteInputs();
