@@ -4753,15 +4753,66 @@ class SEOFixtureTests(unittest.TestCase):
                 encoding="utf-8",
             )
 
+            document = parse_sitemap_xml(sitemap_path.read_text(encoding="utf-8"))
             self.assertEqual(
-                locale_checker.sitemap_locations(sitemap_path),
-                [stray_location, url_record_location],
-                "the locale validator inventories every <loc> element",
+                document.locations,
+                (stray_location, url_record_location),
+                "the shared parser retains every location for diagnostics",
             )
+            self.assertEqual(document.locations_outside_entries, (stray_location,))
+            with self.assertRaisesRegex(
+                ValueError,
+                "1 <loc> element\\(s\\) outside <url> entries",
+            ):
+                locale_checker.sitemap_locations(sitemap_path)
             self.assertEqual(
                 validator._sitemap_entries_from_path(sitemap_path),
                 [(url_record_location, None)],
                 "the site validator inventories only <loc> elements inside <url> records",
+            )
+
+    def test_stray_sitemap_location_is_rejected_before_locale_route_inventory(self) -> None:
+        source_routes = {"/", "/about/", "/projects/", "/contact/"}
+        promoted_routes = {"/fr/", "/fr/about/", "/fr/projects/"}
+        stray_route = "/fr/retired/"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest_path, sitemap_path, index_path = self._write_mixed_locale_fixture(
+                root,
+                source_routes | promoted_routes,
+                promoted_routes,
+            )
+            entries = "".join(
+                (
+                    "<url><loc>"
+                    f"{locale_checker.route_url(route)}"
+                    "</loc></url>"
+                )
+                for route in sorted(source_routes | promoted_routes)
+            )
+            sitemap_path.write_text(
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                f"{entries}<loc>{locale_checker.route_url(stray_route)}</loc></urlset>",
+                encoding="utf-8",
+            )
+
+            findings = locale_checker.validate(
+                manifest_path=manifest_path,
+                sitemap_path=sitemap_path,
+                index_path=index_path,
+                root=root,
+            )
+            self.assertTrue(
+                any(
+                    "contains 1 <loc> element(s) outside <url> entries" in finding
+                    for finding in findings
+                ),
+                findings,
+            )
+            self.assertNotIn(
+                "locale sitemap contains undeclared routes: /fr/retired/",
+                findings,
+                "a stray location must not enter locale-route inventory",
             )
 
 if __name__ == "__main__":

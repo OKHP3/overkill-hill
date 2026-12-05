@@ -31,6 +31,7 @@ class SitemapDocument:
     locations: tuple[str, ...]
     entries: tuple[SitemapUrlEntry, ...]
     has_urlset_root: bool
+    locations_outside_entries: tuple[str, ...]
 
 
 def _local_name(tag: str) -> str:
@@ -50,6 +51,16 @@ def _is_sitemap_tag(tag: str, name: str) -> bool:
 def parse_sitemap_xml(text: str) -> SitemapDocument:
     """Parse a well-formed sitemap, preserving duplicate order and first lastmod."""
     root = ElementTree.fromstring(text)
+    url_nodes = [
+        element for element in root.iter()
+        if _is_sitemap_tag(element.tag, "url")
+    ]
+    entry_location_ids = {
+        id(element)
+        for url_node in url_nodes
+        for element in url_node.iter()
+        if element is not url_node and _is_sitemap_tag(element.tag, "loc")
+    }
     locations = tuple(
         element.text.strip()
         for element in root.iter()
@@ -57,12 +68,14 @@ def parse_sitemap_xml(text: str) -> SitemapDocument:
         and element.text
         and element.text.strip()
     )
+    locations_outside_entries = tuple(
+        (element.text or "").strip()
+        for element in root.iter()
+        if _is_sitemap_tag(element.tag, "loc")
+        and id(element) not in entry_location_ids
+    )
 
     entries: list[SitemapUrlEntry] = []
-    url_nodes = [
-        element for element in root.iter()
-        if _is_sitemap_tag(element.tag, "url")
-    ]
     for position, url_node in enumerate(url_nodes, start=1):
         loc_nodes = [
             element for element in url_node.iter()
@@ -106,4 +119,5 @@ def parse_sitemap_xml(text: str) -> SitemapDocument:
         locations,
         tuple(entries),
         _is_sitemap_tag(root.tag, "urlset"),
+        locations_outside_entries,
     )

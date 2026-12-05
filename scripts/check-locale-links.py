@@ -139,7 +139,16 @@ def sitemap_locations(path: Path) -> list[str]:
         raise ValueError(f"cannot read sitemap {path}: {exc}") from exc
     if not document.has_urlset_root:
         raise ValueError(f"sitemap {path} document root must be <urlset>")
-    return list(document.locations)
+    if document.locations_outside_entries:
+        count = len(document.locations_outside_entries)
+        raise ValueError(
+            f"sitemap {path} contains {count} <loc> element(s) outside <url> entries"
+        )
+    return [
+        entry.location
+        for entry in document.entries
+        if entry.location is not None
+    ]
 
 
 def sitemap_urls(path: Path) -> set[str]:
