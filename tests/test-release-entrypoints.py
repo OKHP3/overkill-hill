@@ -725,5 +725,107 @@ class ReleaseEntrypointSmokeTests(unittest.TestCase):
         self.assertNotIn("Traceback", result.stderr)
 
 
+class ReleasePackageIntegrityTests(unittest.TestCase):
+    def test_verify_rejects_html_and_runtime_asset_changes_after_manifest(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="release-integrity-") as temporary:
+            root = Path(temporary)
+            source = root / "source"
+            output = root / "release"
+            (source / "config").mkdir(parents=True)
+            (source / "site-src").mkdir()
+            (source / "assets" / "data").mkdir(parents=True)
+            (source / "assets" / "js").mkdir(parents=True)
+
+            (source / "site-src" / "pages.json").write_text(
+                json.dumps({"pages": [{"path": "index.html"}]}),
+                encoding="utf-8",
+            )
+            (source / "config" / "murderbird-source-archive.json").write_text(
+                json.dumps({
+                    "schema": 1,
+                    "excludedLibraryPngs": ["assets/img/library/archived.png"],
+                }),
+                encoding="utf-8",
+            )
+            root_files = {
+                ".nojekyll": "",
+                "CNAME": "overkillhill.com\n",
+                "feed.xml": "<rss></rss>\n",
+                "favicon.ico": "fixture icon\n",
+                "favicon.svg": "<svg></svg>\n",
+                "humans.txt": "Fixture\n",
+                "llms.txt": "Fixture\n",
+                "robots.txt": "User-agent: *\n",
+                "site.webmanifest": "{}\n",
+                "sitemap.xml": (
+                    '<?xml version="1.0" encoding="UTF-8"?>\n'
+                    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                    "<url><loc>https://overkillhill.com/</loc></url>"
+                    "</urlset>\n"
+                ),
+                "index.html": "<!doctype html><title>Fixture</title>\n",
+            }
+            for relative, contents in root_files.items():
+                target = source / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(contents, encoding="utf-8")
+            (source / "assets" / "data" / "search-index.json").write_text(
+                '{"entries":[]}\n',
+                encoding="utf-8",
+            )
+            (source / "assets" / "js" / "app.js").write_text(
+                "console.log('release fixture');\n",
+                encoding="utf-8",
+            )
+
+            commit = "a" * 40
+            script = ROOT / "scripts" / "build-release.py"
+
+            def run_release(*, verify: bool) -> subprocess.CompletedProcess[str]:
+                command = [
+                    sys.executable,
+                    str(script),
+                    "--source",
+                    str(source),
+                    "--output",
+                    str(output),
+                    "--commit",
+                    commit,
+                ]
+                if verify:
+                    command.append("--verify")
+                return subprocess.run(
+                    command,
+                    cwd=ROOT,
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+
+            built = run_release(verify=False)
+            self.assertEqual(0, built.returncode, built.stdout + built.stderr)
+            verified = run_release(verify=True)
+            self.assertEqual(0, verified.returncode, verified.stdout + verified.stderr)
+            self.assertIn("Verified SHA-bound release:", verified.stdout)
+
+            page = output / "index.html"
+            original_page = page.read_bytes()
+            page.write_bytes(original_page.replace(b"Fixture", b"Changed"))
+            changed_page = run_release(verify=True)
+            self.assertEqual(1, changed_page.returncode, changed_page.stdout + changed_page.stderr)
+            self.assertIn("release manifest hash mismatch for index.html", changed_page.stderr)
+            page.write_bytes(original_page)
+
+            runtime_asset = output / "assets" / "js" / "app.js"
+            original_runtime_asset = runtime_asset.read_bytes()
+            runtime_asset.write_bytes(original_runtime_asset.replace(b"fixture", b"mutated"))
+            changed_asset = run_release(verify=True)
+            self.assertEqual(1, changed_asset.returncode, changed_asset.stdout + changed_asset.stderr)
+            self.assertIn(
+                "release manifest hash mismatch for assets/js/app.js",
+                changed_asset.stderr,
+            )
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
