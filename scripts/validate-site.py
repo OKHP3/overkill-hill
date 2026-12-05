@@ -1088,8 +1088,15 @@ def validate_indexable_social_card(
         if not values.get(key):
             findings.append(Finding("ERROR", location, f"{label} page is missing {key}"))
     for key in ("meta:og:image", "meta:twitter:image"):
-        if RETIRED_SOCIAL_IMAGE in values.get(key, ""):
-            findings.append(Finding("ERROR", location, f"{label} page uses retired social image: {key}"))
+        value = values.get(key, "")
+        if RETIRED_SOCIAL_IMAGE in value:
+            findings.append(
+                Finding(
+                    "ERROR",
+                    location,
+                    f"{label} page uses retired social image: {key}: {value}",
+                )
+            )
     findings.extend(validate_social_card_consistency(location, values))
     findings.extend(validate_image_contract(location, values))
     return findings

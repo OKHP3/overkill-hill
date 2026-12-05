@@ -3040,11 +3040,15 @@ class SEOFixtureTests(unittest.TestCase):
         self.assert_rejected(findings, expected)
 
     def test_retired_social_image_rejected_in_source(self) -> None:
-        mutation = self.fixture_data["retired_social_image"]
-        self.assert_source_seo_mutation(
-            mutation,
-            "indexable source page uses retired social image",
-        )
+        original_mutation = self.fixture_data["retired_social_image"]
+        for field in ("meta:og:image", "meta:twitter:image"):
+            with self.subTest(field=field):
+                mutation = {**original_mutation, "field": field}
+                self.assert_source_seo_mutation(
+                    mutation,
+                    f"indexable source page uses retired social image: "
+                    f"{field}: {mutation['value']}",
+                )
 
     def test_mismatched_image_dimensions_rejected_in_source(self) -> None:
         mutation = self.fixture_data["image_contract"][0]
@@ -3730,7 +3734,10 @@ class SEOFixtureTests(unittest.TestCase):
                     parse_html(mutated_raw),
                     self.pages_by_route["/"],
                 )
-                self.assert_rejected(findings, f"uses retired social image: {field}")
+                self.assert_rejected(
+                    findings,
+                    f"uses retired social image: {field}: {mutation['value']}",
+                )
 
     def test_mismatched_image_metadata_rejected_in_generated_metadata(self) -> None:
         path = GENERATED_FIXTURE / "index.html.fixture"
@@ -4549,10 +4556,14 @@ class SEOFixtureTests(unittest.TestCase):
 
     def test_retired_social_image_rejected_in_source(self) -> None:
         mutation = self.fixture_data["retired_social_image"]
-        self.assert_source_seo_mutation(
-            mutation,
-            "indexable source page uses retired social image",
-        )
+        for field in ("meta:og:image", "meta:twitter:image"):
+            with self.subTest(field=field):
+                field_mutation = {**mutation, "field": field}
+                self.assert_source_seo_mutation(
+                    field_mutation,
+                    f"indexable source page uses retired social image: "
+                    f"{field}: {field_mutation['value']}",
+                )
 
     def test_mismatched_image_dimensions_rejected_in_source(self) -> None:
         mutation = self.fixture_data["image_contract"][0]
@@ -4647,7 +4658,10 @@ class SEOFixtureTests(unittest.TestCase):
                     parse_html(mutated_raw),
                     self.pages_by_route["/"],
                 )
-                self.assert_rejected(findings, f"uses retired social image: {field}")
+                self.assert_rejected(
+                    findings,
+                    f"uses retired social image: {field}: {mutation['value']}",
+                )
 
     def test_mismatched_image_metadata_rejected_in_generated_metadata(self) -> None:
         path = GENERATED_FIXTURE / "index.html.fixture"
