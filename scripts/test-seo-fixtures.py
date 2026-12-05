@@ -1078,6 +1078,74 @@ class SEOFixtureTests(unittest.TestCase):
                 findings,
             )
 
+    def test_mixed_locale_route_checks_accept_namespace_prefixed_sitemaps(self) -> None:
+        source_routes = {"/", "/about/", "/projects/", "/contact/"}
+        promoted_routes = {"/fr/", "/fr/about/", "/fr/projects/"}
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+
+            def write_prefixed_sitemap(routes: set[str]) -> Path:
+                _, sitemap_path, _ = self._write_mixed_locale_fixture(
+                    root,
+                    routes,
+                    promoted_routes,
+                )
+                entries = "".join(
+                    (
+                        "<sm:url><sm:loc>"
+                        f"{locale_checker.route_url(route)}"
+                        "</sm:loc><sm:lastmod>2026-06-12</sm:lastmod></sm:url>"
+                    )
+                    for route in sorted(routes)
+                )
+                sitemap_path.write_text(
+                    '<?xml version="1.0" encoding="UTF-8"?>'
+                    '<sm:urlset xmlns:sm="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                    f"{entries}</sm:urlset>",
+                    encoding="utf-8",
+                )
+                return sitemap_path
+
+            valid_sitemap = write_prefixed_sitemap(source_routes | promoted_routes)
+            self.assertFalse(
+                locale_checker.validate(
+                    manifest_path=root / "manifest.json",
+                    sitemap_path=valid_sitemap,
+                    index_path=root / "search-index.fr.json",
+                    root=root,
+                ),
+                "namespace-prefixed sitemap tags must preserve valid localized routes",
+            )
+
+            missing_route_sitemap = write_prefixed_sitemap(
+                source_routes | (promoted_routes - {"/fr/projects/"})
+            )
+            missing_findings = locale_checker.validate(
+                manifest_path=root / "manifest.json",
+                sitemap_path=missing_route_sitemap,
+                index_path=root / "search-index.fr.json",
+                root=root,
+            )
+            self.assertIn(
+                "indexable locale route is missing from sitemap.xml: /fr/projects/",
+                missing_findings,
+            )
+
+            undeclared_route_sitemap = write_prefixed_sitemap(
+                source_routes | promoted_routes | {"/fr/retired/"}
+            )
+            undeclared_findings = locale_checker.validate(
+                manifest_path=root / "manifest.json",
+                sitemap_path=undeclared_route_sitemap,
+                index_path=root / "search-index.fr.json",
+                root=root,
+            )
+            self.assertIn(
+                "locale sitemap contains undeclared routes: /fr/retired/",
+                undeclared_findings,
+            )
+
     def test_mixed_locale_rejects_duplicate_localized_sitemap_routes(self) -> None:
         source_routes = {"/", "/about/", "/projects/", "/contact/"}
         promoted_routes = {"/fr/", "/fr/about/", "/fr/projects/"}
