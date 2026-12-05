@@ -294,6 +294,37 @@ test("brand fixtures restore and persist the supplied storage preference", async
   }
 });
 
+test("unsupported saved brand schemes fall back to automatic mode", async () => {
+  for (const brand of Object.values(BRAND_EXPECTATIONS)) {
+    const page = await openFixture({
+      bodyClass: brand.bodyClass,
+      storage: { [brand.storageKey]: "ultraviolet" },
+      colorScheme: "dark",
+    });
+    try {
+      const automatic = await readState(page, ".glee-color-toggle");
+      assert.equal(automatic.state, "auto", `${brand.name} rejects an unsupported saved scheme`);
+      assert.equal(automatic.theme, "light", `${brand.name} keeps the shared light data-theme`);
+      assert.equal(automatic.colorScheme, null, `${brand.name} leaves data-color-scheme unset`);
+      assert.deepEqual(automatic.colors, [
+        { media: "(prefers-color-scheme: light)", content: brand.light },
+        { media: "(prefers-color-scheme: dark)", content: brand.dark },
+      ], `${brand.name} retains valid system-aware browser metadata`);
+
+      const selected = await clickAndRead(page, ".glee-color-toggle");
+      assert.equal(selected.state, "light", `${brand.name} selector remains usable`);
+      assert.equal(selected.colorScheme, "light");
+      assert.equal(
+        await page.evaluate((key) => localStorage.getItem(key), brand.storageKey),
+        "light",
+        `${brand.name} saves a valid choice after the fallback`,
+      );
+    } finally {
+      await page.close();
+    }
+  }
+});
+
 test("brand color preferences synchronize across tabs without crossing brands", async () => {
   const server = createServer((request, response) => {
     const pathname = new URL(request.url || "/", "http://theme-controls.test").pathname;
@@ -312,24 +343,30 @@ test("brand color preferences synchronize across tabs without crossing brands", 
   const baseUrl = `http://127.0.0.1:${server.address().port}`;
   const gleeWriter = await context.newPage();
   const gleeReader = await context.newPage();
-  const askJamieTab = await context.newPage();
+  const askJamieWriter = await context.newPage();
+  const askJamieReader = await context.newPage();
 
   try {
     await Promise.all([
       gleeWriter.goto(`${baseUrl}/glee/writings/`),
       gleeReader.goto(`${baseUrl}/glee/projects/`),
-      askJamieTab.goto(`${baseUrl}/askjamie/`),
+      askJamieWriter.goto(`${baseUrl}/askjamie/`),
+      askJamieReader.goto(`${baseUrl}/askjamie/contact/`),
     ]);
 
-    await askJamieTab.locator(".glee-color-toggle").click();
-    await askJamieTab.locator(".glee-color-toggle").click();
+    await askJamieWriter.locator(".glee-color-toggle").click();
+    await askJamieWriter.locator(".glee-color-toggle").click();
+    await askJamieReader.waitForFunction(
+      () => document.querySelector(".glee-color-toggle")?.dataset.state === "dark",
+    );
+    assert.equal((await readState(gleeReader, ".glee-color-toggle")).state, "auto");
     await gleeWriter.locator(".glee-color-toggle").click();
     await gleeReader.waitForFunction(
       () => document.querySelector(".glee-color-toggle")?.dataset.state === "light",
     );
 
     const gleeLightState = await readState(gleeReader, ".glee-color-toggle");
-    const askJamieDarkState = await readState(askJamieTab, ".glee-color-toggle");
+    const askJamieDarkState = await readState(askJamieReader, ".glee-color-toggle");
     assert.equal(gleeLightState.state, "light");
     assert.equal(gleeLightState.colorScheme, "light");
     assert.ok(gleeLightState.colors.every(({ content }) => content === BRAND_EXPECTATIONS.glee.light));
@@ -357,7 +394,7 @@ test("brand color preferences synchronize across tabs without crossing brands", 
     );
     assert.equal((await readState(gleeReader, ".glee-color-toggle")).state, "auto");
     assert.equal(await gleeReader.locator("html").getAttribute("data-color-scheme"), null);
-    assert.equal((await readState(askJamieTab, ".glee-color-toggle")).state, "dark");
+    assert.equal((await readState(askJamieReader, ".glee-color-toggle")).state, "dark");
   } finally {
     await context.close();
     await new Promise((resolveClose) => server.close(resolveClose));
