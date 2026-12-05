@@ -3900,6 +3900,78 @@ class SEOFixtureTests(unittest.TestCase):
             "conflicting duplicate Article JSON-LD datePublished values",
         )
 
+    def test_article_date_conflict_split_between_graph_and_standalone_blocks_is_rejected(
+        self,
+    ) -> None:
+        baseline_path = GENERATED_FIXTURE / "article.html.fixture"
+        path = (
+            GENERATED_FIXTURE
+            / "article-split-graph-standalone-published-date-conflict.html.fixture"
+        )
+        baseline_raw = baseline_path.read_text(encoding="utf-8")
+        raw = path.read_text(encoding="utf-8")
+        baseline_parser = parse_html(baseline_raw)
+        parser = parse_html(raw)
+        articles = article_jsonld_nodes(raw)
+        blocks = re.findall(
+            r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
+            raw,
+            flags=re.IGNORECASE | re.DOTALL,
+        )
+        payloads = [json.loads(block) for block in blocks]
+
+        self.assertEqual(len(articles), 2)
+        self.assertEqual(len(payloads[0]["@graph"]), 1)
+        self.assertEqual(payloads[0]["@graph"][0]["@type"], "Article")
+        self.assertEqual(payloads[1]["@type"], "Article")
+        self.assertEqual(
+            articles[0]["@id"],
+            articles[1]["@id"],
+            "split fixture must use the same Article identity",
+        )
+        self.assertEqual(
+            {article["datePublished"] for article in articles},
+            {"2026-04-07", "2026-04-08"},
+        )
+        normalized_articles = [
+            {
+                key: value
+                for key, value in article.items()
+                if key not in ("@context", "datePublished")
+            }
+            for article in articles
+        ]
+        self.assertEqual(
+            normalized_articles[0],
+            normalized_articles[1],
+            "split fixture changed Article fields beyond datePublished",
+        )
+        self.assertEqual(
+            baseline_raw.split("<body>", 1)[1].split("</body>", 1)[0],
+            raw.split("<body>", 1)[1].split("</body>", 1)[0],
+            "split fixture changed the generated article body",
+        )
+        self.assertEqual(
+            baseline_parser.meta,
+            parser.meta,
+            "split fixture changed generated indexing or ordinary metadata",
+        )
+        self.assertEqual(
+            baseline_parser.is_noindex,
+            parser.is_noindex,
+            "split fixture changed the indexing boundary",
+        )
+
+        findings = validator.validate_generated_seo(
+            path,
+            parser,
+            self.pages_by_route["/writings/first-diagram-is-a-liar/"],
+        )
+        self.assert_rejected(
+            findings,
+            "conflicting duplicate Article JSON-LD datePublished values",
+        )
+
     def test_duplicate_article_jsonld_root_url_rejected_in_generated_metadata(self) -> None:
         mutation = self.fixture_data["duplicate_article_url_mismatch"]
         path = GENERATED_FIXTURE / "article.html.fixture"
