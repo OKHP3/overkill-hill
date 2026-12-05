@@ -255,6 +255,36 @@ class SyncFoundationSafetyTests(unittest.TestCase):
         self.assertEqual(review["changed_assets"], [FILES[0]])
         self.assertIn("new owner-reviewed approval is required", report["problems"][0])
 
+    def test_release_record_requires_new_approval_after_source_foundation_deletion(self):
+        pins = {
+            name: git(repo, "rev-parse", "HEAD")
+            for name, repo in self.repos.items()
+        }
+        approved_revision = self.source_revision()
+        record_path = self.write_release_record(approved_revision, pins)
+        source = self.repos["overkill-hill"]
+
+        git(source, "rm", FILES[0])
+        git(source, "commit", "-m", "delete shared foundation file")
+        candidate_revision = self.source_revision()
+
+        report_path = self.root / "deleted-foundation-report.json"
+        result = self.verify_release_record(record_path, report_path)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(json.loads(report_path.read_text()), report)
+
+        review = report["verification"]["current_source_review"]
+        self.assertEqual(review["status"], "stale-approval")
+        self.assertEqual(review["approved_revision"], approved_revision)
+        self.assertEqual(review["candidate_revision"], candidate_revision)
+        self.assertEqual(
+            review["changed_assets"],
+            [f"{FILES[0]} (could not compare immutable revisions)"],
+        )
+        self.assertIn(FILES[0], report["problems"][0])
+        self.assertIn("new owner-reviewed approval is required", report["problems"][0])
+
     def test_release_record_loader_emits_validated_pins(self):
         pins = {
             name: git(repo, "rev-parse", "HEAD")
