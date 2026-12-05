@@ -73,6 +73,24 @@
       "native_or_human_approval": false,
       "release_accepted": false,
       "reviewed_on": "2026-11-27"
+    },
+    "blueprint_homepage_head_review": {
+      "reviewed_on": "2026-11-24",
+      "base_revision": "git:67e22c63fe38be05656db97d80af9bf5a427107c",
+      "prior_source_revision": "git:94e6e6d88ef2a670e364d576152a4a83fa62fb74+murderbird-living-plates-projects-review-working-tree",
+      "prior_normalized_route_hash": {
+        "/": "5db04e9af39ab92681689a150ec65f4324ddeb54c57bfabe2f73af4d8da3c813"
+      },
+      "body_sha256": "eea087bbe287e94a5b5c19eff6787ff56798c3f22dbe0965e02a58eaf1264738",
+      "scope": "US homepage head only: Blueprint Edition social card and alternate text, plus the fingerprinted decorative stylesheet. Canonical body bytes and locale files matched main. Regional drafts keep their published metadata, copy, noindex and draft status.",
+      "native_or_human_approval": false,
+      "release_accepted": false,
+      "follow_up_2026_12_04": {
+        "base_revision": "git:73398a5088fd4ada336a7d9f5d2fbccd29646453",
+        "scope": "Retain the Blueprint social card and all four delivery images. Restore the existing canonical shared stylesheet bytes and fingerprints; defer the decorative homepage grid. Homepage body, locale content, indexing boundaries, and approval records remain unchanged.",
+        "native_or_human_approval": false,
+        "release_accepted": false
+      }
     }
   },
   "fallback_metadata_update": "PNG fallback only; unchanged editorial text verified against d112ca4e by tests/test-murderbird-fallback-editorial.py; prior review limitations retained.",
