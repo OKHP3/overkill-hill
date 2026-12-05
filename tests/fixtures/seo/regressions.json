@@ -10,6 +10,16 @@
     "encoded_separator": "%2f",
     "expected": "social image is not a local production asset"
   },
+  "malformed_social_image_urls": {
+    "route": "/",
+    "values": [
+      "https://[not-an-ipv6-host]/social-image.png",
+      "https://[::1/social-image.png"
+    ],
+    "expected": "social image is not a local production asset",
+    "later_page_route": "/about/",
+    "later_page_expected": "social image dimensions must be integers"
+  },
   "image_contract": [
     {
       "id": "dimensions",

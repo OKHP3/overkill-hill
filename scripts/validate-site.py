@@ -1051,7 +1051,10 @@ def image_metadata(path: Path) -> tuple[int, int, str] | None:
 
 def _image_asset_path(url: str) -> Path | None:
     """Resolve a social-image URL only when it points into this site."""
-    parsed = urlparse(url)
+    try:
+        parsed = urlparse(url)
+    except (TypeError, ValueError):
+        return None
     if parsed.scheme or parsed.netloc:
         if parsed.scheme != "https" or parsed.netloc != urlparse(SITE_ORIGIN).netloc:
             return None

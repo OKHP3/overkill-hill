@@ -3012,6 +3012,78 @@ class SEOFixtureTests(unittest.TestCase):
                         findings_text(generated_findings),
                     )
 
+    def test_malformed_social_image_urls_are_reported_and_validation_continues(self) -> None:
+        fixture = self.fixture_data["malformed_social_image_urls"]
+        home_source = page_for_route(self.source_pages, fixture["route"])
+        later_source = copy.deepcopy(
+            page_for_route(self.source_pages, fixture["later_page_route"])
+        )
+        later_source["meta:og:image:width"] = "not-a-number"
+        home_generated_path = GENERATED_FIXTURE / "index.html.fixture"
+        home_generated_raw = home_generated_path.read_text(encoding="utf-8")
+        later_generated_page = self.pages_by_route[fixture["later_page_route"]]
+        later_generated_path = ROOT / later_generated_page["path"]
+        later_generated_raw = later_generated_path.read_text(encoding="utf-8")
+        later_generated_mutated = mutate_meta(
+            later_generated_raw,
+            "meta:og:image:width",
+            "not-a-number",
+        )
+
+        for image_url in fixture["values"]:
+            with self.subTest(image_url=image_url):
+                malformed_source = copy.deepcopy(home_source)
+                malformed_source["meta:og:image"] = image_url
+                malformed_source["meta:twitter:image"] = image_url
+                source_findings = validator.validate_source_seo_contract(
+                    [malformed_source, later_source]
+                )
+                source_text = findings_text(source_findings)
+                self.assertIn(
+                    f"{fixture['expected']}: {image_url}",
+                    source_text,
+                )
+                self.assertIn(
+                    fixture["later_page_expected"],
+                    source_text,
+                )
+                self.assertIn(later_source["path"], source_text)
+
+                malformed_generated_raw = mutate_meta(
+                    mutate_meta(
+                        home_generated_raw,
+                        "meta:og:image",
+                        image_url,
+                    ),
+                    "meta:twitter:image",
+                    image_url,
+                )
+                generated_findings = []
+                generated_findings.extend(
+                    validator.validate_generated_seo(
+                        home_generated_path,
+                        parse_html(malformed_generated_raw),
+                        self.pages_by_route[fixture["route"]],
+                    )
+                )
+                generated_findings.extend(
+                    validator.validate_generated_seo(
+                        later_generated_path,
+                        parse_html(later_generated_mutated),
+                        later_generated_page,
+                    )
+                )
+                generated_text = findings_text(generated_findings)
+                self.assertIn(
+                    f"{fixture['expected']}: {image_url}",
+                    generated_text,
+                )
+                self.assertIn(
+                    fixture["later_page_expected"],
+                    generated_text,
+                )
+                self.assertIn(later_generated_page["path"], generated_text)
+
     def test_promoted_article_shared_brand_image_rejected_in_source(self) -> None:
         fixture, _, promoted_page = self._promoted_article_social_image_case()
         for field in ("meta:og:image", "meta:twitter:image"):
