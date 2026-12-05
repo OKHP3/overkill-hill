@@ -302,6 +302,8 @@ class BrandThemeMetadataTests(unittest.TestCase):
 
     def test_release_validator_fails_with_aggregated_brand_errors(self) -> None:
         contract = deepcopy(BRAND_THEME_CONTRACT)
+        contract["askjamie"]["name"] = contract["glee"]["name"]
+        contract["askjamie"]["bodyClass"] = contract["glee"]["bodyClass"]
         contract["askjamie"]["storageKey"] = contract["glee"]["storageKey"]
         contract["glee"]["light"] = "orange"
         contract["askjamie"]["dark"] = "#bad"
@@ -334,6 +336,14 @@ runpy.run_path(sys.argv[3], run_name="__main__")
         self.assertNotEqual(result.returncode, 0, result.stdout)
         self.assertIn("ERROR: Invalid brand theme contract", result.stderr)
         self.assertNotIn("Traceback", result.stderr)
+        self.assertIn(
+            "brand 'askjamie' duplicates brand name 'Glee' from brand 'glee'",
+            result.stderr,
+        )
+        self.assertIn(
+            "brand 'askjamie' duplicates body class 'glee-main' from brand 'glee'",
+            result.stderr,
+        )
         self.assertIn(
             "brand 'askjamie' duplicates storage key",
             result.stderr,
