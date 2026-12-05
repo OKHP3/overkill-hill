@@ -179,6 +179,34 @@ class BrandThemeMetadataTests(unittest.TestCase):
         self.assertIn("at metadata", message)
         self.assertIn("JSON path /metadata/owner", message)
 
+    def test_non_brand_duplicate_key_paths_escape_slashes_and_tildes(self) -> None:
+        glee = json.dumps(BRAND_THEME_CONTRACT["glee"], separators=(",", ":"))
+        cases = (
+            ("feature/name", "/metadata/feature~1name"),
+            ("feature~name", "/metadata/feature~0name"),
+            ("feature~/name", "/metadata/feature~0~1name"),
+        )
+        for key, expected_pointer in cases:
+            with self.subTest(key=key):
+                encoded_key = json.dumps(key)
+                source = (
+                    '{\n  "brands": {"glee": '
+                    f'{glee}'
+                    '},\n  "metadata": {\n    '
+                    f'{encoded_key}: "first",\n    '
+                    f'{encoded_key}: "second"\n  }}\n}}'
+                )
+                with tempfile.TemporaryDirectory() as directory:
+                    path = Path(directory) / "brand-theme-contract.json"
+                    path.write_text(source, encoding="utf-8")
+                    with self.assertRaises(ValueError) as raised:
+                        validator.load_brand_theme_contract(path)
+
+                message = str(raised.exception)
+                self.assertIn(f"duplicate JSON key {key!r}", message)
+                self.assertIn("at metadata", message)
+                self.assertIn(f"JSON path {expected_pointer}", message)
+
     def test_contract_reports_all_malformed_entries_and_fields_by_brand(self) -> None:
         contract = deepcopy(BRAND_THEME_CONTRACT)
         contract["glee"]["storageKey"] = ""
