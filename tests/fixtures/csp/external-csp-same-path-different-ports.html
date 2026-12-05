@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src __SECOND_EXTERNAL_BASE_URL__"
+    >
+    <title>Same-path dependencies on different ports</title>
+  </head>
+  <body>
+    <main>
+      <h1>Same-path dependencies on different ports</h1>
+      <img
+        src="__EXTERNAL_BASE_URL__/shared.png"
+        alt="CSP-blocked dependency on the first port"
+      >
+      <img
+        src="__SECOND_EXTERNAL_BASE_URL__/shared.png"
+        alt="HTTP outage on the second port"
+      >
+    </main>
+  </body>
+</html>

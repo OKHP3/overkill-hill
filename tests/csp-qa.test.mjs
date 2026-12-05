@@ -24,6 +24,7 @@ const fixtureFiles = new Map([
   ["/external-repeated-network-failure.html", "external-repeated-network-failure.html"],
   ["/external-different-network-failures.html", "external-different-network-failures.html"],
   ["/external-csp-blocked.html", "external-csp-blocked.html"],
+  ["/external-csp-same-path-different-ports.html", "external-csp-same-path-different-ports.html"],
   ["/external-non-network-csp.html", "external-non-network-csp.html"],
   ["/external-csp-and-outage.html", "external-csp-and-outage.html"],
   ["/external-csp-shared.html", "external-csp-shared.html"],
@@ -63,10 +64,13 @@ const optionalEngineChecks = [
 
 let server;
 let externalServer;
+let secondExternalServer;
 const pendingExternalSockets = new Set();
 const externalFixtureObservations = [];
+const secondExternalFixtureObservations = [];
 let baseUrl;
 let externalBaseUrl;
+let secondExternalBaseUrl;
 let observedCspBlockedFixtureResponse = "";
 let focusedReportDirectory;
 let focusedReportNumber = 0;
@@ -122,10 +126,9 @@ async function serveFixture(request, response) {
   const fixtureName = fixtureFiles.get(path);
   if (fixtureName) {
     const fixture = await readFile(join(fixtureDirectory, fixtureName), "utf8");
-    const renderedFixture = fixture.replaceAll(
-      "__EXTERNAL_BASE_URL__",
-      externalBaseUrl,
-    );
+    const renderedFixture = fixture
+      .replaceAll("__EXTERNAL_BASE_URL__", externalBaseUrl)
+      .replaceAll("__SECOND_EXTERNAL_BASE_URL__", secondExternalBaseUrl);
     if (path === "/external-csp-blocked.html") {
       observedCspBlockedFixtureResponse = renderedFixture;
       const evidenceDirectory = process.env.CSP_TASK385_EVIDENCE_DIR;
@@ -274,6 +277,26 @@ before(async () => {
   const externalAddress = externalServer.address();
   externalBaseUrl = `http://127.0.0.1:${externalAddress.port}`;
 
+  secondExternalServer = createServer((request, response) => {
+    const path = new URL(request.url, "http://external-fixture").pathname;
+    if (path === "/shared.png") {
+      secondExternalFixtureObservations.push({
+        path,
+        method: request.method,
+        status: 503,
+      });
+      response.writeHead(503, { "content-type": "text/plain" });
+      response.end("second-port fixture dependency intentionally unavailable");
+      return;
+    }
+    response.writeHead(404, { "content-type": "text/plain" });
+    response.end("second-port fixture route not found");
+  });
+  await new Promise((resolve) =>
+    secondExternalServer.listen(0, "127.0.0.1", resolve));
+  const secondExternalAddress = secondExternalServer.address();
+  secondExternalBaseUrl = `http://127.0.0.1:${secondExternalAddress.port}`;
+
   server = createServer((request, response) => {
     serveFixture(request, response).catch((error) => {
       response.writeHead(500, { "content-type": "text/plain" });
@@ -290,6 +313,8 @@ after(async () => {
   await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
   await new Promise((resolve, reject) =>
     externalServer.close((error) => error ? reject(error) : resolve()));
+  await new Promise((resolve, reject) =>
+    secondExternalServer.close((error) => error ? reject(error) : resolve()));
   const reportPath = process.env.CSP_FIXTURE_REPORT;
   if (reportPath) {
     try {
@@ -1788,6 +1813,78 @@ test("does not count non-network CSP blocks as external dependencies or outages"
     assert.deepEqual(report.dependencies, []);
     assert.deepEqual(report.externalOutages, []);
     assert.deepEqual(report.cspEvidence, []);
+  } finally {
+    await rm(reportDirectory, { recursive: true, force: true });
+  }
+});
+
+test("keeps same-path dependencies on different ports separate", async () => {
+  const reportDirectory = await mkdtemp(join(tmpdir(), "csp-different-ports-"));
+  const reportPath = join(reportDirectory, "report.json");
+  const route = "/external-csp-same-path-different-ports.html";
+  const blockedUrl = `${externalBaseUrl}/shared.png`;
+  const outageUrl = `${secondExternalBaseUrl}/shared.png`;
+  const firstPortObservationStart = externalFixtureObservations.length;
+  const secondPortObservationStart = secondExternalFixtureObservations.length;
+
+  try {
+    const result = await runCspQa(route, [
+      "--external-health",
+      `--report=${reportPath}`,
+    ]);
+    assert.notEqual(result.status, 0, result.output);
+    assert.match(result.output, /EXTERNAL OUTAGE:/);
+    assert.match(result.output, /CSP diagnostics were observed/);
+
+    const report = JSON.parse(await readFile(reportPath, "utf8"));
+    assert.equal(report.status, "EXTERNAL_OUTAGE");
+    assert.equal(report.summary.dependencies, 2);
+    assert.equal(report.summary.externalOutages, 1);
+    assert.equal(report.summary.cspEvidence, 1);
+    assert.deepEqual(report.routes, [route]);
+
+    const blockedOriginUrl = new URL(blockedUrl);
+    const outageOriginUrl = new URL(outageUrl);
+    assert.equal(blockedOriginUrl.protocol, outageOriginUrl.protocol);
+    assert.equal(blockedOriginUrl.hostname, outageOriginUrl.hostname);
+    assert.equal(blockedOriginUrl.pathname, outageOriginUrl.pathname);
+    assert.notEqual(blockedOriginUrl.port, outageOriginUrl.port);
+
+    const cspOnly = report.dependencies.find(({ url }) => url === blockedUrl);
+    const outage = report.dependencies.find(({ url }) => url === outageUrl);
+    assert.ok(cspOnly, JSON.stringify(report.dependencies, null, 2));
+    assert.ok(outage, JSON.stringify(report.dependencies, null, 2));
+    assert.equal(cspOnly.origin, blockedOriginUrl.origin);
+    assert.equal(cspOnly.state, "blocked-by-csp");
+    assert.deepEqual(
+      cspOnly.cspEvidence.map(({ blockedURI }) => blockedURI),
+      [blockedUrl],
+    );
+    assert.deepEqual(cspOnly.responses, []);
+    assert.equal(
+      report.externalOutages.some(({ url }) => url === blockedUrl),
+      false,
+      "the CSP-only resource must not be reported as an outage",
+    );
+
+    assert.equal(outage.origin, outageOriginUrl.origin);
+    assert.equal(outage.state, "unavailable");
+    assert.deepEqual(outage.cspEvidence, []);
+    assert.ok(outage.responses.some(({ status }) => status === 503));
+    assert.deepEqual(report.externalOutages.map(({ url }) => url), [outageUrl]);
+
+    assert.deepEqual(
+      externalFixtureObservations
+        .slice(firstPortObservationStart)
+        .filter(({ path }) => path === "/shared.png"),
+      [],
+      "the CSP-blocked request must not reach the first-port service",
+    );
+    const secondPortRequests = secondExternalFixtureObservations
+      .slice(secondPortObservationStart)
+      .filter(({ path }) => path === "/shared.png");
+    assert.ok(secondPortRequests.length > 0);
+    assert.ok(secondPortRequests.every(({ status }) => status === 503));
   } finally {
     await rm(reportDirectory, { recursive: true, force: true });
   }
