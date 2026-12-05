@@ -523,11 +523,68 @@ async function loadReviewedBrandThemeContract(revision, repoRoot = repositoryRoo
     ["-C", repoRoot, "show", `${revision}:config/brand-theme-contract.json`],
     { encoding: "utf8", maxBuffer: 1024 * 1024 },
   );
-  const contract = JSON.parse(stdout);
+  let contract;
+  try {
+    contract = JSON.parse(stdout);
+  } catch (error) {
+    throw new Error(
+      `brand theme contract at ${revision}: invalid JSON (${error.message})`,
+      { cause: error },
+    );
+  }
   assert.ok(
     contract.brands && typeof contract.brands === "object" && !Array.isArray(contract.brands),
     `brand theme contract at ${revision} must contain a brands object`,
   );
+  assert.ok(
+    Object.keys(contract.brands).length > 0,
+    `brand theme contract at ${revision} must contain at least one brand`,
+  );
+
+  const uniqueValues = new Map([
+    ["name", new Map()],
+    ["bodyClass", new Map()],
+    ["storageKey", new Map()],
+  ]);
+  for (const [brandId, brand] of Object.entries(contract.brands)) {
+    const label = `brand theme contract at ${revision}, brand ${brandId}`;
+    assert.ok(brandId.trim(), `${label}: identifier must not be empty`);
+    assert.ok(
+      brand && typeof brand === "object" && !Array.isArray(brand),
+      `${label}: entry must be an object`,
+    );
+
+    for (const field of ["name", "bodyClass", "storageKey", "light", "dark", "colorScheme"]) {
+      assert.ok(Object.hasOwn(brand, field), `${label}: missing required field ${field}`);
+    }
+    for (const field of ["name", "bodyClass", "storageKey", "colorScheme"]) {
+      assert.ok(
+        typeof brand[field] === "string" && brand[field].trim(),
+        `${label}: ${field} must be a non-empty string`,
+      );
+    }
+    for (const field of ["light", "dark"]) {
+      assert.match(
+        brand[field],
+        /^#[0-9a-fA-F]{6}$/,
+        `${label}: ${field} must be a six-digit hex color`,
+      );
+    }
+    const normalizedColorScheme = brand.colorScheme.trim().split(/\s+/).join(" ");
+    assert.ok(
+      ["dark light", "light dark"].includes(normalizedColorScheme),
+      `${label}: colorScheme must be "dark light" or "light dark"`,
+    );
+
+    for (const field of uniqueValues.keys()) {
+      const seen = uniqueValues.get(field);
+      assert.ok(
+        !seen.has(brand[field]),
+        `${label}: ${field} duplicates brand ${seen.get(brand[field])}`,
+      );
+      seen.set(brand[field], brandId);
+    }
+  }
   return contract;
 }
 
@@ -564,6 +621,108 @@ test("reviewed brand contract loading ignores changes in the working tree", asyn
     await assert.rejects(
       () => loadReviewedBrandThemeContract("not-a-full-sha", temporary),
       /THEME_CONTROL_CONTRACT_REVISION must be an immutable full commit SHA/,
+    );
+  } finally {
+    await rm(temporary, { recursive: true, force: true });
+  }
+});
+
+test("pinned contract loader names malformed fields before runtime comparison", async () => {
+  const temporary = await mkdtemp(join(tmpdir(), "malformed-reviewed-brand-contract-"));
+  try {
+    await execFileAsync("git", ["init", "--quiet"], { cwd: temporary });
+    await execFileAsync("git", ["config", "user.email", "theme-controls@example.test"], { cwd: temporary });
+    await execFileAsync("git", ["config", "user.name", "Theme Controls Test"], { cwd: temporary });
+    await mkdir(join(temporary, "config"));
+
+    const validBrand = {
+      name: "Glee",
+      bodyClass: "glee-main",
+      storageKey: "glee-color-scheme",
+      light: "#123456",
+      dark: "#654321",
+      colorScheme: "dark light",
+    };
+    const cases = [
+      {
+        name: "missing required storage key",
+        brand: Object.fromEntries(Object.entries(validBrand).filter(([key]) => key !== "storageKey")),
+        diagnostic: /missing required field storageKey/,
+      },
+      {
+        name: "wrong body-class type",
+        brand: { ...validBrand, bodyClass: 17 },
+        diagnostic: /bodyClass must be a non-empty string/,
+      },
+      {
+        name: "malformed color",
+        brand: { ...validBrand, dark: "#abc" },
+        diagnostic: /dark must be a six-digit hex color/,
+      },
+      {
+        name: "unsupported color-scheme value",
+        brand: { ...validBrand, colorScheme: "auto" },
+        diagnostic: /colorScheme must be "dark light" or "light dark"/,
+      },
+      {
+        name: "non-object brand entry",
+        brand: ["not", "an", "object"],
+        diagnostic: /entry must be an object/,
+      },
+    ];
+    const contractPath = join(temporary, "config", "brand-theme-contract.json");
+
+    for (const testCase of cases) {
+      await writeFile(contractPath, JSON.stringify({ brands: { glee: testCase.brand } }));
+      await execFileAsync("git", ["add", "config/brand-theme-contract.json"], { cwd: temporary });
+      await execFileAsync(
+        "git",
+        ["commit", "--quiet", "-m", `malformed contract ${testCase.name}`],
+        { cwd: temporary },
+      );
+      const { stdout: revisionOutput } = await execFileAsync(
+        "git",
+        ["rev-parse", "HEAD"],
+        { cwd: temporary },
+      );
+      const revision = revisionOutput.trim();
+
+      await assert.rejects(
+        () => loadReviewedBrandThemeContract(revision, temporary),
+        (error) => {
+          assert.match(
+            error.message,
+            new RegExp(`brand theme contract at ${revision}, brand glee`),
+            `${testCase.name} diagnostic identifies its immutable contract revision and brand`,
+          );
+          assert.match(error.message, testCase.diagnostic, `${testCase.name} diagnostic is specific`);
+          return true;
+        },
+      );
+    }
+
+    await writeFile(contractPath, "{ malformed committed JSON");
+    await execFileAsync("git", ["add", "config/brand-theme-contract.json"], { cwd: temporary });
+    await execFileAsync(
+      "git",
+      ["commit", "--quiet", "-m", "malformed contract JSON syntax"],
+      { cwd: temporary },
+    );
+    const { stdout: malformedRevisionOutput } = await execFileAsync(
+      "git",
+      ["rev-parse", "HEAD"],
+      { cwd: temporary },
+    );
+    const malformedRevision = malformedRevisionOutput.trim();
+    await assert.rejects(
+      () => loadReviewedBrandThemeContract(malformedRevision, temporary),
+      (error) => {
+        assert.match(
+          error.message,
+          new RegExp(`brand theme contract at ${malformedRevision}: invalid JSON`),
+        );
+        return true;
+      },
     );
   } finally {
     await rm(temporary, { recursive: true, force: true });
@@ -1058,10 +1217,12 @@ test("unknown configured sites are rejected against the shared site contract", (
 
 test("optional cross-site audit skips when no sibling checkouts are present", async () => {
   const temporary = await mkdtemp(join(tmpdir(), "theme-controls-no-siblings-"));
+  const projectRoot = join(temporary, "project");
   const previous = process.env.THEME_CONTROL_SITES;
   try {
+    await mkdir(projectRoot);
     delete process.env.THEME_CONTROL_SITES;
-    assert.deepEqual(configuredSiteInputs(temporary), []);
+    assert.deepEqual(configuredSiteInputs(projectRoot), []);
   } finally {
     if (previous === undefined) delete process.env.THEME_CONTROL_SITES;
     else process.env.THEME_CONTROL_SITES = previous;
@@ -1071,11 +1232,13 @@ test("optional cross-site audit skips when no sibling checkouts are present", as
 
 test("available sibling worktrees require immutable revision pins", async () => {
   const temporary = await mkdtemp(join(tmpdir(), "theme-controls-unpinned-siblings-"));
+  const projectRoot = join(temporary, "project");
   const previous = process.env.THEME_CONTROL_SITES;
   try {
+    await mkdir(projectRoot);
     delete process.env.THEME_CONTROL_SITES;
     for (const site of foundationSiteContract) {
-      const root = join(temporary, site.localPath);
+      const root = resolve(projectRoot, site.localPath);
       await mkdir(join(root, "assets", "css"), { recursive: true });
       await mkdir(join(root, "assets", "js"), { recursive: true });
       await writeFile(join(root, "index.html"), "<!doctype html>");
@@ -1084,7 +1247,7 @@ test("available sibling worktrees require immutable revision pins", async () => 
     }
 
     assert.throws(
-      () => configuredSiteInputs(temporary),
+      () => configuredSiteInputs(projectRoot),
       /THEME_CONTROL_SITES must pin all three site revisions; mutable sibling worktrees cannot be audit baselines/,
     );
   } finally {
