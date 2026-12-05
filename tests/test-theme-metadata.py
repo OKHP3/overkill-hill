@@ -71,6 +71,36 @@ class BrandThemeMetadataTests(unittest.TestCase):
         self.assertIn("JSON path /brands/glee", message)
         self.assertIn(f"line 4, column {duplicate_key_column}", message)
 
+    def test_duplicate_brand_ids_escape_slashes_and_tildes_in_json_pointer(self) -> None:
+        brand_json = json.dumps(BRAND_THEME_CONTRACT["glee"], separators=(",", ":"))
+        cases = (
+            ("brand/id", "/brands/brand~1id"),
+            ("brand~id", "/brands/brand~0id"),
+            ("brand~/id", "/brands/brand~0~1id"),
+        )
+        for brand_id, expected_pointer in cases:
+            with self.subTest(brand_id=brand_id):
+                encoded_id = json.dumps(brand_id)
+                source = (
+                    '{\n  "brands": {\n    '
+                    f'{encoded_id}: {brand_json},\n    '
+                    f'{encoded_id}: {brand_json}\n  }}\n}}'
+                )
+                with tempfile.TemporaryDirectory() as directory:
+                    path = Path(directory) / "brand-theme-contract.json"
+                    path.write_text(source, encoding="utf-8")
+                    with self.assertRaises(ValueError) as raised:
+                        validator.load_brand_theme_contract(path)
+
+                duplicate_key_offset = source.rfind(encoded_id)
+                duplicate_key_column = duplicate_key_offset - source.rfind(
+                    "\n", 0, duplicate_key_offset
+                )
+                message = str(raised.exception)
+                self.assertIn(f"duplicate brand entry {brand_id!r}", message)
+                self.assertIn(f"JSON path {expected_pointer}", message)
+                self.assertIn(f"line 4, column {duplicate_key_column}", message)
+
     def test_contract_loader_names_brand_with_duplicate_property_key(self) -> None:
         source = (
             '{\n  "brands": {\n    "glee": {\n      "name": "Glee",\n'
