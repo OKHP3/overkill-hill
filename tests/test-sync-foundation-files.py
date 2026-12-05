@@ -368,6 +368,52 @@ class SyncFoundationSafetyTests(unittest.TestCase):
         self.assertNotEqual(mismatch["actual_fingerprint"], mismatch["expected_fingerprint"])
         self.assertIn("AskJamie revision", result.stdout)
 
+    def test_verify_reports_missing_foundation_asset_as_pinned_drift(self):
+        askjamie = self.repos["askjamie"]
+        git(askjamie, "rm", FILES[0])
+        git(askjamie, "commit", "-m", "remove pinned foundation asset")
+        askjamie_revision = git(askjamie, "rev-parse", "HEAD")
+        pins = [
+            f"{name}={askjamie_revision if name == 'askjamie' else git(repo, 'rev-parse', 'HEAD')}"
+            for name, repo in self.repos.items()
+        ]
+        source = self.repos["overkill-hill"]
+        source_revision = git(source, "rev-parse", "HEAD")
+        expected_fingerprint = hashlib.sha256(subprocess.check_output(
+            ["git", "show", f"{source_revision}:{FILES[0]}"], cwd=source,
+        )).hexdigest()
+        report_path = self.root / "missing-foundation-mismatch-report.json"
+
+        result = self.invoke(
+            "--verify",
+            "--source-repo", "overkill-hill",
+            "--source-revision", source_revision,
+            *sum((["--site-revision", pin] for pin in pins), []),
+            "--report-file", str(report_path),
+        )
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(json.loads(report_path.read_text(encoding="utf-8")), report)
+
+        verification = report["verification"]
+        mismatch = verification["mismatches"][0]
+        self.assertEqual(mismatch["site"], "AskJamie")
+        self.assertEqual(mismatch["revision"], askjamie_revision)
+        self.assertEqual(mismatch["asset"], FILES[0])
+        self.assertEqual(mismatch["expected_fingerprint"], expected_fingerprint)
+        self.assertEqual(mismatch["actual_fingerprint"], "missing")
+
+        site_report = verification["sites"]["askjamie"]
+        self.assertNotEqual(site_report.get("status"), "unavailable")
+        self.assertEqual(site_report["revision"], askjamie_revision)
+        self.assertEqual(site_report["pinned_revision"], askjamie_revision)
+        self.assertEqual(site_report["files"][FILES[0]]["sha256"], "missing")
+        self.assertIsNone(site_report["files"][FILES[0]]["bytes"])
+        self.assertIn(
+            f"AskJamie revision {askjamie_revision} asset {FILES[0]}",
+            " ".join(report["problems"]),
+        )
+
     def test_verify_retains_unavailable_site_pin_in_failure_report(self):
         unavailable_pin = "1" * 40
         pins = [
