@@ -606,15 +606,25 @@ test("allowlisted Pages package retains brand runtime values and a matching app.
     }
     await writeSource("index.html", await readFile(join(repositoryRoot, "index.html")));
     const sourceApp = await readFile(join(repositoryRoot, "assets", "js", "app.js"), "utf8");
+    const sourceCss = await readFile(join(repositoryRoot, "assets", "css", "theme.css"), "utf8");
     const sourceFingerprint = createHash("sha256")
       .update(sourceApp.replace(/\r\n/g, "\n"))
       .digest("hex")
       .slice(0, 8);
+    const sourceCssFingerprint = createHash("sha256")
+      .update(sourceCss.replace(/\r\n/g, "\n"))
+      .digest("hex")
+      .slice(0, 8);
     await writeSource(
       "about/index.html",
-      `<html><body><script src="/assets/js/app.js?v=${sourceFingerprint}"></script></body></html>`,
+      `<html><head><link rel="stylesheet" href="/assets/css/theme.css?v=${sourceCssFingerprint}"></head><body><script src="/assets/js/app.js?v=${sourceFingerprint}"></script></body></html>`,
     );
+    await mkdir(join(source, "assets", "css"), { recursive: true });
     await mkdir(join(source, "assets", "js"), { recursive: true });
+    await copyFile(
+      join(repositoryRoot, "assets", "css", "theme.css"),
+      join(source, "assets", "css", "theme.css"),
+    );
     await copyFile(
       join(repositoryRoot, "assets", "js", "app.js"),
       join(source, "assets", "js", "app.js"),
@@ -685,6 +695,37 @@ test("allowlisted Pages package retains brand runtime values and a matching app.
     assert.ok(
       pagesWithAppReferences.includes("about/index.html"),
       "the package regression covers more than the homepage",
+    );
+
+    const packagedCss = await readFile(join(output, "assets", "css", "theme.css"), "utf8");
+    const expectedCssFingerprint = createHash("sha256")
+      .update(packagedCss.replace(/\r\n/g, "\n"))
+      .digest("hex")
+      .slice(0, 8);
+    const pagesWithThemeReferences = [];
+    for (const path of packagedHtmlPaths) {
+      const html = await readFile(join(output, path), "utf8");
+      const themeReferences = [
+        ...html.matchAll(/\bhref=["']\/assets\/css\/theme\.css(?:\?([^"']*))?["']/g),
+      ];
+      if (themeReferences.length === 0) continue;
+      pagesWithThemeReferences.push(path);
+      for (const themeReference of themeReferences) {
+        const fingerprint = themeReference[1]?.match(/(?:^|&)v=([a-f0-9]{8})(?:&|$)/)?.[1];
+        assert.equal(
+          fingerprint,
+          expectedCssFingerprint,
+          `${path} theme.css fingerprint matches packaged CSS bytes`,
+        );
+      }
+    }
+    assert.ok(
+      pagesWithThemeReferences.includes("index.html"),
+      "the packaged homepage references fingerprinted theme.css",
+    );
+    assert.ok(
+      pagesWithThemeReferences.includes("about/index.html"),
+      "the package regression covers a second stylesheet-linked route",
     );
   } finally {
     await rm(temporary, { recursive: true, force: true });
