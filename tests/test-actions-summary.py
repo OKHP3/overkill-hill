@@ -2041,6 +2041,92 @@ class SummaryTests(unittest.TestCase):
                 'the originating CSP failure must remain a failed workflow after optional evidence steps',
             )
 
+    def test_malformed_focused_csp_report_is_diagnosed_without_hiding_failure(self):
+        workflow = (ROOT / '.github/workflows/validate.yml').read_text(encoding='utf-8')
+
+        def step(name):
+            match = re.search(
+                rf'(?ms)^      - name: {re.escape(name)}\n'
+                r'(.*?)(?=^      - name: |\Z)',
+                workflow,
+            )
+            self.assertIsNotNone(match, f'missing workflow step: {name}')
+            return match.group(1)
+
+        summary_step = step('Summarize failed CSP fixture regressions')
+        preserve_step = step('Preserve CSP fixture regression failure')
+        failure_guard = "if: always() && steps.csp-fixtures.outcome == 'failure'"
+        self.assertIn(failure_guard, summary_step)
+        self.assertIn(failure_guard, preserve_step)
+        preserve_run = re.search(r'(?m)^        run: ([^\r\n]+)$', preserve_step)
+        self.assertIsNotNone(preserve_run, 'failure-preservation command is missing')
+        preserve_command = preserve_run.group(1).strip()
+
+        node = shutil.which('node')
+        self.assertIsNotNone(node, 'the existing Node.js runtime is required')
+        dependency = subprocess.run(
+            [node, '--input-type=module', '--eval', "import.meta.resolve('playwright')"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        dependency_output = dependency.stdout + dependency.stderr
+        if dependency.returncode != 0 and 'ERR_MODULE_NOT_FOUND' in dependency_output:
+            self.skipTest('optional Playwright QA package is absent; focused summary was not run')
+        self.assertEqual(dependency.returncode, 0, dependency_output)
+
+        with tempfile.TemporaryDirectory() as directory:
+            report_path = Path(directory) / 'csp-fixture-report.json'
+            summary_path = Path(directory) / 'github-step-summary.md'
+            malformed_bytes = b'{ "fixtures": ['
+            report_path.write_bytes(malformed_bytes)
+            summary_result = subprocess.run(
+                [
+                    node,
+                    str(ROOT / 'scripts/csp-qa.mjs'),
+                    f'--fixture-summary={report_path}',
+                    '--artifact-url=https://github.com/example/site/actions/runs/123/artifacts/456',
+                ],
+                cwd=directory,
+                env={**os.environ, 'GITHUB_STEP_SUMMARY': str(summary_path)},
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(summary_result.returncode, 0, summary_result.stdout + summary_result.stderr)
+            rendered = summary_path.read_text(encoding='utf-8')
+            self.assertIn(
+                '| unavailable | UNKNOWN | unknown | Focused CSP fixture report is malformed JSON:',
+                rendered,
+            )
+            self.assertIn(
+                '[csp-fixture-report.json](https://github.com/example/site/actions/runs/123/artifacts/456)',
+                rendered,
+            )
+            self.assertNotIn('| /invented-fixture.html |', rendered)
+            self.assertEqual(report_path.read_bytes(), malformed_bytes)
+
+            # A separate summary-generation failure must still be followed by
+            # the unconditional guard for the originating fixture failure.
+            summary_error = subprocess.run(
+                ['bash', '-c', 'exit 37'],
+                cwd=directory,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(summary_error.returncode, 37)
+            final_guard = subprocess.run(
+                preserve_command,
+                shell=True,
+                cwd=directory,
+                capture_output=True,
+                text=True,
+            )
+            self.assertNotEqual(
+                final_guard.returncode,
+                0,
+                'a summary error must not make the original fixture failure successful',
+            )
+
     def test_pages_only_blocked_fixture_is_partial_and_not_enforcement_proof(self):
         code, summary = self.run_summary(self.load_fixture('live-edge-pages-blocked.json'))
 
