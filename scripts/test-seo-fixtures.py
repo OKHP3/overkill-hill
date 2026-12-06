@@ -1019,6 +1019,40 @@ class SEOFixtureTests(unittest.TestCase):
                 ["locale search index is not valid UTF-8"],
             )
 
+    def test_locale_release_command_reports_invalid_utf8_manifest(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest_path = root / "locale-manifest.json"
+            manifest_path.write_bytes(b'{"target_locales":["fr"],"locales":{}}\xff')
+            environment = os.environ.copy()
+            environment["OKHP3_VALIDATION_ROOT"] = str(root)
+            environment["PYTHONUTF8"] = "1"
+
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "scripts" / "check-locale-links.py"),
+                    "--manifest",
+                    str(manifest_path),
+                    "--sitemap",
+                    str(root / "sitemap.xml"),
+                    "--search-index",
+                    str(root / "search-index.fr.json"),
+                ],
+                cwd=root,
+                env=environment,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+
+        self.assertEqual(1, result.returncode, result.stdout + result.stderr)
+        self.assertEqual("", result.stdout)
+        self.assertIn("Locale link check failed:", result.stderr)
+        self.assertIn(f"cannot read manifest {manifest_path}:", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertNotIn("UnicodeDecodeError", result.stderr)
+
     def test_locale_release_command_reports_invalid_utf8_search_index(self) -> None:
         source_routes = {"/", "/about/", "/projects/", "/contact/"}
         promoted_routes = {"/fr/", "/fr/about/", "/fr/projects/"}
