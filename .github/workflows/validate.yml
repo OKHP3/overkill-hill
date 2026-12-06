@@ -409,6 +409,7 @@ jobs:
           path: |
             test-results/responsive-qa/
             test-results/audit-site/
+          include-hidden-files: false
           if-no-files-found: warn
           retention-days: 7
 
@@ -429,7 +430,9 @@ jobs:
                 printf 'No report set found: `%s` is missing.\n\n' "$directory"
                 return 0
               fi
-              mapfile -d '' -t files < <(find "$directory" -type f -print0 | sort -z)
+              mapfile -d '' -t files < <(
+                find "$directory" -type f ! -path '*/.*' -print0 | sort -z
+              )
               if [ "${#files[@]}" -eq 0 ]; then
                 printf 'No QA files found under `%s`.\n\n' "$directory"
                 return 0

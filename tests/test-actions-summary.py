@@ -1522,6 +1522,7 @@ class SummaryTests(unittest.TestCase):
         self.assertIsNotNone(local_qa, 'missing local QA evidence upload step')
         self.assertIn('if-no-files-found: warn', local_qa.group(1))
         self.assertIn('retention-days: 7', local_qa.group(1))
+        self.assertIn('include-hidden-files: false', local_qa.group(1))
         self.assertIn('test-results/responsive-qa/', local_qa.group(1))
         self.assertIn('test-results/audit-site/', local_qa.group(1))
         self.assertIn('id: upload-local-qa-reports', local_qa.group(1))
@@ -1565,8 +1566,11 @@ class SummaryTests(unittest.TestCase):
             (responsive_root / 'mobile').mkdir(parents=True)
             audit_root.mkdir(parents=True)
             (responsive_root / 'mobile/viewport-320.json').write_text('{}\n', encoding='utf-8')
+            (responsive_root / '.internal').mkdir()
+            (responsive_root / '.internal/hidden-report.json').write_text('{}\n', encoding='utf-8')
             (responsive_root / 'responsive-summary.txt').write_text('ok\n', encoding='utf-8')
             (audit_root / 'audit-report.json').write_text('{}\n', encoding='utf-8')
+            (audit_root / '.hidden-audit.json').write_text('{}\n', encoding='utf-8')
 
             artifact_url = 'https://github.com/example/site/actions/runs/123/artifacts/456'
             for current_artifact_url in ('', artifact_url):
@@ -1589,6 +1593,8 @@ class SummaryTests(unittest.TestCase):
                     self.assertIn('`test-results/responsive-qa/responsive-summary.txt`', rendered)
                     self.assertIn('### Static audit reports', rendered)
                     self.assertIn('`test-results/audit-site/audit-report.json`', rendered)
+                    self.assertNotIn('hidden-report.json', rendered)
+                    self.assertNotIn('.hidden-audit.json', rendered)
                     if current_artifact_url:
                         self.assertIn(
                             f'[Download local QA reports]({current_artifact_url})',
@@ -1597,6 +1603,23 @@ class SummaryTests(unittest.TestCase):
                     else:
                         self.assertIn('No local QA artifact URL was returned', rendered)
                         self.assertNotIn('[Download local QA reports]', rendered)
+
+            (audit_root / 'audit-report.json').unlink()
+            summary_path.write_text('', encoding='utf-8')
+            environment = os.environ.copy()
+            environment['GITHUB_STEP_SUMMARY'] = str(summary_path)
+            environment['LOCAL_QA_ARTIFACT_URL'] = ''
+            result = subprocess.run(
+                ['bash', '-e', '-o', 'pipefail', '-c', command],
+                cwd=root,
+                env=environment,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            rendered = summary_path.read_text(encoding='utf-8')
+            self.assertIn('No QA files found under `test-results/audit-site`.', rendered)
+            self.assertNotIn('.hidden-audit.json', rendered)
 
             shutil.rmtree(audit_root)
             summary_path.write_text('', encoding='utf-8')
