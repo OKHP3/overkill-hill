@@ -42,6 +42,7 @@ const reportArg = process.argv.find((arg) => arg.startsWith("--report="));
 const fixtureSummaryArg = process.argv.find((arg) => arg.startsWith("--fixture-summary="));
 const summaryArg = process.argv.find((arg) => arg.startsWith("--summary="));
 const artifactUrlArg = process.argv.find((arg) => arg.startsWith("--artifact-url="));
+const CSP_FIXTURE_ARTIFACT_RETENTION_DAYS = 7;
 const externalBudgetArg = process.argv.find((arg) => arg.startsWith("--external-budget-ms="));
 const externalHealthMode =
   process.argv.includes("--external-health") || process.argv.includes("--check-external");
@@ -343,7 +344,8 @@ function writeFixtureSummary(reportPath) {
   const artifactUrl = artifactUrlArg?.slice("--artifact-url=".length);
   if (artifactUrl) {
     lines.push(
-      `Focused CSP evidence artifact: [csp-fixture-report.json](${markdownLinkDestination(artifactUrl)})`,
+      `Focused CSP evidence artifact: [csp-fixture-report.json](${markdownLinkDestination(artifactUrl)}) ` +
+      `(available for ${CSP_FIXTURE_ARTIFACT_RETENTION_DAYS} days after upload).`,
     );
   } else {
     lines.push(reportStatus === "missing"

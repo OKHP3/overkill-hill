@@ -1655,9 +1655,17 @@ class SummaryTests(unittest.TestCase):
         self.assertIn('uses: actions/upload-artifact@', upload)
         self.assertIn('path: csp-fixture-report.json', upload)
         self.assertIn('if-no-files-found: warn', upload)
-        self.assertIn('retention-days: 7', upload)
+        retention_match = re.search(r'(?m)^          retention-days: ([1-9][0-9]*)$', upload)
+        self.assertIsNotNone(retention_match, 'focused artifact retention is not configured')
+        retention_days = retention_match.group(1)
         self.assertNotIn('third-party-runtime-report.json', upload)
         self.assertNotIn('site-release', upload)
+        summary_source = (ROOT / 'scripts/csp-qa.mjs').read_text(encoding='utf-8')
+        self.assertIn(
+            f'const CSP_FIXTURE_ARTIFACT_RETENTION_DAYS = {retention_days};',
+            summary_source,
+            'the displayed retention period must match the artifact upload configuration',
+        )
 
         summary_step = re.search(
             r'(?ms)^      - name: Summarize failed CSP fixture regressions\n'

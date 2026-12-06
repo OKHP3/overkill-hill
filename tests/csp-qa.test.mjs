@@ -758,7 +758,7 @@ test("links the focused CSP summary to its uploaded artifact", async () => {
       new RegExp(
         String.raw`Focused CSP evidence artifact: \[csp-fixture-report\.json\]\(` +
         artifactUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
-        String.raw`\)`,
+        String.raw`\) \(available for 7 days after upload\)\.`,
       ),
     );
   } finally {
@@ -786,7 +786,10 @@ test("encodes Markdown delimiters in uploaded artifact URLs", async () => {
     assert.equal(result.status, 0, result.output);
     const summary = await readFile(summaryPath, "utf8");
     assert.ok(
-      summary.includes(`Focused CSP evidence artifact: [csp-fixture-report.json](${markdownUrl})`),
+      summary.includes(
+        `Focused CSP evidence artifact: [csp-fixture-report.json](${markdownUrl}) ` +
+        "(available for 7 days after upload).",
+      ),
       summary,
     );
   } finally {
@@ -878,7 +881,7 @@ test("reports invalid UTF-8 separately while retaining the uploaded artifact lin
     assert.doesNotMatch(summary, /malformed JSON/);
     assert.match(
       summary,
-      /Focused CSP evidence artifact: \[csp-fixture-report\.json\]\(https:\/\/github\.com\/example\/site\/actions\/runs\/123\/artifacts\/456\)/,
+      /Focused CSP evidence artifact: \[csp-fixture-report\.json\]\(https:\/\/github\.com\/example\/site\/actions\/runs\/123\/artifacts\/456\) \(available for 7 days after upload\)\./,
     );
   } finally {
     await rm(reportDirectory, { recursive: true, force: true });
