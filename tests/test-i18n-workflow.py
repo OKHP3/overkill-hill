@@ -78,7 +78,10 @@ class I18nWorkflowTests(unittest.TestCase):
                 ".agents/skills/okhp3-i18n-page-sync/scripts/i18n-page-sync.py",
                 "i18n/sync.config.json", config["state_file"], config["search_index"],
             }
-            paths.update(config.get("advisory_coverage_review_records", {}).values())
+            review_files = set(
+                config.get("advisory_coverage_review_records", {}).values()
+            )
+            paths.update(review_files)
             for route in config["in_scope_routes"]:
                 page = (route.strip("/") + "/index.html").lstrip("/")
                 paths.add(page)
@@ -88,6 +91,11 @@ class I18nWorkflowTests(unittest.TestCase):
                 target = root / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(ROOT / relative, target)
+            for relative in review_files:
+                self.assertTrue(
+                    (root / relative).is_file(),
+                    f"copied-site fixture omitted configured advisory review file: {relative}",
+                )
             if blocking_locales is not None:
                 config["blocking_locales"] = list(blocking_locales)
                 (root / "i18n/sync.config.json").write_text(json.dumps(config))
