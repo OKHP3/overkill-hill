@@ -371,6 +371,33 @@ class ReleaseEntrypointSmokeTests(unittest.TestCase):
         self.assertIn(f"cannot read sitemap {sitemap}:", result.stderr)
         self.assertNotIn("Traceback", result.stderr)
 
+    def test_locale_checker_names_missing_sitemap_without_traceback(self) -> None:
+        sitemap = self.fixture / "missing-locale-sitemap.xml"
+        result = subprocess.run(
+            [
+                sys.executable,
+                str(self.fixture / "scripts" / "check-locale-links.py"),
+                "--manifest",
+                str(self.fixture / "locale-manifest.json"),
+                "--sitemap",
+                str(sitemap),
+                "--search-index",
+                str(self.fixture / "search-index.fr.json"),
+            ],
+            cwd=self.fixture,
+            env=self._environment(),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+        self.assertEqual(1, result.returncode, result.stdout + result.stderr)
+        self.assertEqual("", result.stdout)
+        self.assertIn("Locale link check failed:\n", result.stderr)
+        self.assertIn(f"cannot read sitemap {sitemap}:", result.stderr)
+        self.assertIn("No such file or directory", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+
     def test_validate_site_reports_missing_git_worktree_actionably(self) -> None:
         (self.fixture / ".git").rename(self.fixture / "disabled-git-metadata")
         result = subprocess.run(
