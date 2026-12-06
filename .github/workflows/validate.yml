@@ -101,12 +101,33 @@ jobs:
             git -C "$probe_dir" init --quiet
             printf 'Fetching %s (%s=%s) from %s\n' \
               "$site" "$revision_variable" "$revision" "$repository"
-            if ! git -C "$probe_dir" fetch --no-tags --depth=1 --filter=tree:0 "$repository" "$revision"; then
-              printf 'ERROR: %s (%s=%s) foundation revision could not be fetched from %s.\n' \
-                "$site" "$revision_variable" "$revision" "$repository" >&2
-              printf 'Fetch check: %s (%s=%s): FAILED; could not fetch from %s\n' \
-                "$site" "$revision_variable" "$revision" "$repository" \
-                | tee -a theme-control-revisions.txt
+            local fetch_output
+            local fetch_exit_code=0
+            if fetch_output="$(git -C "$probe_dir" fetch --no-tags --depth=1 --filter=tree:0 "$repository" "$revision" 2>&1)"; then
+              :
+            else
+              fetch_exit_code=$?
+              local diagnostic="${fetch_output//$'\n'/ | }"
+              local lowercase_diagnostic="${diagnostic,,}"
+              if [[ "$lowercase_diagnostic" == *"permission denied"* ]] ||
+                [[ "$lowercase_diagnostic" == *"access denied"* ]] ||
+                [[ "$lowercase_diagnostic" == *"authentication failed"* ]] ||
+                [[ "$lowercase_diagnostic" == *"authentication required"* ]] ||
+                [[ "$lowercase_diagnostic" == *"could not read username"* ]] ||
+                [[ "$lowercase_diagnostic" == *"not authorized to access"* ]]; then
+                printf 'ERROR: %s (%s=%s) repository access was denied by %s (git exit code %s).\n' \
+                  "$site" "$revision_variable" "$revision" "$repository" "$fetch_exit_code" >&2
+                printf 'Fetch check: %s (%s=%s): FAILED; repository permission/authentication denied from %s (git exit code %s)\n' \
+                  "$site" "$revision_variable" "$revision" "$repository" "$fetch_exit_code" \
+                  | tee -a theme-control-revisions.txt
+              else
+                printf 'ERROR: %s (%s=%s) foundation revision could not be fetched from %s (git exit code %s).\n' \
+                  "$site" "$revision_variable" "$revision" "$repository" "$fetch_exit_code" >&2
+                printf 'Fetch check: %s (%s=%s): FAILED; could not fetch from %s (git exit code %s)\n' \
+                  "$site" "$revision_variable" "$revision" "$repository" "$fetch_exit_code" \
+                  | tee -a theme-control-revisions.txt
+              fi
+              printf 'Git diagnostic: %s\n' "$diagnostic" | tee -a theme-control-revisions.txt
               return 1
             fi
 
