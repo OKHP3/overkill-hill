@@ -1282,6 +1282,53 @@ class SEOFixtureTests(unittest.TestCase):
                 findings,
             )
 
+    def test_unpublished_locale_reports_orphan_page_with_declared_page_leaks(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest_path, sitemap_path, index_path = (
+                self._write_unpublished_locale_fixture(root, set())
+            )
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            page = manifest["locales"]["fr"]["pages"][0]
+            target_file = root / page["target_path"]
+            target_file.parent.mkdir(parents=True, exist_ok=True)
+            target_file.write_text(
+                "<!doctype html><title>Not published</title>",
+                encoding="utf-8",
+            )
+            sitemap = sitemap_path.read_text(encoding="utf-8")
+            sitemap_path.write_text(
+                sitemap.replace(
+                    "</urlset>",
+                    "<url><loc>"
+                    f"{locale_checker.route_url(page['target_route'])}"
+                    "</loc></url>\n</urlset>",
+                ),
+                encoding="utf-8",
+            )
+            orphan_path = root / "fr" / "retired" / "index.html"
+            orphan_path.parent.mkdir(parents=True, exist_ok=True)
+            orphan_path.write_text(
+                "<!doctype html><title>Undeclared page</title>",
+                encoding="utf-8",
+            )
+
+            findings = locale_checker.validate(
+                manifest_path=manifest_path,
+                sitemap_path=sitemap_path,
+                index_path=index_path,
+                root=root,
+            )
+
+        self.assertEqual(
+            [
+                f"unpublished scaffold contains target page: {page['target_path']}",
+                f"unpublished target route is in sitemap.xml: {page['target_route']}",
+                "unpublished scaffold contains undeclared target page: fr/retired/index.html",
+            ],
+            findings,
+        )
+
     def test_unpublished_legacy_locale_checks_stray_scaffold_pages(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
