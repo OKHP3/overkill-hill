@@ -2162,8 +2162,7 @@ class SEOFixtureTests(unittest.TestCase):
                 )
                 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
                 locale_entry = manifest["locales"][locale]
-                for key in ("indexable",):
-                    locale_entry.pop(key, None)
+                locale_entry.pop("indexable", None)
                 for page in locale_entry["pages"]:
                     page.pop("indexable", None)
                 if "value" in case:
