@@ -1655,6 +1655,89 @@ class SummaryTests(unittest.TestCase):
             self.assertIn('`test-results/responsive-qa/responsive-summary.txt`', rendered)
             self.assertIn('No report set found: `test-results/audit-site` is missing.', rendered)
 
+    def test_failed_phone_size_qa_stays_failed_when_only_one_report_set_exists(self):
+        workflow = (ROOT / '.github/workflows/validate.yml').read_text(encoding='utf-8')
+
+        def step(name):
+            match = re.search(
+                rf'(?ms)^      - name: {re.escape(name)}\n'
+                r'(.*?)(?=^      - name: |\Z)',
+                workflow,
+            )
+            self.assertIsNotNone(match, f'missing workflow step: {name}')
+            return match.group(1)
+
+        phone_check = step('Check phone-size overflow on every shipped page')
+        upload = step('Upload local QA reports')
+        summary = step('Summarize local QA report artifact')
+        self.assertIn('npm run test:phone-overflow', phone_check)
+        self.assertNotIn('continue-on-error: true', phone_check)
+        self.assertIn('if: always()', upload)
+        self.assertIn('if-no-files-found: warn', upload)
+        self.assertIn('if: always()', summary)
+
+        run_block = re.search(
+            r'(?ms)^        run: \|\n((?:^          .*\n?)+)',
+            summary,
+        )
+        self.assertIsNotNone(run_block, 'local QA summary must use a literal shell block')
+        summary_command = '\n'.join(line[10:] for line in run_block.group(1).splitlines())
+        report_sets = (
+            ('responsive', 'test-results/responsive-qa', 'viewport-320.json',
+             'test-results/audit-site'),
+            ('audit', 'test-results/audit-site', 'audit-report.json',
+             'test-results/responsive-qa'),
+        )
+        for present_set, directory, filename, missing_directory in report_sets:
+            with self.subTest(report_set=present_set), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                report_directory = root / directory
+                report_directory.mkdir(parents=True)
+                (report_directory / filename).write_text('{}\n', encoding='utf-8')
+                summary_path = root / 'github-step-summary.md'
+                originating_check = subprocess.run(
+                    ['bash', '-c', 'exit 23'],
+                    cwd=root,
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(originating_check.returncode, 23)
+
+                # Model the warning-only upload policy: one present report path
+                # makes the artifact available, while the absent path warns only.
+                self.assertIn('if-no-files-found: warn', upload)
+                upload_result = 0
+                self.assertEqual(upload_result, 0)
+                environment = {
+                    **os.environ,
+                    'GITHUB_STEP_SUMMARY': str(summary_path),
+                    'LOCAL_QA_ARTIFACT_URL':
+                        'https://github.com/example/site/actions/runs/123/artifacts/456',
+                }
+                summary_result = subprocess.run(
+                    ['bash', '-e', '-o', 'pipefail', '-c', summary_command],
+                    cwd=root,
+                    env=environment,
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(
+                    summary_result.returncode,
+                    0,
+                    summary_result.stdout + summary_result.stderr,
+                )
+                rendered = summary_path.read_text(encoding='utf-8')
+                self.assertIn(f'`{directory}/{filename}`', rendered)
+                self.assertIn(f'No report set found: `{missing_directory}` is missing.', rendered)
+                self.assertIn('[Download local QA reports]', rendered)
+
+                final_workflow_status = originating_check.returncode
+                self.assertNotEqual(
+                    final_workflow_status,
+                    0,
+                    'optional report handling must not turn failed phone-size QA green',
+                )
+
     def test_failed_csp_fixtures_upload_only_the_short_lived_focused_report(self):
         workflow = (ROOT / '.github/workflows/validate.yml').read_text(encoding='utf-8')
         match = re.search(
