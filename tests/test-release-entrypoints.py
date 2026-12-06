@@ -854,6 +854,47 @@ class ReleaseEntrypointSmokeTests(unittest.TestCase):
                 self.assertIn(diagnostic, result.stderr)
                 self.assertNotIn("Traceback", result.stderr)
 
+    def test_legacy_locale_checker_reports_incomplete_page_declaration(self) -> None:
+        manifest_path = self.fixture / "locale-manifest.json"
+        manifest_path.write_text(
+            json.dumps(
+                {
+                    "target_locale": "fr",
+                    "status": "published",
+                    "indexable": True,
+                    "metadata_source": "localized-page",
+                    "pages": [{"source_route": "/", "target_route": "/fr/"}],
+                }
+            ),
+            encoding="utf-8",
+        )
+        result = subprocess.run(
+            [
+                sys.executable,
+                str(self.fixture / "scripts" / "check-locale-links.py"),
+                "--manifest",
+                str(manifest_path),
+                "--sitemap",
+                str(self.fixture / "locale-sitemap.xml"),
+                "--search-index",
+                str(self.fixture / "search-index.fr.json"),
+            ],
+            cwd=self.fixture,
+            env=self._environment(),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+        self.assertEqual(1, result.returncode, result.stdout + result.stderr)
+        self.assertEqual("", result.stdout)
+        self.assertIn("Locale link check failed:\n", result.stderr)
+        self.assertIn(
+            "manifest page has incomplete route/path fields:",
+            result.stderr,
+        )
+        self.assertNotIn("Traceback", result.stderr)
+
     def test_locale_checker_reports_invalid_utf8_sitemap_without_traceback(self) -> None:
         sitemap = self.fixture / "locale-sitemap.xml"
         sitemap.write_bytes(b"<urlset>\xff</urlset>")
