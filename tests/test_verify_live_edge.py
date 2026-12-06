@@ -1821,6 +1821,41 @@ import(bareSpecifier);
         checks = {item["check"]: item for item in report["checks"]}
         self.assertEqual(checks["release manifest /feed.xml"]["status"], "FAIL")
 
+    def test_multiple_malformed_artifact_digests_are_reported_individually(self) -> None:
+        artifacts = {
+            "/feed.xml": {"sha256": "not-a-digest"},
+            "/sitemap.xml": {"sha256": None},
+            "/assets/data/search-index.json": {
+                "sha256": hashlib.sha256(
+                    verify_live_edge.canonical_text_bytes(
+                        verify_live_edge.SEARCH_INDEX
+                    )
+                ).hexdigest()
+            },
+        }
+        return_code, report = self.run_live_edge_fixture(
+            manifest_body=json.dumps(
+                {"commit": "a" * 40, "artifacts": artifacts}
+            ).encode("utf-8")
+        )
+
+        self.assertEqual(return_code, 1)
+        self.assertEqual(report["status"], "FAILED")
+        checks = {item["check"]: item for item in report["checks"]}
+        for public_path, invalid_digest in (
+            ("/feed.xml", "not-a-digest"),
+            ("/sitemap.xml", None),
+        ):
+            with self.subTest(public_path=public_path):
+                artifact_check = checks[f"release manifest {public_path}"]
+                self.assertEqual(artifact_check["status"], "FAIL")
+                self.assertIn("invalid artifact SHA-256", artifact_check["evidence"])
+                self.assertIn(repr(invalid_digest), artifact_check["evidence"])
+
+        valid_check = checks["release manifest /assets/data/search-index.json"]
+        self.assertEqual(valid_check["status"], "PASS")
+        self.assertIn("matches live artifact", valid_check["evidence"])
+
     def test_wrong_or_missing_atom_feed_content_type_fails_explicitly(self) -> None:
         for content_type in ("text/html; charset=utf-8", None):
             with self.subTest(content_type=content_type):
