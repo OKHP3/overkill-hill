@@ -155,12 +155,13 @@ def locale_fixture_html(
     *,
     route: str,
     locale: str,
+    source_route: str = "/",
     duplicate: str | None = None,
     noindex: bool = False,
 ) -> str:
     robots = "noindex, follow" if noindex else "index, follow"
     canonical = f"https://overkillhill.com{route}"
-    alternate_source = "https://overkillhill.com/"
+    alternate_source = f"https://overkillhill.com{source_route}"
     return f"""<!doctype html>
 <html lang="{locale}">
 <head>
@@ -178,19 +179,21 @@ def locale_fixture_html(
 """
 
 
-def source_fixture_html() -> str:
+def source_fixture_html(route: str = "/") -> str:
+    canonical = f"https://overkillhill.com{route}"
+    target = f"https://overkillhill.com/fr{route}" if route != "/" else "https://overkillhill.com/fr/"
     return """<!doctype html>
 <html lang="en">
 <head>
-  <link rel="canonical" href="https://overkillhill.com/">
-  <meta property="og:url" content="https://overkillhill.com/">
-  <link rel="alternate" hreflang="en" href="https://overkillhill.com/">
-  <link rel="alternate" hreflang="fr" href="https://overkillhill.com/fr/">
-  <link rel="alternate" hreflang="x-default" href="https://overkillhill.com/">
+  <link rel="canonical" href="{canonical}">
+  <meta property="og:url" content="{canonical}">
+  <link rel="alternate" hreflang="en" href="{canonical}">
+  <link rel="alternate" hreflang="fr" href="{target}">
+  <link rel="alternate" hreflang="x-default" href="{canonical}">
 </head>
 <body><h1>Source fixture</h1></body>
 </html>
-"""
+""".format(canonical=canonical, target=target)
 
 
 class SocialCardDuplicateTests(unittest.TestCase):
@@ -242,12 +245,32 @@ class SocialCardDuplicateTests(unittest.TestCase):
         *,
         duplicate: str | None,
         noindex: bool,
+        include_noindex_conflict: bool = False,
     ) -> tuple[int, str, str]:
         with tempfile.TemporaryDirectory(dir=ROOT, prefix=".social-card-site-") as directory:
             page = Path(directory) / "index.html"
             page.write_text(site_fixture_html(duplicate=duplicate, noindex=noindex), encoding="utf-8")
             relative_page = page.relative_to(ROOT).as_posix()
             route = MODULE.html_to_route(page)
+            pages = [page]
+            locale_pages = {}
+            if noindex:
+                locale_pages[relative_page] = {
+                    "indexable": False,
+                    "metadata_source": "localized-page",
+                }
+            if include_noindex_conflict:
+                noindex_page = Path(directory) / "noindex" / "index.html"
+                noindex_page.parent.mkdir(parents=True)
+                noindex_page.write_text(
+                    site_fixture_html(duplicate=duplicate, noindex=True),
+                    encoding="utf-8",
+                )
+                pages.append(noindex_page)
+                locale_pages[noindex_page.relative_to(ROOT).as_posix()] = {
+                    "indexable": False,
+                    "metadata_source": "localized-page",
+                }
             manifest_page = {
                 "path": relative_page,
                 "route": route,
@@ -260,19 +283,11 @@ class SocialCardDuplicateTests(unittest.TestCase):
                 "meta:twitter:image": SOCIAL_IMAGE,
                 "meta:twitter:image:alt": "Fixture social preview",
             }
-            locale_page = (
-                {
-                    "indexable": False,
-                    "metadata_source": "localized-page",
-                }
-                if noindex
-                else None
-            )
             sitemap_url = MODULE.SITE_ORIGIN + route
             stdout = io.StringIO()
             stderr = io.StringIO()
             patches = [
-                patch.object(MODULE, "find_html_files", return_value=[page]),
+                patch.object(MODULE, "find_html_files", return_value=pages),
                 patch.object(
                     MODULE,
                     "load_sitemap_entries",
@@ -286,7 +301,7 @@ class SocialCardDuplicateTests(unittest.TestCase):
                 patch.object(
                     MODULE,
                     "load_locale_seo_contract",
-                    return_value=({relative_page: locale_page} if noindex else {}, []),
+                    return_value=(locale_pages, []),
                 ),
                 patch.object(MODULE, "validate_source_seo_contract", return_value=[]),
                 patch.object(MODULE, "validate_article_jsonld_source", return_value=[]),
@@ -390,11 +405,31 @@ class SocialCardDuplicateTests(unittest.TestCase):
                 self.assertEqual(0, exit_code, output)
                 self.assertNotIn("conflicting duplicate social-card metadata", output)
 
+    def test_site_release_noindex_exemption_does_not_hide_indexable_page_conflict(self):
+        exit_code, stdout, stderr = self._run_site_command(
+            duplicate="og:image",
+            noindex=False,
+            include_noindex_conflict=True,
+        )
+
+        output = stdout + stderr
+        self.assertEqual(1, exit_code)
+        self.assertIn("index.html", output)
+        self.assertIn("meta:og:image", output)
+        conflict_lines = [
+            line for line in output.splitlines()
+            if "conflicting duplicate social-card metadata" in line
+        ]
+        self.assertEqual(1, len(conflict_lines), output)
+        self.assertIn("index.html:", conflict_lines[0])
+        self.assertNotIn("noindex/index.html", conflict_lines[0])
+
     def _run_locale_command(
         self,
         *,
         duplicate: str | None,
         noindex: bool,
+        include_noindex_conflict: bool = False,
     ) -> tuple[int, str]:
         with tempfile.TemporaryDirectory(dir=ROOT, prefix=".social-card-locale-") as directory:
             root = Path(directory)
@@ -412,6 +447,40 @@ class SocialCardDuplicateTests(unittest.TestCase):
                 ),
                 encoding="utf-8",
             )
+            pages = [
+                {
+                    "source_route": "/",
+                    "target_route": "/fr/",
+                    "source_path": source.relative_to(ROOT).as_posix(),
+                    "target_path": target.relative_to(ROOT).as_posix(),
+                    "indexable": not noindex,
+                    "metadata_source": "localized-page",
+                }
+            ]
+            if include_noindex_conflict:
+                source_about = root / "about" / "index.html"
+                target_about = root / "fr" / "about" / "index.html"
+                source_about.parent.mkdir(parents=True, exist_ok=True)
+                target_about.parent.mkdir(parents=True, exist_ok=True)
+                source_about.write_text(source_fixture_html("/about/"), encoding="utf-8")
+                target_about.write_text(
+                    locale_fixture_html(
+                        route="/fr/about/",
+                        locale="fr",
+                        source_route="/about/",
+                        duplicate=duplicate,
+                        noindex=True,
+                    ),
+                    encoding="utf-8",
+                )
+                pages.append({
+                    "source_route": "/about/",
+                    "target_route": "/fr/about/",
+                    "source_path": source_about.relative_to(ROOT).as_posix(),
+                    "target_path": target_about.relative_to(ROOT).as_posix(),
+                    "indexable": False,
+                    "metadata_source": "localized-page",
+                })
             manifest = root / "manifest.json"
             manifest.write_text(
                 json.dumps(
@@ -420,16 +489,7 @@ class SocialCardDuplicateTests(unittest.TestCase):
                         "target_locale": "fr",
                         "indexable": not noindex,
                         "metadata_source": "localized-page",
-                        "pages": [
-                            {
-                                "source_route": "/",
-                                "target_route": "/fr/",
-                                "source_path": source.relative_to(ROOT).as_posix(),
-                                "target_path": target.relative_to(ROOT).as_posix(),
-                                "indexable": not noindex,
-                                "metadata_source": "localized-page",
-                            }
-                        ],
+                        "pages": pages,
                     }
                 ),
                 encoding="utf-8",
@@ -541,6 +601,19 @@ class SocialCardDuplicateTests(unittest.TestCase):
 
                 self.assertEqual(0, exit_code, output)
                 self.assertNotIn("conflicting duplicate social-card metadata", output)
+
+    def test_locale_release_noindex_exemption_does_not_hide_indexable_page_conflict(self):
+        exit_code, output = self._run_locale_command(
+            duplicate="og:image",
+            noindex=False,
+            include_noindex_conflict=True,
+        )
+
+        self.assertEqual(1, exit_code)
+        self.assertIn("fr/index.html", output)
+        self.assertIn("meta:og:image", output)
+        self.assertEqual(1, output.count("conflicting duplicate social-card metadata"))
+        self.assertNotIn("fr/about/index.html", output)
 
 
 if __name__ == "__main__":
