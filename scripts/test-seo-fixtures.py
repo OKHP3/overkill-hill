@@ -1545,7 +1545,8 @@ class SEOFixtureTests(unittest.TestCase):
                 )
                 return sitemap_path
 
-            valid_sitemap = write_prefixed_sitemap(source_routes | promoted_routes)
+            valid_routes = source_routes | promoted_routes
+            valid_sitemap = write_prefixed_sitemap(valid_routes)
             self.assertFalse(
                 locale_checker.validate(
                     manifest_path=root / "manifest.json",
@@ -1554,6 +1555,14 @@ class SEOFixtureTests(unittest.TestCase):
                     root=root,
                 ),
                 "namespace-prefixed sitemap tags must preserve valid localized routes",
+            )
+            self.assertEqual(
+                {
+                    locale_checker.route_url(route)
+                    for route in valid_routes
+                },
+                set(validator.load_sitemap_entries(valid_sitemap)),
+                "site inventory must preserve the same prefixed sitemap routes",
             )
 
             missing_route_sitemap = write_prefixed_sitemap(
