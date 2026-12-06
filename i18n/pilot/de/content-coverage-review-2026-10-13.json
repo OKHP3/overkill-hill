@@ -2,33 +2,29 @@
   "record_type": "content-coverage-disposition",
   "language_pair": "en-US -> de-DE",
   "review_status": "ai-reviewed",
-  "reviewed_on": "2026-10-13",
+  "reviewed_on": "2026-12-06",
   "native_or_human_approval": false,
   "release_accepted": false,
   "publication_status": "noindex draft; this content-coverage disposition is not publication approval",
-  "review_scope": "Route-and-section dispositions for structural content gaps in the current German draft. Unresolved findings remain release-report advisories.",
+  "review_scope": "Current source-hash review of the German draft. Five identified sections were translated or given a supported omission decision; unrelated unscoped findings remain advisories.",
   "routes": [
     {
       "route": "/",
       "locale": "de",
-      "source_sha256": "01c727314716f81d1aba7ee9fe5d7c3ffcfd33419003f9b88c699a1b20b56472",
+      "source_sha256": "a560f28c0645b52090436aa42599e8e62eee3eb800ff2d6358b68e96dc800360",
       "target_path": "de/index.html",
-      "target_sha256": "955956bf7cae05082cfe84c9f0fc0307e64e3188a91da6ead5cff410988be4f4",
+      "target_sha256": "8a010e7edfcce4c5fd1932ba60c9173a72f37f5d233731bde3b0f675c18a099b",
+      "translation_status": "machine-drafted",
+      "voice_profile": "i18n/pilot/de/voice-profile.en-us.json",
+      "dictionary": "i18n/pilot/de/dictionary.en-us-de-de.json",
+      "source_revision": "git:0644c196937e77ef0d8e9e50258099c0793f3a34",
+      "reader_address_form": "Sie",
+      "native_review_required": true,
       "coverage_dispositions": [
-        {
-          "section_id": "transition-notice-title",
-          "disposition": "unresolved",
-          "rationale": "The current English capability-transition notice is absent from the German page; its omission has not been reviewed as an intentional abridgment."
-        },
         {
           "section_id": "latest-okh-heading",
           "disposition": "intentional-abridgment",
           "rationale": "The W03 route review records that the matching English latest-card unit is absent while a separate localized project card is retained. This decision covers that content treatment only."
-        },
-        {
-          "section_id": "writing-horizon-heading",
-          "disposition": "unresolved",
-          "rationale": "The source writing section is absent from the German page and no route review records an equivalent localized section."
         },
         {
           "section_id": "start-here-heading",
@@ -37,8 +33,8 @@
         },
         {
           "section_id": "transition-dialog-title",
-          "disposition": "unresolved",
-          "rationale": "The current source transition dialog has no German counterpart and remains to be reviewed."
+          "disposition": "intentional-abridgment",
+          "rationale": "The locale draft intentionally omits the modal dialog: the locale-draft generator removes it and its tests require a static, readable announcement instead. The translated capability-transition notice remains visible on the German homepage."
         }
       ],
       "unscoped_disposition": {
@@ -49,19 +45,20 @@
     {
       "route": "/contact/",
       "locale": "de",
-      "source_sha256": "2d60d9782e2915ab1fb8c27169ac57bb0e955418877bea9cc65f2e6be5ddb8c6",
+      "source_sha256": "1d69ad869ccce55c668f99b63be1f0424541c38002157d4905b71015655a2a66",
       "target_path": "de/contact/index.html",
-      "target_sha256": "e593a30484e83d3db502d167df5e2959427aaa099ebaf03339f97aaab10b15d8",
+      "target_sha256": "d9b9f0bdeb6117f72976fbbb23cbd079d00874ce3074b0d97483b8021a351be1",
+      "translation_status": "machine-drafted",
+      "voice_profile": "i18n/pilot/de/voice-profile.en-us.json",
+      "dictionary": "i18n/pilot/de/dictionary.en-us-de-de.json",
+      "source_revision": "git:0644c196937e77ef0d8e9e50258099c0793f3a34",
+      "reader_address_form": "Sie",
+      "native_review_required": true,
       "coverage_dispositions": [
         {
           "section_id": "hero-title",
           "disposition": "intentional-abridgment",
           "rationale": "The German hero keeps the translated contact invitation in a shorter paragraph; this is an intentional copy-length reduction."
-        },
-        {
-          "section_id": "contact-details",
-          "disposition": "unresolved",
-          "rationale": "The German contact section omits the source inquiry checklist and other practical contact guidance; the missing material has not been accepted as an abridgment."
         },
         {
           "section_id": "support",
@@ -77,16 +74,16 @@
     {
       "route": "/projects/",
       "locale": "de",
-      "source_sha256": "1e311a371182ccf5a6470260f6e56026ec2f8e737b8816b33860ec30857fe185",
+      "source_sha256": "04de3f74669ca371578dbc02ed6e80e93cc0fb2e8cd2dc4701d0701d5784b7ef",
       "target_path": "de/projects/index.html",
-      "target_sha256": "e7f95716913e9b72bf0328cf80a7edfd8675b9900a4503e74d2d13d59e37715e",
-      "coverage_dispositions": [
-        {
-          "section_id": "selected-work-heading",
-          "disposition": "unresolved",
-          "rationale": "The current source Selected work section is absent from the German page. The separate localized project shelf does not establish that the source section's project and evidence content has been reviewed or intentionally abridged."
-        }
-      ],
+      "target_sha256": "e2604a47dddac2e26149a866aad980a8408c4d5cd185fa6a4c15f92e8c4547fc",
+      "translation_status": "machine-drafted",
+      "voice_profile": "i18n/pilot/de/voice-profile.en-us.json",
+      "dictionary": "i18n/pilot/de/dictionary.en-us-de-de.json",
+      "source_revision": "git:0644c196937e77ef0d8e9e50258099c0793f3a34",
+      "reader_address_form": "Sie",
+      "native_review_required": true,
+      "coverage_dispositions": [],
       "unscoped_disposition": {
         "disposition": "unresolved",
         "rationale": "Aggregate heading counts and protected links have no stable section attribution in the report and remain visible as unresolved findings."

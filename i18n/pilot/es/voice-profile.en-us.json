@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "overkill-hill-en-us-source-voice",
+  "source_locale": "en-US",
+  "status": "owner-approved",
+  "authority": "Owner approval recorded for this translation task.",
+  "traits": {
+    "register": "Plainspoken, direct, warm, and specific.",
+    "point_of_view": "Preserve the source point of view and emphasis.",
+    "fidelity": "Preserve meaning and factual limits.",
+    "avoid": ["corporate polish", "invented claims"]
+  },
+  "samples": [
+    {"path": "site-src/pages/index.main.html", "notes": "Owner-authored homepage source."},
+    {"path": "site-src/pages/contact/index.main.html", "notes": "Owner-authored contact source."},
+    {"path": "site-src/pages/projects/index.main.html", "notes": "Owner-authored project source."}
+  ],
+  "owner_review": {
+    "confirmed_traits": ["plainspoken", "direct", "warm", "specific", "preserve point of view and emphasis"],
+    "address_form": "usted",
+    "open_questions": []
+  }
+}

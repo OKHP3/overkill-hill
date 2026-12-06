@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "dictionary_version": "task-619-draft",
+  "language_pair": {"source_locale": "en-US", "target_locale": "de-DE", "direction": "one-way"},
+  "status": "project-draft-not-native-reviewed",
+  "base_seed": ".agents/skills/okhp3-translation-en-us-de-de/assets/dictionary.en-us-de-de.json",
+  "locale_rules": {
+    "address_form": "Sie, owner-selected for this draft.",
+    "brands_and_identifiers": "Preserve product names, URLs, email addresses, and identifiers."
+  },
+  "entries": [
+    {"source": "Agent Skill", "target": "Agent Skill", "handling": "preserve", "context": "product terminology", "review_state": "draft-not-native-reviewed"},
+    {"source": "Selected work", "target": "Ausgewählte Arbeiten", "handling": "translate", "context": "projects heading", "review_state": "draft-not-native-reviewed"},
+    {"source": "Writing on the horizon", "target": "Schriften in Vorbereitung", "handling": "adapt", "context": "homepage heading", "review_state": "draft-not-native-reviewed"},
+    {"source": "Custom GPTs", "target": "Custom GPTs", "handling": "preserve", "context": "product name", "review_state": "draft-not-native-reviewed"}
+  ]
+}

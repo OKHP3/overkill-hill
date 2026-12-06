@@ -1,0 +1,25 @@
+{
+  "schema_version": "2.0",
+  "project_id": "overkill-hill-site-en-us-de-de",
+  "language_pair": {"source_locale": "en-US", "target_locale": "de-DE", "direction": "one-way"},
+  "source": {
+    "locale": "en-US",
+    "register_state": "plainspoken",
+    "root": "site-src/pages",
+    "voice_profile": "voice-profile.en-us.json",
+    "register_mediation_record": null
+  },
+  "target": {
+    "locale": "de-DE",
+    "root": "de",
+    "dictionary": "dictionary.en-us-de-de.json",
+    "status": "draft",
+    "needs_native_review": true
+  },
+  "rules": {
+    "slug_policy": "stable",
+    "preserve_urls": true,
+    "default_status": "machine-drafted",
+    "allowed_extensions": [".html"]
+  }
+}

@@ -3,12 +3,12 @@
     "/": {
       "targets": {
         "de": {
-          "synced_source_sha256": "01c727314716f81d1aba7ee9fe5d7c3ffcfd33419003f9b88c699a1b20b56472",
-          "target_sha256": "955956bf7cae05082cfe84c9f0fc0307e64e3188a91da6ead5cff410988be4f4"
+          "synced_source_sha256": "a560f28c0645b52090436aa42599e8e62eee3eb800ff2d6358b68e96dc800360",
+          "target_sha256": "8a010e7edfcce4c5fd1932ba60c9173a72f37f5d233731bde3b0f675c18a099b"
         },
         "es": {
-          "synced_source_sha256": "01c727314716f81d1aba7ee9fe5d7c3ffcfd33419003f9b88c699a1b20b56472",
-          "target_sha256": "300d477fa7eba57f39b296f2918384805d493d280f94d18435678723252eb264"
+          "synced_source_sha256": "a560f28c0645b52090436aa42599e8e62eee3eb800ff2d6358b68e96dc800360",
+          "target_sha256": "92e4994522559c05a8462e2949d0cee5f66aa9d024dcf7a7a0dbf69ccfadb6e6"
         },
         "fr": {
           "synced_source_sha256": "01c727314716f81d1aba7ee9fe5d7c3ffcfd33419003f9b88c699a1b20b56472",
@@ -35,12 +35,12 @@
     "/contact/": {
       "targets": {
         "de": {
-          "synced_source_sha256": "2d60d9782e2915ab1fb8c27169ac57bb0e955418877bea9cc65f2e6be5ddb8c6",
-          "target_sha256": "e593a30484e83d3db502d167df5e2959427aaa099ebaf03339f97aaab10b15d8"
+          "synced_source_sha256": "1d69ad869ccce55c668f99b63be1f0424541c38002157d4905b71015655a2a66",
+          "target_sha256": "d9b9f0bdeb6117f72976fbbb23cbd079d00874ce3074b0d97483b8021a351be1"
         },
         "es": {
-          "synced_source_sha256": "2d60d9782e2915ab1fb8c27169ac57bb0e955418877bea9cc65f2e6be5ddb8c6",
-          "target_sha256": "c5d9d5164d3876cbc76ec7d38895af91b5d3ec320dece0c8d4387c4238f85c94"
+          "synced_source_sha256": "1d69ad869ccce55c668f99b63be1f0424541c38002157d4905b71015655a2a66",
+          "target_sha256": "5e88a9edd78937f2559211dbba2b6f3fb8c0568f61fd6eb20d54d0d155f2f093"
         },
         "fr": {
           "synced_source_sha256": "2d60d9782e2915ab1fb8c27169ac57bb0e955418877bea9cc65f2e6be5ddb8c6",
@@ -51,12 +51,12 @@
     "/projects/": {
       "targets": {
         "de": {
-          "synced_source_sha256": "1e311a371182ccf5a6470260f6e56026ec2f8e737b8816b33860ec30857fe185",
-          "target_sha256": "e7f95716913e9b72bf0328cf80a7edfd8675b9900a4503e74d2d13d59e37715e"
+          "synced_source_sha256": "04de3f74669ca371578dbc02ed6e80e93cc0fb2e8cd2dc4701d0701d5784b7ef",
+          "target_sha256": "e2604a47dddac2e26149a866aad980a8408c4d5cd185fa6a4c15f92e8c4547fc"
         },
         "es": {
-          "synced_source_sha256": "1e311a371182ccf5a6470260f6e56026ec2f8e737b8816b33860ec30857fe185",
-          "target_sha256": "29f6d4aa5737c857235b1cff39251baa25a9017779c56080478989e51f75a061"
+          "synced_source_sha256": "04de3f74669ca371578dbc02ed6e80e93cc0fb2e8cd2dc4701d0701d5784b7ef",
+          "target_sha256": "75d9ebda6b00881609553ac09fc3fbdff2ca3a85aa70e451863da807d94d36fd"
         },
         "fr": {
           "synced_source_sha256": "1e311a371182ccf5a6470260f6e56026ec2f8e737b8816b33860ec30857fe185",
