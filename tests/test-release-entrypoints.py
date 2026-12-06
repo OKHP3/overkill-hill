@@ -673,6 +673,64 @@ class ReleaseEntrypointSmokeTests(unittest.TestCase):
             result.stderr,
         )
 
+    def test_legacy_locale_checker_passes_complete_fixture_at_command_boundary(self) -> None:
+        manifest_path = self.fixture / "locale-manifest.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        locale = manifest["locales"]["fr"]
+        manifest_path.write_text(
+            json.dumps(
+                {
+                    "target_locale": "fr",
+                    "status": locale["status"],
+                    "indexable": locale["indexable"],
+                    "metadata_source": locale["metadata_source"],
+                    "pages": locale["pages"],
+                }
+            ),
+            encoding="utf-8",
+        )
+        (self.fixture / "fr" / "index.html").write_text(
+            locale_page(),
+            encoding="utf-8",
+        )
+        source_path = self.fixture / "index.html"
+        source_html = source_path.read_text(encoding="utf-8")
+        source_path.write_text(
+            source_html.replace(
+                "</head>",
+                '  <link rel="alternate" hreflang="en" href="https://overkillhill.com/">\n'
+                '  <link rel="alternate" hreflang="fr" href="https://overkillhill.com/fr/">\n'
+                '  <link rel="alternate" hreflang="x-default" href="https://overkillhill.com/">\n'
+                "</head>",
+            ),
+            encoding="utf-8",
+        )
+
+        result = subprocess.run(
+            [
+                sys.executable,
+                str(self.fixture / "scripts" / "check-locale-links.py"),
+                "--manifest",
+                str(manifest_path),
+                "--sitemap",
+                str(self.fixture / "locale-sitemap.xml"),
+                "--search-index",
+                str(self.fixture / "search-index.fr.json"),
+            ],
+            cwd=self.fixture,
+            env=self._environment(),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+        self.assertEqual(
+            f"Locale link check passed: {manifest_path} (fr)\n",
+            result.stdout,
+        )
+        self.assertEqual("", result.stderr)
+
     def test_legacy_locale_checker_wrapper_preserves_coverage_failures(self) -> None:
         manifest_path = self.fixture / "locale-manifest.json"
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
