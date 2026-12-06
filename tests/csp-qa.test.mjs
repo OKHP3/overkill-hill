@@ -2555,7 +2555,7 @@ for (const {
   userAgentPattern,
 } of optionalEngineChecks) {
   test(
-    `keeps CSP-only and shared HTTP 503 evidence distinct in ${name}`,
+    `keeps non-network CSP blocks out of outages in ${name}`,
     { skip: skipReason },
     async () => {
       assert.ok(
@@ -2569,6 +2569,7 @@ for (const {
         "/external-csp-shared.html",
         "/external-outage-shared.html",
         "/external-csp-media-blocked.html",
+        "/external-non-network-csp.html",
       ];
       const observationStart = externalFixtureObservations.length;
       try {
@@ -2632,6 +2633,22 @@ for (const {
         assert.equal(report.summary.timeouts, 0);
         assert.equal(report.summary.budgetExceeded, false);
         assert.equal(report.timeBudget.exceeded, false);
+        const nonNetworkScheme = /^(?:data|blob):/i;
+        assert.deepEqual(
+          report.dependencies.filter(({ url }) => nonNetworkScheme.test(url)),
+          [],
+          `${name} must not record data: or blob: resources as external dependencies`,
+        );
+        assert.deepEqual(
+          report.externalOutages.filter(({ url }) => nonNetworkScheme.test(url)),
+          [],
+          `${name} must not report data: or blob: resources as external outages`,
+        );
+        assert.deepEqual(
+          report.cspEvidence.filter(({ blockedURI }) => nonNetworkScheme.test(blockedURI)),
+          [],
+          `${name} must not serialize data: or blob: policy blocks as network evidence`,
+        );
 
         const cspOnly = report.dependencies.find(({ url }) => url.endsWith("/blocked.png"));
         const shared = report.dependencies.find(({ url }) => url.endsWith("/shared.png"));
