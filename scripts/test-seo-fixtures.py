@@ -1245,6 +1245,54 @@ class SEOFixtureTests(unittest.TestCase):
                 findings,
             )
 
+    def test_unpublished_legacy_locale_checks_stray_scaffold_pages(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest_path, sitemap_path, index_path = (
+                self._write_unpublished_locale_fixture(root, set())
+            )
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            legacy_spec = manifest["locales"].pop("fr")
+            manifest.pop("target_locales")
+            manifest_path.write_text(
+                json.dumps(
+                    {
+                        "target_locale": "fr",
+                        "status": "unpublished-scaffold",
+                        "indexable": False,
+                        "metadata_source": legacy_spec["metadata_source"],
+                        "pages": legacy_spec["pages"],
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            clean_findings = locale_checker.validate(
+                manifest_path=manifest_path,
+                sitemap_path=sitemap_path,
+                index_path=index_path,
+                root=root,
+            )
+            self.assertEqual([], clean_findings)
+
+            orphan_path = root / "fr" / "retired" / "index.html"
+            orphan_path.parent.mkdir(parents=True)
+            orphan_path.write_text(
+                "<!doctype html><title>Unpublished legacy page</title>",
+                encoding="utf-8",
+            )
+            orphan_findings = locale_checker.validate(
+                manifest_path=manifest_path,
+                sitemap_path=sitemap_path,
+                index_path=index_path,
+                root=root,
+            )
+
+        self.assertIn(
+            "unpublished scaffold contains undeclared target page: fr/retired/index.html",
+            orphan_findings,
+        )
+
     def test_unpublished_locale_rejects_sitemap_target_route(self) -> None:
         target_route = "/fr/about/"
 
