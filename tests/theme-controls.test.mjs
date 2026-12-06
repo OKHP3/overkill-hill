@@ -1171,6 +1171,43 @@ test("configured foundation paths match the shared site contract", () => {
   }
 });
 
+test("configured site revisions must be full lowercase commit SHAs", () => {
+  const previous = process.env.THEME_CONTROL_SITES;
+  const validConfigured = foundationSiteContract.map((site) => ({
+    name: site.name,
+    root: site.checkoutPath,
+    revision: "a".repeat(40),
+  }));
+  const invalidRevisions = [
+    ["short SHA", "abc123"],
+    ["missing SHA", undefined],
+    ["uppercase SHA", "A".repeat(40)],
+    ["wrong-length SHA", "a".repeat(39)],
+    ["non-hex SHA", "g".repeat(40)],
+  ];
+
+  try {
+    for (const [label, revision] of invalidRevisions) {
+      const configured = validConfigured.map((site) => ({ ...site }));
+      if (revision === undefined) delete configured[0].revision;
+      else configured[0].revision = revision;
+      process.env.THEME_CONTROL_SITES = JSON.stringify(configured);
+
+      assert.throws(
+        () => configuredSiteInputs(),
+        /OKH must provide an immutable full commit SHA/,
+        `${label} must be rejected before any site checkout is audited`,
+      );
+    }
+
+    process.env.THEME_CONTROL_SITES = JSON.stringify(validConfigured);
+    assert.equal(configuredSiteInputs().length, 3);
+  } finally {
+    if (previous === undefined) delete process.env.THEME_CONTROL_SITES;
+    else process.env.THEME_CONTROL_SITES = previous;
+  }
+});
+
 test("duplicate configured sites retain the expected checkout-path diagnostic", () => {
   const previous = process.env.THEME_CONTROL_SITES;
   const configured = foundationSiteContract.map((site) => ({
