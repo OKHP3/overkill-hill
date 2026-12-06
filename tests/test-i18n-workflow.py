@@ -63,6 +63,7 @@ class I18nWorkflowTests(unittest.TestCase):
         mutate_target=None,
         mutate_targets=(),
         change_target_line_endings=None,
+        change_source_line_endings=None,
         blocking_locales=None,
         align_ledger_to_copied_pages=False,
     ):
@@ -137,6 +138,25 @@ class I18nWorkflowTests(unittest.TestCase):
                 page = (route.strip("/") + "/index.html").lstrip("/")
                 target = root / f"{config['target_locales'][locale]['root']}/{page}"
                 target.write_bytes(target.read_bytes() + b"\n<!-- reviewed target drift -->\n")
+            if change_source_line_endings is not None:
+                route = change_source_line_endings
+                page = (
+                    (route.strip("/") + "/index.html")
+                    if route.strip("/")
+                    else "index.html"
+                )
+                source = root / page
+                original = source.read_bytes()
+                if b"\r\n" in original:
+                    changed = original.replace(b"\r\n", b"\n")
+                else:
+                    changed = original.replace(b"\n", b"\r\n")
+                self.assertNotEqual(original, changed)
+                self.assertEqual(
+                    original.replace(b"\r\n", b"\n"),
+                    changed.replace(b"\r\n", b"\n"),
+                )
+                source.write_bytes(changed)
             if change_target_line_endings is not None:
                 locale, route = change_target_line_endings
                 page = (route.strip("/") + "/index.html").lstrip("/")
@@ -210,6 +230,29 @@ class I18nWorkflowTests(unittest.TestCase):
             and item["route"] == "/about/"
             and item["status"] == "target_changed"
             for item in report["policy"]["blocking_items"]
+        ))
+
+    def test_french_source_line_ending_only_change_does_not_mark_route_stale(self):
+        route = "/about/"
+        code, report = self.run_copied_site(
+            change_source_line_endings=route,
+            align_ledger_to_copied_pages=True,
+        )
+
+        self.assertEqual(0, code)
+        policy_items = (
+            report["policy"]["advisory_items"]
+            + report["policy"]["blocking_items"]
+        )
+        self.assertFalse(any(
+            item["locale"] == "fr"
+            and item["route"] == route
+            and item["status"] == "stale"
+            for item in policy_items
+        ))
+        self.assertFalse(any(
+            item["locale"] == "fr" and item["route"] == route
+            for item in report["target_changed"]
         ))
 
     def test_multiple_reviewed_french_target_changes_block_in_one_report(self):
