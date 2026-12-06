@@ -935,6 +935,7 @@ test("keeps every browser diagnostic category visible in the focused summary", a
     errors: [
       ...diagnostics.map(([, message]) => message),
       diagnostics[0][1],
+      diagnostics[0][1],
       diagnostics[1][1],
       diagnostics[4][1],
     ],
@@ -960,10 +961,16 @@ test("keeps every browser diagnostic category visible in the focused summary", a
       fixtureReport,
       "writing the Markdown summary must not change the original fixture JSON",
     );
+    const rawFixtureErrors = JSON.parse(savedFixtureReport).fixtures[0].errors;
     assert.deepEqual(
-      JSON.parse(savedFixtureReport).fixtures[0].errors,
+      rawFixtureErrors,
       fixtures[0].errors,
       "the raw fixture JSON must retain repeated browser diagnostic evidence",
+    );
+    assert.equal(
+      rawFixtureErrors.filter((message) => message === diagnostics[0][1]).length,
+      3,
+      "the original fixture report must retain all three identical CSP messages",
     );
     const summary = await readFile(summaryPath, "utf8");
 
@@ -974,7 +981,7 @@ test("keeps every browser diagnostic category visible in the focused summary", a
       combinedRow,
       "| /combined.html | FAIL | CSP, PAGEERROR, CONSOLE, LOCAL REQUEST FAILED, " +
       "LOCAL HTTP ERROR, MERMAID | " +
-      "CSP: blocked \\| policy with a second line (2 occurrences) / " +
+      "CSP: blocked \\| policy with a second line (3 occurrences) / " +
       "CSP: inline script blocked (2 occurrences) / " +
       "PAGEERROR: Error: page exploded / " +
       "CONSOLE: ERROR: console exploded / " +
