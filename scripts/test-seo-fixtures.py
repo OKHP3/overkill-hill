@@ -1467,6 +1467,55 @@ class SEOFixtureTests(unittest.TestCase):
                 findings,
             )
 
+    def test_commented_sitemap_locations_do_not_enter_either_route_inventory(self) -> None:
+        source_routes = {"/", "/about/", "/projects/", "/contact/"}
+        promoted_routes = {"/fr/", "/fr/about/", "/fr/projects/"}
+        all_routes = source_routes | promoted_routes
+        commented_route = "/fr/retired/"
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest_path, sitemap_path, index_path = self._write_mixed_locale_fixture(
+                root,
+                all_routes,
+                promoted_routes,
+            )
+            actual_locations = {
+                locale_checker.route_url(route)
+                for route in all_routes
+            }
+            location_records = "\n".join(
+                f"<url><loc>{location}</loc></url>"
+                for location in sorted(actual_locations)
+            )
+            sitemap_path.write_text(
+                '<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                f"<!-- <url><loc>{locale_checker.route_url(commented_route)}</loc></url> -->\n"
+                f"{location_records}\n"
+                "</urlset>\n",
+                encoding="utf-8",
+            )
+
+            parsed_document = parse_sitemap_xml(
+                sitemap_path.read_text(encoding="utf-8")
+            )
+            site_inventory = validator.load_sitemap_entries(sitemap_path)
+            locale_findings = locale_checker.validate(
+                manifest_path=manifest_path,
+                sitemap_path=sitemap_path,
+                index_path=index_path,
+                root=root,
+            )
+
+        self.assertEqual(set(parsed_document.locations), actual_locations)
+        self.assertEqual(set(site_inventory), actual_locations)
+        self.assertNotIn(
+            locale_checker.route_url(commented_route),
+            site_inventory,
+        )
+        self.assertEqual([], locale_findings)
+
     def test_mixed_locale_route_checks_accept_namespace_prefixed_sitemaps(self) -> None:
         source_routes = {"/", "/about/", "/projects/", "/contact/"}
         promoted_routes = {"/fr/", "/fr/about/", "/fr/projects/"}
