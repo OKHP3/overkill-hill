@@ -340,6 +340,47 @@ class I18nReleaseTests(unittest.TestCase):
             self.assertNotIn("sections", paragraph_gap,
                 "content after an ID-less heading cannot inherit the previous section decision")
 
+    def test_content_before_first_stable_heading_is_not_attributed_to_later_section(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "source.html"
+            target = root / "target.html"
+            source.write_text(
+                '<main><p>Unscoped introduction.</p>'
+                '<h2 id="overview">Overview</h2>'
+                '<p>First paragraph.</p><p>Second paragraph.</p></main>',
+                encoding="utf-8",
+            )
+            target.write_text(
+                '<main><h2 id="overview">Übersicht</h2>'
+                '<p>Erster Absatz.</p></main>',
+                encoding="utf-8",
+            )
+            with patch.object(MODULE, "ROOT", root):
+                result = MODULE.compare_content_coverage(
+                    source,
+                    target,
+                    "de",
+                    "/about/",
+                )
+
+        self.assertIsNotNone(result)
+        assert result is not None
+        paragraph_gap = next(
+            item for item in result["omissions"]
+            if item["kind"] == "content_block" and item["block"] == "p"
+        )
+        self.assertEqual(3, paragraph_gap["source_count"])
+        self.assertEqual(1, paragraph_gap["target_count"])
+        self.assertEqual(2, paragraph_gap["omitted_count"])
+        self.assertEqual([{
+            "heading": "Overview",
+            "heading_id": "overview",
+            "source_count": 2,
+            "target_count": 1,
+            "omitted_count": 1,
+        }], paragraph_gap["sections"])
+
     def test_extra_target_blocks_cannot_mask_another_sections_deficit(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
