@@ -1306,6 +1306,23 @@ class SummaryTests(unittest.TestCase):
             'steps.upload-third-party-runtime-report.outputs.artifact-url',
             source,
         )
+        upload = re.search(
+            r'(?ms)^      - name: Upload third-party runtime inventory\n'
+            r'(.*?)(?=^      - name: |\Z)',
+            source,
+        )
+        self.assertIsNotNone(upload, 'missing external-health report upload step')
+        retention = re.search(
+            r'(?m)^          retention-days: ([1-9][0-9]*)$',
+            upload.group(1),
+        )
+        self.assertIsNotNone(retention, 'external-health report retention is not configured')
+        summary_source = SCRIPT.read_text(encoding='utf-8')
+        self.assertIn(
+            f'EXTERNAL_REPORT_ARTIFACT_RETENTION_DAYS = {retention.group(1)}',
+            summary_source,
+            'the displayed retention period must match the upload configuration',
+        )
 
     def test_pages_report_consumers_require_an_attempted_verifier(self):
         source = (ROOT / '.github/workflows/pages.yml').read_text(encoding='utf-8')
@@ -2082,7 +2099,8 @@ class SummaryTests(unittest.TestCase):
             'Full route evidence artifact: '
             '[report \\[route\\].json](<https://github.com/example/site/actions/runs/123/'
             'artifacts/987?download=1&name=report%20[review](draft)&next=]'
-            '(https://evil.example)%5Cpath&close=%3E>) (direct artifact link)',
+            '(https://evil.example)%5Cpath&close=%3E>) '
+            '(direct artifact link; available for 30 days after upload)',
         )
         self.assertEqual(link_lines[0].count('](<https://'), 1)
         self.assertIn('&name=', link_lines[0])
@@ -2190,6 +2208,11 @@ class SummaryTests(unittest.TestCase):
                         f'[report.json (run 100, attempt {attempt})](<{artifact_url}>)',
                         summary,
                     )
+                    if kind == 'external':
+                        self.assertIn(
+                            '(direct artifact link; available for 30 days after upload)',
+                            summary,
+                        )
                     self.assertNotIn('${{ github.run_id }}', summary)
                     self.assertNotIn('${{ github.run_attempt }}', summary)
 

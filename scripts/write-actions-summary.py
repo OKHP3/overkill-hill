@@ -12,6 +12,7 @@ from urllib.parse import quote, urlsplit
 
 
 EDGE_REPORT_SCHEMA_VERSION = 1
+EXTERNAL_REPORT_ARTIFACT_RETENTION_DAYS = 30
 CURRENT_EDGE_REPORT_FIELDS = frozenset({
     'schema_version', 'verifier', 'run_at', 'base', 'timeout_seconds', 'expected_commit',
     'hosting', 'status', 'summary', 'checks',
@@ -355,7 +356,13 @@ def main():
         lines.append(row('Evidence', 'UNKNOWN', f'No usable {args.kind} report: {exc}'))
     if args.kind == 'external' and artifact_url:
         evidence = markdown_link(artifact_link_label(args.report.name), artifact_url)
-        lines += ['', f'Full route evidence artifact: {evidence} (direct artifact link)', '']
+        lines += [
+            '',
+            f'Full route evidence artifact: {evidence} '
+            f'(direct artifact link; available for '
+            f'{EXTERNAL_REPORT_ARTIFACT_RETENTION_DAYS} days after upload)',
+            '',
+        ]
     elif args.kind == 'external' and report_available:
         lines += [
             '',
