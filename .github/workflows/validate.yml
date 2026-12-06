@@ -49,13 +49,27 @@ jobs:
 
       - name: Record reviewed theme-control revisions
         run: |
-          cat <<EOF | tee theme-control-revisions.txt
-          Theme-control audit foundation revisions
-          Contract  ${THEME_CONTROL_CONTRACT_REVISION}  (config/brand-theme-contract.json)
-          OKH       ${THEME_CONTROL_OKH_REVISION}  (OKHP3/OverKill-Hill; contract ${THEME_CONTROL_CONTRACT_REVISION})
-          Glee      ${THEME_CONTROL_GLEE_REVISION}  (OKHP3/Glee-fullyTools; contract ${THEME_CONTROL_CONTRACT_REVISION})
-          AskJamie  ${THEME_CONTROL_ASKJAMIE_REVISION}  (OKHP3/AskJamie; contract ${THEME_CONTROL_CONTRACT_REVISION})
-          EOF
+          python3 - <<'PY' | tee theme-control-revisions.txt
+          import json
+          import os
+          from pathlib import Path
+
+          sites = json.loads(
+              Path("config/theme-control-sites.json").read_text(encoding="utf-8")
+          )["sites"]
+          contract_revision = os.environ["THEME_CONTROL_CONTRACT_REVISION"]
+          print("Theme-control audit foundation revisions")
+          print(
+              f"Contract  {contract_revision}  "
+              "(config/brand-theme-contract.json)"
+          )
+          for site in sites:
+              revision = os.environ[site["revisionVariable"]]
+              print(
+                  f'{site["name"]:<10} {revision}  '
+                  f'({site["repository"]}; contract {contract_revision})'
+              )
+          PY
           cat theme-control-revisions.txt >> "$GITHUB_STEP_SUMMARY"
 
       - name: Verify pinned theme-control foundation revisions are fetchable

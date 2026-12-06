@@ -101,6 +101,63 @@ def context(
 
 
 class ConcurrencyTests(unittest.TestCase):
+    def test_theme_control_revision_summary_uses_each_configured_foundation_once(self):
+        summary_step = step(job(VALIDATE, 'validate'), 'Record reviewed theme-control revisions')
+        run_match = re.search(r'(?ms)^\s+run: \|\n(?P<run>.*)\Z', summary_step)
+        self.assertIsNotNone(run_match, 'missing revision-summary run block')
+        run = textwrap.dedent(run_match['run'])
+        self.assertIn('config/theme-control-sites.json', run)
+        self.assertIn('site["revisionVariable"]', run)
+        self.assertIn('site["repository"]', run)
+
+        contract_revision = '1' * 40
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            config_dir = root / 'config'
+            config_dir.mkdir()
+            (config_dir / 'theme-control-sites.json').write_text(
+                json.dumps({'sites': FOUNDATION_SITES}),
+                encoding='utf-8',
+            )
+            summary_path = root / 'github-step-summary.txt'
+            environment = os.environ.copy()
+            environment['THEME_CONTROL_CONTRACT_REVISION'] = contract_revision
+            environment['GITHUB_STEP_SUMMARY'] = str(summary_path)
+            revisions = {}
+            for index, site in enumerate(FOUNDATION_SITES, start=1):
+                revisions[site['revisionVariable']] = str(index) * 40
+                environment[site['revisionVariable']] = revisions[site['revisionVariable']]
+
+            result = subprocess.run(
+                ['bash', '-c', 'set -euo pipefail\n' + run],
+                cwd=root,
+                env=environment,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+            evidence = (root / 'theme-control-revisions.txt').read_text(encoding='utf-8')
+            summary = summary_path.read_text(encoding='utf-8')
+            self.assertEqual(evidence, summary)
+            self.assertEqual(
+                len(re.findall(rf'(?m)^Contract\s+{contract_revision}\s+', evidence)),
+                1,
+                'the explicit contract revision must appear exactly once',
+            )
+            for site in FOUNDATION_SITES:
+                with self.subTest(site=site['name']):
+                    revision = revisions[site['revisionVariable']]
+                    line = (
+                        rf'(?m)^{re.escape(site["name"])}\s+{revision}\s+'
+                        rf'\({re.escape(site["repository"])}; contract {contract_revision}\)$'
+                    )
+                    self.assertEqual(
+                        len(re.findall(line, evidence)),
+                        1,
+                        f'{site["name"]} must appear exactly once in the summary',
+                    )
+
     def test_all_validation_artifact_names_are_unique_and_keep_their_purpose_prefixes(self):
         expected_prefixes = {
             'Upload shared-foundation fingerprint report': 'foundation-fingerprints-',

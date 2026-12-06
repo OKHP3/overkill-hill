@@ -2,6 +2,7 @@
   "sites": [
     {
       "name": "OKH",
+      "repository": "OKHP3/OverKill-Hill",
       "checkoutPath": ".",
       "localPath": "../overkill-hill",
       "revisionVariable": "THEME_CONTROL_OKH_REVISION",
