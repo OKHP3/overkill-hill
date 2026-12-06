@@ -2146,6 +2146,37 @@ class SEOFixtureTests(unittest.TestCase):
                 )
                 self.assertIn(expected_finding, findings_text(findings))
 
+    def test_invalid_locale_page_indexability_names_its_target_path(self) -> None:
+        target_path = "fr/contact/index.html"
+        manifest = {
+            "locales": {
+                "fr": {
+                    "indexable": True,
+                    "metadata_source": "localized-page",
+                    "pages": [
+                        {
+                            "target_path": target_path,
+                            "indexable": "false",
+                        }
+                    ],
+                }
+            }
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            manifest_path = Path(directory) / "locale-manifest.json"
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            with patch.object(validator, "LOCALE_MANIFEST", manifest_path):
+                contract, findings = validator.load_locale_seo_contract()
+
+        self.assertIn(
+            f"locale page {target_path!r} must declare boolean indexable state",
+            findings_text(findings),
+        )
+        self.assertFalse(
+            contract[target_path]["indexable"],
+            "invalid page policy must not silently become an accepted noindex override",
+        )
+
     def test_locale_level_indexability_must_be_declared_as_a_boolean(self) -> None:
         fixture = self.fixture_data["malformed_locale_indexability"]
         locale = fixture["locale"]
