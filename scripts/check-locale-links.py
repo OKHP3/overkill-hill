@@ -262,6 +262,23 @@ def locale_specs(manifest: dict, findings: list[str] | None = None) -> list[dict
     if not isinstance(locales, dict):
         raise ValueError("multi-locale manifest locales must be an object")
 
+    seen_locales: set[str] = set()
+    duplicate_locales: set[str] = set()
+    for locale in target_locales:
+        if isinstance(locale, str) and locale:
+            if locale in seen_locales:
+                duplicate_locales.add(locale)
+            seen_locales.add(locale)
+    if duplicate_locales:
+        message = (
+            "manifest target_locales contains duplicate locale code(s): "
+            + ", ".join(repr(locale) for locale in sorted(duplicate_locales))
+        )
+        if findings is None:
+            raise ValueError(message)
+        fail(findings, message)
+        return []
+
     specs: list[dict] = []
     errors: list[str] = []
     for locale in target_locales:
