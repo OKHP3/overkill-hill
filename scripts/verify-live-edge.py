@@ -1271,6 +1271,16 @@ def check_release_manifest(
     }
     if not isinstance(artifacts, dict):
         return
+    unexpected_paths = sorted(set(artifacts) - set(expected_artifacts))
+    if unexpected_paths:
+        report.append(
+            result(
+                "release manifest unexpected artifact paths",
+                "FAIL",
+                "unexpected artifact path(s) listed: "
+                + ", ".join(repr(path) for path in unexpected_paths),
+            )
+        )
     for public_path, local_path in expected_artifacts.items():
         entry = artifacts.get(public_path)
         manifest_hash = entry.get("sha256") if isinstance(entry, dict) else None

@@ -1177,6 +1177,46 @@ import(bareSpecifier);
         self.assertEqual(checks["release manifest"]["status"], "PASS")
         self.assertEqual(checks["route / cache policy"]["status"], "BLOCKED")
 
+    def test_unexpected_release_artifact_path_fails_without_skipping_expected_hashes(self) -> None:
+        artifact_paths = {
+            "/feed.xml": verify_live_edge.ATOM_FEED,
+            "/sitemap.xml": verify_live_edge.SITEMAP,
+            "/assets/data/search-index.json": verify_live_edge.SEARCH_INDEX,
+        }
+        artifacts = {
+            public_path: {
+                "sha256": hashlib.sha256(
+                    verify_live_edge.canonical_text_bytes(local_path)
+                ).hexdigest()
+            }
+            for public_path, local_path in artifact_paths.items()
+        }
+        artifacts["/assets/audit/unexpected-report.json"] = {
+            "sha256": "d" * 64
+        }
+        manifest_body = json.dumps(
+            {"commit": "a" * 40, "artifacts": artifacts}
+        ).encode("utf-8")
+
+        return_code, report = self.run_live_edge_fixture(
+            expected_commit="a" * 40,
+            manifest_body=manifest_body,
+        )
+
+        self.assertEqual(return_code, 1)
+        self.assertEqual(report["status"], "FAILED")
+        checks = {item["check"]: item for item in report["checks"]}
+        unexpected = checks["release manifest unexpected artifact paths"]
+        self.assertEqual(unexpected["status"], "FAIL")
+        self.assertIn("/assets/audit/unexpected-report.json", unexpected["evidence"])
+        self.assertEqual(checks["release manifest"]["status"], "PASS")
+        for public_path in artifact_paths:
+            with self.subTest(public_path=public_path):
+                self.assertEqual(
+                    checks[f"release manifest {public_path}"]["status"],
+                    "PASS",
+                )
+
     def test_wrong_asset_fingerprint_still_fails(self) -> None:
         return_code, report = self.run_live_edge_fixture(asset_fingerprint="00000000")
         self.assertEqual(return_code, 1)
