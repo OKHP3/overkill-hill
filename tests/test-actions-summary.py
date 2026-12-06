@@ -1738,6 +1738,82 @@ class SummaryTests(unittest.TestCase):
                     'optional report handling must not turn failed phone-size QA green',
                 )
 
+    def test_phone_size_server_preflight_failure_stays_failed_without_reports(self):
+        workflow = (ROOT / '.github/workflows/validate.yml').read_text(encoding='utf-8')
+
+        def step(name):
+            match = re.search(
+                rf'(?ms)^      - name: {re.escape(name)}\n'
+                r'(.*?)(?=^      - name: |\Z)',
+                workflow,
+            )
+            self.assertIsNotNone(match, f'missing workflow step: {name}')
+            return match.group(1)
+
+        phone_check = step('Check phone-size overflow on every shipped page')
+        upload = step('Upload local QA reports')
+        summary = step('Summarize local QA report artifact')
+        self.assertIn('curl --silent --fail http://127.0.0.1:5000/', phone_check)
+        self.assertNotIn('continue-on-error: true', phone_check)
+        self.assertIn('if: always()', upload)
+        self.assertIn('if-no-files-found: warn', upload)
+        self.assertIn('if: always()', summary)
+
+        run_block = re.search(
+            r'(?ms)^        run: \|\n((?:^          .*\n?)+)',
+            summary,
+        )
+        self.assertIsNotNone(run_block, 'local QA summary must use a literal shell block')
+        summary_command = '\n'.join(line[10:] for line in run_block.group(1).splitlines())
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            summary_path = root / 'github-step-summary.md'
+            self.assertFalse((root / 'test-results/responsive-qa').exists())
+            self.assertFalse((root / 'test-results/audit-site').exists())
+
+            # Model the first local-server readiness probe failing before QA can
+            # create either optional report directory.
+            preflight = subprocess.run(
+                ['bash', '-c', 'curl --silent --fail http://127.0.0.1:1/ >/dev/null'],
+                cwd=root,
+                capture_output=True,
+                text=True,
+            )
+            self.assertNotEqual(preflight.returncode, 0)
+
+            # The hosted upload is not executed here. Verify its configured
+            # warning-only policy and model that absent report paths are nonfatal.
+            upload_result = 0 if 'if-no-files-found: warn' in upload else 1
+            self.assertEqual(upload_result, 0)
+            summary_result = subprocess.run(
+                ['bash', '-e', '-o', 'pipefail', '-c', summary_command],
+                cwd=root,
+                env={
+                    **os.environ,
+                    'GITHUB_STEP_SUMMARY': str(summary_path),
+                    'LOCAL_QA_ARTIFACT_URL': '',
+                },
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(
+                summary_result.returncode,
+                0,
+                summary_result.stdout + summary_result.stderr,
+            )
+            rendered = summary_path.read_text(encoding='utf-8')
+            self.assertIn('No report set found: `test-results/responsive-qa` is missing.', rendered)
+            self.assertIn('No report set found: `test-results/audit-site` is missing.', rendered)
+            self.assertIn('No local QA artifact URL was returned', rendered)
+
+            final_workflow_status = preflight.returncode
+            self.assertNotEqual(
+                final_workflow_status,
+                0,
+                'report collection must not turn server startup failure into success',
+            )
+
     def test_failed_csp_fixtures_upload_only_the_short_lived_focused_report(self):
         workflow = (ROOT / '.github/workflows/validate.yml').read_text(encoding='utf-8')
         match = re.search(
