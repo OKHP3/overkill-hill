@@ -455,6 +455,102 @@ esac
                     evidence,
                 )
 
+    def test_theme_control_fetch_step_rejects_and_retains_malformed_pins(self):
+        fetch_step = step(
+            job(VALIDATE, 'validate'),
+            'Verify pinned theme-control foundation revisions are fetchable',
+        )
+        run_match = re.search(r'(?ms)^\s+run: \|\n(?P<run>.*)\Z', fetch_step)
+        self.assertIsNotNone(run_match, 'missing pinned-foundation fetch run block')
+        run = textwrap.dedent(run_match['run'])
+
+        fake_git = '''#!/usr/bin/env bash
+set -euo pipefail
+if [[ "$1" == "remote" && "$2" == "get-url" && "$3" == "origin" ]]; then
+  printf '%s\\n' "https://github.com/OKHP3/OverKill-Hill.git"
+  exit 0
+fi
+if [[ "$1" != "-C" ]]; then
+  printf 'unexpected git invocation: %s\\n' "$*" >&2
+  exit 90
+fi
+probe_dir="$2"
+site="${probe_dir##*/}"
+shift 2
+case "$1" in
+  init)
+    exit 0
+    ;;
+  fetch)
+    printf '%s\\n' "$site" >> "$THEME_CONTROL_FETCH_ATTEMPTS"
+    exit 0
+    ;;
+  rev-parse)
+    case "$site" in
+      Glee) printf '%s\\n' "$THEME_CONTROL_GLEE_REVISION" ;;
+      AskJamie) printf '%s\\n' "$THEME_CONTROL_ASKJAMIE_REVISION" ;;
+      *) printf 'unexpected revision lookup for site: %s\\n' "$site" >&2; exit 91 ;;
+    esac
+    exit 0
+    ;;
+  *)
+    printf 'unexpected git command: %s\\n' "$*" >&2
+    exit 92
+    ;;
+esac
+'''
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            bin_dir = root / 'bin'
+            bin_dir.mkdir()
+            git_stub = bin_dir / 'git'
+            git_stub.write_text(fake_git, encoding='utf-8')
+            git_stub.chmod(0o755)
+            attempts_path = root / 'fetch-attempts.txt'
+            environment = os.environ.copy()
+            environment['PATH'] = str(bin_dir) + os.pathsep + environment['PATH']
+            environment['RUNNER_TEMP'] = str(root / 'runner-temp')
+            environment['THEME_CONTROL_FETCH_ATTEMPTS'] = str(attempts_path)
+            environment['THEME_CONTROL_OKH_REVISION'] = 'not-a-commit'
+            environment['THEME_CONTROL_GLEE_REVISION'] = '2' * 40
+            environment['THEME_CONTROL_ASKJAMIE_REVISION'] = '3' * 40
+
+            result = subprocess.run(
+                ['bash', '-c', run],
+                cwd=root,
+                env=environment,
+                capture_output=True,
+                text=True,
+            )
+
+            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            self.assertEqual(
+                attempts_path.read_text(encoding='utf-8').splitlines(),
+                ['Glee', 'AskJamie'],
+                'the malformed OKH pin should not fetch, while later sites still should',
+            )
+            for site in FOUNDATION_SITES:
+                with self.subTest(site=site['name']):
+                    self.assertIn(
+                        f'Checking pinned revision for {site["name"]} '
+                        f'({site["revisionVariable"]}=',
+                        result.stdout,
+                    )
+
+            evidence = (root / 'theme-control-revisions.txt').read_text(encoding='utf-8')
+            self.assertIn(
+                'Fetch check: OKH (THEME_CONTROL_OKH_REVISION=not-a-commit): FAILED; '
+                'invalid revision pin (expected a full lowercase 40-character commit SHA)',
+                evidence,
+            )
+            for site in FOUNDATION_SITES[1:]:
+                revision = environment[site['revisionVariable']]
+                self.assertIn(
+                    f'Fetch check: {site["name"]} ({site["revisionVariable"]}={revision}): '
+                    f'PASS; fetched {revision}',
+                    evidence,
+                )
+
     def test_theme_control_fetch_step_retains_multiple_revision_mismatches(self):
         fetch_step = step(
             job(VALIDATE, 'validate'),

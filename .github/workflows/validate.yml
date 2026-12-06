@@ -85,6 +85,17 @@ jobs:
             local revision="$4"
             local probe_dir="$RUNNER_TEMP/theme-control-fetch/$site"
 
+            printf 'Checking pinned revision for %s (%s=%s)\n' \
+              "$site" "$revision_variable" "$revision"
+            if [[ ! "$revision" =~ ^[0-9a-f]{40}$ ]]; then
+              printf 'ERROR: %s (%s=%s) is not a full lowercase 40-character commit SHA.\n' \
+                "$site" "$revision_variable" "$revision" >&2
+              printf 'Fetch check: %s (%s=%s): FAILED; invalid revision pin (expected a full lowercase 40-character commit SHA)\n' \
+                "$site" "$revision_variable" "$revision" \
+                | tee -a theme-control-revisions.txt
+              return 1
+            fi
+
             rm -rf "$probe_dir"
             mkdir -p "$probe_dir"
             git -C "$probe_dir" init --quiet
