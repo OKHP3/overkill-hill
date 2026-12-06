@@ -2038,6 +2038,7 @@ test("reports CSP-blocked dependencies separately from external outages", async 
     assert.equal(report.summary.routesCutShortByBudget, 0);
     assert.equal(report.summary.routesSkippedByBudget, 0);
     assert.deepEqual(report.externalOutages, []);
+    assert.deepEqual(report.nonNetworkCspBlocks, []);
     assert.deepEqual(report.localFailures, []);
     assert.deepEqual(report.timeouts, []);
     assert.equal(report.timeBudget.exceeded, false);
@@ -2127,6 +2128,35 @@ test("does not count non-network CSP blocks as external dependencies or outages"
     assert.deepEqual(report.dependencies, []);
     assert.deepEqual(report.externalOutages, []);
     assert.deepEqual(report.cspEvidence, []);
+    assert.deepEqual(
+      report.nonNetworkCspBlocks.map(({ route: blockedRoute, scheme, blockedURI }) => ({
+        route: blockedRoute,
+        scheme,
+        blockedURI,
+      })).sort((left, right) => left.scheme.localeCompare(right.scheme)),
+      [
+        {
+          route: "/external-non-network-csp.html",
+          scheme: "blob",
+          blockedURI: "blob:",
+        },
+        {
+          route: "/external-non-network-csp.html",
+          scheme: "data",
+          blockedURI: "data:",
+        },
+      ],
+      "non-network policy blocks retain only scheme-level URI detail and the route",
+    );
+    for (const block of report.nonNetworkCspBlocks) {
+      assert.equal(block.effectiveDirective, "img-src");
+      assert.equal(block.violatedDirective, "img-src");
+      assert.equal(block.disposition, "enforce");
+      assert.equal(
+        new URL(block.documentURI).pathname,
+        "/external-non-network-csp.html",
+      );
+    }
   } finally {
     await rm(reportDirectory, { recursive: true, force: true });
   }
@@ -2649,6 +2679,17 @@ for (const {
           [],
           `${name} must not serialize data: or blob: policy blocks as network evidence`,
         );
+        assert.deepEqual(
+          report.nonNetworkCspBlocks
+            .filter(({ route }) => route === routePaths[4])
+            .map(({ scheme, route }) => ({ scheme, route }))
+            .sort((left, right) => left.scheme.localeCompare(right.scheme)),
+          [
+            { scheme: "blob", route: routePaths[4] },
+            { scheme: "data", route: routePaths[4] },
+          ],
+          `${name} must retain non-network schemes as route-scoped policy diagnostics`,
+        );
 
         const cspOnly = report.dependencies.find(({ url }) => url.endsWith("/blocked.png"));
         const shared = report.dependencies.find(({ url }) => url.endsWith("/shared.png"));
@@ -3051,7 +3092,14 @@ test("reports browser startup timeout without platform executables", async () =>
   assert.equal(report.summary.budgetExceeded, true);
   assert.equal(report.timeBudget.exceeded, true);
   assert.deepEqual(report.timeBudget.routesSkipped, ["/only/"]);
-  for (const field of ["dependencies", "externalOutages", "cspDiagnostics", "cspEvidence", "timeouts"]) {
+  for (const field of [
+    "dependencies",
+    "externalOutages",
+    "cspDiagnostics",
+    "cspEvidence",
+    "nonNetworkCspBlocks",
+    "timeouts",
+  ]) {
     assert.deepEqual(report[field], [], field);
   }
 });

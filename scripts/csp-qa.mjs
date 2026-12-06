@@ -153,6 +153,43 @@ function normalizeHttpUrl(value) {
   }
 }
 
+const NON_NETWORK_CSP_TOKENS = new Set([
+  "inline",
+  "eval",
+  "wasm-eval",
+  "trusted-types-sink",
+  "trusted-types-policy",
+]);
+
+function nonNetworkCspBlock(evidence, route) {
+  const rawBlockedUri = typeof evidence.blockedURI === "string"
+    ? evidence.blockedURI.trim()
+    : "";
+  if (!rawBlockedUri || normalizeHttpUrl(rawBlockedUri)) return null;
+
+  const uriScheme = rawBlockedUri.match(/^([a-z][a-z0-9+.-]*):/i)?.[1]?.toLowerCase();
+  const token = rawBlockedUri.toLowerCase();
+  const scheme = uriScheme || (
+    token === "data" || token === "blob" ? token : null
+  );
+  if (scheme === "http" || scheme === "https") return null;
+  if (!scheme && !NON_NETWORK_CSP_TOKENS.has(token)) return null;
+
+  return {
+    route,
+    scheme,
+    blockedURI: scheme ? `${scheme}:` : token,
+    effectiveDirective: evidence.effectiveDirective || "",
+    violatedDirective: evidence.violatedDirective || "",
+    disposition: evidence.disposition || "",
+    documentURI: normalizeHttpUrl(evidence.documentURI) || "",
+    sourceFile: normalizeHttpUrl(evidence.sourceFile) || "",
+    lineNumber: evidence.lineNumber || 0,
+    columnNumber: evidence.columnNumber || 0,
+    statusCode: evidence.statusCode || 0,
+  };
+}
+
 function classifyExternalDependency(dependency) {
   const hasHttpError = dependency.responses.some(({ status }) => status >= 400);
   const cspEvidence = dependency.cspEvidence || [];
@@ -814,6 +851,9 @@ async function checkExternalRoute(browser, path, overallDeadline) {
       statusCode: evidence.statusCode || 0,
     }))
     .filter(({ blockedURI }) => blockedURI);
+  const nonNetworkCspBlocks = cspEvidence
+    .map((evidence) => nonNetworkCspBlock(evidence, path))
+    .filter(Boolean);
   // Firefox and WebKit can enforce CSP before emitting a request event.
   // Retain that dependency from structured evidence without inventing a
   // request count, resource type, response, or browser failure.
@@ -830,6 +870,7 @@ async function checkExternalRoute(browser, path, overallDeadline) {
       .map((dependency) => serialiseExternalDependency(dependency, externalCspEvidence)),
     cspDiagnostics,
     cspEvidence: externalCspEvidence,
+    nonNetworkCspBlocks,
     localErrors: [...localErrors],
   };
 }
@@ -989,6 +1030,7 @@ async function runExternalHealth() {
       externalOutages: [],
       cspDiagnostics: [],
       cspEvidence: [],
+      nonNetworkCspBlocks: [],
       timeouts: [],
       localFailures: [],
       browserStartupFailure,
@@ -1067,6 +1109,9 @@ async function runExternalHealth() {
     messages.map((message) => ({ path, message })),
   );
   const cspEvidence = results.flatMap(({ cspEvidence: evidence }) => evidence);
+  const nonNetworkCspBlocks = results.flatMap(
+    ({ nonNetworkCspBlocks: evidence }) => evidence,
+  );
   const timeouts = dependencies.flatMap(({ timeouts: evidence }) => evidence);
   const localFailures = results.flatMap(({ path, localErrors }) =>
     localErrors.map((error) => ({ path, error })),
@@ -1090,6 +1135,7 @@ async function runExternalHealth() {
     externalOutages,
     cspDiagnostics,
     cspEvidence,
+    nonNetworkCspBlocks,
     timeouts,
     localFailures,
     timeBudget,
