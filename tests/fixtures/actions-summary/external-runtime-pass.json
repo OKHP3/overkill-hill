@@ -111,5 +111,9 @@
     "routesCutShortByBudget": 0,
     "routesSkippedByBudget": 0
   },
-  "status": "PASS"
+  "status": "PASS",
+  "browser": {
+    "engine": "chromium",
+    "version": "133.0.6943.16"
+  }
 }

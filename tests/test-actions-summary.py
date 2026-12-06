@@ -2331,6 +2331,10 @@ class SummaryTests(unittest.TestCase):
         self.assertIn('| Content delivery | PASS |', summary)
         self.assertIn('| External availability | PASS |', summary)
         self.assertIn('| Browser CSP diagnostics | PASS |', summary)
+        self.assertIn(
+            '| Browser build | INFO | chromium 133.0.6943.16 |',
+            summary,
+        )
 
     def test_external_only_is_nonblocking(self):
         code, summary = self.run_summary(
@@ -2338,6 +2342,7 @@ class SummaryTests(unittest.TestCase):
         )
         self.assertEqual(code, 0)
         self.assertIn('| External availability | DEGRADED |', summary)
+        self.assertNotIn('| Browser build |', summary)
 
     def test_archived_external_report_without_failure_routes_remains_readable(self):
         code, summary = self.run_summary(

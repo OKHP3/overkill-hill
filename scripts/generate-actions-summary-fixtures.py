@@ -97,6 +97,10 @@ SCENARIOS: dict[str, dict[str, Any]] = {
 EXTERNAL_ROUTES = ["/", "/about/", "/contact/"]
 EXTERNAL_SCENARIOS: dict[str, dict[str, Any]] = {
     "external-runtime-pass.json": {
+        "browser": {
+            "engine": "chromium",
+            "version": "133.0.6943.16",
+        },
         "dependencies": [
             {"url": "https://cdn.example/site.css", "route": "/", "state": "available"},
             {"url": "https://images.example/hero.webp", "route": "/", "state": "available"},
@@ -228,7 +232,7 @@ def external_report_for(scenario: dict[str, Any]) -> dict[str, Any]:
         status = "TIME_BUDGET_EXCEEDED"
     else:
         status = "PASS"
-    return {
+    report = {
         "version": 1,
         "mode": "external-health",
         "baseUrl": "https://fixture.example",
@@ -262,6 +266,9 @@ def external_report_for(scenario: dict[str, Any]) -> dict[str, Any]:
         },
         "status": status,
     }
+    if "browser" in scenario:
+        report["browser"] = scenario["browser"]
+    return report
 
 
 def report_for(scenario: dict[str, Any]) -> dict[str, Any]:

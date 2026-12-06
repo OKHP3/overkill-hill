@@ -295,6 +295,14 @@ def external_summary(report):
             error = failure.get('errorText') or 'unknown failure'
             failure_rows.append((route, url, error))
 
+    browser = report.get('browser')
+    browser_details = []
+    if isinstance(browser, dict):
+        for field in ('engine', 'version'):
+            value = browser.get(field)
+            if isinstance(value, str) and value.strip():
+                browser_details.append(value.strip())
+
     lines = [
         row('Content delivery', 'FAILED' if summary['localFailures'] else 'PASS',
             f"{summary['localFailures']} local route failures across {summary['routes']} sampled routes"),
@@ -306,6 +314,8 @@ def external_summary(report):
         '', 'External outages and CSP diagnostics are non-blocking health signals. Confirmed local route failures fail this monitor.',
         'This browser monitor does not verify the deployed release SHA.',
     ]
+    if browser_details:
+        lines.insert(0, row('Browser build', 'INFO', ' '.join(browser_details)))
     if failure_rows:
         lines += [
             '',
