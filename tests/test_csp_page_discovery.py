@@ -11,7 +11,7 @@ import shutil
 import subprocess
 import tempfile
 import sys
-from contextlib import redirect_stderr
+from contextlib import redirect_stderr, redirect_stdout
 from types import SimpleNamespace
 from unittest.mock import patch
 from pathlib import Path
@@ -135,6 +135,60 @@ class CspPageDiscoveryTests(unittest.TestCase):
         self.assertEqual(result, 1)
         self.assertEqual(output.getvalue().strip(), f"CSP page manifest error: {message}")
         build_policies.assert_not_called()
+
+    def test_generation_rejects_invalid_headers_before_changing_generated_files(self) -> None:
+        generator_path = ROOT / "scripts" / "generate-csp.py"
+        generator_spec = importlib.util.spec_from_file_location(
+            "test_generate_csp_header_preflight", generator_path
+        )
+        if generator_spec is None or generator_spec.loader is None:
+            self.fail("could not load scripts/generate-csp.py")
+        generator = importlib.util.module_from_spec(generator_spec)
+        generator_spec.loader.exec_module(generator)
+
+        cases = (
+            ("missing", None, "_headers is missing"),
+            (
+                "ambiguous",
+                (
+                    "/**\n"
+                    "  Content-Security-Policy: default-src 'self'\n"
+                    "  Content-Security-Policy: script-src 'self'\n"
+                ),
+                "_headers: expected one enforcing CSP header and no report-only CSP header",
+            ),
+        )
+        for label, header_text, expected_message in cases:
+            with self.subTest(header_state=label), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory).resolve()
+                headers = root / "_headers"
+                if header_text is not None:
+                    headers.write_text(header_text, encoding="utf-8")
+                policy_file = root / "config" / "csp-policies.json"
+                policy_file.parent.mkdir(parents=True)
+                original_policy = "{\n  \"preserved\": true\n}\n"
+                policy_file.write_text(original_policy, encoding="utf-8")
+                page = root / "index.html"
+                original_page = '<meta http-equiv="Content-Security-Policy" content="old">\n'
+                page.write_text(original_page, encoding="utf-8")
+                output = io.StringIO()
+                with patch.object(generator, "ROOT", root), patch.object(
+                    generator, "POLICY_FILE", policy_file
+                ), patch.object(generator, "all_pages", return_value=[page]), patch.object(
+                    generator, "build_policies", return_value={"standard": "default-src 'self'"}
+                ), patch.object(generator, "page_class", return_value="standard"), patch.object(
+                    generator, "render_meta", return_value='<meta http-equiv="Content-Security-Policy" content="new">'
+                ), redirect_stdout(output):
+                    result = generator.main([])
+
+                self.assertEqual(1, result, output.getvalue())
+                self.assertIn(expected_message, output.getvalue())
+                self.assertEqual(original_policy, policy_file.read_text(encoding="utf-8"))
+                self.assertEqual(original_page, page.read_text(encoding="utf-8"))
+                if header_text is None:
+                    self.assertFalse(headers.exists())
+                else:
+                    self.assertEqual(header_text, headers.read_text(encoding="utf-8"))
 
     def test_generate_csp_outside_git_worktree_prints_inventory_error_without_traceback(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
