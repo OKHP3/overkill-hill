@@ -28,6 +28,11 @@ THREE_SOCIAL_IMAGE_VALUES = (
     "https://example.test/second-card.png",
     "https://example.test/third-card.png",
 )
+REPEATED_CONFLICT_VALUES = (
+    SOCIAL_IMAGE,
+    SOCIAL_IMAGE,
+    CONFLICTING_SOCIAL_IMAGE,
+)
 SOCIAL_CARD_DUPLICATE_KEYS = (
     "og:image",
     "og:image:alt",
@@ -99,6 +104,8 @@ def social_card_tags(*, duplicate: str | None = None) -> str:
         duplicate_modes = {key: "conflict" for key in SOCIAL_CARD_DUPLICATE_KEYS}
     elif duplicate == "three-values":
         duplicate_modes = {"og:image": "three-values"}
+    elif duplicate == "repeated-conflict":
+        duplicate_modes = {"og:image": "repeated-conflict"}
     elif duplicate is not None:
         duplicate_key = "og:image" if duplicate == "conflict" else duplicate
         duplicate_modes = {duplicate_key: "conflict"}
@@ -121,6 +128,11 @@ def social_card_tags(*, duplicate: str | None = None) -> str:
                 tags.extend(
                     f'<meta property="{key}" content="{value}">'
                     for value in THREE_SOCIAL_IMAGE_VALUES[1:]
+                )
+            elif duplicate_modes[key] == "repeated-conflict":
+                tags.extend(
+                    f'<meta property="{key}" content="{value}">'
+                    for value in REPEATED_CONFLICT_VALUES[1:]
                 )
             else:
                 prefix = f'property="{key}"' if key.startswith("og:") else f'name="{key}"'
@@ -416,6 +428,21 @@ class SocialCardDuplicateTests(unittest.TestCase):
             output,
         )
 
+    def test_site_release_command_reports_conflict_after_repeated_identical_values(self):
+        exit_code, stdout, stderr = self._run_site_command(
+            duplicate="repeated-conflict",
+            noindex=False,
+        )
+
+        output = stdout + stderr
+        self.assertEqual(1, exit_code)
+        self.assertIn("index.html", output)
+        self.assertIn(
+            f"conflicting duplicate social-card metadata for meta:og:image: "
+            f"{list(REPEATED_CONFLICT_VALUES)!r}",
+            output,
+        )
+
     def test_site_release_command_exempts_noindex_pilot_duplicates_for_each_field(self):
         for key in SOCIAL_CARD_DUPLICATE_KEYS:
             with self.subTest(key=key):
@@ -631,6 +658,20 @@ class SocialCardDuplicateTests(unittest.TestCase):
         self.assertIn(
             f"conflicting duplicate social-card metadata for meta:og:image: "
             f"{list(THREE_SOCIAL_IMAGE_VALUES)!r}",
+            output,
+        )
+
+    def test_locale_release_command_reports_conflict_after_repeated_identical_values(self):
+        exit_code, output = self._run_locale_command(
+            duplicate="repeated-conflict",
+            noindex=False,
+        )
+
+        self.assertEqual(1, exit_code)
+        self.assertIn("fr/index.html", output)
+        self.assertIn(
+            f"conflicting duplicate social-card metadata for meta:og:image: "
+            f"{list(REPEATED_CONFLICT_VALUES)!r}",
             output,
         )
 
