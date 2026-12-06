@@ -4,6 +4,7 @@ import json
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
+from functools import partial
 from pathlib import Path
 from unittest.mock import patch
 
@@ -595,7 +596,7 @@ class SocialCardDuplicateTests(unittest.TestCase):
         include_noindex_conflict: bool = False,
         include_second_indexable_conflict: bool = False,
     ) -> tuple[int, str]:
-        with tempfile.TemporaryDirectory(dir=ROOT, prefix=".social-card-locale-") as directory:
+        with tempfile.TemporaryDirectory(prefix="social-card-locale-") as directory:
             root = Path(directory)
             source = root / "index.html"
             target = root / "fr" / "index.html"
@@ -615,8 +616,8 @@ class SocialCardDuplicateTests(unittest.TestCase):
                 {
                     "source_route": "/",
                     "target_route": "/fr/",
-                    "source_path": source.relative_to(ROOT).as_posix(),
-                    "target_path": target.relative_to(ROOT).as_posix(),
+                    "source_path": source.relative_to(root).as_posix(),
+                    "target_path": target.relative_to(root).as_posix(),
                     "indexable": not noindex,
                     "metadata_source": "localized-page",
                 }
@@ -640,12 +641,11 @@ class SocialCardDuplicateTests(unittest.TestCase):
                 pages.append({
                     "source_route": "/about/",
                     "target_route": "/fr/about/",
-                    "source_path": source_about.relative_to(ROOT).as_posix(),
-                    "target_path": target_about.relative_to(ROOT).as_posix(),
+                    "source_path": source_about.relative_to(root).as_posix(),
+                    "target_path": target_about.relative_to(root).as_posix(),
                     "indexable": False,
                     "metadata_source": "localized-page",
                 })
-            second_target_route = None
             if include_second_indexable_conflict:
                 source_second = root / "second" / "index.html"
                 target_second = root / "fr" / "second" / "index.html"
@@ -662,12 +662,11 @@ class SocialCardDuplicateTests(unittest.TestCase):
                     ),
                     encoding="utf-8",
                 )
-                second_target_route = "/fr/second/"
                 pages.append({
                     "source_route": "/second/",
-                    "target_route": second_target_route,
-                    "source_path": source_second.relative_to(ROOT).as_posix(),
-                    "target_path": target_second.relative_to(ROOT).as_posix(),
+                    "target_route": "/fr/second/",
+                    "source_path": source_second.relative_to(root).as_posix(),
+                    "target_path": target_second.relative_to(root).as_posix(),
                     "indexable": True,
                     "metadata_source": "localized-page",
                 })
@@ -685,20 +684,18 @@ class SocialCardDuplicateTests(unittest.TestCase):
                 encoding="utf-8",
             )
             sitemap = root / "sitemap.xml"
-            sitemap_targets = [] if noindex else ["/fr/"]
-            if second_target_route and not noindex:
-                sitemap_targets.append(second_target_route)
+            sitemap_sources = [page["source_route"] for page in pages]
+            sitemap_targets = [page["target_route"] for page in pages if page["indexable"]]
             sitemap_entries = "".join(
                 f"<url><loc>https://overkillhill.com{route}</loc></url>"
-                for route in sitemap_targets
+                for route in sitemap_sources + sitemap_targets
             )
             sitemap.write_text(
                 """<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://overkillhill.com/</loc></url>
-  {targets}
+  {entries}
 </urlset>
-""".format(targets=sitemap_entries),
+""".format(entries=sitemap_entries),
                 encoding="utf-8",
             )
             search_index = root / "search-index.json"
@@ -714,7 +711,12 @@ class SocialCardDuplicateTests(unittest.TestCase):
             )
             stdout = io.StringIO()
             stderr = io.StringIO()
-            with redirect_stdout(stdout), redirect_stderr(stderr):
+            validate_fixture = partial(LOCALE_MODULE.validate, root=root)
+            with (
+                patch.object(LOCALE_MODULE, "validate", validate_fixture),
+                redirect_stdout(stdout),
+                redirect_stderr(stderr),
+            ):
                 exit_code = LOCALE_MODULE.main(
                     [
                         "--manifest",
@@ -895,9 +897,12 @@ class SocialCardDuplicateTests(unittest.TestCase):
             line for line in output.splitlines()
             if "conflicting duplicate social-card metadata for meta:og:image: " in line
         ]
-        self.assertTrue(any("/fr/index.html:" in line for line in conflict_lines), output)
         self.assertTrue(
-            any("/fr/second/index.html:" in line for line in conflict_lines),
+            any(line.strip().startswith("- fr/index.html:") for line in conflict_lines),
+            output,
+        )
+        self.assertTrue(
+            any(line.strip().startswith("- fr/second/index.html:") for line in conflict_lines),
             output,
         )
         self.assertTrue(all("conflicting-card.png" in line for line in conflict_lines), output)
