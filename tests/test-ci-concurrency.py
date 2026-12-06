@@ -450,6 +450,113 @@ class ConcurrencyTests(unittest.TestCase):
             )
             self.assertNotIn(branch_tip, evidence)
 
+    def test_theme_control_real_fetch_loop_uses_each_configured_site_revision(self):
+        fetch_step = step(
+            job(VALIDATE, 'validate'),
+            'Verify pinned theme-control foundation revisions are fetchable',
+        )
+        run_match = re.search(r'(?ms)^\s+run: \|\n(?P<run>.*)\Z', fetch_step)
+        self.assertIsNotNone(run_match, 'missing pinned-foundation fetch run block')
+        run = textwrap.dedent(run_match['run'])
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            repositories = {}
+            revisions = {}
+            for index, site in enumerate(FOUNDATION_SITES, start=1):
+                repository = root / f'{site["name"]}-repository'
+                repository.mkdir()
+                subprocess.run(
+                    ['git', 'init', '--quiet'],
+                    cwd=repository,
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                )
+                subprocess.run(
+                    ['git', 'config', 'user.name', 'Theme Control Fixture'],
+                    cwd=repository,
+                    check=True,
+                )
+                subprocess.run(
+                    ['git', 'config', 'user.email', 'theme-control-fixture@example.invalid'],
+                    cwd=repository,
+                    check=True,
+                )
+                (repository / 'foundation.txt').write_text(
+                    f'{site["name"]} foundation {index}\n',
+                    encoding='utf-8',
+                )
+                subprocess.run(
+                    ['git', 'add', 'foundation.txt'],
+                    cwd=repository,
+                    check=True,
+                )
+                subprocess.run(
+                    ['git', 'commit', '--quiet', '-m', f'{site["name"]} fixture foundation'],
+                    cwd=repository,
+                    check=True,
+                )
+                revisions[site['name']] = subprocess.run(
+                    ['git', 'rev-parse', 'HEAD'],
+                    cwd=repository,
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                ).stdout.strip()
+                repositories[site['name']] = repository
+
+            subprocess.run(
+                ['git', 'init', '--quiet'],
+                cwd=root,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            subprocess.run(
+                ['git', 'remote', 'add', 'origin', str(repositories['OKH'])],
+                cwd=root,
+                check=True,
+            )
+            git_config = root / 'git-config'
+            for site in FOUNDATION_SITES:
+                if site['name'] == 'OKH':
+                    continue
+                subprocess.run(
+                    [
+                        'git', 'config', '--file', str(git_config), '--add',
+                        f'url.{repositories[site["name"]]}.insteadOf',
+                        f'https://github.com/{site["repository"]}.git',
+                    ],
+                    check=True,
+                )
+
+            environment = os.environ.copy()
+            environment['RUNNER_TEMP'] = str(root / 'runner-temp')
+            environment['GIT_CONFIG_GLOBAL'] = str(git_config)
+            for site in FOUNDATION_SITES:
+                environment[site['revisionVariable']] = revisions[site['name']]
+
+            result = subprocess.run(
+                ['bash', '-c', run],
+                cwd=root,
+                env=environment,
+                capture_output=True,
+                text=True,
+            )
+
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            evidence = (root / 'theme-control-revisions.txt').read_text(encoding='utf-8')
+            for site in FOUNDATION_SITES:
+                with self.subTest(site=site['name']):
+                    revision = revisions[site['name']]
+                    self.assertEqual(len(revision), 40)
+                    self.assertIn(
+                        f'Fetch check: {site["name"]} ({site["revisionVariable"]}={revision}): '
+                        f'PASS; fetched {revision}',
+                        evidence,
+                    )
+
     def test_theme_control_fetch_step_checks_later_sites_after_an_earlier_fetch_fails(self):
         fetch_step = step(
             job(VALIDATE, 'validate'),
