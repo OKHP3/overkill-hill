@@ -339,6 +339,7 @@ def validate_locale(
     indexable: object,
     metadata_source: object,
 ) -> None:
+    """Validate a locale whose manifest must enumerate every locale HTML page."""
     is_unpublished = status == "unpublished-scaffold"
     if not isinstance(indexable, bool):
         fail(findings, f"locale {locale!r} must declare boolean indexable state")
@@ -455,16 +456,22 @@ def validate_locale(
             if expected_target in urls:
                 fail(findings, f"draft locale route is in sitemap.xml: {target_route}")
 
-    if is_unpublished:
-        locale_dir = root / locale
-        if locale_dir.is_dir():
-            for target_file in sorted(locale_dir.rglob("*.html")):
-                target_path = target_file.relative_to(root).as_posix()
-                if target_path not in declared_target_paths:
-                    fail(
-                        findings,
-                        f"unpublished scaffold contains undeclared target page: {target_path}",
+    locale_dir = root / locale
+    if locale_dir.is_dir():
+        for target_file in sorted(locale_dir.rglob("*.html")):
+            target_path = target_file.relative_to(root).as_posix()
+            if target_path not in declared_target_paths:
+                if is_unpublished:
+                    message = (
+                        "unpublished scaffold contains undeclared target page: "
+                        f"{target_path}"
                     )
+                else:
+                    message = (
+                        "published locale contains undeclared target page: "
+                        f"{target_path}"
+                    )
+                fail(findings, message)
 
     locale_prefix = f"{SITE_ORIGIN}/{locale}/"
     locale_sitemap_routes = [

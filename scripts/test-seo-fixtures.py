@@ -1030,6 +1030,43 @@ class SEOFixtureTests(unittest.TestCase):
                 findings,
             )
 
+    def test_published_locale_rejects_undeclared_html_with_valid_control(self) -> None:
+        source_routes = {"/", "/about/", "/projects/", "/contact/"}
+        promoted_routes = {"/fr/", "/fr/about/", "/fr/projects/"}
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest_path, sitemap_path, index_path = self._write_mixed_locale_fixture(
+                root,
+                source_routes | promoted_routes,
+                promoted_routes,
+            )
+            valid_findings = locale_checker.validate(
+                manifest_path=manifest_path,
+                sitemap_path=sitemap_path,
+                index_path=index_path,
+                root=root,
+            )
+            self.assertEqual([], valid_findings)
+
+            orphan_path = root / "fr" / "retired" / "index.html"
+            orphan_path.parent.mkdir(parents=True)
+            orphan_path.write_text(
+                "<!doctype html><title>Undeclared published page</title>",
+                encoding="utf-8",
+            )
+            findings = locale_checker.validate(
+                manifest_path=manifest_path,
+                sitemap_path=sitemap_path,
+                index_path=index_path,
+                root=root,
+            )
+
+        self.assertIn(
+            "published locale contains undeclared target page: fr/retired/index.html",
+            findings,
+        )
+
     def test_unpublished_locale_rejects_non_object_search_index_entry(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
