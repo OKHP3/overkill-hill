@@ -42,6 +42,8 @@ const fixtureFiles = new Map([
   ["/external-origin-shared.html", "external-origin-shared.html"],
   ["/external-redirect-a.html", "external-redirect-a.html"],
   ["/external-redirect-b.html", "external-redirect-b.html"],
+  ["/external-cross-host-redirect-a.html", "external-cross-host-redirect.html"],
+  ["/external-cross-host-redirect-b.html", "external-cross-host-redirect.html"],
   ["/external-not-found.html", "external-not-found.html"],
   ["/external-csp-network-shared.html", "external-csp-network-shared.html"],
   ["/external-network-failure-network-shared.html", "external-network-failure-network-shared.html"],
@@ -296,6 +298,14 @@ before(async () => {
       response.end();
       return;
     }
+    if (path === "/cross-host-redirect.png") {
+      externalFixtureObservations.push({ path, method: request.method, status: 302 });
+      response.writeHead(302, {
+        location: `${secondExternalBaseUrl}/cross-host-final.png`,
+      });
+      response.end();
+      return;
+    }
     if (path === "/redirect-final.png") {
       externalFixtureObservations.push({ path, method: request.method, status: 200 });
       response.writeHead(200, { "content-type": "image/png" });
@@ -344,6 +354,19 @@ before(async () => {
 
   secondExternalServer = createServer((request, response) => {
     const path = new URL(request.url, "http://external-fixture").pathname;
+    if (path === "/cross-host-final.png") {
+      secondExternalFixtureObservations.push({
+        path,
+        method: request.method,
+        status: 200,
+      });
+      response.writeHead(200, { "content-type": "image/png" });
+      response.end(Buffer.from(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+        "base64",
+      ));
+      return;
+    }
     if (path === "/origin-shared.png") {
       secondExternalFixtureObservations.push({
         path,
@@ -1709,6 +1732,89 @@ test("keeps distinct redirect starts attached to their requesting routes", async
         { path: "/redirect-b.png", status: 302 },
         { path: "/redirect-final.png", status: 200 },
         { path: "/redirect-final.png", status: 200 },
+      ],
+    );
+  } finally {
+    await rm(reportDirectory, { recursive: true, force: true });
+  }
+});
+
+test("keeps healthy cross-host redirect outcomes on both routes", async () => {
+  const reportDirectory = await mkdtemp(join(tmpdir(), "csp-cross-host-redirect-"));
+  const reportPath = join(reportDirectory, "report.json");
+  const routes = [
+    "/external-cross-host-redirect-a.html",
+    "/external-cross-host-redirect-b.html",
+  ];
+  const initialUrl = new URL("/cross-host-redirect.png", externalBaseUrl).href;
+  const finalUrl = new URL("/cross-host-final.png", secondExternalBaseUrl).href;
+  const firstObservationStart = externalFixtureObservations.length;
+  const secondObservationStart = secondExternalFixtureObservations.length;
+
+  try {
+    const result = await runCspQa(routes.join(","), [
+      "--external-health",
+      `--report=${reportPath}`,
+    ]);
+    const report = JSON.parse(await readFile(reportPath, "utf8"));
+
+    assert.equal(result.status, 0, result.output);
+    assert.equal(report.status, "PASS", JSON.stringify(report, null, 2));
+    assert.deepEqual(report.routes, routes);
+    assert.equal(report.summary.dependencies, 2);
+    assert.equal(report.summary.available, 2);
+    assert.equal(report.summary.externalOutages, 0);
+    assert.deepEqual(report.externalOutages, []);
+
+    const initial = report.dependencies.find(({ url }) => url === initialUrl);
+    const final = report.dependencies.find(({ url }) => url === finalUrl);
+    assert.ok(initial, JSON.stringify(report.dependencies, null, 2));
+    assert.ok(final, JSON.stringify(report.dependencies, null, 2));
+    assert.notEqual(initial.origin, final.origin);
+
+    for (const [dependency, expectedStatus] of [[initial, 302], [final, 200]]) {
+      assert.equal(dependency.state, "available");
+      assert.deepEqual(dependency.routes, routes.slice().sort());
+      assert.equal(dependency.requestCount, 2);
+      assert.deepEqual(
+        dependency.responses.map(({ route, status }) => ({ route, status }))
+          .sort((left, right) => left.route.localeCompare(right.route)),
+        routes.slice().sort().map((route) => ({ route, status: expectedStatus })),
+      );
+      assert.deepEqual(
+        dependency.routeOutcomes.map(({ route, state, responses }) => ({
+          route,
+          state,
+          statuses: responses.map(({ status }) => status),
+        })),
+        routes.slice().sort().map((route) => ({
+          route,
+          state: "available",
+          statuses: [expectedStatus],
+        })),
+      );
+      assert.equal(
+        new Set(dependency.routeOutcomes.map(({ route }) => route)).size,
+        routes.length,
+      );
+    }
+
+    assert.deepEqual(
+      externalFixtureObservations.slice(firstObservationStart)
+        .filter(({ path }) => path === "/cross-host-redirect.png")
+        .map(({ path, status }) => ({ path, status })),
+      [
+        { path: "/cross-host-redirect.png", status: 302 },
+        { path: "/cross-host-redirect.png", status: 302 },
+      ],
+    );
+    assert.deepEqual(
+      secondExternalFixtureObservations.slice(secondObservationStart)
+        .filter(({ path }) => path === "/cross-host-final.png")
+        .map(({ path, status }) => ({ path, status })),
+      [
+        { path: "/cross-host-final.png", status: 200 },
+        { path: "/cross-host-final.png", status: 200 },
       ],
     );
   } finally {
