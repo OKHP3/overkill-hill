@@ -192,6 +192,14 @@ function markdownCell(value) {
     .replaceAll("\n", " ");
 }
 
+function markdownLinkDestination(value) {
+  return String(value ?? "").replace(/[()\s<>\\]/g, (character) => {
+    if (character === "(") return "%28";
+    if (character === ")") return "%29";
+    return encodeURIComponent(character);
+  });
+}
+
 const DIAGNOSTIC_CATEGORY = /^(CSP|PAGEERROR|CONSOLE|LOCAL REQUEST FAILED|LOCAL HTTP ERROR|MERMAID):/;
 
 function fixtureDiagnostics(errors) {
@@ -328,7 +336,7 @@ function writeFixtureSummary(reportPath) {
   const artifactUrl = artifactUrlArg?.slice("--artifact-url=".length);
   if (artifactUrl) {
     lines.push(
-      `Focused CSP evidence artifact: [csp-fixture-report.json](${markdownCell(artifactUrl)})`,
+      `Focused CSP evidence artifact: [csp-fixture-report.json](${markdownLinkDestination(artifactUrl)})`,
     );
   } else {
     lines.push(reportStatus === "missing"

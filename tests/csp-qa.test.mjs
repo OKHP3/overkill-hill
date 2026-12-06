@@ -766,6 +766,34 @@ test("links the focused CSP summary to its uploaded artifact", async () => {
   }
 });
 
+test("encodes Markdown delimiters in uploaded artifact URLs", async () => {
+  const reportDirectory = await mkdtemp(join(tmpdir(), "csp-summary-link-delimiters-"));
+  const reportPath = join(reportDirectory, "fixture-report.json");
+  const summaryPath = join(reportDirectory, "summary.md");
+  const artifactUrl =
+    "https://github.com/example/site/actions/runs/123/artifacts/download (final).zip?name=csp report";
+  const markdownUrl =
+    "https://github.com/example/site/actions/runs/123/artifacts/download%20%28final%29.zip?name=csp%20report";
+
+  try {
+    await writeFile(reportPath, `${JSON.stringify({
+      version: 1,
+      mode: "csp-fixtures",
+      fixtures: [{ path: "/blocked.html", pass: false, errors: ["CSP: blocked"] }],
+    })}\n`);
+
+    const result = await runFixtureSummary(reportPath, summaryPath, artifactUrl);
+    assert.equal(result.status, 0, result.output);
+    const summary = await readFile(summaryPath, "utf8");
+    assert.ok(
+      summary.includes(`Focused CSP evidence artifact: [csp-fixture-report.json](${markdownUrl})`),
+      summary,
+    );
+  } finally {
+    await rm(reportDirectory, { recursive: true, force: true });
+  }
+});
+
 
 test("keeps the focused CSP summary useful without an uploaded artifact", async () => {
   const reportDirectory = await mkdtemp(join(tmpdir(), "csp-summary-missing-"));
