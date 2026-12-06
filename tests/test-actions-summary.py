@@ -1893,6 +1893,52 @@ class SummaryTests(unittest.TestCase):
             workflow.index('Upload failed CSP fixture report'),
         )
 
+    def test_skipped_csp_fixture_outcome_skips_failure_only_evidence_steps(self):
+        workflow = (ROOT / '.github/workflows/validate.yml').read_text(encoding='utf-8')
+
+        def step(name):
+            match = re.search(
+                rf'(?ms)^      - name: {re.escape(name)}\n'
+                r'(.*?)(?=^      - name: |\Z)',
+                workflow,
+            )
+            self.assertIsNotNone(match, f'missing workflow step: {name}')
+            return match.group(1)
+
+        steps = {
+            'warning': step('Explain missing focused CSP fixture report'),
+            'upload': step('Upload failed CSP fixture report'),
+            'summary': step('Summarize failed CSP fixture regressions'),
+            'preserve': step('Preserve CSP fixture regression failure'),
+        }
+        expected_failure_guard = "steps.csp-fixtures.outcome == 'failure'"
+        for name, body in steps.items():
+            condition = re.search(r'(?m)^        if: (.+)$', body)
+            self.assertIsNotNone(condition, f'{name} step must have an explicit condition')
+            self.assertIn(expected_failure_guard, condition.group(1), name)
+            self.assertNotIn("steps.csp-fixtures.conclusion", condition.group(1), name)
+        self.assertIn("!hashFiles('csp-fixture-report.json')", steps['warning'])
+
+        def runs_for(condition, outcome, report_exists):
+            expression = condition.removeprefix('always() && ')
+            if expected_failure_guard in expression and outcome != 'failure':
+                return False
+            if "!hashFiles('csp-fixture-report.json')" in expression and report_exists:
+                return False
+            return True
+
+        for outcome in ('success', 'skipped', 'cancelled'):
+            for name, body in steps.items():
+                condition = re.search(r'(?m)^        if: (.+)$', body).group(1)
+                self.assertFalse(
+                    runs_for(condition, outcome, report_exists=False),
+                    f'{name} should not run for {outcome} fixture outcome',
+                )
+
+        for name in ('upload', 'summary', 'preserve'):
+            condition = re.search(r'(?m)^        if: (.+)$', steps[name]).group(1)
+            self.assertTrue(runs_for(condition, 'failure', report_exists=False))
+
     def test_failed_csp_check_without_report_stays_failed_after_optional_evidence_steps(self):
         workflow = (ROOT / '.github/workflows/validate.yml').read_text(encoding='utf-8')
 
