@@ -3010,6 +3010,50 @@ class SEOFixtureTests(unittest.TestCase):
         self.assertTrue(any("declares index" in finding.msg for finding in errors))
         self.assertTrue(any("declares noindex" in finding.msg for finding in errors))
 
+    def test_robots_txt_cannot_block_indexable_sitemap_routes(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            robots_path = Path(directory) / "robots.txt"
+            robots_path.write_text(
+                "User-agent: *\n"
+                "Disallow: /public/\n"
+                "Allow: /public/allowed/\n"
+                "Disallow: /search/\n"
+                "Disallow: /private/\n"
+                "\n"
+                "User-agent: ExampleBot\n"
+                "Disallow: /public/allowed/\n",
+                encoding="utf-8",
+            )
+            findings = validator.validate_robots_txt_sitemap_routes(
+                robots_path,
+                {
+                    "https://overkillhill.com/public/article/",
+                    "https://overkillhill.com/public/allowed/page/",
+                },
+                {
+                    "/public/article/": True,
+                    "/public/allowed/page/": True,
+                    "/search/": False,
+                    "/private/internal/": False,
+                },
+            )
+
+        self.assertEqual(
+            {finding.page for finding in findings},
+            {"/public/article/", "/public/allowed/page/"},
+            findings_text(findings),
+        )
+        global_block = next(
+            finding for finding in findings if finding.page == "/public/article/"
+        )
+        crawler_block = next(
+            finding for finding in findings if finding.page == "/public/allowed/page/"
+        )
+        self.assertIn("Disallow: /public/", global_block.msg)
+        self.assertIn("user-agent '*'", global_block.msg)
+        self.assertIn("Disallow: /public/allowed/", crawler_block.msg)
+        self.assertIn("user-agent 'examplebot'", crawler_block.msg)
+
     def test_locale_robots_conflicts_are_rejected_and_consistent_duplicates_pass(self) -> None:
         fixture = self.fixture_data["robots_directive_conflicts"]
         relative_path = "de/index.html"

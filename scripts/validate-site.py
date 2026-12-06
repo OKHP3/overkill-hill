@@ -813,6 +813,101 @@ def validate_sitemap_inventory(sitemap_urls: set[str]) -> list[Finding]:
     return findings
 
 
+def robots_path_pattern_matches(path: str, pattern: str) -> bool:
+    """Match a robots.txt path rule with '*' and terminal '$' support."""
+    if not pattern.startswith("/"):
+        return False
+    anchored = pattern.endswith("$")
+    body = pattern[:-1] if anchored else pattern
+    expression = "^" + re.escape(body).replace(r"\*", ".*")
+    if anchored:
+        expression += "$"
+    return re.match(expression, path) is not None
+
+
+def validate_robots_txt_sitemap_routes(
+    robots_path: Path,
+    sitemap_urls: set[str],
+    route_indexability: dict[str, bool],
+) -> list[Finding]:
+    """Reject robots.txt rules that block indexable sitemap routes."""
+    if not robots_path.is_file():
+        return [Finding("ERROR", "robots.txt", "robots.txt is missing")]
+
+    try:
+        robots_text = robots_path.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        return [
+            Finding("ERROR", "robots.txt", f"cannot read robots.txt: {exc}")
+        ]
+
+    groups: list[tuple[list[str], list[tuple[str, str, int]]]] = []
+    user_agents: list[str] = []
+    rules: list[tuple[str, str, int]] = []
+    group_has_rules = False
+    for line_number, raw_line in enumerate(
+        robots_text.splitlines(),
+        start=1,
+    ):
+        line = raw_line.split("#", 1)[0].strip()
+        if not line or ":" not in line:
+            continue
+        name, value = line.split(":", 1)
+        directive = name.strip().casefold()
+        value = value.strip()
+        if directive == "user-agent":
+            if group_has_rules:
+                groups.append((user_agents, rules))
+                user_agents = []
+                rules = []
+                group_has_rules = False
+            user_agents.append(value.casefold())
+        elif directive in {"allow", "disallow"} and user_agents:
+            rules.append((directive, value, line_number))
+            group_has_rules = True
+    if user_agents:
+        groups.append((user_agents, rules))
+
+    findings: list[Finding] = []
+    for url in sorted(sitemap_urls):
+        route = urlparse(url).path or "/"
+        if route_indexability.get(route) is False:
+            continue
+        for agents, group_rules in groups:
+            matching_rules = [
+                (directive, pattern, line_number)
+                for directive, pattern, line_number in group_rules
+                if pattern and robots_path_pattern_matches(route, pattern)
+            ]
+            if not matching_rules:
+                continue
+            specificity = max(
+                len(pattern.encode("utf-8").replace(b"*", b"").replace(b"$", b""))
+                for _, pattern, _ in matching_rules
+            )
+            winning_rules = [
+                rule
+                for rule in matching_rules
+                if len(rule[1].encode("utf-8").replace(b"*", b"").replace(b"$", b""))
+                == specificity
+            ]
+            if any(directive == "allow" for directive, _, _ in winning_rules):
+                continue
+            _, pattern, line_number = next(
+                rule for rule in winning_rules if rule[0] == "disallow"
+            )
+            agent_label = ", ".join(agents)
+            findings.append(
+                Finding(
+                    "ERROR",
+                    route,
+                    f"robots.txt rule Disallow: {pattern} at line {line_number} "
+                    f"blocks an indexable sitemap route for user-agent {agent_label!r}",
+                )
+            )
+    return findings
+
+
 def validate_atom_feed() -> list[Finding]:
     """Validate the generated Atom document without importing its generator."""
     location = ROOT / "feed.xml"
@@ -3019,6 +3114,13 @@ def main() -> int:
     )
     all_findings.extend(validate_atom_feed())
     all_findings.extend(validate_sitemap_inventory(sitemap_urls))
+    all_findings.extend(
+        validate_robots_txt_sitemap_routes(
+            ROOT / "robots.txt",
+            sitemap_urls,
+            response_page_indexability,
+        )
+    )
     try:
         all_findings.extend(validate_csp_hashes(pages))
         all_findings.extend(validate_mermaid_csp_alignment(pages))
