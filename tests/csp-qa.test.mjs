@@ -209,6 +209,7 @@ before(async () => {
       externalFixtureObservations.push({ path, method: request.method, status: 503 });
       response.writeHead(503, {
         "content-type": path.endsWith(".css") ? "text/css" : "font/woff2",
+        ...(path.endsWith(".woff2") ? { "access-control-allow-origin": "*" } : {}),
       });
       response.end("fixture resource intentionally unavailable");
       return;
