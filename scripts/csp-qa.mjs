@@ -30,7 +30,13 @@
 import { loadFunctionalPaths } from './release-qa-inventory.mjs';
 import { chromium, firefox, webkit } from "playwright";
 import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { TextDecoder } from "node:util";
+
+const require = createRequire(import.meta.url);
+const PLAYWRIGHT_PACKAGE_VERSION = JSON.parse(
+  readFileSync(require.resolve("playwright/package.json"), "utf8"),
+).version;
 
 const DEFAULT_BASE_URL = "http://127.0.0.1:5000";
 const baseArg = process.argv.find((arg) => arg.startsWith("--base-url="));
@@ -977,6 +983,8 @@ async function runExternalHealth() {
       mode: "external-health",
       baseUrl,
       routes: PUBLIC_PATHS,
+      browser: { engine: browserName },
+      playwright: { version: PLAYWRIGHT_PACKAGE_VERSION },
       dependencies: [],
       externalOutages: [],
       cspDiagnostics: [],
@@ -1072,6 +1080,11 @@ async function runExternalHealth() {
     version: 1,
     mode: "external-health",
     baseUrl,
+    browser: {
+      engine: browserName,
+      version: browser.version(),
+    },
+    playwright: { version: PLAYWRIGHT_PACKAGE_VERSION },
     routes: PUBLIC_PATHS,
     dependencies,
     externalOutages,

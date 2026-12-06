@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { after, before, test } from "node:test";
 import { spawn } from "node:child_process";
 import { dirname, join } from "node:path";
@@ -10,6 +11,10 @@ import { tmpdir } from "node:os";
 import { runInNewContext } from "node:vm";
 import { firefox, webkit } from "playwright";
 
+const require = createRequire(import.meta.url);
+const installedPlaywrightVersion = JSON.parse(
+  readFileSync(require.resolve("playwright/package.json"), "utf8"),
+).version;
 const testsDirectory = dirname(fileURLToPath(import.meta.url));
 const repositoryRoot = join(testsDirectory, "..");
 const cspQaScript = join(repositoryRoot, "scripts", "csp-qa.mjs");
@@ -583,6 +588,14 @@ function assertExternalFailureReportContract(report) {
       `${context}: failure.errorText must be non-empty`,
     );
   }
+}
+
+function assertBrowserAndPlaywrightProvenance(report, expectedEngine) {
+  assert.deepEqual(Object.keys(report.browser).sort(), ["engine", "version"]);
+  assert.equal(report.browser.engine, expectedEngine);
+  assert.equal(typeof report.browser.version, "string");
+  assert.ok(report.browser.version);
+  assert.deepEqual(report.playwright, { version: installedPlaywrightVersion });
 }
 
 function makeSyntheticExternalFailureReport() {
@@ -1254,6 +1267,7 @@ test("reports external outages separately from the local CSP gate", async () => 
     assert.equal(report.summary.cspDiagnostics, 0);
     assert.equal(report.summary.localFailures, 0);
     assert.equal(report.summary.externalOutages, 1);
+    assertBrowserAndPlaywrightProvenance(report, "chromium");
 
     const healthy = report.dependencies.find(({ url }) => url.endsWith("/healthy.png"));
     const outage = report.dependencies.find(({ url }) => url.endsWith("/outage.png"));
@@ -1384,6 +1398,7 @@ test("reports an explicit zero failure total for an available dependency", async
     const report = JSON.parse(await readFile(reportPath, "utf8"));
     assert.equal(report.status, "PASS", JSON.stringify(report, null, 2));
     assert.equal(report.mode, "external-health");
+    assertBrowserAndPlaywrightProvenance(report, "chromium");
     assert.deepEqual(report.routes, [route]);
     assert.equal(report.summary.failureEvents, 0, JSON.stringify(report, null, 2));
     assertExternalFailureReportContract(report);
@@ -2901,7 +2916,9 @@ async function simulateExternalHealth({
   const source = await readFile(cspQaScript, "utf8");
   const entry = source.indexOf("\nif (fixtureSummaryArg) {");
   assert.ok(entry > 0, "CSP CLI entry marker missing");
-  const declarations = source.slice(0, entry).replace(/^import .*;\r?$/gm, "");
+  const declarations = source.slice(0, entry)
+    .replace(/^import .*;\r?$/gm, "")
+    .replaceAll("import.meta.url", JSON.stringify(pathToFileURL(cspQaScript).href));
   let now = 0;
   let report;
   let responded = false;
@@ -2948,6 +2965,7 @@ async function simulateExternalHealth({
         throw error;
       }
       return {
+        version: () => "synthetic-browser-1.0",
         newPage: async () => page,
         close: async () => { now += browserCloseMs; },
       };
@@ -2963,6 +2981,7 @@ async function simulateExternalHealth({
   await runInNewContext(`${declarations}\nrunExternalHealth();`, {
     URL, Date: { now: () => now }, process: isolatedProcess,
     chromium: browserType, firefox: {}, webkit: {},
+    createRequire, readFileSync,
     console: {
       log: (message) => logs.push(message),
       error: (message) => logs.push(message),
@@ -3009,6 +3028,8 @@ test("reports browser startup timeout without platform executables", async () =>
   assert.equal(report.browserStartupFailure.phase, "browser-startup");
   assert.equal(report.browserStartupFailure.kind, "timeout");
   assert.equal(report.browserStartupFailure.timeoutMs, 500);
+  assert.deepEqual(report.browser, { engine: "chromium" });
+  assert.deepEqual(report.playwright, { version: installedPlaywrightVersion });
   assert.equal(report.summary.routes, 0);
   assert.equal(report.summary.budgetExceeded, true);
   assert.equal(report.timeBudget.exceeded, true);
