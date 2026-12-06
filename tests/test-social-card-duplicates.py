@@ -73,7 +73,7 @@ def social_card_tags(*, duplicate: str | None = None) -> str:
         (
             "og:image:alt",
             '<meta property="og:image:alt" content="Fixture &amp; social preview">'
-            if duplicate == "equivalent-entities"
+            if duplicate in {"equivalent-entities", "different-entities"}
             else '<meta property="og:image:alt" content="Fixture social preview">',
         ),
         ("og:image:width", '<meta property="og:image:width" content="1536">'),
@@ -98,6 +98,8 @@ def social_card_tags(*, duplicate: str | None = None) -> str:
         duplicate_modes = {key: "identical" for key in SOCIAL_CARD_DUPLICATE_KEYS}
     elif duplicate == "equivalent-entities":
         duplicate_modes = {"og:image:alt": "equivalent-entities"}
+    elif duplicate == "different-entities":
+        duplicate_modes = {"og:image:alt": "different-entities"}
     elif duplicate == "mixed":
         duplicate_modes = mixed_duplicates
     elif duplicate == "all-conflict":
@@ -123,6 +125,10 @@ def social_card_tags(*, duplicate: str | None = None) -> str:
             elif duplicate_modes[key] == "equivalent-entities":
                 tags.append(
                     '<meta property="og:image:alt" content="Fixture &#38; social preview">'
+                )
+            elif duplicate_modes[key] == "different-entities":
+                tags.append(
+                    '<meta property="og:image:alt" content="Fixture &#38; distinct social preview">'
                 )
             elif duplicate_modes[key] == "three-values":
                 tags.extend(
@@ -391,6 +397,21 @@ class SocialCardDuplicateTests(unittest.TestCase):
         )
 
         self.assertEqual(0, exit_code, stdout + stderr)
+
+    def test_site_release_command_flags_different_decoded_entity_descriptions(self):
+        exit_code, stdout, stderr = self._run_site_command(
+            duplicate="different-entities",
+            noindex=False,
+        )
+
+        output = stdout + stderr
+        self.assertEqual(1, exit_code)
+        self.assertIn("index.html", output)
+        self.assertIn(
+            "conflicting duplicate social-card metadata for meta:og:image:alt: "
+            "['Fixture & social preview', 'Fixture & distinct social preview']",
+            output,
+        )
 
     def test_site_release_command_reports_each_mixed_duplicate_conflict(self):
         exit_code, stdout, stderr = self._run_site_command(
@@ -684,6 +705,20 @@ class SocialCardDuplicateTests(unittest.TestCase):
         )
 
         self.assertEqual(0, exit_code, output)
+
+    def test_locale_release_command_flags_different_decoded_entity_descriptions(self):
+        exit_code, output = self._run_locale_command(
+            duplicate="different-entities",
+            noindex=False,
+        )
+
+        self.assertEqual(1, exit_code)
+        self.assertIn("fr/index.html", output)
+        self.assertIn(
+            "conflicting duplicate social-card metadata for meta:og:image:alt: "
+            "['Fixture & social preview', 'Fixture & distinct social preview']",
+            output,
+        )
 
     def test_locale_release_command_reports_each_mixed_duplicate_conflict(self):
         exit_code, output = self._run_locale_command(
