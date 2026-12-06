@@ -359,6 +359,97 @@ class ConcurrencyTests(unittest.TestCase):
             self.assertIn('FixtureSite (THEME_CONTROL_FIXTURE_REVISION=', evidence)
             self.assertIn('FAILED; could not fetch from', evidence)
 
+    def test_theme_control_fetch_helper_keeps_the_reviewed_sha_after_branch_advances(self):
+        source = job(VALIDATE, 'validate')
+        fetch_step = step(source, 'Verify pinned theme-control foundation revisions are fetchable')
+        function_match = re.search(
+            r'(?ms)^          verify_revision\(\) \{\n.*?^          \}',
+            fetch_step,
+        )
+        self.assertIsNotNone(function_match, 'missing workflow verify_revision helper')
+        helper = textwrap.dedent(function_match.group(0))
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            fixture_repository = root / 'foundation'
+            fixture_repository.mkdir()
+            subprocess.run(
+                ['git', 'init', '--quiet'],
+                cwd=fixture_repository,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            subprocess.run(
+                ['git', 'config', 'user.name', 'Theme Control Fixture'],
+                cwd=fixture_repository,
+                check=True,
+            )
+            subprocess.run(
+                ['git', 'config', 'user.email', 'theme-control-fixture@example.invalid'],
+                cwd=fixture_repository,
+                check=True,
+            )
+            tracked_file = fixture_repository / 'foundation.txt'
+            tracked_file.write_text('reviewed foundation\n', encoding='utf-8')
+            subprocess.run(
+                ['git', 'add', 'foundation.txt'],
+                cwd=fixture_repository,
+                check=True,
+            )
+            subprocess.run(
+                ['git', 'commit', '--quiet', '-m', 'reviewed foundation'],
+                cwd=fixture_repository,
+                check=True,
+            )
+            reviewed_revision = subprocess.run(
+                ['git', 'rev-parse', 'HEAD'],
+                cwd=fixture_repository,
+                check=True,
+                capture_output=True,
+                text=True,
+            ).stdout.strip()
+
+            tracked_file.write_text('later branch tip\n', encoding='utf-8')
+            subprocess.run(
+                ['git', 'commit', '--all', '--quiet', '-m', 'advance foundation branch'],
+                cwd=fixture_repository,
+                check=True,
+            )
+            branch_tip = subprocess.run(
+                ['git', 'rev-parse', 'HEAD'],
+                cwd=fixture_repository,
+                check=True,
+                capture_output=True,
+                text=True,
+            ).stdout.strip()
+            self.assertNotEqual(reviewed_revision, branch_tip)
+
+            environment = os.environ.copy()
+            environment['RUNNER_TEMP'] = str(root / 'runner-temp')
+            script = (
+                'set -euo pipefail\n'
+                f'{helper}\n'
+                'verify_revision "FixtureSite" "THEME_CONTROL_FIXTURE_REVISION" '
+                f'"{fixture_repository}" "{reviewed_revision}"\n'
+            )
+            result = subprocess.run(
+                ['bash', '-c', script],
+                cwd=root,
+                env=environment,
+                capture_output=True,
+                text=True,
+            )
+
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            evidence = (root / 'theme-control-revisions.txt').read_text(encoding='utf-8')
+            self.assertIn(
+                f'Fetch check: FixtureSite (THEME_CONTROL_FIXTURE_REVISION={reviewed_revision}): '
+                f'PASS; fetched {reviewed_revision}',
+                evidence,
+            )
+            self.assertNotIn(branch_tip, evidence)
+
     def test_theme_control_fetch_step_checks_later_sites_after_an_earlier_fetch_fails(self):
         fetch_step = step(
             job(VALIDATE, 'validate'),
