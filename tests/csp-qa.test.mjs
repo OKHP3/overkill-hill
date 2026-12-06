@@ -40,6 +40,8 @@ const fixtureFiles = new Map([
   ["/external-outage-shared-second.html", "external-outage-shared-second.html"],
   ["/external-csp-origin-shared.html", "external-csp-origin-shared.html"],
   ["/external-origin-shared.html", "external-origin-shared.html"],
+  ["/external-redirect-a.html", "external-redirect-a.html"],
+  ["/external-redirect-b.html", "external-redirect-b.html"],
   ["/external-not-found.html", "external-not-found.html"],
   ["/external-csp-network-shared.html", "external-csp-network-shared.html"],
   ["/external-network-failure-network-shared.html", "external-network-failure-network-shared.html"],
@@ -286,6 +288,21 @@ before(async () => {
       externalFixtureObservations.push({ path, method: request.method, status: 503 });
       response.writeHead(503, { "content-type": "text/plain" });
       response.end("CSP-blocked origin fixture should not be requested");
+      return;
+    }
+    if (path === "/redirect-a.png" || path === "/redirect-b.png") {
+      externalFixtureObservations.push({ path, method: request.method, status: 302 });
+      response.writeHead(302, { location: "/redirect-final.png" });
+      response.end();
+      return;
+    }
+    if (path === "/redirect-final.png") {
+      externalFixtureObservations.push({ path, method: request.method, status: 200 });
+      response.writeHead(200, { "content-type": "image/png" });
+      response.end(Buffer.from(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+        "base64",
+      ));
       return;
     }
     if (path === "/delayed-outage.png") {
@@ -1607,6 +1624,93 @@ test("retains successful shared dependency evidence for two healthy routes", asy
       assert.equal(typeof response.statusText, "string", routeOutcome.route);
       assert.ok(response.statusText.length > 0, routeOutcome.route);
     }
+  } finally {
+    await rm(reportDirectory, { recursive: true, force: true });
+  }
+});
+
+test("keeps distinct redirect starts attached to their requesting routes", async () => {
+  const reportDirectory = await mkdtemp(join(tmpdir(), "csp-distinct-redirect-starts-"));
+  const reportPath = join(reportDirectory, "report.json");
+  const routes = ["/external-redirect-a.html", "/external-redirect-b.html"];
+  const initialUrls = [
+    new URL("/redirect-a.png", externalBaseUrl).href,
+    new URL("/redirect-b.png", externalBaseUrl).href,
+  ];
+  const finalUrl = new URL("/redirect-final.png", externalBaseUrl).href;
+  const observationStart = externalFixtureObservations.length;
+
+  try {
+    const result = await runCspQa(routes.join(","), [
+      "--external-health",
+      `--report=${reportPath}`,
+    ]);
+    const report = JSON.parse(await readFile(reportPath, "utf8"));
+    const observations = externalFixtureObservations.slice(observationStart);
+
+    assert.equal(result.status, 0, result.output);
+    assert.equal(report.status, "PASS", JSON.stringify(report, null, 2));
+    assert.deepEqual(report.routes, routes);
+    assert.equal(report.summary.dependencies, 3);
+    assert.equal(report.summary.available, 3);
+    assert.equal(report.summary.externalOutages, 0);
+    assert.deepEqual(report.externalOutages, []);
+
+    for (const [index, initialUrl] of initialUrls.entries()) {
+      const initial = report.dependencies.find(({ url }) => url === initialUrl);
+      assert.ok(initial, JSON.stringify(report.dependencies, null, 2));
+      assert.deepEqual(initial.routes, [routes[index]]);
+      assert.equal(initial.requestCount, 1);
+      assert.equal(initial.state, "available");
+      assert.deepEqual(
+        initial.routeOutcomes.map(({ route, state, responses }) => ({
+          route,
+          state,
+          statuses: responses.map(({ status }) => status),
+        })),
+        [{
+          route: routes[index],
+          state: "available",
+          statuses: [302],
+        }],
+      );
+    }
+
+    const finalDependency = report.dependencies.find(({ url }) => url === finalUrl);
+    assert.ok(finalDependency, JSON.stringify(report.dependencies, null, 2));
+    assert.deepEqual(finalDependency.routes, routes.slice().sort());
+    assert.equal(finalDependency.requestCount, 2);
+    assert.equal(finalDependency.state, "available");
+    assert.deepEqual(finalDependency.failures, []);
+    assert.deepEqual(finalDependency.timeouts, []);
+    assert.deepEqual(
+      finalDependency.responses.map(({ route, status }) => ({ route, status }))
+        .sort((left, right) => left.route.localeCompare(right.route)),
+      routes.slice().sort().map((route) => ({ route, status: 200 })),
+    );
+    assert.deepEqual(
+      finalDependency.routeOutcomes.map(({ route, state, responses }) => ({
+        route,
+        state,
+        statuses: responses.map(({ status }) => status),
+      })),
+      routes.slice().sort().map((route) => ({
+        route,
+        state: "available",
+        statuses: [200],
+      })),
+    );
+
+    assert.deepEqual(
+      observations.map(({ path, status }) => ({ path, status }))
+        .sort((left, right) => left.path.localeCompare(right.path)),
+      [
+        { path: "/redirect-a.png", status: 302 },
+        { path: "/redirect-b.png", status: 302 },
+        { path: "/redirect-final.png", status: 200 },
+        { path: "/redirect-final.png", status: 200 },
+      ],
+    );
   } finally {
     await rm(reportDirectory, { recursive: true, force: true });
   }
