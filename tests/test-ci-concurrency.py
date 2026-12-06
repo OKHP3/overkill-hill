@@ -455,6 +455,116 @@ esac
                     evidence,
                 )
 
+    def test_theme_control_fetch_step_retains_multiple_revision_mismatches(self):
+        fetch_step = step(
+            job(VALIDATE, 'validate'),
+            'Verify pinned theme-control foundation revisions are fetchable',
+        )
+        run_match = re.search(r'(?ms)^\s+run: \|\n(?P<run>.*)\Z', fetch_step)
+        self.assertIsNotNone(run_match, 'missing pinned-foundation fetch run block')
+        run = textwrap.dedent(run_match['run'])
+
+        fake_git = '''#!/usr/bin/env bash
+set -euo pipefail
+if [[ "$1" == "remote" && "$2" == "get-url" && "$3" == "origin" ]]; then
+  printf '%s\\n' "https://github.com/OKHP3/OverKill-Hill.git"
+  exit 0
+fi
+if [[ "$1" != "-C" ]]; then
+  printf 'unexpected git invocation: %s\\n' "$*" >&2
+  exit 90
+fi
+probe_dir="$2"
+site="${probe_dir##*/}"
+shift 2
+case "$1" in
+  init)
+    exit 0
+    ;;
+  fetch)
+    printf '%s\\n' "$site" >> "$THEME_CONTROL_FETCH_ATTEMPTS"
+    exit 0
+    ;;
+  rev-parse)
+    case "$site" in
+      OKH) printf '%s\\n' "$THEME_CONTROL_OKH_FETCHED_REVISION" ;;
+      Glee) printf '%s\\n' "$THEME_CONTROL_GLEE_FETCHED_REVISION" ;;
+      AskJamie) printf '%s\\n' "$THEME_CONTROL_ASKJAMIE_FETCHED_REVISION" ;;
+      *) printf 'unexpected site: %s\\n' "$site" >&2; exit 91 ;;
+    esac
+    exit 0
+    ;;
+  *)
+    printf 'unexpected git command: %s\\n' "$*" >&2
+    exit 92
+    ;;
+esac
+'''
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            bin_dir = root / 'bin'
+            bin_dir.mkdir()
+            git_stub = bin_dir / 'git'
+            git_stub.write_text(fake_git, encoding='utf-8')
+            git_stub.chmod(0o755)
+            attempts_path = root / 'fetch-attempts.txt'
+            environment = os.environ.copy()
+            environment['PATH'] = str(bin_dir) + os.pathsep + environment['PATH']
+            environment['RUNNER_TEMP'] = str(root / 'runner-temp')
+            environment['THEME_CONTROL_FETCH_ATTEMPTS'] = str(attempts_path)
+
+            expected_revisions = {
+                'THEME_CONTROL_OKH_REVISION': '1' * 40,
+                'THEME_CONTROL_GLEE_REVISION': '2' * 40,
+                'THEME_CONTROL_ASKJAMIE_REVISION': '3' * 40,
+            }
+            fetched_revisions = {
+                'THEME_CONTROL_OKH_FETCHED_REVISION': 'a' * 40,
+                'THEME_CONTROL_GLEE_FETCHED_REVISION': 'b' * 40,
+                'THEME_CONTROL_ASKJAMIE_FETCHED_REVISION': expected_revisions[
+                    'THEME_CONTROL_ASKJAMIE_REVISION'
+                ],
+            }
+            environment.update(expected_revisions)
+            environment.update(fetched_revisions)
+
+            result = subprocess.run(
+                ['bash', '-c', run],
+                cwd=root,
+                env=environment,
+                capture_output=True,
+                text=True,
+            )
+
+            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            self.assertEqual(
+                attempts_path.read_text(encoding='utf-8').splitlines(),
+                [site['name'] for site in FOUNDATION_SITES],
+            )
+            evidence = (root / 'theme-control-revisions.txt').read_text(encoding='utf-8')
+            for site, fetched_variable in zip(
+                FOUNDATION_SITES,
+                (
+                    'THEME_CONTROL_OKH_FETCHED_REVISION',
+                    'THEME_CONTROL_GLEE_FETCHED_REVISION',
+                ),
+            ):
+                with self.subTest(site=site['name']):
+                    expected = expected_revisions[site['revisionVariable']]
+                    actual = fetched_revisions[fetched_variable]
+                    expected_line = (
+                        f'Fetch check: {site["name"]} ({site["revisionVariable"]}={expected}): '
+                        f'FAILED; fetched unexpected revision {actual} from '
+                    )
+                    self.assertIn(expected_line, evidence)
+            askjamie = FOUNDATION_SITES[2]
+            askjamie_revision = expected_revisions[askjamie['revisionVariable']]
+            self.assertIn(
+                f'Fetch check: AskJamie (THEME_CONTROL_ASKJAMIE_REVISION='
+                f'{askjamie_revision}): PASS; fetched {askjamie_revision}',
+                evidence,
+            )
+
     def test_theme_control_sites_use_all_reviewed_checkout_revisions(self):
         source = job(VALIDATE, 'validate')
         theme_step = step(source, 'Run shared theme-control regressions')
