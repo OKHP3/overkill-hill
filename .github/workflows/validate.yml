@@ -109,7 +109,14 @@ jobs:
               fetch_exit_code=$?
               local diagnostic="${fetch_output//$'\n'/ | }"
               local lowercase_diagnostic="${diagnostic,,}"
-              if [[ "$lowercase_diagnostic" == *"permission denied"* ]] ||
+              if [[ "$lowercase_diagnostic" == *"rate limit"* ]] ||
+                [[ "$lowercase_diagnostic" == *"rate-limit"* ]]; then
+                printf 'ERROR: %s (%s=%s) fetch was temporarily rate limited by %s (git exit code %s).\n' \
+                  "$site" "$revision_variable" "$revision" "$repository" "$fetch_exit_code" >&2
+                printf 'Fetch check: %s (%s=%s): FAILED; temporary GitHub rate limit from %s (git exit code %s)\n' \
+                  "$site" "$revision_variable" "$revision" "$repository" "$fetch_exit_code" \
+                  | tee -a theme-control-revisions.txt
+              elif [[ "$lowercase_diagnostic" == *"permission denied"* ]] ||
                 [[ "$lowercase_diagnostic" == *"access denied"* ]] ||
                 [[ "$lowercase_diagnostic" == *"authentication failed"* ]] ||
                 [[ "$lowercase_diagnostic" == *"authentication required"* ]] ||

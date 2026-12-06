@@ -777,7 +777,7 @@ case "$1" in
   fetch)
     printf '%s\\n' "$site" >> "$THEME_CONTROL_FETCH_ATTEMPTS"
     if [[ "$site" == "OKH" ]]; then
-      printf '%s\\n' "$THEME_CONTROL_PERMISSION_DIAGNOSTIC" >&2
+      printf '%s\\n' "$THEME_CONTROL_FETCH_DIAGNOSTIC" >&2
       exit 128
     fi
     exit 0
@@ -798,10 +798,22 @@ esac
 '''
 
         diagnostics = (
-            'Permission denied (publickey).',
-            "fatal: Authentication failed for 'https://github.com/OKHP3/OverKill-Hill.git'",
+            ('Permission denied (publickey).', 'permission'),
+            ("fatal: Authentication failed for 'https://github.com/OKHP3/OverKill-Hill.git'", 'permission'),
+            (
+                "remote: API rate limit exceeded for 192.0.2.10.\n"
+                "fatal: unable to access 'https://github.com/OKHP3/OverKill-Hill.git': "
+                'The requested URL returned error: 403',
+                'rate-limit',
+            ),
+            (
+                "remote: You have exceeded a secondary rate limit. Please wait a few minutes.\n"
+                "fatal: unable to access 'https://github.com/OKHP3/OverKill-Hill.git': "
+                'The requested URL returned error: 403',
+                'rate-limit',
+            ),
         )
-        for diagnostic in diagnostics:
+        for diagnostic, category in diagnostics:
             with self.subTest(diagnostic=diagnostic):
                 with tempfile.TemporaryDirectory() as directory:
                     root = Path(directory)
@@ -815,7 +827,7 @@ esac
                     environment['PATH'] = str(bin_dir) + os.pathsep + environment['PATH']
                     environment['RUNNER_TEMP'] = str(root / 'runner-temp')
                     environment['THEME_CONTROL_FETCH_ATTEMPTS'] = str(attempts_path)
-                    environment['THEME_CONTROL_PERMISSION_DIAGNOSTIC'] = diagnostic
+                    environment['THEME_CONTROL_FETCH_DIAGNOSTIC'] = diagnostic
                     revisions = {
                         'THEME_CONTROL_OKH_REVISION': '1' * 40,
                         'THEME_CONTROL_GLEE_REVISION': '2' * 40,
@@ -837,14 +849,19 @@ esac
                         [site['name'] for site in FOUNDATION_SITES],
                     )
                     evidence = (root / 'theme-control-revisions.txt').read_text(encoding='utf-8')
+                    expected_category = (
+                        'temporary GitHub rate limit'
+                        if category == 'rate-limit'
+                        else 'repository permission/authentication denied'
+                    )
                     self.assertIn(
                         'Fetch check: OKH (THEME_CONTROL_OKH_REVISION='
                         + revisions['THEME_CONTROL_OKH_REVISION']
-                        + '): FAILED; repository permission/authentication denied from '
+                        + f'): FAILED; {expected_category} from '
                         'https://github.com/OKHP3/OverKill-Hill.git (git exit code 128)',
                         evidence,
                     )
-                    self.assertIn(f'Git diagnostic: {diagnostic}', evidence)
+                    self.assertIn(f'Git diagnostic: {diagnostic.replace(chr(10), " | ")}', evidence)
                     self.assertNotIn('could not fetch from', evidence)
                     for site in FOUNDATION_SITES[1:]:
                         revision = revisions[site['revisionVariable']]
