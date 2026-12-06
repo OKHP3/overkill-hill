@@ -971,6 +971,59 @@ test("includes unknown outcomes beside pass and fail totals", async () => {
   }
 });
 
+test("reports malformed fixture entries without losing valid evidence", async () => {
+  const reportDirectory = await mkdtemp(join(tmpdir(), "csp-summary-malformed-entries-"));
+  const reportPath = join(reportDirectory, "fixture-report.json");
+  const summaryPath = join(reportDirectory, "summary.md");
+  const fixtureReport = `${JSON.stringify({
+    version: 1,
+    mode: "csp-fixtures",
+    fixtures: [
+      { path: "/passing.html", pass: true, errors: [] },
+      null,
+      "primitive fixture entry",
+      { path: "/bad-errors.html", pass: false, errors: "CSP: not an array" },
+      { path: 5, pass: false, errors: ["PAGEERROR: retained diagnostic"] },
+      { path: "/valid-failure.html", pass: false, errors: ["CSP: blocked"] },
+    ],
+  })}\n`;
+
+  try {
+    await writeFile(reportPath, fixtureReport);
+
+    const result = await runFixtureSummary(reportPath, summaryPath);
+    assert.equal(result.status, 0, result.output);
+    assert.equal(await readFile(reportPath, "utf8"), fixtureReport);
+    const summary = await readFile(summaryPath, "utf8");
+    assert.match(
+      summary,
+      /Fixture totals: \*\*1 PASS\*\*, \*\*1 FAIL\*\*, \*\*4 UNKNOWN\*\*\./,
+    );
+    assert.match(
+      summary,
+      /\| invalid fixture entry 2 \| UNKNOWN \| none observed \| Malformed fixture entry: expected an object\./,
+    );
+    assert.match(
+      summary,
+      /\| invalid fixture entry 3 \| UNKNOWN \| none observed \| Malformed fixture entry: expected an object\./,
+    );
+    assert.match(
+      summary,
+      /\| \/bad-errors\.html \| UNKNOWN \| none observed \| Malformed fixture entry: errors must be an array\./,
+    );
+    assert.match(
+      summary,
+      /\| invalid fixture entry 5 \| UNKNOWN \| PAGEERROR \| PAGEERROR: retained diagnostic \/ Malformed fixture entry: expected a non-empty path\./,
+    );
+    assert.match(
+      summary,
+      /\| \/valid-failure\.html \| FAIL \| CSP \| CSP: blocked \|/,
+    );
+  } finally {
+    await rm(reportDirectory, { recursive: true, force: true });
+  }
+});
+
 test("keeps every browser diagnostic category visible in the focused summary", async () => {
   const reportDirectory = await mkdtemp(join(tmpdir(), "csp-summary-"));
   const reportPath = join(reportDirectory, "fixture-report.json");

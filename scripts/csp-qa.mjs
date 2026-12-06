@@ -211,6 +211,19 @@ function fixtureDiagnostics(errors) {
   };
 }
 
+function fixtureRecordIssue(fixture) {
+  if (!fixture || typeof fixture !== "object" || Array.isArray(fixture)) {
+    return "Malformed fixture entry: expected an object.";
+  }
+  if (typeof fixture.path !== "string" || !fixture.path.trim()) {
+    return "Malformed fixture entry: expected a non-empty path.";
+  }
+  if (fixture.errors !== undefined && !Array.isArray(fixture.errors)) {
+    return "Malformed fixture entry: errors must be an array.";
+  }
+  return null;
+}
+
 function writeFixtureSummary(reportPath) {
   let report;
   let reportError = null;
@@ -249,11 +262,13 @@ function writeFixtureSummary(reportPath) {
   }
 
   const fixtures = reportStatus === "available" ? report.fixtures : [];
-  const computedPassCount = fixtures.filter((fixture) => fixture.pass === true).length;
-  const computedFailCount = fixtures.filter((fixture) => fixture.pass === false).length;
-  const computedUnknownCount = fixtures.filter(
-    (fixture) => fixture.pass !== true && fixture.pass !== false,
+  const computedPassCount = fixtures.filter(
+    (fixture) => fixtureRecordIssue(fixture) === null && fixture.pass === true,
   ).length;
+  const computedFailCount = fixtures.filter(
+    (fixture) => fixtureRecordIssue(fixture) === null && fixture.pass === false,
+  ).length;
+  const computedUnknownCount = fixtures.length - computedPassCount - computedFailCount;
   const declaredTotals = reportStatus === "available" ? report.summary : null;
   const hasDeclaredTotals = declaredTotals &&
     Number.isInteger(declaredTotals.pass) && declaredTotals.pass >= 0 &&
@@ -277,19 +292,31 @@ function writeFixtureSummary(reportPath) {
     "| --- | --- | --- | --- |",
   ];
   if (fixtures.length) {
-    for (const fixture of fixtures) {
+    for (const [index, fixture] of fixtures.entries()) {
+      const issue = fixtureRecordIssue(fixture);
+      const isObject = fixture !== null && typeof fixture === "object" && !Array.isArray(fixture);
+      const fixturePath = isObject && typeof fixture.path === "string" && fixture.path.trim()
+        ? fixture.path
+        : `invalid fixture entry ${index + 1}`;
       const diagnostics = fixtureDiagnostics(
-        Array.isArray(fixture.errors) ? fixture.errors : [],
+        isObject && Array.isArray(fixture.errors) ? fixture.errors : [],
       );
-      const result = fixture.pass === true
+      const result = issue
+        ? "UNKNOWN"
+        : fixture.pass === true
         ? "PASS"
         : fixture.pass === false
           ? "FAIL"
           : "UNKNOWN";
+      const evidence = issue
+        ? `${diagnostics.evidence === "No browser diagnostic was captured."
+          ? ""
+          : `${diagnostics.evidence} / `}${issue}`
+        : diagnostics.evidence;
       lines.push(
-        `| ${markdownCell(fixture.path)} | ${result} | ` +
+        `| ${markdownCell(fixturePath)} | ${result} | ` +
         `${markdownCell(diagnostics.categories)} | ` +
-        `${markdownCell(diagnostics.evidence)} |`,
+        `${markdownCell(evidence)} |`,
       );
     }
   } else {
