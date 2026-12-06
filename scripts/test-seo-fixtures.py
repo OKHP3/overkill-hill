@@ -258,6 +258,44 @@ class SEOFixtureTests(unittest.TestCase):
             findings,
         )
 
+    def test_locale_search_index_rejects_duplicate_top_level_count_member(self) -> None:
+        source_routes = {"/", "/about/", "/projects/", "/contact/"}
+        promoted_routes = {"/fr/", "/fr/about/", "/fr/projects/"}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest_path, sitemap_path, index_path = self._write_mixed_locale_fixture(
+                root,
+                source_routes | promoted_routes,
+                promoted_routes,
+            )
+
+            valid_findings = locale_checker.validate(
+                manifest_path=manifest_path,
+                sitemap_path=sitemap_path,
+                index_path=index_path,
+                root=root,
+            )
+            self.assertEqual([], valid_findings)
+
+            index_path.write_text(
+                '{"site":"https://overkillhill.com","locale":"fr",'
+                '"generated":"fixture","count":3,"count":3,'
+                '"entries":[{"url":"/fr/"},{"url":"/fr/about/"},'
+                '{"url":"/fr/projects/"}]}',
+                encoding="utf-8",
+            )
+            duplicate_findings = locale_checker.validate(
+                manifest_path=manifest_path,
+                sitemap_path=sitemap_path,
+                index_path=index_path,
+                root=root,
+            )
+
+        self.assertIn(
+            "locale search index is not valid JSON: duplicate JSON member name 'count'",
+            duplicate_findings,
+        )
+
     def test_article_date_parity_rejects_python_only_syntax_before_equality(self) -> None:
         calendar = "2026-06-12T00:00:00Z"
         for value in (
