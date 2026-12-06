@@ -204,6 +204,30 @@ def mutate_navigation(raw: str, key: str, value: str) -> str:
 
 
 class SEOFixtureTests(unittest.TestCase):
+    def test_locale_manifest_rejects_duplicate_route_fields_and_accepts_valid_fixture(self) -> None:
+        valid_manifest = locale_checker.load_manifest(
+            FIXTURE_ROOT / "locale-mixed-manifest.json"
+        )
+        self.assertIn("fr", valid_manifest["locales"])
+
+        with tempfile.TemporaryDirectory() as directory:
+            manifest_path = Path(directory) / "locale-manifest.json"
+            manifest_path.write_text(
+                '{"target_locales":["fr"],"locales":{"fr":{"pages":['
+                '{"source_route":"/","target_route":"/fr/",'
+                '"target_route":"/fr/alternate/"}]}}}',
+                encoding="utf-8",
+            )
+            findings = locale_checker.validate(manifest_path=manifest_path)
+
+        self.assertEqual(
+            [
+                f"cannot read manifest {manifest_path}: "
+                "duplicate JSON member name 'target_route'"
+            ],
+            findings,
+        )
+
     def test_locale_search_index_rejects_duplicate_url_members(self) -> None:
         source_routes = {"/", "/about/", "/projects/", "/contact/"}
         promoted_routes = {"/fr/", "/fr/about/", "/fr/projects/"}
