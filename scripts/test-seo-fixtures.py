@@ -5764,16 +5764,26 @@ class SEOFixtureTests(unittest.TestCase):
             )
 
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-            page = manifest["locales"]["fr"]["pages"][0]
-            target_file = root / page["target_path"]
-            target_file.parent.mkdir(parents=True, exist_ok=True)
-            target_file.write_text("<!doctype html><title>Not published</title>", encoding="utf-8")
+            pages = manifest["locales"]["fr"]["pages"][:2]
+            for page in pages:
+                target_file = root / page["target_path"]
+                target_file.parent.mkdir(parents=True, exist_ok=True)
+                target_file.write_text(
+                    "<!doctype html><title>Not published</title>",
+                    encoding="utf-8",
+                )
 
             sitemap = sitemap_path.read_text(encoding="utf-8")
             sitemap_path.write_text(
                 sitemap.replace(
                     "</urlset>",
-                    f"<url><loc>{locale_checker.route_url(page['target_route'])}</loc></url>\n</urlset>",
+                    "".join(
+                        "<url><loc>"
+                        f"{locale_checker.route_url(page['target_route'])}"
+                        "</loc></url>\n"
+                        for page in pages
+                    )
+                    + "</urlset>",
                 ),
                 encoding="utf-8",
             )
@@ -5788,8 +5798,12 @@ class SEOFixtureTests(unittest.TestCase):
         self.assertEqual(
             findings,
             [
-                f"unpublished scaffold contains target page: {page['target_path']}",
-                f"unpublished target route is in sitemap.xml: {page['target_route']}",
+                finding
+                for page in pages
+                for finding in (
+                    f"unpublished scaffold contains target page: {page['target_path']}",
+                    f"unpublished target route is in sitemap.xml: {page['target_route']}",
+                )
             ],
         )
 
