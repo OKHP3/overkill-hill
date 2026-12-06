@@ -279,6 +279,91 @@ class I18nReleaseTests(unittest.TestCase):
             [(item["kind"], item.get("href")) for item in result["omissions"]],
         )
 
+    def test_heading_count_warnings_name_unmatched_stable_source_headings(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "source.html"
+            target = root / "target.html"
+            source.write_text(
+                '<main><h2 id="intro">Introduction</h2>'
+                '<h2 id="evidence">Evidence</h2>'
+                '<h2 id="method">Method</h2>'
+                '<h2>Unscoped context</h2>'
+                '<a href="https://example.test/required">Required source link</a></main>',
+                encoding="utf-8",
+            )
+            target.write_text(
+                '<main><h2 id="intro">Einleitung</h2>'
+                '<h2 id="extra">Extra target heading</h2></main>',
+                encoding="utf-8",
+            )
+
+            with patch.object(MODULE, "ROOT", root):
+                for locale in ("de", "es"):
+                    with self.subTest(locale=locale):
+                        result = MODULE.compare_content_coverage(
+                            source, target, locale, "/about/"
+                        )
+                        assert result is not None
+                        heading_warning = next(
+                            item for item in result["omissions"]
+                            if item["kind"] == "heading_coverage" and item["level"] == "h2"
+                        )
+                        self.assertEqual(2, heading_warning["omitted_count"])
+                        self.assertEqual(
+                            [
+                                {"heading": "Evidence", "heading_id": "evidence"},
+                                {"heading": "Method", "heading_id": "method"},
+                            ],
+                            heading_warning["unmatched_source_headings"],
+                        )
+                        self.assertEqual(1, heading_warning["idless_source_heading_count"])
+                        formatted = MODULE.format_coverage_omission(heading_warning)
+                        self.assertIn("Evidence [id=evidence]", formatted)
+                        self.assertIn("Method [id=method]", formatted)
+                        self.assertIn("Unscoped context [no stable ID; unknown]", formatted)
+                        self.assertIn("1 source heading(s) at this level have no stable ID", formatted)
+
+                        annotated = MODULE.apply_coverage_dispositions(
+                            [result],
+                            {
+                                "advisory_content_coverage_locales": [locale],
+                                "advisory_coverage_review_records": {},
+                            },
+                        )
+                        unresolved = annotated[0]["unresolved_omissions"]
+                        self.assertEqual(
+                            {"heading_coverage", "heading", "protected_link"},
+                            {item["kind"] for item in unresolved},
+                            "naming headings must not hide count, missing-heading, or protected-link findings",
+                        )
+
+    def test_same_heading_id_at_a_different_level_does_not_count_as_a_match(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "source.html"
+            target = root / "target.html"
+            source.write_text('<main><h2 id="section">Section</h2></main>', encoding="utf-8")
+            target.write_text('<main><h3 id="section">Abschnitt</h3></main>', encoding="utf-8")
+            with patch.object(MODULE, "ROOT", root):
+                result = MODULE.compare_content_coverage(
+                    source, target, "de", "/about/"
+                )
+
+        assert result is not None
+        self.assertIn(
+            ("heading", "section"),
+            [(item["kind"], item.get("heading_id")) for item in result["omissions"]],
+        )
+        h2_warning = next(
+            item for item in result["omissions"]
+            if item["kind"] == "heading_coverage" and item["level"] == "h2"
+        )
+        self.assertEqual(
+            [{"heading": "Section", "heading_id": "section"}],
+            h2_warning["unmatched_source_headings"],
+        )
+
     def test_content_block_deficits_name_retained_shortened_sections_for_advisory_locales(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

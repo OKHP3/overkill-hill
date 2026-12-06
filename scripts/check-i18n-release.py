@@ -89,8 +89,18 @@ def compare_content_coverage(
 
     omissions: list[dict[str, Any]] = []
     target_heading_ids = {heading["id"] for heading in target.headings if heading["id"]}
+    target_heading_keys = {
+        (heading["level"], heading["id"])
+        for heading in target.headings
+        if heading["id"]
+    }
+    target_idless_heading_texts = {
+        (heading["level"], heading["text"])
+        for heading in target.headings
+        if not heading["id"]
+    }
     for heading in source.headings:
-        if heading["id"] and heading["id"] not in target_heading_ids:
+        if heading["id"] and (heading["level"], heading["id"]) not in target_heading_keys:
             omissions.append({
                 "kind": "heading",
                 "heading": heading["text"],
@@ -100,12 +110,50 @@ def compare_content_coverage(
     for level, source_count in source.heading_counts.items():
         target_count = target.heading_counts.get(level, 0)
         if source_count > target_count:
+            source_headings = [
+                {
+                    "heading": heading["text"],
+                    "heading_id": heading["id"] or None,
+                    "match_status": (
+                        "present"
+                        if (heading["level"], heading["id"]) in target_heading_keys
+                        else "missing"
+                    ) if heading["id"] else (
+                        "present"
+                        if (heading["level"], heading["text"]) in target_idless_heading_texts
+                        else "unknown"
+                    ),
+                }
+                for heading in source.headings
+                if heading["level"] == level
+            ]
+            unmatched_source_headings = [
+                {
+                    "heading": heading["text"],
+                    "heading_id": heading["id"],
+                }
+                for heading in source.headings
+                if heading["level"] == level
+                and heading["id"]
+                and (heading["level"], heading["id"]) not in target_heading_keys
+            ]
+            idless_source_heading_count = sum(
+                heading["level"] == level and not heading["id"]
+                for heading in source.headings
+            )
+            omitted_count = source_count - target_count
             omissions.append({
                 "kind": "heading_coverage",
                 "level": level,
                 "source_count": source_count,
                 "target_count": target_count,
-                "omitted_count": source_count - target_count,
+                "omitted_count": omitted_count,
+                "source_headings": source_headings,
+                "unmatched_source_headings": unmatched_source_headings,
+                "unattributed_omitted_count": max(
+                    0, omitted_count - len(unmatched_source_headings)
+                ),
+                "idless_source_heading_count": idless_source_heading_count,
             })
     for block, source_count in source.content_blocks.items():
         target_count = target.content_blocks.get(block, 0)
@@ -391,6 +439,37 @@ def format_coverage_omission(omission: dict[str, Any]) -> str:
         detail = omission["heading"]
     elif omission.get("href"):
         detail = omission["href"]
+    elif omission.get("kind") == "heading_coverage":
+        detail = (
+            f"heading coverage: {omission.get('level')} "
+            f"({omission.get('source_count')} source / {omission.get('target_count')} target)"
+        )
+        source_headings = omission.get("source_headings", [])
+        if source_headings:
+            detail += "; source headings: " + ", ".join(
+                f"{heading['heading']} "
+                f"[{('id=' + heading['heading_id'] + '; ') if heading.get('heading_id') else 'no stable ID; '}"
+                f"{heading['match_status']}]"
+                for heading in source_headings
+            )
+        unmatched = omission.get("unmatched_source_headings", [])
+        if unmatched:
+            detail += "; unmatched source headings: " + ", ".join(
+                f"{heading['heading']} [id={heading['heading_id']}]"
+                for heading in unmatched
+            )
+        if omission.get("unattributed_omitted_count"):
+            detail += (
+                f"; {omission['unattributed_omitted_count']} additional omitted "
+                "heading(s) have no stable-ID match"
+            )
+        if omission.get("idless_source_heading_count"):
+            detail += (
+                f"; {omission['idless_source_heading_count']} source heading(s) "
+                "at this level have no stable ID"
+            )
+        if len(unmatched) > omission.get("omitted_count", 0):
+            detail += "; stable-ID absences exceed the net count, so exact one-to-one attribution is unknown"
     else:
         detail = (
             f"{omission.get('kind')}: {omission.get('block') or omission.get('level') or ''} "
