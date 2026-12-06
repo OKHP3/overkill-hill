@@ -95,6 +95,8 @@ def social_card_tags(*, duplicate: str | None = None) -> str:
         duplicate_modes = {"og:image:alt": "equivalent-entities"}
     elif duplicate == "mixed":
         duplicate_modes = mixed_duplicates
+    elif duplicate == "all-conflict":
+        duplicate_modes = {key: "conflict" for key in SOCIAL_CARD_DUPLICATE_KEYS}
     elif duplicate == "three-values":
         duplicate_modes = {"og:image": "three-values"}
     elif duplicate is not None:
@@ -379,6 +381,27 @@ class SocialCardDuplicateTests(unittest.TestCase):
                 output,
             )
 
+    def test_site_release_command_reports_all_social_card_field_conflicts(self):
+        exit_code, stdout, stderr = self._run_site_command(
+            duplicate="all-conflict",
+            noindex=False,
+        )
+
+        output = stdout + stderr
+        self.assertEqual(1, exit_code)
+        self.assertEqual(
+            len(SOCIAL_CARD_DUPLICATE_KEYS),
+            output.count("conflicting duplicate social-card metadata for meta:"),
+            output,
+        )
+        for key in SOCIAL_CARD_DUPLICATE_KEYS:
+            with self.subTest(key=key):
+                self.assertEqual(
+                    1,
+                    output.count(f"conflicting duplicate social-card metadata for meta:{key}: "),
+                    output,
+                )
+
     def test_site_release_command_reports_every_value_for_one_field(self):
         exit_code, stdout, stderr = self._run_site_command(
             duplicate="three-values",
@@ -577,6 +600,26 @@ class SocialCardDuplicateTests(unittest.TestCase):
                 output.count(f"conflicting duplicate social-card metadata for meta:{key}:"),
                 output,
             )
+
+    def test_locale_release_command_reports_all_social_card_field_conflicts(self):
+        exit_code, output = self._run_locale_command(
+            duplicate="all-conflict",
+            noindex=False,
+        )
+
+        self.assertEqual(1, exit_code)
+        self.assertEqual(
+            len(SOCIAL_CARD_DUPLICATE_KEYS),
+            output.count("conflicting duplicate social-card metadata for meta:"),
+            output,
+        )
+        for key in SOCIAL_CARD_DUPLICATE_KEYS:
+            with self.subTest(key=key):
+                self.assertEqual(
+                    1,
+                    output.count(f"conflicting duplicate social-card metadata for meta:{key}: "),
+                    output,
+                )
 
     def test_locale_release_command_reports_every_value_for_one_field(self):
         exit_code, output = self._run_locale_command(
