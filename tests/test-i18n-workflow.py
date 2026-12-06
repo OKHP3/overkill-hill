@@ -64,6 +64,7 @@ class I18nWorkflowTests(unittest.TestCase):
         mutate_targets=(),
         change_target_line_endings=None,
         blocking_locales=None,
+        align_ledger_to_copied_pages=False,
     ):
         # Copy only the detector's real inputs. No source, review, or ledger writes
         # reach the checkout, and the wrapper runs without mocks.
@@ -90,6 +91,34 @@ class I18nWorkflowTests(unittest.TestCase):
                 (root / "i18n/sync.config.json").write_text(json.dumps(config))
             ledger = root / config["state_file"]
             state = json.loads(ledger.read_text())
+            if align_ledger_to_copied_pages:
+                for route in config["in_scope_routes"]:
+                    source_relative = (
+                        f"{route.strip('/')}/index.html"
+                        if route.strip("/")
+                        else "index.html"
+                    )
+                    source_path = root / source_relative
+                    for locale, locale_config in config["target_locales"].items():
+                        target_path = (
+                            root
+                            / locale_config["root"]
+                            / source_relative
+                        )
+                        route_state = state.setdefault("pages", {}).setdefault(
+                            route,
+                            {"targets": {}},
+                        )
+                        target_state = route_state.setdefault("targets", {}).setdefault(
+                            locale,
+                            {},
+                        )
+                        target_state["synced_source_sha256"] = hashlib.sha256(
+                            source_path.read_bytes().replace(b"\r\n", b"\n")
+                        ).hexdigest()
+                        target_state["target_sha256"] = hashlib.sha256(
+                            target_path.read_bytes().replace(b"\r\n", b"\n")
+                        ).hexdigest()
             for locale in stale_locales:
                 state["pages"]["/about/"]["targets"][locale]["synced_source_sha256"] = "0" * 64
             if change_target_line_endings is not None:
@@ -204,6 +233,64 @@ class I18nWorkflowTests(unittest.TestCase):
                     and item["status"] == "target_changed"
                     for item in report["policy"]["blocking_items"]
                 ))
+
+    def test_french_target_changes_remain_visible_beside_stale_source(self):
+        config = json.loads((ROOT / "i18n/sync.config.json").read_text())
+        stale_route = "/about/"
+        changed_routes = [
+            route for route in config["in_scope_routes"]
+            if route != stale_route
+        ]
+        self.assertGreaterEqual(len(changed_routes), 2)
+
+        code, report = self.run_copied_site(
+            stale_locales=("fr",),
+            mutate_targets=[("fr", route) for route in changed_routes],
+            blocking_locales=("fr",),
+            align_ledger_to_copied_pages=True,
+        )
+
+        self.assertEqual(1, code)
+        self.assertEqual(
+            set(changed_routes),
+            {
+                item["route"]
+                for item in report["target_changed"]
+                if item["locale"] == "fr"
+            },
+        )
+        for route in changed_routes:
+            with self.subTest(route=route):
+                self.assertTrue(any(
+                    item["locale"] == "fr" and item["route"] == route
+                    for item in report["target_changed"]
+                ))
+                self.assertTrue(any(
+                    item["locale"] == "fr"
+                    and item["route"] == route
+                    and item["status"] == "target_changed"
+                    for item in report["policy"]["blocking_items"]
+                ))
+        self.assertEqual(
+            {stale_route},
+            {
+                item["route"]
+                for item in report["policy"]["blocking_items"]
+                if item["locale"] == "fr" and item["status"] == "stale"
+            },
+        )
+        self.assertTrue(any(
+            item["locale"] == "fr"
+            and item["route"] == stale_route
+            and item["status"] == "stale"
+            for item in report["policy"]["blocking_items"]
+        ))
+        self.assertFalse(any(
+            item["locale"] == "fr"
+            and item["route"] == stale_route
+            and item["status"] == "target_changed"
+            for item in report["target_changed"]
+        ))
 
     def test_german_and_spanish_target_drift_remains_advisory_for_every_route(self):
         config = json.loads((ROOT / "i18n/sync.config.json").read_text())
