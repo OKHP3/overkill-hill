@@ -42,6 +42,46 @@ def api_get(path):
         with urlopen(request, timeout=20) as response:
             return json.loads(response.read().decode('utf-8'))
     except HTTPError as exc:
+        message = ''
+        try:
+            payload = json.loads(exc.read().decode('utf-8'))
+            if isinstance(payload, dict) and isinstance(payload.get('message'), str):
+                message = payload['message'].lower()
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+            pass
+
+        headers = exc.headers or {}
+        rate_limited = (
+            exc.code == 429
+            or (
+                exc.code == 403
+                and (
+                    headers.get('X-RateLimit-Remaining') == '0'
+                    or headers.get('Retry-After') is not None
+                    or 'rate limit exceeded' in message
+                    or 'secondary rate limit' in message
+                )
+            )
+        )
+        if rate_limited:
+            raise GitHubAPIError(
+                f'GitHub API rate limit reached for GET {path} (HTTP {exc.code}). '
+                'Wait for the limit to reset or reduce request volume, then rerun '
+                'this read-only check. The scan is incomplete and did not evaluate '
+                'foundation labels.'
+            ) from None
+        if exc.code in {401, 403}:
+            cause = (
+                'GitHub rejected API authentication'
+                if exc.code == 401
+                else 'GitHub denied API access'
+            )
+            raise GitHubAPIError(
+                f'{cause} for GET {path} (HTTP {exc.code}). Confirm the check '
+                'identity has read access to the repository and pull requests, then '
+                'rerun this read-only check. The scan is incomplete and did not '
+                'evaluate foundation labels.'
+            ) from None
         raise GitHubAPIError(
             f'GitHub API GET {path} returned HTTP {exc.code}'
         ) from None
