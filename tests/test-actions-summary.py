@@ -1558,33 +1558,62 @@ class SummaryTests(unittest.TestCase):
         )
 
         with tempfile.TemporaryDirectory() as directory:
-            summary_path = Path(directory) / 'github-step-summary.md'
-            for artifact_url in (
-                '',
-                'https://github.com/example/site/actions/runs/123/artifacts/456',
-            ):
-                with self.subTest(artifact_url=bool(artifact_url)):
+            root = Path(directory)
+            summary_path = root / 'github-step-summary.md'
+            responsive_root = root / 'test-results/responsive-qa'
+            audit_root = root / 'test-results/audit-site'
+            (responsive_root / 'mobile').mkdir(parents=True)
+            audit_root.mkdir(parents=True)
+            (responsive_root / 'mobile/viewport-320.json').write_text('{}\n', encoding='utf-8')
+            (responsive_root / 'responsive-summary.txt').write_text('ok\n', encoding='utf-8')
+            (audit_root / 'audit-report.json').write_text('{}\n', encoding='utf-8')
+
+            artifact_url = 'https://github.com/example/site/actions/runs/123/artifacts/456'
+            for current_artifact_url in ('', artifact_url):
+                with self.subTest(artifact_url=bool(current_artifact_url)):
                     summary_path.write_text('', encoding='utf-8')
                     environment = os.environ.copy()
                     environment['GITHUB_STEP_SUMMARY'] = str(summary_path)
-                    environment['LOCAL_QA_ARTIFACT_URL'] = artifact_url
+                    environment['LOCAL_QA_ARTIFACT_URL'] = current_artifact_url
                     result = subprocess.run(
                         ['bash', '-e', '-o', 'pipefail', '-c', command],
-                        cwd=ROOT,
+                        cwd=root,
                         env=environment,
                         capture_output=True,
                         text=True,
                     )
                     self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                     rendered = summary_path.read_text(encoding='utf-8')
-                    if artifact_url:
+                    self.assertIn('### Responsive browser reports', rendered)
+                    self.assertIn('`test-results/responsive-qa/mobile/viewport-320.json`', rendered)
+                    self.assertIn('`test-results/responsive-qa/responsive-summary.txt`', rendered)
+                    self.assertIn('### Static audit reports', rendered)
+                    self.assertIn('`test-results/audit-site/audit-report.json`', rendered)
+                    if current_artifact_url:
                         self.assertIn(
-                            f'[Download local QA reports]({artifact_url})',
+                            f'[Download local QA reports]({current_artifact_url})',
                             rendered,
                         )
                     else:
                         self.assertIn('No local QA artifact URL was returned', rendered)
                         self.assertNotIn('[Download local QA reports]', rendered)
+
+            shutil.rmtree(audit_root)
+            summary_path.write_text('', encoding='utf-8')
+            environment = os.environ.copy()
+            environment['GITHUB_STEP_SUMMARY'] = str(summary_path)
+            environment['LOCAL_QA_ARTIFACT_URL'] = ''
+            result = subprocess.run(
+                ['bash', '-e', '-o', 'pipefail', '-c', command],
+                cwd=root,
+                env=environment,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            rendered = summary_path.read_text(encoding='utf-8')
+            self.assertIn('`test-results/responsive-qa/responsive-summary.txt`', rendered)
+            self.assertIn('No report set found: `test-results/audit-site` is missing.', rendered)
 
     def test_failed_csp_fixtures_upload_only_the_short_lived_focused_report(self):
         workflow = (ROOT / '.github/workflows/validate.yml').read_text(encoding='utf-8')

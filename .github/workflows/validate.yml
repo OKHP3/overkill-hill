@@ -420,6 +420,27 @@ jobs:
           {
             echo "## Local QA evidence"
             echo
+            list_report_files() {
+              local directory="$1"
+              local label="$2"
+              local -a files=()
+              echo "### $label"
+              if [ ! -d "$directory" ]; then
+                printf 'No report set found: `%s` is missing.\n\n' "$directory"
+                return 0
+              fi
+              mapfile -d '' -t files < <(find "$directory" -type f -print0 | sort -z)
+              if [ "${#files[@]}" -eq 0 ]; then
+                printf 'No QA files found under `%s`.\n\n' "$directory"
+                return 0
+              fi
+              for file in "${files[@]}"; do
+                printf -- '- `%s`\n' "$file"
+              done
+              echo
+            }
+            list_report_files "test-results/responsive-qa" "Responsive browser reports"
+            list_report_files "test-results/audit-site" "Static audit reports"
             if [ -n "$LOCAL_QA_ARTIFACT_URL" ]; then
               printf '[Download local QA reports](%s)\n' "$LOCAL_QA_ARTIFACT_URL"
             else
