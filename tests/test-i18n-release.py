@@ -353,6 +353,8 @@ class I18nReleaseTests(unittest.TestCase):
                         result = MODULE.compare_content_coverage(source, target, "de", "/about/")
                         self.assertIsNotNone(result)
                         paragraph_gap = next(x for x in result["omissions"] if x.get("block") == "p")
+                        self.assertEqual(2, paragraph_gap["source_count"])
+                        self.assertEqual(extra_count, paragraph_gap["target_count"])
                         self.assertEqual(1, paragraph_gap["omitted_count"])
                         self.assertEqual(["b"], [x["heading_id"] for x in paragraph_gap["sections"]])
 
