@@ -32,6 +32,15 @@ class CspPageInventoryError(RuntimeError):
     """Raised when tracked HTML pages cannot be discovered from Git."""
 
 
+class CspPageReadError(RuntimeError):
+    """Raised when a discovered CSP page cannot be read."""
+
+    def __init__(self, path: Path, cause: OSError) -> None:
+        self.path = path
+        self.cause = cause
+        super().__init__(f"{path}: could not read CSP page: {cause}")
+
+
 META_RE = re.compile(
     rf'<meta\s+http-equiv=["\']{re.escape(CSP_HEADER)}["\']\s+content=(["\'])(.*?)\1\s*/?>',
     re.IGNORECASE,
@@ -44,7 +53,7 @@ def page_class(path: Path) -> str:
         return "utility"
     if rel in {"writings/murderbird/index.html", "projects/murderbird-uncaged/index.html"}:
         return "murderbird"
-    source = path.read_text(encoding="utf-8", errors="replace")
+    source = read_page_source(path)
     # Pages that host another application need an explicit frame destination.
     is_embed = 'id="tool-iframe"' in source or 'id="skillz-iframe"' in source or "<iframe" in source
     # Mermaid renders its own inline styles and <style> blocks at runtime, per
@@ -69,13 +78,20 @@ def _renders_live_mermaid(source: str) -> bool:
     return bool(re.search(r"""class=["\'][^"\']*\bmermaid\b""", source, re.IGNORECASE))
 
 
+def read_page_source(path: Path) -> str:
+    try:
+        return path.read_text(encoding="utf-8", errors="replace")
+    except OSError as exc:
+        raise CspPageReadError(path, exc) from exc
+
+
 def sha256_source(value: str) -> str:
     digest = hashlib.sha256(value.encode("utf-8")).digest()
     return "'sha256-" + base64.b64encode(digest).decode("ascii") + "'"
 
 
 def inline_sources(path: Path) -> tuple[set[str], set[str]]:
-    source = path.read_text(encoding="utf-8", errors="replace")
+    source = read_page_source(path)
     script_hashes = {
         sha256_source(match.group(1))
         for match in re.finditer(r"<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)</script>", source, re.I)

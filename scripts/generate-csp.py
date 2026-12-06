@@ -13,6 +13,7 @@ from csp import (
     CSP_REPORT_ONLY_HEADER,
     CspPageInventoryError,
     CspPageManifestError,
+    CspPageReadError,
     POLICY_FILE,
     ROOT,
     all_pages,
@@ -35,6 +36,9 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     except CspPageManifestError as exc:
         print(f"CSP page manifest error: {exc}", file=sys.stderr)
+        return 1
+    except CspPageReadError as exc:
+        print(f"CSP page read error: {exc}", file=sys.stderr)
         return 1
     output = json.dumps({"schema": 1, "policies": policies}, indent=2) + "\n"
     failures: list[str] = []
@@ -84,6 +88,15 @@ def main(argv: list[str] | None = None) -> int:
         if failures:
             print("\n".join(failures))
             return 1
+        page_sources: dict[Path, str] = {}
+        for page in pages:
+            try:
+                page_sources[page] = page.read_text(encoding="utf-8", errors="replace")
+            except OSError as exc:
+                failures.append(f"{page}: could not read CSP page: {exc}")
+        if failures:
+            print("\n".join(failures))
+            return 1
         POLICY_FILE.parent.mkdir(parents=True, exist_ok=True)
         POLICY_FILE.write_text(output, encoding="utf-8")
         header_line = f"  {CSP_HEADER}: " + build_edge_policy()
@@ -96,7 +109,14 @@ def main(argv: list[str] | None = None) -> int:
         re.IGNORECASE,
     )
     for page in pages:
-        source = page.read_text(encoding="utf-8", errors="replace")
+        if args.check:
+            try:
+                source = page.read_text(encoding="utf-8", errors="replace")
+            except OSError as exc:
+                failures.append(f"{page}: could not read CSP page: {exc}")
+                continue
+        else:
+            source = page_sources[page]
         expected = render_meta(policies[page_class(page)])
         if args.check:
             if CSP_REPORT_ONLY_HEADER in source or source.count(
@@ -110,7 +130,10 @@ def main(argv: list[str] | None = None) -> int:
             if count != 1:
                 failures.append(f"{page}: expected exactly one CSP meta tag")
             else:
-                page.write_text(updated, encoding="utf-8", newline="")
+                try:
+                    page.write_text(updated, encoding="utf-8", newline="")
+                except OSError as exc:
+                    failures.append(f"{page}: could not write CSP page: {exc}")
     if failures:
         print("\n".join(failures))
         return 1

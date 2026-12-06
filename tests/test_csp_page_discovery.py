@@ -190,6 +190,106 @@ class CspPageDiscoveryTests(unittest.TestCase):
                 else:
                     self.assertEqual(header_text, headers.read_text(encoding="utf-8"))
 
+    def test_generate_csp_names_unreadable_page_without_traceback(self) -> None:
+        generator_path = ROOT / "scripts" / "generate-csp.py"
+        generator_spec = importlib.util.spec_from_file_location(
+            "test_generate_csp_unreadable_page", generator_path
+        )
+        if generator_spec is None or generator_spec.loader is None:
+            self.fail("could not load scripts/generate-csp.py")
+        generator = importlib.util.module_from_spec(generator_spec)
+        generator_spec.loader.exec_module(generator)
+        runtime_csp = __import__("csp")
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            page = root / "index.html"
+            original_page = '<meta http-equiv="Content-Security-Policy" content="old">\n'
+            page.write_text(original_page, encoding="utf-8")
+            headers = root / "_headers"
+            original_headers = "/**\n  Content-Security-Policy: default-src 'self'\n"
+            headers.write_text(original_headers, encoding="utf-8")
+            policy_file = root / "config" / "csp-policies.json"
+            policy_file.parent.mkdir(parents=True)
+            original_policy = '{"preserved": true}\n'
+            policy_file.write_text(original_policy, encoding="utf-8")
+            original_read_text = Path.read_text
+
+            def deny_page_read(path, *args, **kwargs):
+                if path == page:
+                    raise PermissionError("fixture read denied")
+                return original_read_text(path, *args, **kwargs)
+
+            output = io.StringIO()
+            with patch.object(generator, "ROOT", root), patch.object(
+                generator, "POLICY_FILE", policy_file
+            ), patch.object(generator, "all_pages", return_value=[page]), patch.object(
+                runtime_csp, "ROOT", root
+            ), patch.object(runtime_csp, "all_pages", return_value=[page]), patch.object(
+                Path, "read_text", autospec=True, side_effect=deny_page_read
+            ), redirect_stderr(output):
+                result = generator.main([])
+
+            message = output.getvalue()
+            self.assertEqual(1, result)
+            self.assertIn("CSP page read error:", message)
+            self.assertIn(str(page), message)
+            self.assertNotIn("Traceback", message)
+            self.assertEqual(original_policy, policy_file.read_text(encoding="utf-8"))
+            self.assertEqual(original_headers, headers.read_text(encoding="utf-8"))
+            self.assertEqual(original_page, page.read_text(encoding="utf-8"))
+
+    def test_generate_csp_names_page_write_failures_without_false_success(self) -> None:
+        generator_path = ROOT / "scripts" / "generate-csp.py"
+        generator_spec = importlib.util.spec_from_file_location(
+            "test_generate_csp_unwritable_page", generator_path
+        )
+        if generator_spec is None or generator_spec.loader is None:
+            self.fail("could not load scripts/generate-csp.py")
+        generator = importlib.util.module_from_spec(generator_spec)
+        generator_spec.loader.exec_module(generator)
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            page = root / "index.html"
+            original_page = '<meta http-equiv="Content-Security-Policy" content="old">\n'
+            page.write_text(original_page, encoding="utf-8")
+            headers = root / "_headers"
+            headers.write_text(
+                "/**\n  Content-Security-Policy: default-src 'self'\n",
+                encoding="utf-8",
+            )
+            policy_file = root / "config" / "csp-policies.json"
+            policy_file.parent.mkdir(parents=True)
+            policy_file.write_text('{"preserved": true}\n', encoding="utf-8")
+            original_write_text = Path.write_text
+
+            def deny_page_write(path, *args, **kwargs):
+                if path == page:
+                    raise PermissionError("fixture write denied")
+                return original_write_text(path, *args, **kwargs)
+
+            output = io.StringIO()
+            with patch.object(generator, "ROOT", root), patch.object(
+                generator, "POLICY_FILE", policy_file
+            ), patch.object(generator, "all_pages", return_value=[page]), patch.object(
+                generator, "build_policies", return_value={"standard": "default-src 'self'"}
+            ), patch.object(generator, "page_class", return_value="standard"), patch.object(
+                generator,
+                "render_meta",
+                return_value='<meta http-equiv="Content-Security-Policy" content="new">',
+            ), patch.object(
+                Path, "write_text", autospec=True, side_effect=deny_page_write
+            ), redirect_stdout(output):
+                result = generator.main([])
+
+            message = output.getvalue()
+            self.assertEqual(1, result)
+            self.assertIn(str(page), message)
+            self.assertIn("could not write CSP page", message)
+            self.assertNotIn("Traceback", message)
+            self.assertEqual(original_page, page.read_text(encoding="utf-8"))
+
     def test_generate_csp_outside_git_worktree_prints_inventory_error_without_traceback(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
