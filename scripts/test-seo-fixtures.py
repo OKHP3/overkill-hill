@@ -539,6 +539,115 @@ class SEOFixtureTests(unittest.TestCase):
                 findings,
             )
 
+    def test_locale_links_and_generated_robots_share_page_override_boundary(self) -> None:
+        source_routes = {"/", "/about/", "/projects/", "/contact/"}
+        promoted_routes = {"/fr/", "/fr/about/", "/fr/projects/"}
+        draft_route = "/fr/contact/"
+        draft_path = "fr/contact/index.html"
+        inherited_indexable_path = "fr/projects/index.html"
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest_path, sitemap_path, index_path = self._write_mixed_locale_fixture(
+                root,
+                source_routes | promoted_routes,
+                promoted_routes,
+            )
+            fixture_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            inherited_page = next(
+                page
+                for page in fixture_manifest["locales"]["fr"]["pages"]
+                if page["target_path"] == inherited_indexable_path
+            )
+            inherited_page.pop("indexable")
+            manifest_path.write_text(
+                json.dumps(fixture_manifest),
+                encoding="utf-8",
+            )
+
+            locale_findings = locale_checker.validate(
+                manifest_path=manifest_path,
+                sitemap_path=sitemap_path,
+                index_path=index_path,
+                root=root,
+            )
+            self.assertFalse(
+                locale_findings,
+                "locale-link sitemap and search-index boundaries should accept the fixture",
+            )
+
+            with patch.object(validator, "LOCALE_MANIFEST", manifest_path):
+                contract, load_findings = validator.load_locale_seo_contract()
+            self.assertFalse(load_findings, findings_text(load_findings))
+            self.assertFalse(contract[draft_path]["indexable"])
+            self.assertTrue(contract[inherited_indexable_path]["indexable"])
+
+            inherited_page = ROOT / inherited_indexable_path
+            self.assertFalse(
+                validator.validate_generated_seo(
+                    inherited_page,
+                    parse_html(inherited_page.read_text(encoding="utf-8")),
+                    None,
+                    contract[inherited_indexable_path],
+                ),
+                "inherited indexable page should pass its generated robots boundary",
+            )
+
+            draft_page = root / draft_path
+            with patch.object(validator, "ROOT", root):
+                self.assertFalse(
+                    validator.validate_generated_seo(
+                        draft_page,
+                        parse_html(draft_page.read_text(encoding="utf-8")),
+                        None,
+                        contract[draft_path],
+                    ),
+                    "page-level noindex override should pass its generated robots boundary",
+                )
+
+            _, draft_sitemap, draft_index = self._write_mixed_locale_fixture(
+                root,
+                source_routes | promoted_routes | {draft_route},
+                promoted_routes | {draft_route},
+            )
+            locale_findings = locale_checker.validate(
+                manifest_path=manifest_path,
+                sitemap_path=draft_sitemap,
+                index_path=draft_index,
+                root=root,
+            )
+            self.assertIn(
+                f"draft locale route is in sitemap.xml: {draft_route}",
+                locale_findings,
+            )
+            self.assertIn(
+                f"draft locale routes appear in the search index: {draft_route}",
+                locale_findings,
+            )
+
+            with patch.object(validator, "ROOT", root):
+                draft_parser = parse_html(
+                    mutate_meta(
+                        draft_page.read_text(encoding="utf-8"),
+                        "meta:robots",
+                        "index, follow",
+                    )
+                )
+                self.assertIn(
+                    (
+                        f"{draft_path}: robots indexing boundary mismatch: "
+                        "manifest=noindex, rendered=indexable"
+                    ),
+                    findings_text(
+                        validator.validate_generated_seo(
+                            draft_page,
+                            draft_parser,
+                            None,
+                            contract[draft_path],
+                        )
+                    ),
+                ),
+
     def test_multi_locale_manifest_rejects_duplicate_target_route_within_locale(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
