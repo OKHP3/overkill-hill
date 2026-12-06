@@ -2834,6 +2834,41 @@ class SEOFixtureTests(unittest.TestCase):
                 )
                 self.assertFalse(findings, findings_text(findings))
 
+    def test_robots_conflict_positions_include_leading_nonconflicting_tag(self) -> None:
+        robots_fixture = self.fixture_data["robots_directive_conflicts"]
+        index_path = GENERATED_FIXTURE / "index.html.fixture"
+        index_page = self.pages_by_route["/"]
+        raw = index_path.read_text(encoding="utf-8").replace(
+            '<meta name="robots" content="index, follow">',
+            (
+                '<meta name="robots" content="follow">\n'
+                '<meta name="robots" content="index, follow">'
+            ),
+            1,
+        )
+        raw = raw.replace(
+            "</head>",
+            f'<meta name="robots" content="{robots_fixture["noindex"]}"></head>',
+            1,
+        )
+
+        findings = validator.validate_generated_seo(
+            index_path,
+            parse_html(raw),
+            index_page,
+        )
+        conflicts = [
+            finding for finding in findings
+            if robots_fixture["expected"] in finding.msg
+        ]
+        self.assertEqual(len(conflicts), 1, findings_text(findings))
+        self.assertIn("robots tag #2='index, follow'", conflicts[0].msg)
+        self.assertIn(
+            f"robots tag #3={robots_fixture['noindex']!r}",
+            conflicts[0].msg,
+        )
+        self.assertNotIn("robots tag #1=", conflicts[0].msg)
+
     def test_locale_robots_conflicts_are_rejected_and_consistent_duplicates_pass(self) -> None:
         fixture = self.fixture_data["robots_directive_conflicts"]
         relative_path = "de/index.html"
