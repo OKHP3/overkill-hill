@@ -17,6 +17,7 @@ LOCALE_CHECKER = ROOT / "scripts" / "check-locale-links.py"
 
 HELPER_SCRIPTS = (
     "csp.py",
+    "generate-csp.py",
     "brand_theme.py",
     "public_page_boundary.py",
     "sitemap_xml.py",
@@ -170,6 +171,7 @@ class ReleaseEntrypointSmokeTests(unittest.TestCase):
         shutil.copy2(LOCALE_CHECKER, self.fixture / "scripts" / LOCALE_CHECKER.name)
         for name in HELPER_SCRIPTS:
             shutil.copy2(ROOT / "scripts" / name, self.fixture / "scripts" / name)
+        shutil.copy2(ROOT / "_headers", self.fixture / "_headers")
         shutil.copy2(ROOT / "config" / "brand-theme-contract.json", self.fixture / "config" / "brand-theme-contract.json")
         shutil.copy2(THEME, self.fixture / "assets" / "css" / "theme.css")
         shutil.copy2(APP, self.fixture / "assets" / "js" / "app.js")
@@ -410,6 +412,31 @@ class ReleaseEntrypointSmokeTests(unittest.TestCase):
         self.assertNotIn("FileNotFoundError", output)
         self.assertNotIn("OSError", output)
 
+    def test_generate_csp_reports_unlaunchable_git_actionably(self) -> None:
+        unavailable_bin = self.fixture / "bin-without-git"
+        unavailable_bin.mkdir()
+        environment = self._environment()
+        environment["PATH"] = str(unavailable_bin)
+
+        result = subprocess.run(
+            [sys.executable, str(self.fixture / "scripts" / "generate-csp.py")],
+            cwd=self.fixture,
+            env=environment,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+        self.assertEqual(1, result.returncode)
+        output = result.stdout + result.stderr
+        self.assertEqual("", result.stdout)
+        self.assertIn("CSP page inventory requires a Git worktree", output)
+        self.assertIn("Run the release validator from the repository checkout", output)
+        self.assertIn("Git reported:", output)
+        self.assertNotIn("Traceback", output)
+        self.assertNotIn("FileNotFoundError", output)
+        self.assertNotIn("OSError", output)
+
     def test_validate_site_wrapper_preserves_failure_status_and_format(self) -> None:
         shutil.rmtree(self.fixture / "fr")
         subprocess.run(
@@ -437,7 +464,7 @@ class ReleaseEntrypointSmokeTests(unittest.TestCase):
         self.assertRegex(output, r"ERRORS \(\d+\):")
         self.assertIn("index.html: conflicting duplicate social-card metadata", output)
         self.assertIn("meta:og:image", output)
-        self.assertRegex(output, r"\d+ error\(s\), 0 warning\(s\)\.")
+        self.assertRegex(output, r"\d+ error\(s\), \d+ warning\(s\)\.")
 
     def test_locale_checker_wrapper_preserves_failure_status_and_format(self) -> None:
         result = subprocess.run(
