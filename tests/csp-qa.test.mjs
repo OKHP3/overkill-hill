@@ -26,6 +26,7 @@ const fixtureFiles = new Map([
   ["/external-csp-blocked.html", "external-csp-blocked.html"],
   ["/external-font-stylesheet-csp-blocked.html", "external-font-stylesheet-csp-blocked.html"],
   ["/external-font-stylesheet-5xx.html", "external-font-stylesheet-5xx.html"],
+  ["/external-csp-media-blocked.html", "external-csp-media-blocked.html"],
   ["/external-csp-same-path-different-ports.html", "external-csp-same-path-different-ports.html"],
   ["/external-non-network-csp.html", "external-non-network-csp.html"],
   ["/external-csp-and-outage.html", "external-csp-and-outage.html"],
@@ -212,6 +213,14 @@ before(async () => {
         ...(path.endsWith(".woff2") ? { "access-control-allow-origin": "*" } : {}),
       });
       response.end("fixture resource intentionally unavailable");
+      return;
+    }
+    if (path === "/blocked-audio.mp3" || path === "/blocked-video.mp4") {
+      externalFixtureObservations.push({ path, method: request.method, status: 200 });
+      response.writeHead(200, {
+        "content-type": path.endsWith(".mp3") ? "audio/mpeg" : "video/mp4",
+      });
+      response.end("media fixture should be blocked by CSP");
       return;
     }
     if (path === "/not-found.png") {
@@ -2473,6 +2482,56 @@ test("keeps HTTP status and route summaries isolated across failing dependencies
   }
 });
 
+test("keeps policy-blocked audio and video out of external outages", async () => {
+  const reportDirectory = await mkdtemp(join(tmpdir(), "csp-media-blocked-"));
+  const reportPath = join(reportDirectory, "report.json");
+  const route = "/external-csp-media-blocked.html";
+  const observationStart = externalFixtureObservations.length;
+  try {
+    const result = await runCspQa(route, [
+      "--external-health",
+      "--browser=chromium",
+      `--report=${reportPath}`,
+    ]);
+    assert.notEqual(result.status, 0, result.output);
+    assert.match(result.output, /CSP diagnostics were observed/);
+    assert.doesNotMatch(result.output, /EXTERNAL OUTAGE:/);
+
+    const report = JSON.parse(await readFile(reportPath, "utf8"));
+    assert.equal(report.status, "CSP_BLOCKED");
+    assert.deepEqual(report.routes, [route]);
+    assert.equal(report.summary.externalOutages, 0);
+    assert.deepEqual(report.externalOutages, []);
+    assert.equal(report.dependencies.length, 2);
+
+    for (const pathname of ["/blocked-audio.mp3", "/blocked-video.mp4"]) {
+      const url = new URL(pathname, externalBaseUrl).href;
+      const dependency = report.dependencies.find(({ url: value }) => value === url);
+      assert.ok(dependency, `missing dependency ${url}`);
+      assert.equal(dependency.state, "blocked-by-csp");
+      assert.deepEqual(dependency.routes, [route]);
+      assert.deepEqual(dependency.responses, []);
+      assert.ok(
+        dependency.cspEvidence.some(
+          ({ blockedURI, effectiveDirective }) =>
+            blockedURI === url && effectiveDirective === "media-src",
+        ),
+        `missing media-src evidence for ${url}`,
+      );
+    }
+
+    assert.deepEqual(
+      externalFixtureObservations
+        .slice(observationStart)
+        .filter(({ path }) => ["/blocked-audio.mp3", "/blocked-video.mp4"].includes(path)),
+      [],
+      "CSP-blocked audio and video must not reach the external fixture server",
+    );
+  } finally {
+    await rm(reportDirectory, { recursive: true, force: true });
+  }
+});
+
 for (const {
   name,
   executablePath,
@@ -2494,6 +2553,7 @@ for (const {
         "/external-csp-blocked.html",
         "/external-csp-shared.html",
         "/external-outage-shared.html",
+        "/external-csp-media-blocked.html",
       ];
       const observationStart = externalFixtureObservations.length;
       try {
@@ -2510,6 +2570,9 @@ for (const {
         );
         const sharedRequests = newObservations.filter(
           ({ path }) => path === "/shared.png",
+        );
+        const mediaRequests = newObservations.filter(
+          ({ path }) => ["/blocked-audio.mp3", "/blocked-video.mp4"].includes(path),
         );
         const evidenceDirectory = process.env.CSP_TASK384_EVIDENCE_DIR;
         if (evidenceDirectory) {
@@ -2537,6 +2600,7 @@ for (const {
               routes: routePaths,
               blockedEndpointRequests,
               sharedRequests,
+              mediaRequests,
               allNewExternalFixtureObservations: newObservations,
             }, null, 2)}\n`,
           );
@@ -2556,9 +2620,16 @@ for (const {
 
         const cspOnly = report.dependencies.find(({ url }) => url.endsWith("/blocked.png"));
         const shared = report.dependencies.find(({ url }) => url.endsWith("/shared.png"));
+        const blockedMedia = [
+          "/blocked-audio.mp3",
+          "/blocked-video.mp4",
+        ].map((suffix) =>
+          report.dependencies.find(({ url }) => url.endsWith(suffix)),
+        );
         assert.ok(cspOnly, JSON.stringify(report, null, 2));
         assert.ok(shared, JSON.stringify(report, null, 2));
-        for (const dependency of [cspOnly, shared]) {
+        assert.ok(blockedMedia.every(Boolean), JSON.stringify(report, null, 2));
+        for (const dependency of [cspOnly, shared, ...blockedMedia]) {
           const normalizedUrl = new URL(dependency.url);
           assert.equal(normalizedUrl.search, "");
           assert.equal(normalizedUrl.hash, "");
@@ -2576,6 +2647,29 @@ for (const {
           false,
           "a CSP-only dependency must not appear as an external outage",
         );
+        for (const dependency of blockedMedia) {
+          assert.equal(dependency.state, "blocked-by-csp");
+          assert.equal(dependency.cspBlocked, true);
+          assert.deepEqual(dependency.routes, [routePaths[3]]);
+          assert.deepEqual(dependency.responses, []);
+          assert.equal(dependency.routeOutcomes.length, 1);
+          assert.equal(dependency.routeOutcomes[0].route, routePaths[3]);
+          assert.equal(dependency.routeOutcomes[0].state, "blocked-by-csp");
+          assert.deepEqual(dependency.routeOutcomes[0].responses, []);
+          assert.ok(
+            dependency.cspEvidence.some(
+              ({ blockedURI, effectiveDirective }) =>
+                blockedURI === dependency.url &&
+                effectiveDirective === "media-src",
+            ),
+            `missing media-src evidence for ${dependency.url}`,
+          );
+          assert.equal(
+            report.externalOutages.some(({ url }) => url === dependency.url),
+            false,
+            `${dependency.url} must not appear as an outage`,
+          );
+        }
 
         assert.equal(shared.state, "unavailable");
         assert.equal(shared.cspBlocked, true);
@@ -2599,6 +2693,7 @@ for (const {
         assert.ok(report.externalOutages[0].responses.some(({ status }) => status === 503));
 
         assert.deepEqual(blockedEndpointRequests, []);
+        assert.deepEqual(mediaRequests, []);
         assert.ok(sharedRequests.length >= 1, JSON.stringify(sharedRequests, null, 2));
         for (const request of sharedRequests) {
           assert.equal(request.method, "GET");
