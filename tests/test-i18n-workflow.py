@@ -227,6 +227,30 @@ class I18nWorkflowTests(unittest.TestCase):
                         for item in report["policy"]["advisory_items"]
                     ))
 
+    def test_multiple_german_target_changes_remain_advisory_in_one_report(self):
+        config = json.loads((ROOT / "i18n/sync.config.json").read_text())
+        routes = config["in_scope_routes"]
+        self.assertGreaterEqual(len(routes), 2)
+
+        code, report = self.run_copied_site(
+            mutate_targets=[("de", route) for route in routes],
+        )
+
+        self.assertEqual(0, code)
+        self.assertEqual([], report["policy"]["blocking_items"])
+        for route in routes:
+            with self.subTest(route=route):
+                self.assertTrue(any(
+                    item["locale"] == "de" and item["route"] == route
+                    for item in report["target_changed"]
+                ))
+                self.assertTrue(any(
+                    item["locale"] == "de"
+                    and item["route"] == route
+                    and item["status"] == "target_changed"
+                    for item in report["policy"]["advisory_items"]
+                ))
+
     def test_stale_drafts_remain_advisory(self):
         code, report = self.run_copied_site(("de", "es"))
         self.assertEqual(0, code)
