@@ -76,6 +76,18 @@ let focusedReportDirectory;
 let focusedReportNumber = 0;
 const focusedResults = [];
 
+function makeFocusedFixtureReport(fixtures) {
+  return {
+    version: 1,
+    mode: "csp-fixtures",
+    summary: {
+      pass: fixtures.filter((fixture) => fixture.pass === true).length,
+      fail: fixtures.filter((fixture) => fixture.pass === false).length,
+    },
+    fixtures,
+  };
+}
+
 async function serveFixture(request, response) {
   const path = new URL(request.url, "http://csp-fixture").pathname;
 
@@ -318,11 +330,10 @@ after(async () => {
   const reportPath = process.env.CSP_FIXTURE_REPORT;
   if (reportPath) {
     try {
-      await writeFile(reportPath, `${JSON.stringify({
-        version: 1,
-        mode: "csp-fixtures",
-        fixtures: focusedResults,
-      }, null, 2)}\n`);
+      await writeFile(
+        reportPath,
+        `${JSON.stringify(makeFocusedFixtureReport(focusedResults), null, 2)}\n`,
+      );
     } catch (error) {
       console.error(`Could not write CSP fixture report: ${error.message}`);
     }
@@ -842,16 +853,14 @@ test("shows explicit pass and fail results for a mixed focused fixture report", 
   const summaryPath = join(reportDirectory, "summary.md");
 
   try {
-    await writeFile(reportPath, `${JSON.stringify({
-      version: 1,
-      mode: "csp-fixtures",
-      fixtures: [
-        { path: "/passing.html", pass: true, errors: [] },
-        { path: "/also-passing.html", pass: true, errors: [] },
-        { path: "/failing.html", pass: false, errors: ["CSP: blocked"] },
-        { path: "/also-failing.html", pass: false, errors: ["CSP: inline script blocked"] },
-      ],
-    })}\n`);
+    const report = makeFocusedFixtureReport([
+      { path: "/passing.html", pass: true, errors: [] },
+      { path: "/also-passing.html", pass: true, errors: [] },
+      { path: "/failing.html", pass: false, errors: ["CSP: blocked"] },
+      { path: "/also-failing.html", pass: false, errors: ["CSP: inline script blocked"] },
+    ]);
+    assert.deepEqual(report.summary, { pass: 2, fail: 2 });
+    await writeFile(reportPath, `${JSON.stringify(report)}\n`);
 
     const result = await runFixtureSummary(reportPath, summaryPath);
     assert.equal(result.status, 0, result.output);

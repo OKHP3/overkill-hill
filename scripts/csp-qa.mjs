@@ -249,8 +249,16 @@ function writeFixtureSummary(reportPath) {
   }
 
   const fixtures = reportStatus === "available" ? report.fixtures : [];
-  const passCount = fixtures.filter((fixture) => fixture.pass === true).length;
-  const failCount = fixtures.filter((fixture) => fixture.pass === false).length;
+  const computedPassCount = fixtures.filter((fixture) => fixture.pass === true).length;
+  const computedFailCount = fixtures.filter((fixture) => fixture.pass === false).length;
+  const declaredTotals = reportStatus === "available" ? report.summary : null;
+  const hasDeclaredTotals = declaredTotals &&
+    Number.isInteger(declaredTotals.pass) && declaredTotals.pass >= 0 &&
+    Number.isInteger(declaredTotals.fail) && declaredTotals.fail >= 0 &&
+    declaredTotals.pass === computedPassCount &&
+    declaredTotals.fail === computedFailCount;
+  const passCount = hasDeclaredTotals ? declaredTotals.pass : computedPassCount;
+  const failCount = hasDeclaredTotals ? declaredTotals.fail : computedFailCount;
   const lines = [
     "## CSP fixture diagnostics",
     "",
