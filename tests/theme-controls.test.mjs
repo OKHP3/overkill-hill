@@ -1333,6 +1333,13 @@ test("optional cross-site audit skips when no sibling checkouts are present", as
     await mkdir(projectRoot);
     delete process.env.THEME_CONTROL_SITES;
     assert.deepEqual(configuredSiteInputs(projectRoot), []);
+    const skipMessage = noConfiguredSiteCheckoutsMessage();
+    assert.match(skipMessage, /No usable site checkouts were found/);
+    assert.match(skipMessage, /OKH=\./);
+    assert.match(skipMessage, /Glee=\.ci\/theme-sites\/glee-fullytools/);
+    assert.match(skipMessage, /AskJamie=\.ci\/theme-sites\/askjamie/);
+    assert.match(skipMessage, /THEME_CONTROL_SITES/);
+    assert.match(skipMessage, /full commit SHA pins/);
   } finally {
     if (previous === undefined) delete process.env.THEME_CONTROL_SITES;
     else process.env.THEME_CONTROL_SITES = previous;
@@ -1371,6 +1378,17 @@ function directoryExists(path) {
   return existsSync(join(path, "index.html")) &&
     existsSync(join(path, "assets", "css", "theme.css")) &&
     existsSync(join(path, "assets", "js", "app.js"));
+}
+
+function noConfiguredSiteCheckoutsMessage() {
+  const configuredPaths = foundationSiteContract
+    .map((site) => `${site.name}=${site.checkoutPath}`)
+    .join(", ");
+  return (
+    `No usable site checkouts were found. Expected paths: ${configuredPaths}. ` +
+    "Set THEME_CONTROL_SITES with the three reviewed roots and full commit SHA pins " +
+    "to run the cross-site audit."
+  );
 }
 
 async function loadConfiguredSite(site) {
@@ -1493,7 +1511,7 @@ test("pinned foundation reads ignore modified sibling worktree files", async () 
 test("configured sites keep foundation bytes and run against actual markup hooks", async (t) => {
   const inputs = configuredSiteInputs();
   if (inputs.length === 0) {
-    t.skip("no three-site checkout set; set THEME_CONTROL_SITES for the cross-site sync audit");
+    t.skip(noConfiguredSiteCheckoutsMessage());
     return;
   }
   assert.equal(inputs.length, 3, "exactly OKH, Glee, and AskJamie must be configured");
