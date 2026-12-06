@@ -44,6 +44,8 @@ const fixtureFiles = new Map([
   ["/external-redirect-b.html", "external-redirect-b.html"],
   ["/external-cross-host-redirect-a.html", "external-cross-host-redirect.html"],
   ["/external-cross-host-redirect-b.html", "external-cross-host-redirect.html"],
+  ["/external-204-route-a.html", "external-204-api.html"],
+  ["/external-204-route-b.html", "external-204-api.html"],
   ["/external-not-found.html", "external-not-found.html"],
   ["/external-csp-network-shared.html", "external-csp-network-shared.html"],
   ["/external-network-failure-network-shared.html", "external-network-failure-network-shared.html"],
@@ -290,6 +292,19 @@ before(async () => {
       externalFixtureObservations.push({ path, method: request.method, status: 503 });
       response.writeHead(503, { "content-type": "text/plain" });
       response.end("CSP-blocked origin fixture should not be requested");
+      return;
+    }
+    if (path === "/api/no-content") {
+      externalFixtureObservations.push({
+        path,
+        method: request.method,
+        status: 204,
+      });
+      response.writeHead(204, {
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+      });
+      response.end();
       return;
     }
     if (path === "/redirect-a.png" || path === "/redirect-b.png") {
@@ -1500,6 +1515,98 @@ test("reports an explicit zero failure total for an available dependency", async
     await rm(reportDirectory, { recursive: true, force: true });
   }
 });
+
+for (const { name, skipReason } of [
+  { name: "chromium", skipReason: false },
+  ...optionalEngineChecks,
+]) {
+  test(
+    `keeps the shared two-route 204 API healthy in ${name}`,
+    { skip: skipReason },
+    async () => {
+      const reportDirectory = await mkdtemp(join(tmpdir(), `csp-${name}-204-api-`));
+      const reportPath = join(reportDirectory, "report.json");
+      const routes = ["/external-204-route-a.html", "/external-204-route-b.html"];
+      const expectedUrl = new URL("/api/no-content", externalBaseUrl).href;
+      const observationStart = externalFixtureObservations.length;
+
+      try {
+        const result = await runCspQa(routes.join(","), [
+          "--external-health",
+          `--browser=${name}`,
+          `--report=${reportPath}`,
+        ]);
+        const report = JSON.parse(await readFile(reportPath, "utf8"));
+        const apiRequests = externalFixtureObservations
+          .slice(observationStart)
+          .filter(({ path }) => path === "/api/no-content");
+
+        assert.equal(
+          result.status,
+          0,
+          `${result.output}\nAPI fixture observations: ${JSON.stringify(apiRequests)}\n` +
+            `Dependency records: ${JSON.stringify(report.dependencies, null, 2)}`,
+        );
+        assert.match(result.output, new RegExp(`Browser engine: ${name}`));
+        assert.equal(report.status, "PASS", JSON.stringify(report, null, 2));
+        assert.equal(report.browser.engine, name);
+        assert.deepEqual(report.routes, routes);
+        assert.equal(report.summary.routes, 2);
+        assert.equal(report.summary.dependencies, 1);
+        assert.equal(report.summary.available, 1);
+        assert.equal(report.summary.externalOutages, 0);
+        assert.equal(report.summary.failureEvents, 0);
+        assert.equal(report.summary.localFailures, 0);
+        assert.equal(report.summary.timeouts, 0);
+        assert.deepEqual(report.externalOutages, []);
+
+        assert.equal(report.dependencies.length, 1);
+        const [dependency] = report.dependencies;
+        assert.equal(dependency.url, expectedUrl);
+        assert.equal(dependency.state, "available");
+        assert.deepEqual(dependency.routes, routes.slice().sort());
+        assert.equal(dependency.requestCount, 2);
+        assert.deepEqual(
+          dependency.responses.map(({ route, status }) => ({ route, status }))
+            .sort((left, right) => left.route.localeCompare(right.route)),
+          routes.slice().sort().map((route) => ({ route, status: 204 })),
+        );
+        assert.deepEqual(dependency.failures, []);
+        assert.deepEqual(dependency.timeouts, []);
+        assert.deepEqual(dependency.cspEvidence, []);
+        assert.deepEqual(
+          dependency.routeOutcomes.map(({ route, state, responses, failures, timeouts }) => ({
+            route,
+            state,
+            statuses: responses.map(({ status }) => status),
+            failures,
+            timeouts,
+          })),
+          routes.slice().sort().map((route) => ({
+            route,
+            state: "available",
+            statuses: [204],
+            failures: [],
+            timeouts: [],
+          })),
+        );
+        assert.equal(
+          new Set(dependency.routeOutcomes.map(({ route }) => route)).size,
+          routes.length,
+        );
+        assert.deepEqual(
+          apiRequests.map(({ method, status }) => ({ method, status })),
+          [
+            { method: "GET", status: 204 },
+            { method: "GET", status: 204 },
+          ],
+        );
+      } finally {
+        await rm(reportDirectory, { recursive: true, force: true });
+      }
+    },
+  );
+}
 
 test("rejects an unsupported external-health browser before launch", async () => {
   const result = await runCspQaCommand([

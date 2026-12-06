@@ -683,6 +683,7 @@ async function waitForExternalRequestsToSettle(page, pendingRequests, overallDea
 async function checkExternalRoute(browser, path, overallDeadline) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   const dependencies = new Map();
+  const responseStatusByRequest = new WeakMap();
   const pendingExternalRequests = new Set();
   const cspDiagnostics = [];
   const localErrors = new Set();
@@ -729,9 +730,18 @@ async function checkExternalRoute(browser, path, overallDeadline) {
     const dependency = getExternalDependency(dependencies, request);
     if (dependency) {
       pendingExternalRequests.delete(request);
+      const errorText = request.failure()?.errorText || "unknown failure";
+      if (
+        responseStatusByRequest.get(request) === 204 &&
+        errorText === "net::ERR_ABORTED"
+      ) {
+        // Chromium can emit a follow-up abort for a completed no-content fetch.
+        // The 204 response is terminal because it has no body to download.
+        return;
+      }
       dependency.failures.push({
         route: path,
-        errorText: request.failure()?.errorText || "unknown failure",
+        errorText,
       });
     } else if (isLocalUrl(request.url())) {
       localErrors.add(
@@ -742,6 +752,7 @@ async function checkExternalRoute(browser, path, overallDeadline) {
   });
   page.on("response", (response) => {
     const request = response.request();
+    responseStatusByRequest.set(request, response.status());
     const dependency = getExternalDependency(dependencies, request);
     if (dependency) {
       pendingExternalRequests.delete(request);
