@@ -359,6 +359,102 @@ class ConcurrencyTests(unittest.TestCase):
             self.assertIn('FixtureSite (THEME_CONTROL_FIXTURE_REVISION=', evidence)
             self.assertIn('FAILED; could not fetch from', evidence)
 
+    def test_theme_control_fetch_step_checks_later_sites_after_an_earlier_fetch_fails(self):
+        fetch_step = step(
+            job(VALIDATE, 'validate'),
+            'Verify pinned theme-control foundation revisions are fetchable',
+        )
+        run_match = re.search(r'(?ms)^\s+run: \|\n(?P<run>.*)\Z', fetch_step)
+        self.assertIsNotNone(run_match, 'missing pinned-foundation fetch run block')
+        run = textwrap.dedent(run_match['run'])
+
+        fake_git = '''#!/usr/bin/env bash
+set -euo pipefail
+if [[ "$1" == "remote" && "$2" == "get-url" && "$3" == "origin" ]]; then
+  printf '%s\\n' "https://github.com/OKHP3/OverKill-Hill.git"
+  exit 0
+fi
+if [[ "$1" != "-C" ]]; then
+  printf 'unexpected git invocation: %s\\n' "$*" >&2
+  exit 90
+fi
+probe_dir="$2"
+site="${probe_dir##*/}"
+shift 2
+case "$1" in
+  init)
+    exit 0
+    ;;
+  fetch)
+    printf '%s\\n' "$site" >> "$THEME_CONTROL_FETCH_ATTEMPTS"
+    if [[ "$site" == "$THEME_CONTROL_FAIL_SITE" ]]; then
+      exit 1
+    fi
+    exit 0
+    ;;
+  rev-parse)
+    case "$site" in
+      OKH) printf '%s\\n' "$THEME_CONTROL_OKH_REVISION" ;;
+      Glee) printf '%s\\n' "$THEME_CONTROL_GLEE_REVISION" ;;
+      AskJamie) printf '%s\\n' "$THEME_CONTROL_ASKJAMIE_REVISION" ;;
+      *) printf 'unexpected site: %s\\n' "$site" >&2; exit 91 ;;
+    esac
+    exit 0
+    ;;
+  *)
+    printf 'unexpected git command: %s\\n' "$*" >&2
+    exit 92
+    ;;
+esac
+'''
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            bin_dir = root / 'bin'
+            bin_dir.mkdir()
+            git_stub = bin_dir / 'git'
+            git_stub.write_text(fake_git, encoding='utf-8')
+            git_stub.chmod(0o755)
+            attempts_path = root / 'fetch-attempts.txt'
+            environment = os.environ.copy()
+            environment['PATH'] = str(bin_dir) + os.pathsep + environment['PATH']
+            environment['RUNNER_TEMP'] = str(root / 'runner-temp')
+            environment['THEME_CONTROL_FETCH_ATTEMPTS'] = str(attempts_path)
+            environment['THEME_CONTROL_FAIL_SITE'] = 'OKH'
+            revisions = {
+                'THEME_CONTROL_OKH_REVISION': '1' * 40,
+                'THEME_CONTROL_GLEE_REVISION': '2' * 40,
+                'THEME_CONTROL_ASKJAMIE_REVISION': '3' * 40,
+            }
+            environment.update(revisions)
+
+            result = subprocess.run(
+                ['bash', '-c', run],
+                cwd=root,
+                env=environment,
+                capture_output=True,
+                text=True,
+            )
+
+            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            self.assertEqual(
+                attempts_path.read_text(encoding='utf-8').splitlines(),
+                [site['name'] for site in FOUNDATION_SITES],
+            )
+            evidence = (root / 'theme-control-revisions.txt').read_text(encoding='utf-8')
+            self.assertIn(
+                'Fetch check: OKH (THEME_CONTROL_OKH_REVISION='
+                + revisions['THEME_CONTROL_OKH_REVISION']
+                + '): FAILED; could not fetch',
+                evidence,
+            )
+            for site in FOUNDATION_SITES[1:]:
+                revision = revisions[site['revisionVariable']]
+                self.assertIn(
+                    f'Fetch check: {site["name"]} ({site["revisionVariable"]}={revision}): '
+                    f'PASS; fetched {revision}',
+                    evidence,
+                )
+
     def test_theme_control_sites_use_all_reviewed_checkout_revisions(self):
         source = job(VALIDATE, 'validate')
         theme_step = step(source, 'Run shared theme-control regressions')
