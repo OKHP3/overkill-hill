@@ -23,6 +23,9 @@ LOCALE_SPEC.loader.exec_module(LOCALE_MODULE)
 
 SOCIAL_IMAGE = "https://overkillhill.com/assets/img/etch-ai-sketch-using-a-council-to-design-at-velocity.png"
 CONFLICTING_SOCIAL_IMAGE = "https://example.test/conflicting-card.png"
+ENCODED_SOCIAL_IMAGE_URL = f"{SOCIAL_IMAGE}?width=1200&amp;height=630"
+NUMERIC_ENCODED_SOCIAL_IMAGE_URL = f"{SOCIAL_IMAGE}?width=1200&#38;height=630"
+DIFFERENT_ENCODED_SOCIAL_IMAGE_URL = f"{SOCIAL_IMAGE}?width=1200&#38;height=631"
 THREE_SOCIAL_IMAGE_VALUES = (
     SOCIAL_IMAGE,
     "https://example.test/second-card.png",
@@ -68,8 +71,13 @@ MIXED_CONFLICTING_KEYS = (
 
 
 def social_card_tags(*, duplicate: str | None = None) -> str:
+    uses_encoded_image_url = duplicate in {
+        "equivalent-url-entities",
+        "different-url-entities",
+    }
+    image_url = ENCODED_SOCIAL_IMAGE_URL if uses_encoded_image_url else SOCIAL_IMAGE
     fields = [
-        ("og:image", f'<meta property="og:image" content="{SOCIAL_IMAGE}">'),
+        ("og:image", f'<meta property="og:image" content="{image_url}">'),
         (
             "og:image:alt",
             '<meta property="og:image:alt" content="Fixture &amp; social preview">'
@@ -79,7 +87,7 @@ def social_card_tags(*, duplicate: str | None = None) -> str:
         ("og:image:width", '<meta property="og:image:width" content="1536">'),
         ("og:image:height", '<meta property="og:image:height" content="1024">'),
         ("og:image:type", '<meta property="og:image:type" content="image/png">'),
-        ("twitter:image", f'<meta name="twitter:image" content="{SOCIAL_IMAGE}">'),
+        ("twitter:image", f'<meta name="twitter:image" content="{image_url}">'),
         (
             "twitter:image:alt",
             '<meta name="twitter:image:alt" content="Fixture &amp; social preview">'
@@ -100,6 +108,13 @@ def social_card_tags(*, duplicate: str | None = None) -> str:
         duplicate_modes = {"og:image:alt": "equivalent-entities"}
     elif duplicate == "different-entities":
         duplicate_modes = {"og:image:alt": "different-entities"}
+    elif duplicate == "equivalent-url-entities":
+        duplicate_modes = {
+            "og:image": "equivalent-url-entities",
+            "twitter:image": "equivalent-url-entities",
+        }
+    elif duplicate == "different-url-entities":
+        duplicate_modes = {"og:image": "different-url-entities"}
     elif duplicate == "mixed":
         duplicate_modes = mixed_duplicates
     elif duplicate == "all-conflict":
@@ -130,6 +145,17 @@ def social_card_tags(*, duplicate: str | None = None) -> str:
                 tags.append(
                     '<meta property="og:image:alt" content="Fixture &#38; distinct social preview">'
                 )
+            elif duplicate_modes[key] in {
+                "equivalent-url-entities",
+                "different-url-entities",
+            }:
+                prefix = f'property="{key}"' if key.startswith("og:") else f'name="{key}"'
+                value = (
+                    NUMERIC_ENCODED_SOCIAL_IMAGE_URL
+                    if duplicate_modes[key] == "equivalent-url-entities"
+                    else DIFFERENT_ENCODED_SOCIAL_IMAGE_URL
+                )
+                tags.append(f'<meta {prefix} content="{value}">')
             elif duplicate_modes[key] == "three-values":
                 tags.extend(
                     f'<meta property="{key}" content="{value}">'
@@ -397,6 +423,30 @@ class SocialCardDuplicateTests(unittest.TestCase):
         )
 
         self.assertEqual(0, exit_code, stdout + stderr)
+
+    def test_site_release_command_accepts_equivalent_encoded_image_urls(self):
+        exit_code, stdout, stderr = self._run_site_command(
+            duplicate="equivalent-url-entities",
+            noindex=False,
+        )
+
+        self.assertEqual(0, exit_code, stdout + stderr)
+
+    def test_site_release_command_flags_different_decoded_image_urls(self):
+        exit_code, stdout, stderr = self._run_site_command(
+            duplicate="different-url-entities",
+            noindex=False,
+        )
+
+        output = stdout + stderr
+        self.assertEqual(1, exit_code)
+        self.assertIn("index.html", output)
+        self.assertIn(
+            "conflicting duplicate social-card metadata for meta:og:image: "
+            f"[{ENCODED_SOCIAL_IMAGE_URL.replace('&amp;', '&')!r}, "
+            f"{DIFFERENT_ENCODED_SOCIAL_IMAGE_URL.replace('&#38;', '&')!r}]",
+            output,
+        )
 
     def test_site_release_command_flags_different_decoded_entity_descriptions(self):
         exit_code, stdout, stderr = self._run_site_command(
@@ -705,6 +755,29 @@ class SocialCardDuplicateTests(unittest.TestCase):
         )
 
         self.assertEqual(0, exit_code, output)
+
+    def test_locale_release_command_accepts_equivalent_encoded_image_urls(self):
+        exit_code, output = self._run_locale_command(
+            duplicate="equivalent-url-entities",
+            noindex=False,
+        )
+
+        self.assertEqual(0, exit_code, output)
+
+    def test_locale_release_command_flags_different_decoded_image_urls(self):
+        exit_code, output = self._run_locale_command(
+            duplicate="different-url-entities",
+            noindex=False,
+        )
+
+        self.assertEqual(1, exit_code)
+        self.assertIn("fr/index.html", output)
+        self.assertIn(
+            "conflicting duplicate social-card metadata for meta:og:image: "
+            f"[{ENCODED_SOCIAL_IMAGE_URL.replace('&amp;', '&')!r}, "
+            f"{DIFFERENT_ENCODED_SOCIAL_IMAGE_URL.replace('&#38;', '&')!r}]",
+            output,
+        )
 
     def test_locale_release_command_flags_different_decoded_entity_descriptions(self):
         exit_code, output = self._run_locale_command(
