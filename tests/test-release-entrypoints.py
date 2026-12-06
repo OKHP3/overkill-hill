@@ -398,6 +398,32 @@ class ReleaseEntrypointSmokeTests(unittest.TestCase):
         self.assertIn("No such file or directory", result.stderr)
         self.assertNotIn("Traceback", result.stderr)
 
+    def test_validate_site_reports_malformed_sitemap_without_traceback(self) -> None:
+        sitemap = self.fixture / "sitemap.xml"
+        sitemap.write_text(
+            "<urlset><url><loc>https://overkillhill.com/</urlset>",
+            encoding="utf-8",
+        )
+
+        result = subprocess.run(
+            [sys.executable, str(self.fixture / "scripts" / "validate-site.py")],
+            cwd=self.fixture,
+            env=self._environment(),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+        output = result.stdout + result.stderr
+        self.assertEqual(1, result.returncode, output)
+        self.assertIn("ERRORS (", output)
+        self.assertIn(
+            "sitemap.xml: sitemap URL entry at position 1 is missing closing </url>",
+            output,
+        )
+        self.assertNotIn("Traceback", output)
+        self.assertNotIn("ParseError", output)
+
     def test_validate_site_reports_missing_git_worktree_actionably(self) -> None:
         (self.fixture / ".git").rename(self.fixture / "disabled-git-metadata")
         result = subprocess.run(
