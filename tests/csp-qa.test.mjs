@@ -24,6 +24,8 @@ const fixtureFiles = new Map([
   ["/external-repeated-network-failure.html", "external-repeated-network-failure.html"],
   ["/external-different-network-failures.html", "external-different-network-failures.html"],
   ["/external-csp-blocked.html", "external-csp-blocked.html"],
+  ["/external-font-stylesheet-csp-blocked.html", "external-font-stylesheet-csp-blocked.html"],
+  ["/external-font-stylesheet-5xx.html", "external-font-stylesheet-5xx.html"],
   ["/external-csp-same-path-different-ports.html", "external-csp-same-path-different-ports.html"],
   ["/external-non-network-csp.html", "external-non-network-csp.html"],
   ["/external-csp-and-outage.html", "external-csp-and-outage.html"],
@@ -201,6 +203,15 @@ before(async () => {
       externalFixtureObservations.push({ path, method: request.method, status: 503 });
       response.writeHead(503, { "content-type": "text/plain" });
       response.end("fixture dependency intentionally unavailable");
+      return;
+    }
+    if (path === "/styles-503.css" || path === "/font-503.woff2") {
+      externalFixtureObservations.push({ path, method: request.method, status: 503 });
+      response.writeHead(503, {
+        "content-type": path.endsWith(".css") ? "text/css" : "font/woff2",
+        ...(path.endsWith(".woff2") ? { "access-control-allow-origin": "*" } : {}),
+      });
+      response.end("fixture resource intentionally unavailable");
       return;
     }
     if (path === "/not-found.png") {
@@ -1242,6 +1253,107 @@ test("reports external outages separately from the local CSP gate", async () => 
     assert.ok(healthy.requestCount >= 1);
     assert.ok(outage.requestCount >= 1);
     assert.deepEqual(outage.routes, ["/external-health.html"]);
+  } finally {
+    await rm(reportDirectory, { recursive: true, force: true });
+  }
+});
+
+test("reports real font and stylesheet HTTP failures as external outages", async () => {
+  const reportDirectory = await mkdtemp(join(tmpdir(), "csp-font-style-5xx-"));
+  const reportPath = join(reportDirectory, "report.json");
+  const route = "/external-font-stylesheet-5xx.html";
+  const observationStart = externalFixtureObservations.length;
+
+  try {
+    const result = await runCspQa(route, [
+      "--external-health",
+      "--browser=chromium",
+      `--report=${reportPath}`,
+    ]);
+    assert.notEqual(result.status, 0, result.output);
+    assert.match(result.output, /EXTERNAL OUTAGE:/);
+
+    const report = JSON.parse(await readFile(reportPath, "utf8"));
+    assert.equal(report.mode, "external-health");
+    assert.equal(report.status, "EXTERNAL_OUTAGE");
+    assert.deepEqual(report.routes, [route]);
+    assert.equal(report.summary.externalOutages, 2);
+    assert.equal(report.externalOutages.length, 2);
+
+    for (const pathname of ["/styles-503.css", "/font-503.woff2"]) {
+      const url = new URL(pathname, externalBaseUrl).href;
+      const dependency = report.dependencies.find(({ url: dependencyUrl }) => dependencyUrl === url);
+      assert.ok(dependency, `missing dependency ${url}`);
+      assert.equal(dependency.state, "unavailable");
+      assert.deepEqual(dependency.routes, [route]);
+      assert.ok(
+        dependency.responses.some(({ status }) => status === 503),
+        JSON.stringify(dependency, null, 2),
+      );
+      assert.ok(
+        report.externalOutages.some((outage) =>
+          outage.url === url &&
+          outage.routes.includes(route) &&
+          outage.responses.some(({ status }) => status === 503) &&
+          outage.routeOutcomes.some(({ route: outcomeRoute, responses }) =>
+            outcomeRoute === route && responses.some(({ status }) => status === 503),
+          ),
+        ),
+        `missing route-attributed 503 outage for ${url}`,
+      );
+    }
+
+    const observed = externalFixtureObservations.slice(observationStart);
+    for (const pathname of ["/styles-503.css", "/font-503.woff2"]) {
+      assert.ok(
+        observed.some(({ path, status }) => path === pathname && status === 503),
+        `the browser must reach the fixture server for ${pathname}`,
+      );
+    }
+  } finally {
+    await rm(reportDirectory, { recursive: true, force: true });
+  }
+});
+
+test("keeps policy-blocked fonts and stylesheets out of external outages", async () => {
+  const reportDirectory = await mkdtemp(join(tmpdir(), "csp-font-style-blocked-"));
+  const reportPath = join(reportDirectory, "report.json");
+  const route = "/external-font-stylesheet-csp-blocked.html";
+  const observationStart = externalFixtureObservations.length;
+
+  try {
+    const result = await runCspQa(route, [
+      "--external-health",
+      "--browser=chromium",
+      `--report=${reportPath}`,
+    ]);
+    assert.notEqual(result.status, 0, result.output);
+    assert.match(result.output, /CSP diagnostics were observed/);
+    assert.doesNotMatch(result.output, /EXTERNAL OUTAGE:/);
+
+    const report = JSON.parse(await readFile(reportPath, "utf8"));
+    assert.equal(report.status, "CSP_BLOCKED");
+    assert.equal(report.summary.externalOutages, 0);
+    assert.deepEqual(report.externalOutages, []);
+    for (const pathname of ["/styles-503.css", "/font-503.woff2"]) {
+      const url = new URL(pathname, externalBaseUrl).href;
+      const dependency = report.dependencies.find(({ url: dependencyUrl }) => dependencyUrl === url);
+      assert.ok(dependency, `missing CSP-blocked dependency ${url}`);
+      assert.equal(dependency.state, "blocked-by-csp");
+      assert.deepEqual(dependency.routes, [route]);
+      assert.equal(dependency.responses.length, 0);
+      assert.ok(
+        dependency.cspEvidence.some(({ blockedURI }) => blockedURI === url),
+        `missing CSP evidence for ${url}`,
+      );
+    }
+
+    const observed = externalFixtureObservations.slice(observationStart);
+    assert.deepEqual(
+      observed.filter(({ path }) => ["/styles-503.css", "/font-503.woff2"].includes(path)),
+      [],
+      "policy-blocked font and stylesheet requests must not reach the fixture server",
+    );
   } finally {
     await rm(reportDirectory, { recursive: true, force: true });
   }
