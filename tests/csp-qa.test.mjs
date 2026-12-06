@@ -38,6 +38,8 @@ const fixtureFiles = new Map([
   ["/external-csp-shared.html", "external-csp-shared.html"],
   ["/external-outage-shared.html", "external-outage-shared.html"],
   ["/external-outage-shared-second.html", "external-outage-shared-second.html"],
+  ["/external-csp-origin-shared.html", "external-csp-origin-shared.html"],
+  ["/external-origin-shared.html", "external-origin-shared.html"],
   ["/external-not-found.html", "external-not-found.html"],
   ["/external-csp-network-shared.html", "external-csp-network-shared.html"],
   ["/external-network-failure-network-shared.html", "external-network-failure-network-shared.html"],
@@ -280,6 +282,12 @@ before(async () => {
       response.end("shared fixture dependency intentionally unavailable");
       return;
     }
+    if (path === "/origin-shared.png") {
+      externalFixtureObservations.push({ path, method: request.method, status: 503 });
+      response.writeHead(503, { "content-type": "text/plain" });
+      response.end("CSP-blocked origin fixture should not be requested");
+      return;
+    }
     if (path === "/delayed-outage.png") {
       setTimeout(() => {
         response.writeHead(503, { "content-type": "text/plain" });
@@ -319,6 +327,19 @@ before(async () => {
 
   secondExternalServer = createServer((request, response) => {
     const path = new URL(request.url, "http://external-fixture").pathname;
+    if (path === "/origin-shared.png") {
+      secondExternalFixtureObservations.push({
+        path,
+        method: request.method,
+        status: 200,
+      });
+      response.writeHead(200, { "content-type": "image/png" });
+      response.end(Buffer.from(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+        "base64",
+      ));
+      return;
+    }
     if (path === "/shared.png") {
       secondExternalFixtureObservations.push({
         path,
@@ -2229,6 +2250,106 @@ test("keeps same-path dependencies on different ports separate", async () => {
       .filter(({ path }) => path === "/shared.png");
     assert.ok(secondPortRequests.length > 0);
     assert.ok(secondPortRequests.every(({ status }) => status === 503));
+  } finally {
+    await rm(reportDirectory, { recursive: true, force: true });
+  }
+});
+
+test("keeps cross-route CSP evidence attached to its origin", async () => {
+  const reportDirectory = await mkdtemp(join(tmpdir(), "csp-cross-route-origins-"));
+  const reportPath = join(reportDirectory, "report.json");
+  const blockedRoute = "/external-csp-origin-shared.html";
+  const healthyRoute = "/external-origin-shared.html";
+  const blockedUrl = new URL("/origin-shared.png", externalBaseUrl).href;
+  const healthyUrl = new URL("/origin-shared.png", secondExternalBaseUrl).href;
+  const firstObservationStart = externalFixtureObservations.length;
+  const secondObservationStart = secondExternalFixtureObservations.length;
+
+  try {
+    const result = await runCspQa(`${blockedRoute},${healthyRoute}`, [
+      "--external-health",
+      `--report=${reportPath}`,
+    ]);
+    assert.notEqual(result.status, 0, result.output);
+    assert.match(result.output, /CSP diagnostics were observed/);
+    assert.doesNotMatch(result.output, /EXTERNAL OUTAGE:/);
+
+    const report = JSON.parse(await readFile(reportPath, "utf8"));
+    assert.equal(report.status, "CSP_BLOCKED");
+    assert.deepEqual(report.routes, [blockedRoute, healthyRoute]);
+    assert.equal(report.summary.dependencies, 2);
+    assert.equal(report.summary.cspEvidence, 1);
+    assert.equal(report.summary.externalOutages, 0);
+    assert.deepEqual(report.externalOutages, []);
+
+    const blockedOrigin = new URL(blockedUrl);
+    const healthyOrigin = new URL(healthyUrl);
+    assert.equal(blockedOrigin.pathname, healthyOrigin.pathname);
+    assert.notEqual(blockedOrigin.origin, healthyOrigin.origin);
+
+    const blocked = report.dependencies.find(({ url }) => url === blockedUrl);
+    const healthy = report.dependencies.find(({ url }) => url === healthyUrl);
+    assert.ok(blocked, JSON.stringify(report.dependencies, null, 2));
+    assert.ok(healthy, JSON.stringify(report.dependencies, null, 2));
+
+    assert.equal(blocked.origin, blockedOrigin.origin);
+    assert.deepEqual(blocked.routes, [blockedRoute]);
+    assert.equal(blocked.state, "blocked-by-csp");
+    assert.deepEqual(blocked.responses, []);
+    assert.deepEqual(
+      blocked.cspEvidence.map(({ route, blockedURI }) => ({ route, blockedURI })),
+      [{ route: blockedRoute, blockedURI: blockedUrl }],
+    );
+    assert.deepEqual(
+      blocked.routeOutcomes.map(({ route, state, responses, cspEvidence }) => ({
+        route,
+        state,
+        responses,
+        cspEvidence: cspEvidence.map(({ blockedURI }) => blockedURI),
+      })),
+      [{
+        route: blockedRoute,
+        state: "blocked-by-csp",
+        responses: [],
+        cspEvidence: [blockedUrl],
+      }],
+    );
+
+    assert.equal(healthy.origin, healthyOrigin.origin);
+    assert.deepEqual(healthy.routes, [healthyRoute]);
+    assert.equal(healthy.state, "available");
+    assert.deepEqual(healthy.cspEvidence, []);
+    assert.deepEqual(healthy.cspBlocked, false);
+    assert.ok(healthy.responses.some(({ route, status }) =>
+      route === healthyRoute && status === 200,
+    ));
+    assert.deepEqual(
+      healthy.routeOutcomes.map(({ route, state, cspEvidence, responses }) => ({
+        route,
+        state,
+        cspEvidence,
+        statuses: responses.map(({ status }) => status),
+      })),
+      [{
+        route: healthyRoute,
+        state: "available",
+        cspEvidence: [],
+        statuses: [200],
+      }],
+    );
+
+    assert.deepEqual(
+      externalFixtureObservations.slice(firstObservationStart)
+        .filter(({ path }) => path === "/origin-shared.png"),
+      [],
+      "the CSP-blocked origin must not receive a request",
+    );
+    assert.deepEqual(
+      secondExternalFixtureObservations.slice(secondObservationStart)
+        .filter(({ path }) => path === "/origin-shared.png")
+        .map(({ path, status }) => ({ path, status })),
+      [{ path: "/origin-shared.png", status: 200 }],
+    );
   } finally {
     await rm(reportDirectory, { recursive: true, force: true });
   }

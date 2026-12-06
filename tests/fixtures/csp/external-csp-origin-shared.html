@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self'"
+    >
+    <title>Origin-specific CSP dependency fixture</title>
+  </head>
+  <body>
+    <main>
+      <h1>CSP-blocked dependency on the first origin</h1>
+      <img src="__EXTERNAL_BASE_URL__/origin-shared.png" alt="CSP-blocked dependency">
+    </main>
+  </body>
+</html>
