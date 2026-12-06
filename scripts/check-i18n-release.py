@@ -882,6 +882,20 @@ def format_advisory_review_routes(
     audit: Dict[str, Any], locales: List[str], routes: List[str],
 ) -> List[str]:
     """Format route-level current, missing, duplicate, and superseded review evidence."""
+    def label_record(record: str) -> str:
+        """Add the validated record date to a current review filename."""
+        try:
+            payload = json.loads((ROOT / record).read_text(encoding="utf-8"))
+            reviewed_on = payload.get("reviewed_on") if isinstance(payload, dict) else None
+            if not isinstance(reviewed_on, str):
+                raise ValueError("review date is unavailable")
+            date.fromisoformat(reviewed_on)
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", reviewed_on):
+                raise ValueError("review date is not an ISO date")
+        except (OSError, UnicodeError, json.JSONDecodeError, ValueError):
+            return f"{record} (review date unavailable)"
+        return f"{record} (reviewed {reviewed_on})"
+
     current_by_route = {
         (item["locale"], item["route"]): item["records"]
         for item in audit.get("current_pairs", [])
@@ -894,10 +908,12 @@ def format_advisory_review_routes(
     for item in audit.get("duplicates", []):
         key = (item["locale"], item["route"])
         if "records" in item:
-            detail = f"current records: {', '.join(dict.fromkeys(item['records']))}"
+            detail = "current records: " + ", ".join(
+                dict.fromkeys(label_record(record) for record in item["records"])
+            )
         else:
             detail = (
-                f"repeated entries in {item['record']} "
+                f"repeated entries in {label_record(item['record'])} "
                 f"({item.get('entry_count', 0)} entries)"
             )
         duplicate_details.setdefault(key, [])
@@ -907,7 +923,9 @@ def format_advisory_review_routes(
     superseded_by_route: dict[tuple[str, str], list[str]] = {}
     for item in audit.get("superseded", []):
         key = (item["locale"], item["route"])
-        detail = f"{item['record']} -> {', '.join(item['superseded_by'])}"
+        detail = f"{item['record']} -> " + ", ".join(
+            label_record(record) for record in item["superseded_by"]
+        )
         superseded_by_route.setdefault(key, [])
         if detail not in superseded_by_route[key]:
             superseded_by_route[key].append(detail)
@@ -917,7 +935,9 @@ def format_advisory_review_routes(
         locale_details = []
         for locale in locales:
             key = (locale, route)
-            records = list(dict.fromkeys(current_by_route.get(key, [])))
+            records = list(dict.fromkeys(
+                label_record(record) for record in current_by_route.get(key, [])
+            ))
             details = [f"{locale}: " + (
                 ", ".join(records) if records else (
                     "MISSING (no current review record)"

@@ -31,50 +31,65 @@ REGIONAL_BUILDER_SPEC.loader.exec_module(REGIONAL_BUILDER_MODULE)
 
 class I18nReleaseTests(unittest.TestCase):
     def test_text_report_lists_current_duplicate_missing_and_superseded_records_by_route(self):
-        audit = {
-            "current_pairs": [
-                {"locale": "de", "route": "/", "records": ["i18n/pilot/de/current-home.json"]},
-                {"locale": "es", "route": "/", "records": ["i18n/pilot/es/current-home.json"]},
-            ],
-            "missing": [
-                {"locale": "de", "route": "/about/"},
-                {"locale": "es", "route": "/about/"},
-            ],
-            "duplicates": [
-                {
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            record_dates = {
+                "i18n/pilot/de/current-home.json": "2026-10-03",
+                "i18n/pilot/de/second-home.json": "2026-10-02",
+                "i18n/pilot/es/current-home.json": "2026-10-04",
+            }
+            for record, reviewed_on in record_dates.items():
+                path = root / record
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(json.dumps({"reviewed_on": reviewed_on}), encoding="utf-8")
+
+            audit = {
+                "current_pairs": [
+                    {"locale": "de", "route": "/", "records": ["i18n/pilot/de/current-home.json"]},
+                    {"locale": "es", "route": "/", "records": ["i18n/pilot/es/current-home.json"]},
+                ],
+                "missing": [
+                    {"locale": "de", "route": "/about/"},
+                    {"locale": "es", "route": "/about/"},
+                ],
+                "duplicates": [
+                    {
+                        "locale": "de", "route": "/",
+                        "records": ["i18n/pilot/de/current-home.json", "i18n/pilot/de/second-home.json"],
+                    },
+                    {
+                        "locale": "es", "route": "/about/",
+                        "record": "i18n/pilot/es/duplicate-about.json", "entry_count": 2,
+                    },
+                ],
+                "superseded": [{
                     "locale": "de", "route": "/",
-                    "records": ["i18n/pilot/de/current-home.json", "i18n/pilot/de/second-home.json"],
-                },
-                {
-                    "locale": "es", "route": "/about/",
-                    "record": "i18n/pilot/es/duplicate-about.json", "entry_count": 2,
-                },
-            ],
-            "superseded": [{
-                "locale": "de", "route": "/",
-                "record": "i18n/pilot/de/old-home.json",
-                "superseded_by": ["i18n/pilot/de/current-home.json"],
-            }],
-        }
+                    "record": "i18n/pilot/de/old-home.json",
+                    "superseded_by": ["i18n/pilot/de/current-home.json"],
+                }],
+            }
 
-        lines = MODULE.format_advisory_review_routes(
-            audit, ["de", "es"], ["/", "/about/"],
-        )
-        output = "\n".join(lines)
+            with patch.object(MODULE, "ROOT", root):
+                lines = MODULE.format_advisory_review_routes(
+                    audit, ["de", "es"], ["/", "/about/"],
+                )
+            output = "\n".join(lines)
 
-        self.assertIn(
-            "/: de: i18n/pilot/de/current-home.json; duplicate: current records: "
-            "i18n/pilot/de/current-home.json, i18n/pilot/de/second-home.json; "
-            "superseded: i18n/pilot/de/old-home.json -> i18n/pilot/de/current-home.json "
-            "| es: i18n/pilot/es/current-home.json",
-            output,
-        )
-        self.assertIn("de: MISSING (no current review record)", output)
-        self.assertIn(
-            "es: MISSING (no current review record); duplicate: repeated entries in "
-            "i18n/pilot/es/duplicate-about.json (2 entries)",
-            output,
-        )
+            self.assertIn(
+                "/: de: i18n/pilot/de/current-home.json (reviewed 2026-10-03); duplicate: "
+                "current records: i18n/pilot/de/current-home.json (reviewed 2026-10-03), "
+                "i18n/pilot/de/second-home.json (reviewed 2026-10-02); "
+                "superseded: i18n/pilot/de/old-home.json -> "
+                "i18n/pilot/de/current-home.json (reviewed 2026-10-03) "
+                "| es: i18n/pilot/es/current-home.json (reviewed 2026-10-04)",
+                output,
+            )
+            self.assertIn("de: MISSING (no current review record)", output)
+            self.assertIn(
+                "es: MISSING (no current review record); duplicate: repeated entries in "
+                "i18n/pilot/es/duplicate-about.json (review date unavailable) (2 entries)",
+                output,
+            )
 
     def test_text_report_does_not_change_check_exit_status(self):
         config = {
