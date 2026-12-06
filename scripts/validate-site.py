@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import os
 import hashlib
+import fnmatch
 import json
 import re
 import struct
@@ -179,6 +180,20 @@ def robots_indexing_tokens(content: str) -> set[str]:
         for token in re.split(r"[\s,]+", content.strip())
         if token.lower() in ROBOTS_INDEXING_TOKENS
     }
+
+
+def response_robots_indexing_tokens(content: str) -> set[str]:
+    """Return HTTP robots indexing directives, including their all/none aliases."""
+    tokens = robots_indexing_tokens(content)
+    aliases = {
+        token.casefold()
+        for token in re.split(r"[\s,]+", content.strip())
+    }
+    if "all" in aliases:
+        tokens.add("index")
+    if "none" in aliases:
+        tokens.add("noindex")
+    return tokens
 
 
 class TagCounter(HTMLParser):
@@ -1861,6 +1876,95 @@ def validate_robots_indexing_directives(
     )]
 
 
+def validate_header_robots_indexing(
+    headers_path: Path,
+    page_indexability: dict[str, bool],
+) -> list[Finding]:
+    """Compare declared _headers X-Robots-Tag rules with public page contracts.
+
+    This validates repository policy only. Direct GitHub Pages ignores
+    _headers, so response-header delivery remains explicitly unverified.
+    """
+    findings = [
+        Finding(
+            "WARN",
+            "_headers",
+            "GitHub Pages ignores repository _headers; response X-Robots-Tag delivery "
+            "is not verified (see docs/publishing.md).",
+        )
+    ]
+    if not headers_path.is_file():
+        return findings + [
+            Finding("ERROR", "_headers", "hosting header policy file is missing")
+        ]
+
+    active_patterns: list[str] = []
+    rules: list[tuple[str, str, int]] = []
+    for line_number, raw_line in enumerate(
+        headers_path.read_text(encoding="utf-8").splitlines(),
+        start=1,
+    ):
+        stripped = raw_line.strip()
+        if not stripped:
+            active_patterns = []
+            continue
+        if stripped.startswith("#"):
+            continue
+        if not raw_line[0].isspace():
+            active_patterns = [pattern.strip() for pattern in stripped.split(",")]
+            continue
+        if ":" not in stripped:
+            continue
+        name, value = stripped.split(":", 1)
+        if name.strip().casefold() == "x-robots-tag":
+            for pattern in active_patterns:
+                rules.append((pattern, value.strip(), line_number))
+
+    for pattern, value, line_number in rules:
+        tokens = response_robots_indexing_tokens(value)
+        if not tokens:
+            continue
+        matching_routes = [
+            (route, indexable)
+            for route, indexable in sorted(page_indexability.items())
+            if fnmatch.fnmatchcase(route, pattern)
+        ]
+        if not matching_routes:
+            findings.append(
+                Finding(
+                    "WARN",
+                    pattern,
+                    f"X-Robots-Tag rule at line {line_number} matches no known page "
+                    "contract and was not compared",
+                )
+            )
+            continue
+        for route, indexable in matching_routes:
+            if tokens == ROBOTS_INDEXING_TOKENS:
+                findings.append(
+                    Finding(
+                        "ERROR",
+                        route,
+                        f"X-Robots-Tag from _headers rule {pattern!r} at line {line_number} "
+                        "contains both index and noindex directives",
+                    )
+                )
+                continue
+            declared_directive = "index" if indexable else "noindex"
+            contradictory_directive = "noindex" if indexable else "index"
+            if contradictory_directive in tokens:
+                findings.append(
+                    Finding(
+                        "ERROR",
+                        route,
+                        f"X-Robots-Tag from _headers rule {pattern!r} at line {line_number} "
+                        f"declares {contradictory_directive}, but the page contract is "
+                        f"{declared_directive}",
+                    )
+                )
+    return findings
+
+
 def validate_generated_seo(
     path: Path,
     parser: TagCounter,
@@ -2878,6 +2982,23 @@ def main() -> int:
     all_findings.extend(validate_generated_theme_controls())
     all_findings.extend(manifest_findings)
     all_findings.extend(locale_findings)
+    response_page_indexability = {
+        page["route"]: is_indexable_page(page)
+        for page in manifest_pages
+        if isinstance(page.get("route"), str)
+    }
+    for target_path, contract in locale_contract.items():
+        try:
+            route = html_to_route(ROOT / target_path)
+        except ValueError:
+            continue
+        response_page_indexability[route] = bool(contract["indexable"])
+    all_findings.extend(
+        validate_header_robots_indexing(
+            ROOT / "_headers",
+            response_page_indexability,
+        )
+    )
     all_findings.extend(validate_sitemap_duplicates())
     all_findings.extend(validate_sitemap_lastmod_dates())
     all_findings.extend(validate_source_seo_contract(manifest_pages))

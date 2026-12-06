@@ -1,6 +1,8 @@
 # OverKill Hill P³ — edge headers
 # Format compatible with Cloudflare Pages / Netlify _headers files.
 # If served by Cloudflare directly, mirror these via Transform Rules.
+# Static checks compare any X-Robots-Tag rules with page contracts.
+# Direct GitHub Pages ignores this file; it does not verify delivered response headers.
 
 /*
   X-Content-Type-Options: nosniff

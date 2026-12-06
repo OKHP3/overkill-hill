@@ -2919,6 +2919,97 @@ class SEOFixtureTests(unittest.TestCase):
         )
         self.assertNotIn("nosnippet", commented_message)
 
+    def test_response_robots_headers_match_route_indexing_contracts(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            headers_path = Path(directory) / "_headers"
+            headers_path.write_text(
+                "/public/\n"
+                "  X-Robots-Tag: noindex, nofollow\n"
+                "\n"
+                "/draft/\n"
+                "  X-Robots-Tag: noindex, nofollow\n"
+                "\n"
+                "/indexed/\n"
+                "  X-Robots-Tag: index, follow\n"
+                "\n"
+                "/unknown/\n"
+                "  X-Robots-Tag: noindex\n",
+                encoding="utf-8",
+            )
+            findings = validator.validate_header_robots_indexing(
+                headers_path,
+                {
+                    "/public/": True,
+                    "/draft/": False,
+                    "/indexed/": True,
+                },
+            )
+
+        errors = [finding for finding in findings if finding.severity == "ERROR"]
+        self.assertEqual(len(errors), 1, findings_text(errors))
+        self.assertEqual(errors[0].page, "/public/")
+        self.assertIn("declares noindex", errors[0].msg)
+        self.assertIn("page contract is index", errors[0].msg)
+        self.assertTrue(
+            any(
+                finding.severity == "WARN"
+                and "GitHub Pages ignores repository _headers" in finding.msg
+                for finding in findings
+            ),
+            findings_text(findings),
+        )
+        self.assertTrue(
+            any(
+                finding.severity == "WARN"
+                and finding.page == "/unknown/"
+                and "matches no known page contract" in finding.msg
+                for finding in findings
+            ),
+            findings_text(findings),
+        )
+
+    def test_github_pages_header_limitation_is_not_a_clean_pass(self) -> None:
+        findings = validator.validate_header_robots_indexing(
+            ROOT / "_headers",
+            {"/": True},
+        )
+        self.assertTrue(
+            any(
+                finding.severity == "WARN"
+                and "response X-Robots-Tag delivery is not verified" in finding.msg
+                for finding in findings
+            ),
+            findings_text(findings),
+        )
+
+    def test_response_robots_header_all_none_aliases_set_indexing_policy(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            headers_path = Path(directory) / "_headers"
+            headers_path.write_text(
+                "/draft/\n"
+                "  X-Robots-Tag: all, follow\n"
+                "\n"
+                "/public/\n"
+                "  X-Robots-Tag: none\n",
+                encoding="utf-8",
+            )
+            findings = validator.validate_header_robots_indexing(
+                headers_path,
+                {
+                    "/draft/": False,
+                    "/public/": True,
+                },
+            )
+
+        errors = [finding for finding in findings if finding.severity == "ERROR"]
+        self.assertEqual(
+            {finding.page for finding in errors},
+            {"/draft/", "/public/"},
+            findings_text(errors),
+        )
+        self.assertTrue(any("declares index" in finding.msg for finding in errors))
+        self.assertTrue(any("declares noindex" in finding.msg for finding in errors))
+
     def test_locale_robots_conflicts_are_rejected_and_consistent_duplicates_pass(self) -> None:
         fixture = self.fixture_data["robots_directive_conflicts"]
         relative_path = "de/index.html"
