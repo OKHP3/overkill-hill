@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, statSync } from "node:fs";
 import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { after, before, test } from "node:test";
@@ -1148,10 +1148,28 @@ function configuredSiteInputs(projectRoot = repositoryRoot) {
     }));
   }
 
-  const available = siteRoots.filter((site) => site.root && directoryExists(site.root));
-  if (available.length === 0) return [];
-  if (available.length !== DEFAULT_SITE_ROOTS.length) {
-    throw new Error(`Theme-control sync requires all three site checkouts; found ${available.map(({ name }) => name).join(", ")}`);
+  const checkoutStates = siteRoots.map((site) => ({
+    ...site,
+    checkoutPresent: existsSync(site.root),
+    missingReviewFiles: missingReviewFiles(site.root),
+  }));
+  if (checkoutStates.every(({ checkoutPresent }) => !checkoutPresent)) return [];
+  if (checkoutStates.some(({ missingReviewFiles: missing }) => missing.length > 0)) {
+    const problems = checkoutStates.flatMap((site) => {
+      if (!site.checkoutPresent) {
+        return [`${site.name} checkout is absent at ${site.localPath}`];
+      }
+      if (site.missingReviewFiles.length > 0) {
+        return [
+          `${site.name} checkout at ${site.localPath} is incomplete; missing ` +
+          site.missingReviewFiles.join(", "),
+        ];
+      }
+      return [];
+    });
+    throw new Error(
+      `Theme-control sync requires complete site checkouts: ${problems.join("; ")}`,
+    );
   }
   throw new Error(
     "THEME_CONTROL_SITES must pin all three site revisions; mutable sibling worktrees cannot be audit baselines",
@@ -1347,6 +1365,39 @@ test("optional cross-site audit skips when no sibling checkouts are present", as
   }
 });
 
+test("incomplete sibling checkouts name missing review files and local paths", async () => {
+  const temporary = await mkdtemp(join(tmpdir(), "theme-controls-incomplete-sibling-"));
+  const projectRoot = join(temporary, "project");
+  const glee = foundationSiteContract.find((site) => site.name === "Glee");
+  const previous = process.env.THEME_CONTROL_SITES;
+  try {
+    await mkdir(projectRoot);
+    delete process.env.THEME_CONTROL_SITES;
+    const gleeRoot = resolve(projectRoot, glee.localPath);
+    await mkdir(gleeRoot, { recursive: true });
+    await writeFile(join(gleeRoot, "index.html"), "<!doctype html>");
+    await mkdir(join(gleeRoot, "assets", "css", "theme.css"), { recursive: true });
+
+    assert.throws(
+      () => configuredSiteInputs(projectRoot),
+      (error) => {
+        assert.match(error.message, /Theme-control sync requires complete site checkouts/);
+        assert.match(error.message, /OKH checkout is absent at \.\.\/overkill-hill/);
+        assert.match(
+          error.message,
+          /Glee checkout at \.\.\/glee-fullytools is incomplete; missing assets\/css\/theme\.css, assets\/js\/app\.js/,
+        );
+        assert.match(error.message, /AskJamie checkout is absent at \.\.\/askjamie/);
+        return true;
+      },
+    );
+  } finally {
+    if (previous === undefined) delete process.env.THEME_CONTROL_SITES;
+    else process.env.THEME_CONTROL_SITES = previous;
+    await rm(temporary, { recursive: true, force: true });
+  }
+});
+
 test("available sibling worktrees require immutable revision pins", async () => {
   const temporary = await mkdtemp(join(tmpdir(), "theme-controls-unpinned-siblings-"));
   const projectRoot = join(temporary, "project");
@@ -1374,10 +1425,22 @@ test("available sibling worktrees require immutable revision pins", async () => 
   }
 });
 
-function directoryExists(path) {
-  return existsSync(join(path, "index.html")) &&
-    existsSync(join(path, "assets", "css", "theme.css")) &&
-    existsSync(join(path, "assets", "js", "app.js"));
+const REQUIRED_THEME_REVIEW_FILES = [
+  "index.html",
+  "assets/css/theme.css",
+  "assets/js/app.js",
+];
+
+function missingReviewFiles(root) {
+  return REQUIRED_THEME_REVIEW_FILES.filter((path) => !isRegularFile(join(root, path)));
+}
+
+function isRegularFile(path) {
+  try {
+    return statSync(path).isFile();
+  } catch {
+    return false;
+  }
 }
 
 function noConfiguredSiteCheckoutsMessage() {
