@@ -622,7 +622,7 @@ class ReleaseEntrypointSmokeTests(unittest.TestCase):
         self.assertNotIn("locale 'es' pages", result.stderr)
         self.assertNotIn("Traceback", result.stderr)
 
-    def test_locale_checker_wrapper_reports_duplicate_route_ownership(self) -> None:
+    def test_locale_checker_wrapper_reports_all_duplicate_route_ownership_conflicts(self) -> None:
         root = self.fixture / "duplicate-route-ownership"
         root.mkdir()
         manifest = root / "locale-manifest.json"
@@ -630,6 +630,25 @@ class ReleaseEntrypointSmokeTests(unittest.TestCase):
             ROOT / "tests" / "fixtures" / "seo" / "locale-duplicate-target-routes.json",
             manifest,
         )
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+        fr_page = data["locales"]["fr"]["pages"][0]
+        de_page = data["locales"]["de"]["pages"][0]
+        data["locales"]["fr"]["pages"].append(
+            {
+                **fr_page,
+                "target_route": "/fr/about/",
+                "target_path": "fr/about/index.html",
+            }
+        )
+        data["locales"]["de"]["pages"].insert(
+            0,
+            {
+                **de_page,
+                "target_route": "/fr/about/",
+                "target_path": "de/about/index.html",
+            },
+        )
+        manifest.write_text(json.dumps(data), encoding="utf-8")
         (root / "index.html").write_text(site_page(), encoding="utf-8")
         sitemap = root / "locale-sitemap.xml"
         sitemap.write_text(
@@ -668,9 +687,17 @@ class ReleaseEntrypointSmokeTests(unittest.TestCase):
         self.assertEqual(1, result.returncode, result.stdout + result.stderr)
         self.assertEqual("", result.stdout)
         self.assertIn("Locale link check failed:\n", result.stderr)
-        self.assertIn(
-            "  - locale target route is claimed by multiple locales: /fr/ (de, fr)\n",
-            result.stderr,
+        ownership_findings = [
+            line
+            for line in result.stderr.splitlines()
+            if "locale target route is claimed by multiple locales:" in line
+        ]
+        self.assertEqual(
+            [
+                "  - locale target route is claimed by multiple locales: /fr/ (de, fr)",
+                "  - locale target route is claimed by multiple locales: /fr/about/ (de, fr)",
+            ],
+            ownership_findings,
         )
 
     def test_locale_checker_wrapper_rejects_repeated_route_within_locale(self) -> None:
