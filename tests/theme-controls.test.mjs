@@ -1097,7 +1097,24 @@ function configuredSiteInputs(projectRoot = repositoryRoot) {
     const configured = JSON.parse(process.env.THEME_CONTROL_SITES);
     assert.ok(Array.isArray(configured), "THEME_CONTROL_SITES must be a JSON array");
     const names = new Set();
-    for (const site of configured) {
+    for (const [index, site] of configured.entries()) {
+      assert.ok(
+        site && typeof site === "object" && !Array.isArray(site),
+        `THEME_CONTROL_SITES[${index}] must be a site record object`,
+      );
+      assert.ok(
+        typeof site.name === "string" && site.name.trim(),
+        `THEME_CONTROL_SITES[${index}].name must be a non-empty string`,
+      );
+      assert.ok(
+        typeof site.root === "string" && site.root.trim(),
+        `THEME_CONTROL_SITES[${site.name}].root must be a non-empty checkout path`,
+      );
+      assert.match(
+        site.revision || "",
+        /^[0-9a-f]{40}$/,
+        `${site.name} must provide an immutable full commit SHA`,
+      );
       if (names.has(site.name)) {
         const expected = siteRoots.find(({ name }) => name === site.name);
         throw new Error(
@@ -1123,11 +1140,6 @@ function configuredSiteInputs(projectRoot = repositoryRoot) {
         site.root,
         expected?.checkoutPath,
         `${site.name || "configured site"} expected checkout path ${expected?.checkoutPath || "<unknown>"}`,
-      );
-      assert.match(
-        site.revision || "",
-        /^[0-9a-f]{40}$/,
-        `${site.name || "configured site"} must provide an immutable full commit SHA`,
       );
     }
     return configured.map((site) => ({
@@ -1202,6 +1214,50 @@ test("configured site revisions must be full lowercase commit SHAs", () => {
 
     process.env.THEME_CONTROL_SITES = JSON.stringify(validConfigured);
     assert.equal(configuredSiteInputs().length, 3);
+  } finally {
+    if (previous === undefined) delete process.env.THEME_CONTROL_SITES;
+    else process.env.THEME_CONTROL_SITES = previous;
+  }
+});
+
+test("malformed configured site records name their invalid required fields", () => {
+  const previous = process.env.THEME_CONTROL_SITES;
+  const validConfigured = foundationSiteContract.map((site) => ({
+    name: site.name,
+    root: site.checkoutPath,
+    revision: "a".repeat(40),
+  }));
+  const malformedRecords = [
+    ["null record", null, /THEME_CONTROL_SITES\[0\] must be a site record object/],
+    [
+      "missing name",
+      { root: validConfigured[0].root, revision: validConfigured[0].revision },
+      /THEME_CONTROL_SITES\[0\]\.name must be a non-empty string/,
+    ],
+    [
+      "missing root",
+      { name: validConfigured[0].name, revision: validConfigured[0].revision },
+      /THEME_CONTROL_SITES\[OKH\]\.root must be a non-empty checkout path/,
+    ],
+    [
+      "missing revision",
+      { name: validConfigured[0].name, root: validConfigured[0].root },
+      /OKH must provide an immutable full commit SHA/,
+    ],
+  ];
+
+  try {
+    for (const [label, record, expectedDiagnostic] of malformedRecords) {
+      const configured = validConfigured.map((site) => ({ ...site }));
+      configured[0] = record;
+      process.env.THEME_CONTROL_SITES = JSON.stringify(configured);
+
+      assert.throws(
+        () => configuredSiteInputs(),
+        expectedDiagnostic,
+        `${label} should identify the invalid record field`,
+      );
+    }
   } finally {
     if (previous === undefined) delete process.env.THEME_CONTROL_SITES;
     else process.env.THEME_CONTROL_SITES = previous;
