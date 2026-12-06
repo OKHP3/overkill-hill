@@ -859,6 +859,32 @@ test("distinguishes empty and malformed focused CSP reports", async () => {
   }
 });
 
+test("reports invalid UTF-8 separately while retaining the uploaded artifact link", async () => {
+  const reportDirectory = await mkdtemp(join(tmpdir(), "csp-summary-invalid-utf8-"));
+  const reportPath = join(reportDirectory, "fixture-report.json");
+  const summaryPath = join(reportDirectory, "summary.md");
+  const artifactUrl = "https://github.com/example/site/actions/runs/123/artifacts/456";
+
+  try {
+    await writeFile(reportPath, Buffer.from([0x7b, 0xff, 0x7d]));
+
+    const result = await runFixtureSummary(reportPath, summaryPath, artifactUrl);
+    assert.equal(result.status, 0, result.output);
+    const summary = await readFile(summaryPath, "utf8");
+    assert.match(
+      summary,
+      /\| unavailable \| UNKNOWN \| unknown \| Focused CSP fixture report is not valid UTF-8\./,
+    );
+    assert.doesNotMatch(summary, /malformed JSON/);
+    assert.match(
+      summary,
+      /Focused CSP evidence artifact: \[csp-fixture-report\.json\]\(https:\/\/github\.com\/example\/site\/actions\/runs\/123\/artifacts\/456\)/,
+    );
+  } finally {
+    await rm(reportDirectory, { recursive: true, force: true });
+  }
+});
+
 test("distinguishes a valid report with no fixture results", async () => {
   const reportDirectory = await mkdtemp(join(tmpdir(), "csp-summary-no-results-"));
   const reportPath = join(reportDirectory, "fixture-report.json");

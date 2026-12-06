@@ -30,6 +30,7 @@
 import { loadFunctionalPaths } from './release-qa-inventory.mjs';
 import { chromium, firefox, webkit } from "playwright";
 import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
+import { TextDecoder } from "node:util";
 
 const DEFAULT_BASE_URL = "http://127.0.0.1:5000";
 const baseArg = process.argv.find((arg) => arg.startsWith("--base-url="));
@@ -238,7 +239,13 @@ function writeFixtureSummary(reportPath) {
   let reportStatus = "available";
   let source;
   try {
-    source = readFileSync(reportPath, "utf8");
+    const bytes = readFileSync(reportPath);
+    try {
+      source = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    } catch {
+      reportStatus = "malformed";
+      reportError = "Focused CSP fixture report is not valid UTF-8.";
+    }
   } catch (error) {
     reportStatus = error.code === "ENOENT" ? "missing" : "unreadable";
     reportError = error.code === "ENOENT"
