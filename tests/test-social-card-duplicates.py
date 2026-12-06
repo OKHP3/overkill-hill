@@ -260,6 +260,7 @@ class SocialCardDuplicateTests(unittest.TestCase):
         duplicate: str | None,
         noindex: bool,
         include_noindex_conflict: bool = False,
+        include_second_indexable_conflict: bool = False,
     ) -> tuple[int, str, str]:
         with tempfile.TemporaryDirectory(dir=ROOT, prefix=".social-card-site-") as directory:
             page = Path(directory) / "index.html"
@@ -285,6 +286,15 @@ class SocialCardDuplicateTests(unittest.TestCase):
                     "indexable": False,
                     "metadata_source": "localized-page",
                 }
+            second_page = None
+            if include_second_indexable_conflict:
+                second_page = Path(directory) / "second" / "index.html"
+                second_page.parent.mkdir(parents=True)
+                second_page.write_text(
+                    site_fixture_html(duplicate=duplicate, noindex=False),
+                    encoding="utf-8",
+                )
+                pages.append(second_page)
             manifest_page = {
                 "path": relative_page,
                 "route": route,
@@ -297,7 +307,16 @@ class SocialCardDuplicateTests(unittest.TestCase):
                 "meta:twitter:image": SOCIAL_IMAGE,
                 "meta:twitter:image:alt": "Fixture social preview",
             }
-            sitemap_url = MODULE.SITE_ORIGIN + route
+            manifest_pages = [] if noindex else [manifest_page]
+            sitemap_urls = [] if noindex else [MODULE.SITE_ORIGIN + route]
+            if second_page is not None:
+                second_route = MODULE.html_to_route(second_page)
+                manifest_pages.append({
+                    **manifest_page,
+                    "path": second_page.relative_to(ROOT).as_posix(),
+                    "route": second_route,
+                })
+                sitemap_urls.append(MODULE.SITE_ORIGIN + second_route)
             stdout = io.StringIO()
             stderr = io.StringIO()
             patches = [
@@ -305,12 +324,12 @@ class SocialCardDuplicateTests(unittest.TestCase):
                 patch.object(
                     MODULE,
                     "load_sitemap_entries",
-                    return_value={} if noindex else {sitemap_url: None},
+                    return_value={url: None for url in sitemap_urls},
                 ),
                 patch.object(
                     MODULE,
                     "load_source_manifest",
-                    return_value=([] if noindex else [manifest_page], []),
+                    return_value=(manifest_pages, []),
                 ),
                 patch.object(
                     MODULE,
@@ -474,12 +493,36 @@ class SocialCardDuplicateTests(unittest.TestCase):
         self.assertIn("index.html:", conflict_lines[0])
         self.assertNotIn("noindex/index.html", conflict_lines[0])
 
+    def test_site_release_reports_same_field_conflicts_on_both_pages(self):
+        exit_code, stdout, stderr = self._run_site_command(
+            duplicate="og:image",
+            noindex=False,
+            include_second_indexable_conflict=True,
+        )
+
+        output = stdout + stderr
+        self.assertEqual(1, exit_code)
+        conflict_lines = [
+            line for line in output.splitlines()
+            if "conflicting duplicate social-card metadata for meta:og:image: " in line
+        ]
+        self.assertTrue(
+            any(
+                "/index.html:" in line and "/second/index.html:" not in line
+                for line in conflict_lines
+            ),
+            output,
+        )
+        self.assertTrue(any("/second/index.html:" in line for line in conflict_lines), output)
+        self.assertTrue(all("conflicting-card.png" in line for line in conflict_lines), output)
+
     def _run_locale_command(
         self,
         *,
         duplicate: str | None,
         noindex: bool,
         include_noindex_conflict: bool = False,
+        include_second_indexable_conflict: bool = False,
     ) -> tuple[int, str]:
         with tempfile.TemporaryDirectory(dir=ROOT, prefix=".social-card-locale-") as directory:
             root = Path(directory)
@@ -531,6 +574,32 @@ class SocialCardDuplicateTests(unittest.TestCase):
                     "indexable": False,
                     "metadata_source": "localized-page",
                 })
+            second_target_route = None
+            if include_second_indexable_conflict:
+                source_second = root / "second" / "index.html"
+                target_second = root / "fr" / "second" / "index.html"
+                source_second.parent.mkdir(parents=True, exist_ok=True)
+                target_second.parent.mkdir(parents=True, exist_ok=True)
+                source_second.write_text(source_fixture_html("/second/"), encoding="utf-8")
+                target_second.write_text(
+                    locale_fixture_html(
+                        route="/fr/second/",
+                        locale="fr",
+                        source_route="/second/",
+                        duplicate=duplicate,
+                        noindex=False,
+                    ),
+                    encoding="utf-8",
+                )
+                second_target_route = "/fr/second/"
+                pages.append({
+                    "source_route": "/second/",
+                    "target_route": second_target_route,
+                    "source_path": source_second.relative_to(ROOT).as_posix(),
+                    "target_path": target_second.relative_to(ROOT).as_posix(),
+                    "indexable": True,
+                    "metadata_source": "localized-page",
+                })
             manifest = root / "manifest.json"
             manifest.write_text(
                 json.dumps(
@@ -545,13 +614,20 @@ class SocialCardDuplicateTests(unittest.TestCase):
                 encoding="utf-8",
             )
             sitemap = root / "sitemap.xml"
+            sitemap_targets = [] if noindex else ["/fr/"]
+            if second_target_route and not noindex:
+                sitemap_targets.append(second_target_route)
+            sitemap_entries = "".join(
+                f"<url><loc>https://overkillhill.com{route}</loc></url>"
+                for route in sitemap_targets
+            )
             sitemap.write_text(
                 """<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://overkillhill.com/</loc></url>
-  {target}
+  {targets}
 </urlset>
-""".format(target="" if noindex else "<url><loc>https://overkillhill.com/fr/</loc></url>"),
+""".format(targets=sitemap_entries),
                 encoding="utf-8",
             )
             search_index = root / "search-index.json"
@@ -559,8 +635,8 @@ class SocialCardDuplicateTests(unittest.TestCase):
                 json.dumps(
                     {
                         "locale": "fr",
-                        "count": 0 if noindex else 1,
-                        "entries": [] if noindex else [{"url": "/fr/"}],
+                        "count": len(sitemap_targets),
+                        "entries": [{"url": route} for route in sitemap_targets],
                     }
                 ),
                 encoding="utf-8",
@@ -698,6 +774,25 @@ class SocialCardDuplicateTests(unittest.TestCase):
         self.assertIn("meta:og:image", output)
         self.assertEqual(1, output.count("conflicting duplicate social-card metadata"))
         self.assertNotIn("fr/about/index.html", output)
+
+    def test_locale_release_reports_same_field_conflicts_on_both_pages(self):
+        exit_code, output = self._run_locale_command(
+            duplicate="og:image",
+            noindex=False,
+            include_second_indexable_conflict=True,
+        )
+
+        self.assertEqual(1, exit_code)
+        conflict_lines = [
+            line for line in output.splitlines()
+            if "conflicting duplicate social-card metadata for meta:og:image: " in line
+        ]
+        self.assertTrue(any("/fr/index.html:" in line for line in conflict_lines), output)
+        self.assertTrue(
+            any("/fr/second/index.html:" in line for line in conflict_lines),
+            output,
+        )
+        self.assertTrue(all("conflicting-card.png" in line for line in conflict_lines), output)
 
 
 if __name__ == "__main__":
