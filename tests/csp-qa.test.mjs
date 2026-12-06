@@ -883,6 +883,49 @@ test("shows explicit pass and fail results for a mixed focused fixture report", 
   }
 });
 
+test("shows zero totals for the missing pass or fail group", async (t) => {
+  const reportDirectory = await mkdtemp(join(tmpdir(), "csp-summary-zero-group-"));
+  const reportPath = join(reportDirectory, "fixture-report.json");
+  const summaryPath = join(reportDirectory, "summary.md");
+  const cases = [
+    {
+      name: "all pass",
+      fixtures: [
+        { path: "/passing.html", pass: true, errors: [] },
+        { path: "/also-passing.html", pass: true, errors: [] },
+      ],
+      expectedTotals: { pass: 2, fail: 0 },
+      expectedMarkdown: /\*\*2 PASS\*\*, \*\*0 FAIL\*\*/,
+    },
+    {
+      name: "all fail",
+      fixtures: [
+        { path: "/failing.html", pass: false, errors: ["CSP: blocked"] },
+        { path: "/also-failing.html", pass: false, errors: ["CSP: inline script blocked"] },
+      ],
+      expectedTotals: { pass: 0, fail: 2 },
+      expectedMarkdown: /\*\*0 PASS\*\*, \*\*2 FAIL\*\*/,
+    },
+  ];
+
+  try {
+    for (const scenario of cases) {
+      await t.test(scenario.name, async () => {
+        const report = makeFocusedFixtureReport(scenario.fixtures);
+        assert.deepEqual(report.summary, scenario.expectedTotals);
+        await writeFile(reportPath, `${JSON.stringify(report)}\n`);
+
+        const result = await runFixtureSummary(reportPath, summaryPath);
+        assert.equal(result.status, 0, result.output);
+        const summary = await readFile(summaryPath, "utf8");
+        assert.match(summary, scenario.expectedMarkdown);
+      });
+    }
+  } finally {
+    await rm(reportDirectory, { recursive: true, force: true });
+  }
+});
+
 test("keeps fixtures with missing or non-boolean pass values UNKNOWN", async () => {
   const reportDirectory = await mkdtemp(join(tmpdir(), "csp-summary-unknown-"));
   const reportPath = join(reportDirectory, "fixture-report.json");
