@@ -421,6 +421,7 @@ class ReleaseEntrypointSmokeTests(unittest.TestCase):
             "sitemap.xml: sitemap URL entry at position 1 is missing closing </url>",
             output,
         )
+        self.assertNotIn("WARN: sitemap.xml not found or empty.", output)
         self.assertNotIn("Traceback", output)
         self.assertNotIn("ParseError", output)
 
@@ -838,8 +839,52 @@ class ReleaseEntrypointSmokeTests(unittest.TestCase):
         self.assertEqual(1, result.returncode, result.stdout + result.stderr)
         output = result.stdout + result.stderr
         self.assertIn(f"{sitemap}: sitemap is not valid UTF-8", output)
+        self.assertNotIn("WARN: sitemap.xml not found or empty.", output)
         self.assertNotIn("Traceback", output)
         self.assertNotIn("UnicodeDecodeError", output)
+
+    def test_validate_site_keeps_missing_and_empty_sitemap_warning(self) -> None:
+        sitemap = self.fixture / "sitemap.xml"
+        for state in ("missing", "empty"):
+            with self.subTest(state=state):
+                if sitemap.exists():
+                    sitemap.unlink()
+                if state == "empty":
+                    sitemap.write_text(
+                        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>',
+                        encoding="utf-8",
+                    )
+                result = subprocess.run(
+                    [sys.executable, str(self.fixture / "scripts" / "validate-site.py")],
+                    cwd=self.fixture,
+                    env=self._environment(),
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+
+                self.assertIn(
+                    "WARN: sitemap.xml not found or empty.",
+                    result.stdout + result.stderr,
+                )
+
+    def test_validate_site_does_not_label_unreadable_sitemap_empty(self) -> None:
+        sitemap = self.fixture / "sitemap.xml"
+        sitemap.unlink()
+        sitemap.mkdir()
+        result = subprocess.run(
+            [sys.executable, str(self.fixture / "scripts" / "validate-site.py")],
+            cwd=self.fixture,
+            env=self._environment(),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+        output = result.stdout + result.stderr
+        self.assertIn(f"{sitemap}: sitemap could not be read:", output)
+        self.assertNotIn("WARN: sitemap.xml not found or empty.", output)
+        self.assertNotIn("Traceback", output)
 
     def test_locale_checker_reports_all_incomplete_locale_declarations(self) -> None:
         manifest = self.fixture / "locale-manifest.json"

@@ -537,6 +537,14 @@ def _sitemap_entries_with_positions_and_findings_from_path(
                 "sitemap is not valid UTF-8",
             )
         ]
+    except OSError as exc:
+        return [], [
+            Finding(
+                "ERROR",
+                str(sitemap_path),
+                f"sitemap could not be read: {exc}",
+            )
+        ]
     try:
         document = parse_sitemap_xml(text)
     except ET.ParseError:
@@ -3060,7 +3068,8 @@ def validate_generated_theme_controls() -> list[Finding]:
 def main() -> int:
     sitemap_entries = load_sitemap_entries()
     sitemap_urls = set(sitemap_entries)
-    if not sitemap_urls:
+    sitemap_findings = validate_sitemap_duplicates()
+    if not sitemap_urls and not sitemap_findings:
         print("WARN: sitemap.xml not found or empty.")
 
     pages = find_html_files()
@@ -3094,7 +3103,7 @@ def main() -> int:
             response_page_indexability,
         )
     )
-    all_findings.extend(validate_sitemap_duplicates())
+    all_findings.extend(sitemap_findings)
     all_findings.extend(validate_sitemap_lastmod_dates())
     all_findings.extend(validate_source_seo_contract(manifest_pages))
     all_findings.extend(validate_article_jsonld_source(manifest_pages, sitemap_entries))
