@@ -251,21 +251,27 @@ function writeFixtureSummary(reportPath) {
   const fixtures = reportStatus === "available" ? report.fixtures : [];
   const computedPassCount = fixtures.filter((fixture) => fixture.pass === true).length;
   const computedFailCount = fixtures.filter((fixture) => fixture.pass === false).length;
+  const computedUnknownCount = fixtures.filter(
+    (fixture) => fixture.pass !== true && fixture.pass !== false,
+  ).length;
   const declaredTotals = reportStatus === "available" ? report.summary : null;
   const hasDeclaredTotals = declaredTotals &&
     Number.isInteger(declaredTotals.pass) && declaredTotals.pass >= 0 &&
     Number.isInteger(declaredTotals.fail) && declaredTotals.fail >= 0 &&
+    Number.isInteger(declaredTotals.unknown) && declaredTotals.unknown >= 0 &&
     declaredTotals.pass === computedPassCount &&
-    declaredTotals.fail === computedFailCount;
+    declaredTotals.fail === computedFailCount &&
+    declaredTotals.unknown === computedUnknownCount;
   const passCount = hasDeclaredTotals ? declaredTotals.pass : computedPassCount;
   const failCount = hasDeclaredTotals ? declaredTotals.fail : computedFailCount;
+  const unknownCount = hasDeclaredTotals ? declaredTotals.unknown : computedUnknownCount;
   const lines = [
     "## CSP fixture diagnostics",
     "",
     "Focused CSP fixture regressions failed. The full browser output remains in the check log.",
     "",
     ...(fixtures.length
-      ? [`Fixture totals: **${passCount} PASS**, **${failCount} FAIL**.`, ""]
+      ? [`Fixture totals: **${passCount} PASS**, **${failCount} FAIL**, **${unknownCount} UNKNOWN**.`, ""]
       : []),
     "| Fixture | Result | Diagnostic categories | Key browser diagnostic |",
     "| --- | --- | --- | --- |",

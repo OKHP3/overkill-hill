@@ -83,6 +83,9 @@ function makeFocusedFixtureReport(fixtures) {
     summary: {
       pass: fixtures.filter((fixture) => fixture.pass === true).length,
       fail: fixtures.filter((fixture) => fixture.pass === false).length,
+      unknown: fixtures.filter(
+        (fixture) => fixture.pass !== true && fixture.pass !== false,
+      ).length,
     },
     fixtures,
   };
@@ -859,7 +862,7 @@ test("shows explicit pass and fail results for a mixed focused fixture report", 
       { path: "/failing.html", pass: false, errors: ["CSP: blocked"] },
       { path: "/also-failing.html", pass: false, errors: ["CSP: inline script blocked"] },
     ]);
-    assert.deepEqual(report.summary, { pass: 2, fail: 2 });
+    assert.deepEqual(report.summary, { pass: 2, fail: 2, unknown: 0 });
     await writeFile(reportPath, `${JSON.stringify(report)}\n`);
 
     const result = await runFixtureSummary(reportPath, summaryPath);
@@ -877,7 +880,10 @@ test("shows explicit pass and fail results for a mixed focused fixture report", 
       summary,
       /\| \/also-failing\.html \| FAIL \| CSP \| CSP: inline script blocked \|/,
     );
-    assert.match(summary, /Fixture totals: \*\*2 PASS\*\*, \*\*2 FAIL\*\*\./);
+    assert.match(
+      summary,
+      /Fixture totals: \*\*2 PASS\*\*, \*\*2 FAIL\*\*, \*\*0 UNKNOWN\*\*\./,
+    );
   } finally {
     await rm(reportDirectory, { recursive: true, force: true });
   }
@@ -894,8 +900,8 @@ test("shows zero totals for the missing pass or fail group", async (t) => {
         { path: "/passing.html", pass: true, errors: [] },
         { path: "/also-passing.html", pass: true, errors: [] },
       ],
-      expectedTotals: { pass: 2, fail: 0 },
-      expectedMarkdown: /\*\*2 PASS\*\*, \*\*0 FAIL\*\*/,
+      expectedTotals: { pass: 2, fail: 0, unknown: 0 },
+      expectedMarkdown: /\*\*2 PASS\*\*, \*\*0 FAIL\*\*, \*\*0 UNKNOWN\*\*/,
     },
     {
       name: "all fail",
@@ -903,8 +909,8 @@ test("shows zero totals for the missing pass or fail group", async (t) => {
         { path: "/failing.html", pass: false, errors: ["CSP: blocked"] },
         { path: "/also-failing.html", pass: false, errors: ["CSP: inline script blocked"] },
       ],
-      expectedTotals: { pass: 0, fail: 2 },
-      expectedMarkdown: /\*\*0 PASS\*\*, \*\*2 FAIL\*\*/,
+      expectedTotals: { pass: 0, fail: 2, unknown: 0 },
+      expectedMarkdown: /\*\*0 PASS\*\*, \*\*2 FAIL\*\*, \*\*0 UNKNOWN\*\*/,
     },
   ];
 
@@ -926,24 +932,24 @@ test("shows zero totals for the missing pass or fail group", async (t) => {
   }
 });
 
-test("keeps fixtures with missing or non-boolean pass values UNKNOWN", async () => {
+test("includes unknown outcomes beside pass and fail totals", async () => {
   const reportDirectory = await mkdtemp(join(tmpdir(), "csp-summary-unknown-"));
   const reportPath = join(reportDirectory, "fixture-report.json");
   const summaryPath = join(reportDirectory, "summary.md");
 
   try {
-    await writeFile(reportPath, `${JSON.stringify({
-      version: 1,
-      mode: "csp-fixtures",
-      fixtures: [
-        { path: "/missing-pass.html", errors: ["CSP: blocked"] },
-        {
-          path: "/non-boolean-pass.html",
-          pass: "false",
-          errors: ["PASS: no browser violations found"],
-        },
-      ],
-    })}\n`);
+    const report = makeFocusedFixtureReport([
+      { path: "/passing.html", pass: true, errors: [] },
+      { path: "/failing.html", pass: false, errors: ["CSP: blocked"] },
+      { path: "/missing-pass.html", errors: ["CSP: blocked"] },
+      {
+        path: "/non-boolean-pass.html",
+        pass: "false",
+        errors: ["PASS: no browser violations found"],
+      },
+    ]);
+    assert.deepEqual(report.summary, { pass: 1, fail: 1, unknown: 2 });
+    await writeFile(reportPath, `${JSON.stringify(report)}\n`);
 
     const result = await runFixtureSummary(reportPath, summaryPath);
     assert.equal(result.status, 0, result.output);
@@ -956,7 +962,10 @@ test("keeps fixtures with missing or non-boolean pass values UNKNOWN", async () 
       summary,
       /\| \/non-boolean-pass\.html \| UNKNOWN \| none observed \| PASS: no browser violations found \|/,
     );
-    assert.match(summary, /Fixture totals: \*\*0 PASS\*\*, \*\*0 FAIL\*\*\./);
+    assert.match(
+      summary,
+      /Fixture totals: \*\*1 PASS\*\*, \*\*1 FAIL\*\*, \*\*2 UNKNOWN\*\*\./,
+    );
   } finally {
     await rm(reportDirectory, { recursive: true, force: true });
   }
