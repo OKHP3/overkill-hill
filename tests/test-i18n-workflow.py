@@ -63,6 +63,7 @@ class I18nWorkflowTests(unittest.TestCase):
         mutate_target=None,
         mutate_targets=(),
         change_target_line_endings=None,
+        change_target_lone_cr=None,
         change_source_line_endings=None,
         blocking_locales=None,
         align_ledger_to_copied_pages=False,
@@ -172,6 +173,16 @@ class I18nWorkflowTests(unittest.TestCase):
                     changed.replace(b"\r\n", b"\n"),
                 )
                 target.write_bytes(changed)
+            if change_target_lone_cr is not None:
+                locale, route = change_target_lone_cr
+                page = (route.strip("/") + "/index.html").lstrip("/")
+                target = root / f"{config['target_locales'][locale]['root']}/{page}"
+                original = target.read_bytes()
+                changed = original.replace(b"\r\n", b"\n").replace(b"\n", b"\r")
+                self.assertNotEqual(original, changed)
+                self.assertIn(b"\r", changed)
+                self.assertNotIn(b"\n", changed)
+                target.write_bytes(changed)
             ledger_before = ledger.read_bytes()
             before = {path: path.read_bytes() for path in root.rglob("*") if path.is_file()}
             result = subprocess.run(shlex.split(gate_command()), cwd=root,
@@ -253,6 +264,26 @@ class I18nWorkflowTests(unittest.TestCase):
         self.assertFalse(any(
             item["locale"] == "fr" and item["route"] == route
             for item in report["target_changed"]
+        ))
+
+    def test_lone_cr_in_reviewed_target_is_reported_as_target_changed(self):
+        locale, route = "fr", "/about/"
+        code, report = self.run_copied_site(
+            change_target_lone_cr=(locale, route),
+            blocking_locales=(locale,),
+            align_ledger_to_copied_pages=True,
+        )
+
+        self.assertEqual(1, code)
+        self.assertTrue(any(
+            item["locale"] == locale and item["route"] == route
+            for item in report["target_changed"]
+        ))
+        self.assertTrue(any(
+            item["locale"] == locale
+            and item["route"] == route
+            and item["status"] == "target_changed"
+            for item in report["policy"]["blocking_items"]
         ))
 
     def test_multiple_reviewed_french_target_changes_block_in_one_report(self):
