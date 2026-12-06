@@ -528,6 +528,46 @@ class ReleaseEntrypointSmokeTests(unittest.TestCase):
         self.assertNotIn("locale target route is claimed", result.stderr)
         self.assertNotIn("Traceback", result.stderr)
 
+    def test_locale_checker_reports_all_unlisted_locale_entries(self) -> None:
+        manifest_path = self.fixture / "locale-manifest.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["locales"]["de"] = {}
+        manifest["locales"]["es"] = {}
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        (self.fixture / "fr" / "index.html").write_text(
+            locale_page(),
+            encoding="utf-8",
+        )
+
+        result = subprocess.run(
+            [
+                sys.executable,
+                str(self.fixture / "scripts" / "check-locale-links.py"),
+                "--manifest",
+                str(manifest_path),
+                "--sitemap",
+                str(self.fixture / "locale-sitemap.xml"),
+                "--search-index",
+                str(self.fixture / "search-index.fr.json"),
+            ],
+            cwd=self.fixture,
+            env=self._environment(),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+        self.assertEqual(1, result.returncode, result.stdout + result.stderr)
+        self.assertEqual("", result.stdout)
+        self.assertIn("Locale link check failed:\n", result.stderr)
+        self.assertIn(
+            "manifest locales contains entries absent from target_locales: 'de', 'es'",
+            result.stderr,
+        )
+        self.assertNotIn("locale 'de' pages", result.stderr)
+        self.assertNotIn("locale 'es' pages", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+
     def test_locale_checker_wrapper_reports_duplicate_route_ownership(self) -> None:
         root = self.fixture / "duplicate-route-ownership"
         root.mkdir()

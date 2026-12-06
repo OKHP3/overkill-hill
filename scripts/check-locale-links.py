@@ -279,6 +279,19 @@ def locale_specs(manifest: dict, findings: list[str] | None = None) -> list[dict
         fail(findings, message)
         return []
 
+    listed_locales = {
+        locale for locale in target_locales if isinstance(locale, str)
+    }
+    unlisted_locales = sorted(set(locales) - listed_locales)
+    if unlisted_locales:
+        message = (
+            "manifest locales contains entries absent from target_locales: "
+            + ", ".join(repr(locale) for locale in unlisted_locales)
+        )
+        if findings is None:
+            raise ValueError(message)
+        fail(findings, message)
+
     specs: list[dict] = []
     errors: list[str] = []
     for locale in target_locales:
