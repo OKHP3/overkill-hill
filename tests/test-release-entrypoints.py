@@ -882,6 +882,7 @@ class ReleaseEntrypointSmokeTests(unittest.TestCase):
         )
 
         output = result.stdout + result.stderr
+        self.assertEqual(1, result.returncode, output)
         self.assertIn(f"{sitemap}: sitemap could not be read:", output)
         self.assertNotIn("WARN: sitemap.xml not found or empty.", output)
         self.assertNotIn("Traceback", output)
