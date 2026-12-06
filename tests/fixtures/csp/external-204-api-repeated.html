@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Repeated healthy no-content API fixture</title>
+  </head>
+  <body>
+    <main>
+      <h1>Repeated healthy no-content API fixture</h1>
+    </main>
+    <script>
+      (async () => {
+        for (let request = 0; request < 3; request += 1) {
+          await fetch("__EXTERNAL_BASE_URL__/api/no-content", {
+            cache: "no-store",
+            mode: "cors",
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
