@@ -386,6 +386,8 @@ class ReleaseEntrypointSmokeTests(unittest.TestCase):
         output = result.stdout + result.stderr
         self.assertIn("CSP page inventory requires a Git worktree", output)
         self.assertIn("Run the release validator from the repository checkout", output)
+        self.assertIn("Git reported:", output)
+        self.assertIn("fatal: not a git repository", output)
         self.assertNotIn("Traceback", output)
         self.assertNotIn("CalledProcessError", output)
 
