@@ -15,6 +15,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -1017,6 +1018,52 @@ class SEOFixtureTests(unittest.TestCase):
                 findings,
                 ["locale search index is not valid UTF-8"],
             )
+
+    def test_locale_release_command_reports_invalid_utf8_search_index(self) -> None:
+        source_routes = {"/", "/about/", "/projects/", "/contact/"}
+        promoted_routes = {"/fr/", "/fr/about/", "/fr/projects/"}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest_path, sitemap_path, index_path = self._write_mixed_locale_fixture(
+                root,
+                source_routes | promoted_routes,
+                promoted_routes,
+            )
+            fixture_scripts = root / "scripts"
+            fixture_scripts.mkdir()
+            shutil.copy2(
+                ROOT / "scripts" / "validate-site.py",
+                fixture_scripts / "validate-site.py",
+            )
+            index_path.write_bytes(b'{"locale":"fr","entries":[]}\xff')
+
+            environment = os.environ.copy()
+            environment["OKHP3_VALIDATION_ROOT"] = str(root)
+            environment["PYTHONUTF8"] = "1"
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "scripts" / "check-locale-links.py"),
+                    "--manifest",
+                    str(manifest_path),
+                    "--sitemap",
+                    str(sitemap_path),
+                    "--search-index",
+                    str(index_path),
+                ],
+                cwd=root,
+                env=environment,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+
+        self.assertEqual(1, result.returncode, result.stdout + result.stderr)
+        self.assertEqual("", result.stdout)
+        self.assertIn("Locale link check failed:", result.stderr)
+        self.assertIn("locale search index is not valid UTF-8", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertNotIn("UnicodeDecodeError", result.stderr)
 
     def test_unpublished_locale_rejects_stale_search_index_routes(self) -> None:
         declared_route = "/fr/about/"
