@@ -1,6 +1,8 @@
-# MurderBird LinkedIn series, post 1: Iron Verdict media
+# Iron Verdict media for the MurderBird LinkedIn series
 
-Added 2026-12-04 at the owner's request, so the files can be copied from GitHub into the LinkedIn post. They are not website assets: `docs/` is not part of the release package, so nothing here ships to overkillhill.com.
+**Current assignment, December 6, 2026.** Post 4, *The Walk-On Song*, is planned for December 10 with the native video and cover below. Post 1, *The Run*, is planned for December 7 with a token-activity heatmap. Jamie handles scheduling and any decision to move the video to the opening post. See the [series media plan](https://github.com/OKHP3/murderbird-uncaged/blob/main/records/linkedin-series--drafts-2026-11-13.md) and [publication calendar](https://github.com/OKHP3/murderbird-uncaged/blob/main/records/linkedin-series--publication-schedule.json).
+
+The `murderbird-series-post-1` folder name records the December 4 assembly. [PR #276](https://github.com/OKHP3/overkill-hill/pull/276) preserved copies here for LinkedIn upload. The website release excludes `docs/`. Visitors can [listen to Iron Verdict and open the lyrics](https://overkillhill.com/projects/murderbird-uncaged/#music).
 
 | File | Bytes | SHA-256 |
 |---|---|---|
