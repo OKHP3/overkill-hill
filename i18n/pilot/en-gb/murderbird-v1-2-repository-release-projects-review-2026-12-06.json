@@ -1,0 +1,51 @@
+{
+  "language_pair": "en-US -> en-GB",
+  "source_locale": "en-US",
+  "target_locale": "en-GB",
+  "direction": "one-way",
+  "source_register": "plainspoken",
+  "artifact_type": "html",
+  "route": "/projects/",
+  "source_base_revision": "75bcd305609bac36b54d5cec8ad4456aa733601f",
+  "source_path": "projects/index.html",
+  "source_sha256": "aa1fd525828016e3f1d58be0c5b0c077ca802cc559110a036b4089568dec12e4",
+  "source_normalized_sha256": "47e7df7092f90de0fbe3aa34a33c3c457ccb9888f9b2e88002c9a6ea8e18080c",
+  "target_path": "en-gb/projects/index.html",
+  "target_sha256": "c8f6d73b3ef583589ff6052a0b599450948a1b528f8e189ca3a0f95728c57a65",
+  "voice_profile": "i18n/pilot/en-gb/voice-profile.en-us.json@1.0.0",
+  "dictionary": "i18n/pilot/en-gb/dictionary.en-us-en-uk.json@0.1.0",
+  "dictionary_version": "0.1.0",
+  "status": "machine-drafted",
+  "review_status": "ai-reviewed",
+  "reviewed_on": "2026-12-06",
+  "review": {
+    "method": "Bounded AI editorial review of the exact en-US to en-GB status unit, using the pair dictionary, provisional voice profile, prior unit and current generated English page.",
+    "complete": true,
+    "native_or_human": false,
+    "release_accepted": false
+  },
+  "native_or_human_approval": false,
+  "release_accepted": false,
+  "scope": "Only the existing MurderBird: Uncaged status unit on /projects/: visible brief, status description, source link destination and review date. All other target content and its noindex draft state are preserved.",
+  "source_unit": {
+    "status_brief": "GitHub repository release v1.2.0. The public exhibit pairs v1.1 Living Plates with the Version 37 3D study. Exhibit observed live November 27, 2026 in a browser without WebGL; 3D operation unverified.",
+    "status_text": "Availability: Creative production journal. Maturity: GitHub repository release v1.2.0. The public exhibit pairs v1.1 Living Plates with the Version 37 3D study. Evidence: The v1.0 study is complete. The v1.2.0 release records production work and media choices. The separate v2 study is outside the live exhibit, and work on final character likeness is parked. Delivery: unknown.",
+    "source_link_text": "Source record",
+    "source_link_href": "https://github.com/OKHP3/murderbird-uncaged/blob/48e7ad240d6b05c55f6a4b67ada9380e940d918a/records/release-source-of-truth.md",
+    "review_date_text": "(reviewed 2026-12-06)"
+  },
+  "target_unit": {
+    "status_brief": "GitHub repository release v1.2.0. The public exhibit pairs v1.1 Living Plates with the Version 37 3D study. Exhibit observed live 27 November 2026 in a browser without WebGL; 3D operation unverified.",
+    "status_text": "Availability: Creative production journal. Maturity: GitHub repository release v1.2.0. The public exhibit pairs v1.1 Living Plates with the Version 37 3D study. Evidence: The v1.0 study is complete. The v1.2.0 release records production work and media choices. The separate v2 study is outside the live exhibit, and work on final character likeness is parked. Delivery: unknown.",
+    "source_link_text": "Source record",
+    "source_link_href": "https://github.com/OKHP3/murderbird-uncaged/blob/48e7ad240d6b05c55f6a4b67ada9380e940d918a/records/release-source-of-truth.md",
+    "review_date_text": "(reviewed 2026-12-06)"
+  },
+  "assumptions": [
+    "The source base revision and generated HTML hash identify the English text used for review.",
+    "GitHub v1.2.0, Living Plates v1.1 and the Version 37 3D study retain distinct meanings. The November 27 browser observation is historical.",
+    "The draft catalog status is the only translated unit. AI review was limited to the two versions, names, evidence link and observation."
+  ],
+  "unresolved_terms": [],
+  "prior_incremental_review": "i18n/pilot/en-gb/murderbird-v1-1-final-projects-review-2026-11-27.json"
+}
