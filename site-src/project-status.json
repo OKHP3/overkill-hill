@@ -194,9 +194,9 @@
       }
     },
     {
-      "id": "shoal",
+      "id": "safety-of-the-ai-shoal",
       "title": "SHOAL",
-      "route": "/projects/shoal/",
+      "route": "/projects/safety-of-the-ai-shoal/",
       "kind": "detail",
       "availability": "Published field guide",
       "maturity": "Reference documentation; no hosted service",
@@ -206,7 +206,7 @@
       "evidence": {
         "tier": "source-described",
         "summary": "Repository ships guides, reference builds and June 2026 research; the household reef is described from the owner's December 2026 account.",
-        "source": "site-src/pages/projects/shoal/index.main.html",
+        "source": "site-src/pages/projects/safety-of-the-ai-shoal/index.main.html",
         "delivery": "unknown",
         "revision": "5eca08456e5662cb7ebfc0bd829efcd72e674835",
         "url": "https://github.com/OKHP3/shoal-ai-server/blob/5eca08456e5662cb7ebfc0bd829efcd72e674835/README.md"

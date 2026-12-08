@@ -1914,7 +1914,7 @@
       "parent": "/projects/murderbird-uncaged/"
     },
     {
-      "url": "/projects/shoal/",
+      "url": "/projects/safety-of-the-ai-shoal/",
       "title": "SHOAL: Shared Home/Office AI, Locally | OverKill Hill P³™",
       "category": "Project",
       "description": "A field guide to shared local AI for homes and small offices: one reef runs the models, and every laptop, tablet and phone reaches it through a browser.",
@@ -1935,76 +1935,76 @@
       "body": "Availability: Published field guide. Maturity: Reference documentation; no hosted service. Evidence: Repository ships guides, reference builds and June 2026 research; the household reef is described from the owner's December 2026 account. Delivery: unknown. OverKill Hill P³™ › Projects › SHOAL Field guide · December 2026 SHOAL Shared Home/Office AI, Locally. One machine runs the models, and every screen in the house reaches it. Reference documentation; no hosted service. Delivery unverified. Status and source Availability: Published field guide. Maturity: Reference documentation; no hosted service."
     },
     {
-      "url": "/projects/shoal/#decisions",
+      "url": "/projects/safety-of-the-ai-shoal/#decisions",
       "title": "Key Decisions — SHOAL: Shared Home/Office AI, Locally | OverKill Hill P³™",
       "category": "Project",
       "description": "Architecture Key Decisions Client The browser. No AI software installs on the fish. Core stack Ollama for inference, Open WebUI for accounts and chat Remote access Tailscale.",
       "headings": [],
       "body": "Architecture Key Decisions Client The browser. No AI software installs on the fish. Core stack Ollama for inference, Open WebUI for accounts and chat Remote access Tailscale. Never port forwarding, and never Ollama's API on the open internet. Cloud The ocean is optional, chosen per task rather than by default Roles One reef serves the house. Everyday work belongs on a fish.",
-      "parent": "/projects/shoal/"
+      "parent": "/projects/safety-of-the-ai-shoal/"
     },
     {
-      "url": "/projects/shoal/#honest-math",
+      "url": "/projects/safety-of-the-ai-shoal/#honest-math",
       "title": "The Honest Math — SHOAL: Shared Home/Office AI, Locally | OverKill Hill P³™",
       "category": "Project",
       "description": "Value Framing The Honest Math 💡 The cost guide compares a reef against per-seat subscriptions for a household or office of six. Six ChatGPT Plus seats run about $1,440 in the first year, while a Sweet Spot Reef comes to…",
       "headings": [],
       "body": "Value Framing The Honest Math 💡 The cost guide compares a reef against per-seat subscriptions for a household or office of six. Six ChatGPT Plus seats run about $1,440 in the first year, while a Sweet Spot Reef comes to roughly $817 including electricity and then costs only power to keep running. Those figures are the June 2026 assumptions, not a current quote or a savings guarantee. $1,440 Six ChatGPT Plus seats, year one ~$817 Sweet Spot Reef, year one including electricity My own shoal hasn't cut my ChatGPT Pro or Claude Max spend in any substantial way. What it has done is take the lightweight work off those seats and thin out the rest: I've turned off Perplexity, GitHub Copilot goes in the coming months, and Replit is under consideration. The cloud is still the better AI.",
-      "parent": "/projects/shoal/"
+      "parent": "/projects/safety-of-the-ai-shoal/"
     },
     {
-      "url": "/projects/shoal/#how-it-works",
+      "url": "/projects/safety-of-the-ai-shoal/#how-it-works",
       "title": "How It Works — SHOAL: Shared Home/Office AI, Locally | OverKill Hill P³™",
       "category": "Project",
       "description": "The Pattern How It Works The browser is the front door, Open WebUI is the shared workspace, and Ollama runs the models behind it. Nobody installs AI software on their own device, because the device only has to open a…",
       "headings": [],
       "body": "The Pattern How It Works The browser is the front door, Open WebUI is the shared workspace, and Ollama runs the models behind it. Nobody installs AI software on their own device, because the device only has to open a web page. Accounts, roles and model access live on the reef, so one administrator can decide which models the kids see and which ones the office uses. In the shoal In practice Reef The inference host, running Ollama and Open WebUI. Fish Your laptops, tablets, phones and Chromebooks. A browser is the client. Shoal The home or office network connecting them. Ocean Optional cloud services, used when you choose to go out past the reef. One Reef, Every Screen Every fish reaches the reef the same way, whether it sits on the home network or connects from the road through Tailscale.",
-      "parent": "/projects/shoal/"
+      "parent": "/projects/safety-of-the-ai-shoal/"
     },
     {
-      "url": "/projects/shoal/#links",
+      "url": "/projects/safety-of-the-ai-shoal/#links",
       "title": "Build Your Own — SHOAL: Shared Home/Office AI, Locally | OverKill Hill P³™",
       "category": "Project",
       "description": "Build Your Own Build Your Own Everything you need to stand up a shoal of your own. 🐙 GitHub Repository Guides, reference builds and research 🪸 Build Your Reef The Ollama and Open WebUI install path 🐟 Connect Your Fish…",
       "headings": [],
       "body": "Build Your Own Build Your Own Everything you need to stand up a shoal of your own. 🐙 GitHub Repository Guides, reference builds and research 🪸 Build Your Reef The Ollama and Open WebUI install path 🐟 Connect Your Fish Browser access from every kind of device 👪 Users and Roles Accounts, groups and kid-safe models 🧭 Remote Access The optional Tailscale route back home 🦙 Ollama Local model inference server 💬 Open WebUI The shared browser workspace 🔐 Tailscale Private access to the reef from anywhere",
-      "parent": "/projects/shoal/"
+      "parent": "/projects/safety-of-the-ai-shoal/"
     },
     {
-      "url": "/projects/shoal/#my-shoal",
+      "url": "/projects/safety-of-the-ai-shoal/#my-shoal",
       "title": "The Shoal in My House — SHOAL: Shared Home/Office AI, Locally | OverKill Hill P³™",
       "category": "Project",
       "description": "December 2026 The Shoal in My House I bought my Mac Studio in the spring of 2026 to be a local AI home server, and its build is documented step by step in the Mac Studio Local AI Workbench journal.",
       "headings": [],
       "body": "December 2026 The Shoal in My House I bought my Mac Studio in the spring of 2026 to be a local AI home server, and its build is documented step by step in the Mac Studio Local AI Workbench journal. Along the way it became my everyday driver, and I asked it to do so much that it was no longer good at its original purpose. The reef had quietly turned into a fish. The fix was a new fish rather than a bigger reef. A 16-inch MacBook Pro with an M5 Max now takes over the everyday work and carries its own models through OpenClaw and Nous Hermes when I'm offline or away from home, which lets the Studio go back to the one job it was bought for.",
-      "parent": "/projects/shoal/"
+      "parent": "/projects/safety-of-the-ai-shoal/"
     },
     {
-      "url": "/projects/shoal/#privacy",
+      "url": "/projects/safety-of-the-ai-shoal/#privacy",
       "title": "What Stays Local — SHOAL: Shared Home/Office AI, Locally | OverKill Hill P³™",
       "category": "Project",
       "description": "The Privacy Case What Stays Local The strongest argument for a shoal is control over where prompts are processed, which matters most to families and to regulated offices like law firms and medical practices.",
       "headings": [],
       "body": "The Privacy Case What Stays Local The strongest argument for a shoal is control over where prompts are processed, which matters most to families and to regulated offices like law firms and medical practices. Local inference keeps those prompts inside your own network, but cloud models, web search, integrations and backups each need their own review of what leaves. Local is not automatically secure, either. The reef is a computer full of chat logs, so it needs strong accounts, full-disk encryption, encrypted backups, regular patching and a physical home somewhere other than the lobby. Ollama's API has no authentication of its own, which is why the field guide never exposes it to the internet and uses Tailscale for remote access instead of port forwarding.",
-      "parent": "/projects/shoal/"
+      "parent": "/projects/safety-of-the-ai-shoal/"
     },
     {
-      "url": "/projects/shoal/#quick-facts",
+      "url": "/projects/safety-of-the-ai-shoal/#quick-facts",
       "title": "Quick Facts — SHOAL: Shared Home/Office AI, Locally | OverKill Hill P³™",
       "category": "Project",
       "description": "Field guide details · December 2026 Name Shared Home/Office AI, Locally Core stack Ollama + Open WebUI Clients Any modern browser: Windows, Mac, Chromebook, iOS, Android Remote access Optional, through Tailscale Agent…",
       "headings": [],
       "body": "Field guide details · December 2026 Name Shared Home/Office AI, Locally Core stack Ollama + Open WebUI Clients Any modern browser: Windows, Mac, Chromebook, iOS, Android Remote access Optional, through Tailscale Agent layer Optional OpenClaw gateway My reef Mac Studio M4 Max Ships Guides, reference builds, dated research Does not ship A hosted service, server code or deployment automation License MIT",
-      "parent": "/projects/shoal/"
+      "parent": "/projects/safety-of-the-ai-shoal/"
     },
     {
-      "url": "/projects/shoal/#reference-builds",
+      "url": "/projects/safety-of-the-ai-shoal/#reference-builds",
       "title": "Three Reference Builds — SHOAL: Shared Home/Office AI, Locally | OverKill Hill P³™",
       "category": "Project",
       "description": "Choose Your Hardware Three Reference Builds Each build is a starting hypothesis rather than a shopping list. Memory bandwidth, not raw compute, is the bottleneck for local inference, which is why unified-memory Apple…",
       "headings": [],
       "body": "Choose Your Hardware Three Reference Builds Each build is a starting hypothesis rather than a shopping list. Memory bandwidth, not raw compute, is the bottleneck for local inference, which is why unified-memory Apple Silicon shows up in two of the three tiers. Your own workload and the number of people using the reef at once are the real test. Build Hardware direction June 2026 price Good fit Budget Reef Refurbished small-form-factor office PC with 32GB of RAM, CPU-only inference About $200 to $450 Proving the idea on a spare machine, 1 to 3 light users Sweet Spot Reef Mac mini M4 with 16GB of unified memory $799 Families and small offices running models up to about 14B parameters Power Reef Mac mini M4 Pro or Mac Studio with more memory $1,399 and up Teams that need 24B-class models or…",
-      "parent": "/projects/shoal/"
+      "parent": "/projects/safety-of-the-ai-shoal/"
     },
     {
       "url": "/projects/telling-forward/",

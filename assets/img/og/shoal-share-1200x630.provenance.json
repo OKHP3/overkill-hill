@@ -1,6 +1,6 @@
 {
   "artifact": "shoal-share-1200x630.jpg",
-  "purpose": "Open Graph and Twitter share card for /projects/shoal/",
+  "purpose": "Open Graph and Twitter share card for /projects/safety-of-the-ai-shoal/",
   "source": {
     "repository": "https://github.com/OKHP3/shoal-ai-server",
     "path": "assets/brand/social-preview.jpg",
