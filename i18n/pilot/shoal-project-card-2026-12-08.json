@@ -1,0 +1,24 @@
+{
+  "reviewed_on": "2026-12-08",
+  "source_route": "/projects/",
+  "source_sha256_normalized": "59fa9d2ec49aeaebef385eef6db57ccac28b352972ca132bbc3bb0ab4ff9acd3",
+  "scope": "The new SHOAL project card follows the Mac Studio Local AI Workbench card in both noindex regional draft catalogs. en-GB keeps the English wording, which needs no British spelling change. es-MX translates the card text and status unit; the SHOAL name, the source link and the English detail page are unchanged. The shared English Projects menu now links to SHOAL; regional draft menus are unchanged.",
+  "status": "ai-reviewed-draft",
+  "digest_basis": "committed Git blob bytes, before platform checkout newline conversion",
+  "human_native_approved": false,
+  "release_accepted": false,
+  "targets": [
+    {
+      "locale": "en-gb",
+      "path": "en-gb/projects/index.html",
+      "sha256": "82600d846a68ca9d0758a87a01924c89f433809855cd34523319185633c300ec"
+    },
+    {
+      "locale": "es-mx",
+      "path": "es-mx/projects/index.html",
+      "sha256": "9e0a4a4278a7827a1a2e37931a5871b2a5dbb6aa3813c14c84c5dcebe7e58d83",
+      "reviewed_input": "i18n/pilot/es-mx/reviewed/projects-index.html",
+      "reviewed_input_sha256": "0a40bd4f24575c68f8dc60202eded321ab9e339a75afd1691155c02982ee4f20"
+    }
+  ]
+}

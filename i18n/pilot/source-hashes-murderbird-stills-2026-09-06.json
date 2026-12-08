@@ -8,14 +8,14 @@
     "/contact/": "de73ecd6dd31f786e72ce6a4f134db5d5c797c52b99767ed5555d9a85692fe49"
   },
   "current_release_shell": {
-    "source_revision": "git:fd4682d29dad09d24f753e8433e0ab239f89fb31+murderbird-v1-2-live-exhibit-working-tree",
+    "source_revision": "git:44c4d9c512c3b13d69cffd221d6a09c87271eeb1+shoal-project-page-working-tree",
     "release": "v1.0",
     "scope": "The site-wide release notice now uses the owner-approved English Final Cut announcement. Locale links explicitly carry lang=en-US. Localized labels, navigation, reviewed translation snapshots, noindex draft boundaries, and approval status are preserved. Capability transition notice, modal and footer link added; regional drafts retain noindex and draft status, with explicit English fallback in es-MX. This active source baseline also includes the guarded early theme-storage read and regenerated CSP hashes, reviewed as a runtime-only change with no translation, route, draft-boundary, or approval change. See i18n/pilot/regional-runtime-metadata-review-2026-10-01.json; no human/native approval or release acceptance is implied. English Atom feed discovery added to canonical heads only; body content and regional draft boundaries unchanged.",
     "normalized_routes": {
       "/": "5db04e9af39ab92681689a150ec65f4324ddeb54c57bfabe2f73af4d8da3c813",
-      "/about/": "40b3f575108e324ea7b8e559d3d6cbd60d97c752bbf4988ebfee7c5335e953d2",
-      "/projects/": "af32f12740730b91de5c9689ffc7b208f9432ddeae387b6989f10c0e37671345",
-      "/contact/": "0eb42fcb3e50df2d8419316d3b07db6aa2b34d36dd7264f2d8511307541eb484"
+      "/about/": "c2d951877dd06b1922f398ef99c333f5169cf02867f922d1818f62fab9dd8f76",
+      "/projects/": "59fa9d2ec49aeaebef385eef6db57ccac28b352972ca132bbc3bb0ab4ff9acd3",
+      "/contact/": "3d40efc5a24ec6752a1337e1a5c50061e86f1b56928fe13c64a4f032db67aa68"
     },
     "w03_homepage_feature_review": {
       "base_revision": "git:20c73145b2e6f690138f179b9dfbffbe21b03332",
@@ -120,6 +120,23 @@
         "i18n/pilot/es-mx/murderbird-v1-2-live-exhibit-projects-review-2026-12-08.json"
       ],
       "review_method": "Exact-pair AI editorial review of the two draft catalog status units and their shared evidence URL.",
+      "native_or_human_approval": false,
+      "release_accepted": false,
+      "reviewed_on": "2026-12-08"
+    },
+    "shoal_project_navigation_and_card_review": {
+      "base_revision": "git:44c4d9c512c3b13d69cffd221d6a09c87271eeb1",
+      "scope": "The shared English Projects menu adds SHOAL, and the canonical Projects index adds a SHOAL card after the Mac Studio Local AI Workbench card. Both noindex regional draft catalogs carry the new card; their navigation menus are unchanged, as with the Diagram Truth menu addition.",
+      "prior_normalized_route_hash": {
+        "/about/": "40b3f575108e324ea7b8e559d3d6cbd60d97c752bbf4988ebfee7c5335e953d2",
+        "/projects/": "af32f12740730b91de5c9689ffc7b208f9432ddeae387b6989f10c0e37671345",
+        "/contact/": "0eb42fcb3e50df2d8419316d3b07db6aa2b34d36dd7264f2d8511307541eb484"
+      },
+      "prior_source_revision": "git:fd4682d29dad09d24f753e8433e0ab239f89fb31+murderbird-v1-2-live-exhibit-working-tree",
+      "records": [
+        "i18n/pilot/shoal-project-card-2026-12-08.json"
+      ],
+      "review_method": "Exact-pair AI editorial review of the new SHOAL catalog card for en-GB and es-MX, using each pair dictionary and the generated English card.",
       "native_or_human_approval": false,
       "release_accepted": false,
       "reviewed_on": "2026-12-08"
