@@ -1,0 +1,51 @@
+{
+  "language_pair": "en-US -> en-GB",
+  "source_locale": "en-US",
+  "target_locale": "en-GB",
+  "direction": "one-way",
+  "source_register": "plainspoken",
+  "artifact_type": "html",
+  "route": "/projects/",
+  "source_base_revision": "fd4682d29dad09d24f753e8433e0ab239f89fb31",
+  "source_path": "projects/index.html",
+  "source_sha256": "a9a1ae86b6493a004a7bd702b750374746b7c602c3c97fa1c30c15ece7c34cd6",
+  "source_normalized_sha256": "af32f12740730b91de5c9689ffc7b208f9432ddeae387b6989f10c0e37671345",
+  "target_path": "en-gb/projects/index.html",
+  "target_sha256": "d230cb371899a09bc9eb848fab1c3d69e66cdc0962ddc8aa27b31db968d4d52d",
+  "voice_profile": "i18n/pilot/en-gb/voice-profile.en-us.json@1.0.0",
+  "dictionary": "i18n/pilot/en-gb/dictionary.en-us-en-uk.json@0.1.0",
+  "dictionary_version": "0.1.0",
+  "status": "machine-drafted",
+  "review_status": "ai-reviewed",
+  "reviewed_on": "2026-12-08",
+  "review": {
+    "method": "Bounded AI editorial review of the exact en-US to en-GB status unit, using the pair dictionary, provisional voice profile, prior unit and current generated English page.",
+    "complete": true,
+    "native_or_human": false,
+    "release_accepted": false
+  },
+  "native_or_human_approval": false,
+  "release_accepted": false,
+  "scope": "Only the existing MurderBird: Uncaged status unit on /projects/: visible brief, status description, source link destination and review date. All other target content and its noindex draft state are preserved.",
+  "source_unit": {
+    "status_brief": "GitHub repository release v1.2.0. Since December 6 the public exhibit runs the v1.2.0 build of Living Plates and the Version 37 3D study. Exhibit observed live November 27, 2026 in a browser without WebGL; 3D operation unverified.",
+    "status_text": "Availability: Creative production journal. Maturity: GitHub repository release v1.2.0. Since December 6 the public exhibit runs the v1.2.0 build of Living Plates and the Version 37 3D study. Evidence: The v1.0 study is complete. The v1.2.0 release records production work and media choices. The separate v2 study is outside the live exhibit, and work on final character likeness is parked. Delivery: unknown.",
+    "source_link_text": "Source record",
+    "source_link_href": "https://github.com/OKHP3/murderbird-uncaged/blob/2e5c974bf476bfc97684a1a5c103361180739de7/records/release-source-of-truth.md",
+    "review_date_text": "(reviewed 2026-12-08)"
+  },
+  "target_unit": {
+    "status_brief": "GitHub repository release v1.2.0. Since 6 December the public exhibit runs the v1.2.0 build of Living Plates and the Version 37 3D study. Exhibit observed live 27 November 2026 in a browser without WebGL; 3D operation unverified.",
+    "status_text": "Availability: Creative production journal. Maturity: GitHub repository release v1.2.0. Since 6 December the public exhibit runs the v1.2.0 build of Living Plates and the Version 37 3D study. Evidence: The v1.0 study is complete. The v1.2.0 release records production work and media choices. The separate v2 study is outside the live exhibit, and work on final character likeness is parked. Delivery: unknown.",
+    "source_link_text": "Source record",
+    "source_link_href": "https://github.com/OKHP3/murderbird-uncaged/blob/2e5c974bf476bfc97684a1a5c103361180739de7/records/release-source-of-truth.md",
+    "review_date_text": "(reviewed 2026-12-08)"
+  },
+  "assumptions": [
+    "The source base revision and generated HTML hash identify the English text used for review.",
+    "The v1.2.0 build means the exhibit files republished from the murderbird-uncaged main branch on December 6, which match the v1.2.0 tag. Living Plates and the Version 37 3D study keep their names. The November 27 browser observation is historical.",
+    "The draft catalog status is the only translated unit. AI review was limited to the version, the date, names, the evidence link and the observation."
+  ],
+  "unresolved_terms": [],
+  "prior_incremental_review": "i18n/pilot/en-gb/murderbird-v1-2-repository-release-projects-review-2026-12-06.json"
+}

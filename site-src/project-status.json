@@ -389,8 +389,8 @@
       "route": "/projects/murderbird-uncaged/",
       "kind": "detail",
       "availability": "Creative production journal",
-      "maturity": "GitHub repository release v1.2.0. The public exhibit pairs v1.1 Living Plates with the Version 37 3D study",
-      "reviewed": "2026-12-06",
+      "maturity": "GitHub repository release v1.2.0. Since December 6 the public exhibit runs the v1.2.0 build of Living Plates and the Version 37 3D study",
+      "reviewed": "2026-12-08",
       "shelf": true,
       "shelf_exception": null,
       "evidence": {
@@ -398,8 +398,8 @@
         "summary": "The v1.0 study is complete. The v1.2.0 release records production work and media choices. The separate v2 study is outside the live exhibit, and work on final character likeness is parked.",
         "source": "site-src/pages/projects/murderbird-uncaged/index.main.html",
         "delivery": "unknown",
-        "revision": "48e7ad240d6b05c55f6a4b67ada9380e940d918a",
-        "url": "https://github.com/OKHP3/murderbird-uncaged/blob/48e7ad240d6b05c55f6a4b67ada9380e940d918a/records/release-source-of-truth.md"
+        "revision": "2e5c974bf476bfc97684a1a5c103361180739de7",
+        "url": "https://github.com/OKHP3/murderbird-uncaged/blob/2e5c974bf476bfc97684a1a5c103361180739de7/records/release-source-of-truth.md"
       }
     }
   ]

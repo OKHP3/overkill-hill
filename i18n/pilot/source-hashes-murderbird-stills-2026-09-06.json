@@ -8,13 +8,13 @@
     "/contact/": "de73ecd6dd31f786e72ce6a4f134db5d5c797c52b99767ed5555d9a85692fe49"
   },
   "current_release_shell": {
-    "source_revision": "git:75bcd305609bac36b54d5cec8ad4456aa733601f+murderbird-v1-2-repository-release-working-tree",
+    "source_revision": "git:fd4682d29dad09d24f753e8433e0ab239f89fb31+murderbird-v1-2-live-exhibit-working-tree",
     "release": "v1.0",
     "scope": "The site-wide release notice now uses the owner-approved English Final Cut announcement. Locale links explicitly carry lang=en-US. Localized labels, navigation, reviewed translation snapshots, noindex draft boundaries, and approval status are preserved. Capability transition notice, modal and footer link added; regional drafts retain noindex and draft status, with explicit English fallback in es-MX. This active source baseline also includes the guarded early theme-storage read and regenerated CSP hashes, reviewed as a runtime-only change with no translation, route, draft-boundary, or approval change. See i18n/pilot/regional-runtime-metadata-review-2026-10-01.json; no human/native approval or release acceptance is implied. English Atom feed discovery added to canonical heads only; body content and regional draft boundaries unchanged.",
     "normalized_routes": {
       "/": "5db04e9af39ab92681689a150ec65f4324ddeb54c57bfabe2f73af4d8da3c813",
       "/about/": "40b3f575108e324ea7b8e559d3d6cbd60d97c752bbf4988ebfee7c5335e953d2",
-      "/projects/": "47e7df7092f90de0fbe3aa34a33c3c457ccb9888f9b2e88002c9a6ea8e18080c",
+      "/projects/": "af32f12740730b91de5c9689ffc7b208f9432ddeae387b6989f10c0e37671345",
       "/contact/": "0eb42fcb3e50df2d8419316d3b07db6aa2b34d36dd7264f2d8511307541eb484"
     },
     "w03_homepage_feature_review": {
@@ -107,6 +107,22 @@
       "native_or_human_approval": false,
       "release_accepted": false,
       "reviewed_on": "2026-12-06"
+    },
+    "murderbird_v1_2_live_exhibit_projects_review": {
+      "base_revision": "git:fd4682d29dad09d24f753e8433e0ab239f89fb31",
+      "scope": "The MurderBird catalog status says the public exhibit has run the v1.2.0 build of Living Plates and the Version 37 3D study since December 6.",
+      "prior_normalized_route_hash": {
+        "/projects/": "47e7df7092f90de0fbe3aa34a33c3c457ccb9888f9b2e88002c9a6ea8e18080c"
+      },
+      "prior_source_revision": "git:75bcd305609bac36b54d5cec8ad4456aa733601f+murderbird-v1-2-repository-release-working-tree",
+      "records": [
+        "i18n/pilot/en-gb/murderbird-v1-2-live-exhibit-projects-review-2026-12-08.json",
+        "i18n/pilot/es-mx/murderbird-v1-2-live-exhibit-projects-review-2026-12-08.json"
+      ],
+      "review_method": "Exact-pair AI editorial review of the two draft catalog status units and their shared evidence URL.",
+      "native_or_human_approval": false,
+      "release_accepted": false,
+      "reviewed_on": "2026-12-08"
     }
   },
   "fallback_metadata_update": "PNG fallback only; unchanged editorial text verified against d112ca4e by tests/test-murderbird-fallback-editorial.py; prior review limitations retained.",
