@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- ========================================
+       METADATA: Core Document & Character Set
+       ======================================== -->
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="strict-origin-when-cross-origin" name="referrer"/><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-3Cackdtp7Do2OrDkhZ8HQxibdFsvQhw0sUCB/9aSLkI=' 'sha256-6DuhTBpiipuy9jERXvPLChPCwm7AsB7YeVZHJ5ksPQk=' 'sha256-7cBx9QY/Bh31VpbxxCQoRsGJ3skKVq33jJgT/WH+yDc=' 'sha256-8ER2+OkzKCugkK7Vm/Uk9Q8wG9+QfLmIBVTgWlN7/mg=' 'sha256-99UQai5rp0hhaOiU/AJWBeJOyVoO6s+t372hxKjIioY=' 'sha256-Dt2gj8QI0GHTnQZpQbGdHujIgwdIxlzk14DY3nGy4sI=' 'sha256-Eewh7H9ZxGXhOROAT6ITI6PCzUI/Re68kTe6NDdRHSs=' 'sha256-FIbAjLPhrxn+tkhBj80dTe8aQixOKjtSq44SIFGmQmg=' 'sha256-J/vneuEsWSj5XLlsAovY/jIU503IfRySbtkL77I1j6U=' 'sha256-MFYz70iy3U337WGDTrlJD5y3SPjHty4x4xiNwwt3eXM=' 'sha256-SEHWdY59isAzkbHGHWllo65NDvHkHxeUkDe5F3kHRQY=' 'sha256-WS9/fVEmfzSXpaSEFPNR8prA0c9uRG/id28yOzUFarI=' 'sha256-WWf3hBnOj3Rat/lZq/+EP01wLY+BbdDtt5GC8wVX0Vg=' 'sha256-avRAphKqPQHMltVgbPMK3Aby3Te149GDk6AInGNqybw=' 'sha256-bQeG3wkgT3Z17xF+L0egnr+92D4uADxrE7UZvPoCz/E=' 'sha256-c8+Y6wc9k9NUyn1EY/aJ34yodseL+FSVRa1rqSO0TVg=' 'sha256-eElepNhwMvvfCjchYRv4kRz2yAJ1Mdu2Rc5r0x+pLl0=' 'sha256-h3MviqQvY0Uwcgm9pQwXNx2B0853JumxOwz+7mBrC9w=' 'sha256-lACe5Z6lV8M72Ishex7GHpBbGCKsWl8442uFL1FcLpk=' 'sha256-vMipR6Pj+J1+uzPBaR4tLBFZWq18gxHQrsF4Yl9osVQ=' 'sha256-wBcOJ/YnBvIVcoHaS1Hof0u/IrpkD4IR2zSxMB3DD1k=' 'sha256-z+kbhAfYnais1UUyDCDwulWuXH8+RLiV94ugXlzKRl8='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; style-src-attr 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://overkillhill.com https://*.github.io https://avatars.githubusercontent.com https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://okhp3.github.io; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests" /><meta content="English" name="language"/>
+<!-- ========================================
+       METADATA: Primary Title & Description
+       ======================================== -->
+<title>SHOAL: Shared Home/Office AI, Locally | OverKill Hill P³™</title>
+<meta content="A field guide to shared local AI for homes and small offices: one reef runs the models, and every laptop, tablet and phone reaches it through a browser." name="description"/>
+<meta content="SHOAL, Shared Home/Office AI, home AI server, local AI, shared local AI, Ollama, Open WebUI, Tailscale, OpenClaw, Locally AI, Mac Studio, Mac mini, MacBook Pro M5 Max, small office AI, family AI, data sovereignty, reference builds, OverKill Hill P³™" name="keywords"/>
+<meta content="OverKill Hill P³™" name="author"/>
+<meta content="OverKill Hill P³™" name="creator"/>
+<meta content="OverKill Hill P³™" name="publisher"/>
+<!-- ========================================
+       METADATA: Open Graph (Social Sharing)
+       ======================================== -->
+<meta content="SHOAL: Shared Home/Office AI, Locally | OverKill Hill P³™" property="og:title"/>
+<meta content="A field guide to shared local AI for homes and small offices: one reef runs the models, and every laptop, tablet and phone reaches it through a browser." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://overkillhill.com/projects/safety-of-the-ai-shoal/" property="og:url"/>
+<meta content="https://overkillhill.com/assets/img/og/shoal-share-1200x630.jpg" property="og:image"/>
+<meta content="SHOAL: fish gather around a small AI server in a sunlit coral reef. One reef. Every screen." property="og:image:alt"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="image/jpeg" property="og:image:type"/>
+<meta content="OverKill Hill P³™" property="og:site_name"/>
+<meta content="en_US" property="og:locale"/>
+
+<!-- ========================================
+       METADATA: Twitter Card (X Social)
+       ======================================== -->
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="SHOAL: Shared Home/Office AI, Locally | OverKill Hill P³™" name="twitter:title"/>
+<meta content="A field guide to shared local AI for homes and small offices: one reef runs the models, and every laptop, tablet and phone reaches it through a browser." name="twitter:description"/>
+<meta content="https://overkillhill.com/assets/img/og/shoal-share-1200x630.jpg" name="twitter:image"/>
+<meta content="SHOAL: fish gather around a small AI server in a sunlit coral reef. One reef. Every screen." name="twitter:image:alt"/>
+<meta content="@OverKillHillP3" name="twitter:site"/>
+<meta content="@OverKillHillP3" name="twitter:creator"/>
+<!-- ========================================
+       METADATA: Search & Crawling
+       ======================================== -->
+<meta content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" name="robots"/>
+<meta content="index, follow" name="googlebot"/>
+<meta content="index, follow" name="bingbot"/>
+<meta content="7 days" name="revisit-after"/>
+<link href="/humans.txt" rel="author"/>
+<link href="https://overkillhill.com/projects/safety-of-the-ai-shoal/" rel="canonical"/>
+<link href="https://overkillhill.com/projects/safety-of-the-ai-shoal/" hreflang="en" rel="alternate"/><link href="/feed.xml" rel="alternate" title="OverKill Hill P³™ writing feed" type="application/atom+xml"/>
+<!-- ========================================
+       METADATA: Color Scheme & Theme
+       ======================================== -->
+<meta content="#2a2320" name="theme-color"/>
+<meta content="dark light" name="color-scheme"/>
+<!-- ========================================
+       METADATA: Web App & PWA
+       ======================================== -->
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<!-- ========================================
+       FAVICONS: Multi-Format Icon Support
+       ======================================== -->
+<link href="/assets/img/favicons/murderbird-v2-icon-browser-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/assets/img/favicons/murderbird-v2-icon-browser-16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="/assets/img/favicons/murderbird-v2-icon-browser-48.png" rel="icon" sizes="48x48" type="image/png"/>
+<link href="/assets/img/favicons/murderbird-v2-icon-opaque-180.png" rel="apple-touch-icon" sizes="180x180" type="image/png"/>
+<link href="/assets/img/favicons/murderbird-v2-icon.ico" rel="icon" sizes="any"/>
+<link href="/site.webmanifest" rel="manifest"/>
+<!-- ========================================
+       STYLESHEETS & FONTS
+       ======================================== -->
+<!-- AUTOGEN:SELF-HOSTED-FONTS -->
+<!-- OverKill Hill P³ fonts are loaded by the shared theme stylesheet. -->
+<link href="https://www.googletagmanager.com" rel="dns-prefetch"/>
+<script>!function(){var s=null;try{s=localStorage.getItem("okh-theme")}catch(e){s=null}document.documentElement.setAttribute("data-theme",s==="dark"||(s!=="light"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light")}();</script>
+<link href="/assets/css/theme.css?v=c1a26e86" rel="stylesheet"/>
+<script type="speculationrules">
+    {
+      "prefetch": [
+        { "source": "document", "where": { "and": [
+          { "href_matches": "/*" },
+          { "not": { "selector_matches": "[rel~=nofollow]" } },
+          { "not": { "href_matches": "/*.{png,jpg,jpeg,webp,svg,ico,gif,pdf,zip}" } }
+        ]}, "eagerness": "moderate" }
+      ]
+    }
+    </script>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-VJ1BKXS27H"></script>
+<script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-VJ1BKXS27H');
+    </script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://overkillhill.com/#organization",
+  "name": "OverKill Hill P³™",
+  "url": "https://overkillhill.com/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://overkillhill.com/assets/img/favicons/murderbird-v2-icon-1024.png",
+    "width": 1024,
+    "height": 1024
+  },
+  "sameAs": [
+    "https://www.linkedin.com/company/overkillhillp3",
+    "https://facebook.com/OverKillHillP3/",
+    "https://x.com/OverKillHillP3",
+    "https://www.youtube.com/@OverKillHillP3",
+    "https://ko-fi.com/overkillhillp3",
+    "https://pro.fiverr.com/s/VYKPpoB"
+  ]
+}
+</script>
+</head>
+
+<body class="projects-main">
+  <a class="okh-skip-link" href="#main">Skip to main content</a>
+<header class="site-header" id="top">
+<div class="container">
+<div class="logo">
+<a aria-label="OverKill Hill P³ home" href="/">
+<img alt="OverKill Hill P³" height="40" loading="eager" src="/assets/img/murderbird-v2-icon-nav-96.png" width="40"/>
+<span class="sr-only">OverKill Hill P³™ Home</span>
+</a>
+</div>
+<nav aria-label="Primary" class="primary-nav" id="navigation">
+<ul>
+<li><a href="/#forge">The Forge</a></li>
+<li class="has-submenu">
+<a data-current-family="" href="/projects/">Our Projects</a>
+<ul class="submenu">
+<li><a href="/skillz-forge/">Skillz Forge</a></li>
+<li><a href="/skillz-forge/skillz-shield/">Skillz Shield</a></li>
+<li><a href="/projects/found-ry/">Found‑Rᵧ</a></li>
+<li><a href="/projects/mermaid-theme-builder/">Mermaid Theme Builder</a></li>
+<li><a href="/projects/bpmn-for-mermaid/">BPMN for Mermaid</a></li>
+<li><a href="/projects/diagram-truth/">Diagram Truth</a></li>
+<li><a href="/projects/mac-studio-local-ai-workbench/">Mac Studio Local AI Workbench</a></li>
+<li><a aria-current="page" href="/projects/safety-of-the-ai-shoal/">SHOAL</a></li>
+<li><a href="/projects/abrahamic-reference-engine/">Abrahamic Reference Engine</a></li>
+<li><a href="/projects/murderbird-uncaged/">MurderBird: Uncaged</a></li>
+<li><a href="/projects/glee-fully-chai-chasers/">Glee-fully Chai Chasers</a></li>
+<li><a href="/projects/kierans-lifetrkr/">Kieran's LifeTrkr</a></li>
+<li><a href="/projects/telling-forward/">Telling Forward</a></li>
+</ul>
+</li>
+<!-- Writings cluster: Manifesto / MurderBird / Promptcraft / FDIAL -->
+<li class="has-submenu">
+<a href="/writings/">Writings</a>
+<ul class="submenu">
+<li><a href="/manifesto/">The Manifesto</a></li>
+<li><a href="/writings/murderbird/">The MurderBird</a></li>
+<li><a href="/prompt-forge/">The Prompt Forge</a></li>
+<li><a href="/writings/first-diagram-is-a-liar/">The First Diagram is a Liar</a></li>
+</ul>
+</li>
+<!-- About cluster: Universe / About / Contact / Legal -->
+<li class="has-submenu">
+<a href="/about/">About</a>
+<ul class="submenu">
+<li><a href="/universe/">OKHP³™ Universe</a></li>
+<li><a href="/about/">About OKHP³™</a></li>
+<li><a href="/contact/">Contact</a></li>
+<li><a href="/legal/">Legal</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+<button aria-controls="navigation" aria-expanded="false" class="nav-toggle">
+<span class="sr-only">Toggle navigation</span>
+<span class="bar"></span><span class="bar"></span><span class="bar"></span>
+</button>
+</div>
+<section aria-label="Forge update" class="site-specials site-specials--okh">
+<span class="site-specials-label">🔥Hot off the FORGE⚒️</span>
+<a class="site-specials-link" data-banner-release="v1.0" href="/writings/first-diagram-is-a-liar/#read-or-interact">The Final Cut is live: read the complete story or explore Diagram Truth, the interactive guide to more honest diagrams. Read or explore →</a>
+</section>
+</header>
+
+  <main id="main">
+<!--
+ ═══════════════════════════════════════════════════
+
+           HERO
+
+      ════════════════════════════════════════════════════════
+-->
+<section aria-labelledby="page-title" class="project-hero forge-masthead forge-masthead--project" data-status-presentation="disclosure"><div aria-hidden="true" class="brand-stripes brand-stripes--okh"></div><div aria-hidden="true" class="hero-blueprint-bg"></div><div class="container hero-inner">
+<nav aria-label="Breadcrumb" class="breadcrumb">
+<a href="/">OverKill Hill P³™</a>
+<span aria-hidden="true">›</span>
+<a href="/projects/">Projects</a>
+<span aria-hidden="true">›</span>
+<span aria-current="page">SHOAL</span>
+</nav>
+<div class="project-hero-inner">
+<div>
+<div class="hero-eyebrow">Field guide · December 2026</div><h1 id="page-title">SHOAL</h1>
+<p class="hero-sub">Shared Home/Office AI, Locally. One machine runs the models, and every screen in the house reaches it.</p><div data-project-status-disclosure="safety-of-the-ai-shoal"><p data-project-status-brief="">Reference documentation; no hosted service. Delivery unverified.</p><details><summary>Status and source</summary><!-- AUTOGEN:PROJECT-STATUS --><p data-project-status="safety-of-the-ai-shoal"><span data-project-status-text="">Availability: Published field guide. Maturity: Reference documentation; no hosted service. Evidence: Repository ships guides, reference builds and June 2026 research; the household reef is described from the owner's December 2026 account. Delivery: unknown.</span> <a href="https://github.com/OKHP3/shoal-ai-server/blob/5eca08456e5662cb7ebfc0bd829efcd72e674835/README.md">Source record</a> (reviewed 2026-12-08).</p><!-- /AUTOGEN:PROJECT-STATUS --></details></div>
+<div class="hero-ctas">
+<a class="btn btn-primary" href="https://github.com/OKHP3/shoal-ai-server" rel="noopener noreferrer" target="_blank">Read the Field Guide</a>
+<a class="btn btn-quiet" href="/projects/mac-studio-local-ai-workbench/">See the Reef Build</a>
+</div>
+</div>
+</div>
+</div></section>
+<section aria-labelledby="guide-context-title" class="container content-section" id="guide-context"><h2 id="guide-context-title">About this field guide</h2><p>SHOAL is a field guide to shared local AI for homes and small offices. It takes the home media-server pattern and applies it to AI: one machine on the network runs the models, and every laptop, tablet and phone in the building reaches it through a browser. The <a href="https://github.com/OKHP3/shoal-ai-server">GitHub repository</a> holds setup guides, three reference builds and dated research, all under the MIT license.</p><p><strong>Reading this page:</strong> SHOAL is documentation, not a product. There is no hosted SHOAL service, no server implementation and no deployment automation; the application you end up running is Open WebUI on your own hardware. Hardware prices come from June 2026 research and need rechecking before you buy. The household setup described below is my own account of how my shoal runs as of December 2026, not a benchmark or a tested acceptance result.</p><div aria-label="Field guide at a glance" class="hw-spec-row">
+<span class="hw-chip"><strong>Ollama</strong> + Open WebUI</span>
+<span class="hw-chip">Browser is the client</span>
+<span class="hw-chip"><strong>3</strong> reference builds</span>
+<span class="hw-chip">Tailscale for remote</span>
+<span class="hw-chip">MIT licensed</span>
+<span class="hw-chip">No hosted service</span>
+</div></section>
+<!--
+ ═══════════════════════════════════════════════════
+
+           BODY
+
+      ════════════════════════════════════════════════════════
+-->
+<div class="project-body">
+<div class="container">
+<!-- DECEMBER CALLOUT -->
+<div class="callout callout--info" role="note">
+<span class="callout-icon">🐠</span>
+<div>
+<strong>THE REEF IS BACK ON DUTY</strong>: My Mac Studio was bought in the spring of 2026 to be the reef. It slowly became my everyday driver instead, and in December a new MacBook Pro took over that job so the Studio could go back to serving the whole house.
+</div>
+</div>
+<div class="mac-body-with-sidebar">
+<div class="mac-body-main">
+<!-- HOW IT WORKS -->
+<div class="content-block" data-search-index="" id="how-it-works" style="margin-bottom:2.5rem;">
+<div class="section-label">The Pattern</div>
+<h2>How It Works</h2>
+<p>The browser is the front door, Open WebUI is the shared workspace, and Ollama runs the models behind it. Nobody installs AI software on their own device, because the device only has to open a web page. Accounts, roles and model access live on the reef, so one administrator can decide which models the kids see and which ones the office uses.</p>
+<div aria-label="SHOAL vocabulary table" class="data-table-wrap" role="region" tabindex="0">
+<table class="data-table">
+<thead><tr><th scope="col">In the shoal</th><th scope="col">In practice</th></tr></thead>
+<tbody>
+<tr><td><strong>Reef</strong></td><td>The inference host, running Ollama and Open WebUI.</td></tr>
+<tr><td><strong>Fish</strong></td><td>Your laptops, tablets, phones and Chromebooks. A browser is the client.</td></tr>
+<tr><td><strong>Shoal</strong></td><td>The home or office network connecting them.</td></tr>
+<tr><td><strong>Ocean</strong></td><td>Optional cloud services, used when you choose to go out past the reef.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="diagram-block">
+<h3>One Reef, Every Screen</h3>
+<p>Every fish reaches the reef the same way, whether it sits on the home network or connects from the road through Tailscale. The ocean stays optional and deliberate.</p>
+<div class="mermaid">
+
+%%{init: {"layout":"dagre","look":"classic",'theme': 'dark', 'themeVariables': {'edgeLabelBackground': '#181f26'}}}%%
+
+flowchart LR
+
+    A["🐟 Fish\nLaptop · Tablet · Phone · Chromebook"] --&gt;|"Browser on the LAN"| C
+
+    B["🐟 Fish away from home"] --&gt;|"Tailscale"| C
+
+    C[["🪸 Reef\nOpen WebUI\naccounts · roles · models"]] --&gt; D["🦙 Ollama\nlocal models"]
+
+    C -.-&gt;|"Optional, by choice"| E["🌊 Ocean\ncloud AI services"]
+
+    style A fill:#2a2320,stroke:#c46a2c,color:#f5f0eb
+
+    style B fill:#2a2320,stroke:#c46a2c,color:#f5f0eb
+
+    style C fill:#3d2f20,stroke:#c46a2c,color:#f5f0eb
+
+    style D fill:#1a2a1a,stroke:#4ade80,color:#f5f0eb
+
+    style E fill:#1e3575,stroke:#7c93d4,color:#f5f0eb
+
+                  </div>
+</div>
+</div>
+<!-- MY SHOAL -->
+<div class="content-block" data-search-index="" id="my-shoal" style="margin-bottom:2.5rem;">
+<div class="section-label">December 2026</div>
+<h2>The Shoal in My House</h2>
+<p>I bought my Mac Studio in the spring of 2026 to be a local AI home server, and its build is documented step by step in the <a href="/projects/mac-studio-local-ai-workbench/">Mac Studio Local AI Workbench</a> journal. Along the way it became my everyday driver, and I asked it to do so much that it was no longer good at its original purpose. The reef had quietly turned into a fish.</p>
+<p>The fix was a new fish rather than a bigger reef. A 16-inch MacBook Pro with an M5 Max now takes over the everyday work and carries its own models through OpenClaw and Nous Hermes when I'm offline or away from home, which lets the Studio go back to the one job it was bought for.</p>
+<div aria-label="Devices in the household shoal" class="data-table-wrap" role="region" tabindex="0">
+<table class="data-table">
+<thead><tr><th scope="col">Fish</th><th scope="col">How it reaches the shoal</th></tr></thead>
+<tbody>
+<tr><td><strong>iPhone and iPad</strong></td><td>Tailscale carries them back to the reef from anywhere, the OpenClaw app connects to my own gateway, Locally runs models on the device itself, and a few web pages pinned as PWAs fill in the rest.</td></tr>
+<tr><td><strong>ASUS Vivobook Pro 15</strong></td><td>OpenClaw runs a couple of small models on the laptop's 6GB GPU as a router that decides where each request goes and who answers it.</td></tr>
+<tr><td><strong>MacBook Pro M5 Max</strong></td><td>The everyday driver, with its own local models for work away from the reef.</td></tr>
+<tr><td><strong>The family</strong></td><td>My wife and daughter share the same reef from their own devices.</td></tr>
+</tbody>
+</table>
+</div>
+<p>The persona and agent side of this setup, including the OpenClaw gateway on the Windows laptop, is its own build journal: <a href="/projects/infusing-a-soul/">Infusing a Soul</a>.</p>
+</div>
+<!-- REFERENCE BUILDS -->
+<div class="content-block" data-search-index="" id="reference-builds" style="margin-bottom:2.5rem;">
+<div class="section-label">Choose Your Hardware</div>
+<h2>Three Reference Builds</h2>
+<p>Each build is a starting hypothesis rather than a shopping list. Memory bandwidth, not raw compute, is the bottleneck for local inference, which is why unified-memory Apple Silicon shows up in two of the three tiers. Your own workload and the number of people using the reef at once are the real test.</p>
+<div aria-label="SHOAL reference builds table" class="data-table-wrap" role="region" tabindex="0">
+<table class="data-table">
+<thead><tr><th scope="col">Build</th><th scope="col">Hardware direction</th><th scope="col">June 2026 price</th><th scope="col">Good fit</th></tr></thead>
+<tbody>
+<tr><td><strong><a href="https://github.com/OKHP3/shoal-ai-server/blob/main/builds/budget-reef.md">Budget Reef</a></strong></td><td>Refurbished small-form-factor office PC with 32GB of RAM, CPU-only inference</td><td>About $200 to $450</td><td>Proving the idea on a spare machine, 1 to 3 light users</td></tr>
+<tr><td><strong><a href="https://github.com/OKHP3/shoal-ai-server/blob/main/builds/sweet-spot-reef.md">Sweet Spot Reef</a></strong></td><td>Mac mini M4 with 16GB of unified memory</td><td>$799</td><td>Families and small offices running models up to about 14B parameters</td></tr>
+<tr><td><strong><a href="https://github.com/OKHP3/shoal-ai-server/blob/main/builds/power-reef.md">Power Reef</a></strong></td><td>Mac mini M4 Pro or Mac Studio with more memory</td><td>$1,399 and up</td><td>Teams that need 24B-class models or more people at once</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- HONEST MATH -->
+<div class="content-block" data-search-index="" id="honest-math" style="margin-bottom:2.5rem;">
+<div class="section-label">Value Framing</div>
+<h2>The Honest Math</h2>
+<div class="callout callout--value" role="note">
+<span class="callout-icon">💡</span>
+<div style="display:flex;flex-direction:column;gap:0.9rem;">
+<p style="margin:0;line-height:1.7;">The <a href="https://github.com/OKHP3/shoal-ai-server/blob/main/docs/cost-comparison.md">cost guide</a> compares a reef against per-seat subscriptions for a household or office of six. Six ChatGPT Plus seats run about $1,440 in the first year, while a Sweet Spot Reef comes to roughly $817 including electricity and then costs only power to keep running. Those figures are the June 2026 assumptions, not a current quote or a savings guarantee.</p>
+<div class="price-compare-grid">
+<div style="padding:0.9rem 1rem;background:color-mix(in srgb, var(--color-bg) 10%, transparent);border-radius:var(--radius-sm);text-align:center;">
+<div style="font-size:1.75rem;font-weight:700;color:var(--okh-amber);font-family:var(--font-heading);line-height:1;">$1,440</div>
+<div style="font-size:0.72rem;color:var(--color-muted);margin-top:0.3rem;">Six ChatGPT Plus seats, year one</div>
+</div>
+<div style="padding:0.9rem 1rem;background:color-mix(in srgb, var(--color-bg) 10%, transparent);border-radius:var(--radius-sm);text-align:center;">
+<div style="font-size:1.75rem;font-weight:700;color:#4ade80;font-family:var(--font-heading);line-height:1;">~$817</div>
+<div style="font-size:0.72rem;color:var(--color-muted);margin-top:0.3rem;">Sweet Spot Reef, year one including electricity</div>
+</div>
+</div>
+<p style="margin:0;line-height:1.7;">My own shoal hasn't cut my ChatGPT Pro or Claude Max spend in any substantial way. What it has done is take the lightweight work off those seats and thin out the rest: I've turned off Perplexity, GitHub Copilot goes in the coming months, and Replit is under consideration.</p>
+<p style="margin:0;line-height:1.7;font-weight:600;border-top:1px solid var(--color-border-subtle);padding-top:0.75rem;">The cloud is still the better AI. The shoal is the private, predictable, always-on AI, and the ocean is only a few paddles out when the task calls for it.</p>
+</div>
+</div>
+</div>
+<div class="two-col">
+<!-- ── MAIN CONTENT ─────────────────────────────────── -->
+<div>
+<!-- STATUS BOARD -->
+<div class="content-block" id="status-board">
+<div class="section-label">Progress</div>
+<h2>Status Board</h2>
+<div class="status-board">
+<div class="status-item"><span class="check">✓</span><span> Research on shared local AI servers for homes and small offices <span class="status-date">· June 2026</span></span></div>
+<div class="status-item"><span class="check">✓</span><span> Budget, Sweet Spot and Power reference builds documented <span class="status-date">· June 2026</span></span></div>
+<div class="status-item"><span class="check">✓</span><span> Guides published for reef setup, fish devices, multi-user access, remote access, privacy and cost</span></div>
+<div class="status-item"><span class="check">✓</span><span> Core reef services on the Mac Studio corrected from loopback-only and confirmed reachable across the LAN <span class="status-date">· 2026-09-13</span></span></div>
+<div class="status-item"><span class="check">✓</span><span> OpenClaw gateway pattern documented as an optional agent layer beyond the core stack</span></div>
+<div class="status-item"><span class="check">✓</span><span> SHOAL icons and share artwork created <span class="status-date">· 2026-09-27</span></span></div>
+<div class="status-item"><span class="check">✓</span><span> MacBook Pro M5 Max bought to take over everyday work from the reef <span class="status-date">· Black Friday 2026</span></span></div>
+<div class="status-item"><span class="check">✓</span><span> iPhone and iPad reach the reef at home and on the go through Tailscale, OpenClaw, Locally and PWAs <span class="status-date">· reported December 2026</span></span></div>
+<div class="status-item"><span class="check">✓</span><span> ASUS Vivobook routes requests through OpenClaw with small local models <span class="status-date">· reported December 2026</span></span></div>
+<div class="status-item"><span class="check">✓</span><span> Project page published on overkillhill.com <span class="status-date">· December 2026</span></span></div>
+</div>
+</div>
+<!-- WHAT STAYS LOCAL -->
+<div class="content-block" data-search-index="" id="privacy">
+<div class="section-label">The Privacy Case</div>
+<h2>What Stays Local</h2>
+<p>The strongest argument for a shoal is control over where prompts are processed, which matters most to families and to regulated offices like law firms and medical practices. Local inference keeps those prompts inside your own network, but cloud models, web search, integrations and backups each need their own review of what leaves.</p>
+<p>Local is not automatically secure, either. The reef is a computer full of chat logs, so it needs strong accounts, full-disk encryption, encrypted backups, regular patching and a physical home somewhere other than the lobby. Ollama's API has no authentication of its own, which is why the field guide never exposes it to the internet and uses Tailscale for remote access instead of port forwarding. The <a href="https://github.com/OKHP3/shoal-ai-server/blob/main/docs/privacy-case.md">privacy guide</a> covers the full checklist.</p>
+</div>
+<!-- NEXT -->
+<div class="content-block" id="next-phase">
+<div class="section-label">As planned in December 2026</div>
+<h2>What's Next</h2>
+<div class="next-phase-list">
+<div class="next-phase-item">Settle the MacBook Pro into the everyday role so the Studio stays a reef</div>
+<div class="next-phase-item">Explore linking the MacBook Pro and the Mac Studio over Thunderbolt 5 with MLX</div>
+<div class="next-phase-item">Refresh the repository's program-status tracker, last updated September 20, 2026</div>
+</div>
+</div>
+</div>
+<!-- ── SIDEBAR ───────────────────────────────────────── -->
+<div>
+<!-- BUILD YOUR OWN -->
+<div class="content-block" data-search-index="" id="links" style="margin-bottom:1.5rem;">
+<div class="section-label">Build Your Own</div>
+<h2 style="font-size:1.1rem;">Build Your Own</h2>
+<p style="font-size:0.8rem;color:var(--color-muted);margin:0.25rem 0 0.75rem;">Everything you need to stand up a shoal of your own.</p>
+<div class="surface-grid">
+<a class="surface-card" href="https://github.com/OKHP3/shoal-ai-server" rel="noopener noreferrer" target="_blank">
+<span class="surface-card-icon">🐙</span>
+<span class="surface-card-label">GitHub Repository</span>
+<span class="surface-card-desc">Guides, reference builds and research</span>
+</a>
+<a class="surface-card" href="https://github.com/OKHP3/shoal-ai-server/blob/main/docs/reef-setup.md" rel="noopener noreferrer" target="_blank">
+<span class="surface-card-icon">🪸</span>
+<span class="surface-card-label">Build Your Reef</span>
+<span class="surface-card-desc">The Ollama and Open WebUI install path</span>
+</a>
+<a class="surface-card" href="https://github.com/OKHP3/shoal-ai-server/blob/main/docs/fish-guide.md" rel="noopener noreferrer" target="_blank">
+<span class="surface-card-icon">🐟</span>
+<span class="surface-card-label">Connect Your Fish</span>
+<span class="surface-card-desc">Browser access from every kind of device</span>
+</a>
+<a class="surface-card" href="https://github.com/OKHP3/shoal-ai-server/blob/main/docs/multi-user.md" rel="noopener noreferrer" target="_blank">
+<span class="surface-card-icon">👪</span>
+<span class="surface-card-label">Users and Roles</span>
+<span class="surface-card-desc">Accounts, groups and kid-safe models</span>
+</a>
+<a class="surface-card" href="https://github.com/OKHP3/shoal-ai-server/blob/main/docs/remote-access.md" rel="noopener noreferrer" target="_blank">
+<span class="surface-card-icon">🧭</span>
+<span class="surface-card-label">Remote Access</span>
+<span class="surface-card-desc">The optional Tailscale route back home</span>
+</a>
+<a class="surface-card" href="https://ollama.com" rel="noopener noreferrer" target="_blank">
+<span class="surface-card-icon">🦙</span>
+<span class="surface-card-label">Ollama</span>
+<span class="surface-card-desc">Local model inference server</span>
+</a>
+<a class="surface-card" href="https://openwebui.com" rel="noopener noreferrer" target="_blank">
+<span class="surface-card-icon">💬</span>
+<span class="surface-card-label">Open WebUI</span>
+<span class="surface-card-desc">The shared browser workspace</span>
+</a>
+<a class="surface-card" href="https://tailscale.com" rel="noopener noreferrer" target="_blank">
+<span class="surface-card-icon">🔐</span>
+<span class="surface-card-label">Tailscale</span>
+<span class="surface-card-desc">Private access to the reef from anywhere</span>
+</a>
+</div>
+</div>
+<aside aria-label="Quick facts" class="quick-facts" data-search-index="" id="quick-facts">
+<details class="project-record"><summary>Field guide details · December 2026</summary>
+<div class="fact-row">
+<span class="fact-label">Name</span>
+<span class="fact-value accent">Shared Home/Office AI, Locally</span>
+</div>
+<div class="fact-row">
+<span class="fact-label">Core stack</span>
+<span class="fact-value">Ollama + Open WebUI</span>
+</div>
+<div class="fact-row">
+<span class="fact-label">Clients</span>
+<span class="fact-value">Any modern browser: Windows, Mac, Chromebook, iOS, Android</span>
+</div>
+<div class="fact-row">
+<span class="fact-label">Remote access</span>
+<span class="fact-value">Optional, through Tailscale</span>
+</div>
+<div class="fact-row">
+<span class="fact-label">Agent layer</span>
+<span class="fact-value">Optional OpenClaw gateway</span>
+</div>
+<div class="fact-row">
+<span class="fact-label">My reef</span>
+<span class="fact-value accent">Mac Studio M4 Max</span>
+</div>
+<div class="fact-row">
+<span class="fact-label">Ships</span>
+<span class="fact-value">Guides, reference builds, dated research</span>
+</div>
+<div class="fact-row">
+<span class="fact-label">Does not ship</span>
+<span class="fact-value">A hosted service, server code or deployment automation</span>
+</div>
+<div class="fact-row">
+<span class="fact-label">License</span>
+<span class="fact-value">MIT</span>
+</div>
+</details></aside>
+<!-- KEY DECISIONS -->
+<div class="content-block" data-search-index="" id="decisions" style="margin-top:2rem;">
+<div class="section-label">Architecture</div>
+<h2 style="font-size:1.1rem;">Key Decisions</h2>
+<div class="decision-list">
+<div class="decision-item">
+<span class="decision-key">Client</span>
+<span class="decision-val">The browser. No AI software installs on the fish.</span>
+</div>
+<div class="decision-item">
+<span class="decision-key">Core stack</span>
+<span class="decision-val">Ollama for inference, Open WebUI for accounts and chat</span>
+</div>
+<div class="decision-item">
+<span class="decision-key">Remote access</span>
+<span class="decision-val">Tailscale. Never port forwarding, and never Ollama's API on the open internet.</span>
+</div>
+<div class="decision-item">
+<span class="decision-key">Cloud</span>
+<span class="decision-val">The ocean is optional, chosen per task rather than by default</span>
+</div>
+<div class="decision-item">
+<span class="decision-key">Roles</span>
+<span class="decision-val">One reef serves the house. Everyday work belongs on a fish.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><!-- /.mac-body-main -->
+<aside class="mac-toc-sidebar" id="toc-widget">
+<div class="section-label">On This Page</div>
+<ul class="toc-list">
+<li><a href="#how-it-works">How It Works</a></li>
+<li><a href="#my-shoal">The Shoal in My House</a></li>
+<li><a href="#reference-builds">Reference Builds</a></li>
+<li><a href="#honest-math">The Honest Math</a></li>
+<li><a href="#status-board">Status Board</a></li>
+<li><a href="#privacy">What Stays Local</a></li>
+<li><a href="#next-phase">What's Next</a></li>
+<li><a href="#links">Build Your Own</a></li>
+<li><a href="#decisions">Key Decisions</a></li>
+</ul>
+</aside>
+</div><!-- /.mac-body-with-sidebar -->
+<!-- WORK WITH ME ─────────────────────────────────── -->
+<aside class="article-footer-cta" id="work-with-me">
+<div>
+<h3>Want a shoal for your home or office?</h3>
+<p>Hardware sized to your people and workload, accounts and model access set up for each of them, and remote access that never puts your models on the open internet. I design the reef and document every decision.</p>
+</div>
+<div class="cta-actions">
+<a class="btn btn-primary" href="https://pro.fiverr.com/s/VYKPpoB" rel="noopener noreferrer" target="_blank">Hire me on Fiverr</a>
+<a class="btn btn-quiet" href="/contact/">Get in touch</a>
+</div>
+</aside>
+</div>
+</div>
+
+  </main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-column">
+<h3>OverKill Hill P³™</h3>
+<p>Protocol-first AI systems design: local inference, multi-model coordination, and the governance layer the platforms forgot to build.</p>
+</div>
+<div class="footer-column">
+<h4>Navigation</h4>
+<ul>
+<li><a href="/#forge">The Forge</a></li>
+<li><a href="/universe/">P³ Universe</a></li>
+<li><a href="/manifesto/">The Manifesto</a></li>
+<li><a href="/projects/">Our Projects</a></li>
+<li><a href="/capability-transition/">Capability transition</a></li>
+<li><a href="/writings/">Writings</a></li>
+<li><a href="/about/">About OKH P³</a></li>
+<li><a href="/contact/">Contact OKH P³</a></li>
+<li><a href="/legal/">Legal</a></li>
+</ul>
+</div>
+<div class="footer-column">
+<h4>Connect</h4>
+<ul>
+<li><a href="mailto:contact@overkillhill.com">contact@overkillhill.com</a></li>
+<li><a href="https://ko-fi.com/overkillhillp3" rel="noopener noreferrer" target="_blank">Ko-fi</a></li>
+<li><a href="https://pro.fiverr.com/s/VYKPpoB" rel="noopener noreferrer" target="_blank">Fiverr</a></li>
+<li><a href="https://www.linkedin.com/company/overkillhillp3" rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
+<li><a href="https://facebook.com/OverKillHillP3/" rel="noopener noreferrer" target="_blank">Facebook</a></li>
+<li><a href="https://x.com/OverKillHillP3" rel="noopener noreferrer" target="_blank">X (Twitter)</a></li>
+<li><a href="https://www.youtube.com/@OverKillHillP3" rel="noopener noreferrer" target="_blank">YouTube</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span class="footer-built-with">Built with <a href="https://replit.com/refer/overkillhillp3/" rel="noopener noreferrer" target="_blank">Replit</a></span>
+<p class="footer-copyright">© <span id="current-year"></span> OverKill Hill P³™. All rights reserved.</p>
+<span></span>
+</div>
+</footer>
+
+    <script src="/assets/js/app.js?v=b0833270"></script>
+<script src="/assets/js/mermaid-init.js?v=0eebb692" type="module"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "SHOAL: Shared Home/Office AI, Locally",
+  "url": "https://overkillhill.com/projects/safety-of-the-ai-shoal/",
+  "author": {
+    "@id": "https://overkillhill.com/#organization"
+  },
+  "license": "https://opensource.org/licenses/MIT",
+  "description": "A field guide to shared local AI for homes and small offices: one reef runs the models, and every laptop, tablet and phone reaches it through a browser."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "OverKill Hill P³™",
+      "item": "https://overkillhill.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Projects",
+      "item": "https://overkillhill.com/projects/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "SHOAL",
+      "item": "https://overkillhill.com/projects/safety-of-the-ai-shoal/"
+    }
+  ]
+}
+</script>
+
+</body>
+</html>
