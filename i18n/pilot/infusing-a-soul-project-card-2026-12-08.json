@@ -1,0 +1,24 @@
+{
+  "reviewed_on": "2026-12-08",
+  "source_route": "/projects/",
+  "source_sha256_normalized": "66bcb735d26694e8891e72b0625a7c7093f84f7cc9aaf385446ed5316a1bd412",
+  "scope": "The Infusing a Soul build journal moves onto the canonical Projects shelf and the shared English Projects menu. Its card follows the SHOAL card in both noindex regional draft catalogs. en-GB keeps the English wording, which needs no British spelling change. es-MX translates the card text and status unit; the Infusing a Soul name, the source link and the English detail page are unchanged. Regional draft menus are unchanged.",
+  "status": "ai-reviewed-draft",
+  "digest_basis": "committed Git blob bytes, before platform checkout newline conversion",
+  "human_native_approved": false,
+  "release_accepted": false,
+  "targets": [
+    {
+      "locale": "en-gb",
+      "path": "en-gb/projects/index.html",
+      "sha256": "0d70b3341eaf48a6ee71a7d057462180c9dd8e5cbc7d59953dec580a128f9d63"
+    },
+    {
+      "locale": "es-mx",
+      "path": "es-mx/projects/index.html",
+      "sha256": "33c49887f656401e7e910b45df9f43713d9d2a1c604d430e5e4c91127acc48d0",
+      "reviewed_input": "i18n/pilot/es-mx/reviewed/projects-index.html",
+      "reviewed_input_sha256": "a46557292c0b210780a3f8c75546f40332ff7eb16d39a30141510caba1cd5921"
+    }
+  ]
+}

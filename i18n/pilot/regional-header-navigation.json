@@ -2,7 +2,7 @@
   "previous_record": "i18n/pilot/regional-homepage-modal-removal.json",
   "previous_revision": "git:30e5e2a469cce6f68340283d11f0011cfd2d6b49",
   "source_revision": "git:40b3d5486fb7d845db8eadd3c63c86a5656c9a2b",
-  "scope": "Each canonical English source changes the shared Projects menu label from SHOAL to Safety of the [AI] Shoal. The shared stylesheet displays menu labels with their authored capitalization.",
+  "scope": "Each canonical English source changes the shared Projects menu label from SHOAL to Safety of the [AI] Shoal. The shared stylesheet displays menu labels with their authored capitalization. The December 8 Infusing a Soul update adds that build journal to the shared English Projects menu after Safety of the [AI] Shoal, and adds its card to the canonical Projects index; regional draft menus are unchanged.",
   "previous_normalized_routes": {
     "/": "63a95236d4826eca07fc544789b83fc13ff63271a10a5287cc2d7a4ec4cb6288",
     "/about/": "c2d951877dd06b1922f398ef99c333f5169cf02867f922d1818f62fab9dd8f76",
@@ -10,10 +10,10 @@
     "/contact/": "3d40efc5a24ec6752a1337e1a5c50061e86f1b56928fe13c64a4f032db67aa68"
   },
   "normalized_routes": {
-    "/": "652746d235cafb6fdcdf5f9cd2c0a9a163dfb6cb83d45d7c6f6a0e72357ce625",
-    "/about/": "634ff6e45854966f08790ce924ea3ee965e849f9a5069353bbd81e28953b3956",
-    "/projects/": "9f5562f2737d2b684a5e0e4c48ada156e15c15dabc94224772bfcf3513df3f27",
-    "/contact/": "3d534df6dd7a7e19d0716451130bfaebd99f9fd4d7b10f8a10b992312883a7cf"
+    "/": "f838806600b5294f05a0e14f56ab7edc82691fb67d52f8413a3b341f7cf872f9",
+    "/about/": "5f4c708666d7ba574b9224050b468d2ba5952f5a4ab716e65bf7902a90ad89fa",
+    "/projects/": "66bcb735d26694e8891e72b0625a7c7093f84f7cc9aaf385446ed5316a1bd412",
+    "/contact/": "c6065cff7e64b2a278b22937cc6b3804da87dd6ae75f721cc4e5b7d4f7b48eea"
   },
   "review_status": "source-change-reviewed",
   "human_native_approved": false,
