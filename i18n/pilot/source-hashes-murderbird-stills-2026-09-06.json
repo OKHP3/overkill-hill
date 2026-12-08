@@ -140,6 +140,23 @@
       "native_or_human_approval": false,
       "release_accepted": false,
       "reviewed_on": "2026-12-08"
+    },
+    "infusing_a_soul_project_navigation_and_card_review": {
+      "base_revision": "git:dba53012e4b0af8d07d82ba8969b2aa1333ff1ea",
+      "scope": "The shared English Projects menu adds Infusing a Soul after Safety of the [AI] Shoal, and the canonical Projects index adds an Infusing a Soul card after the SHOAL card. Both noindex regional draft catalogs carry the new card; their navigation menus are unchanged.",
+      "prior_normalized_route_hash": {
+        "/about/": "634ff6e45854966f08790ce924ea3ee965e849f9a5069353bbd81e28953b3956",
+        "/projects/": "9f5562f2737d2b684a5e0e4c48ada156e15c15dabc94224772bfcf3513df3f27",
+        "/contact/": "3d534df6dd7a7e19d0716451130bfaebd99f9fd4d7b10f8a10b992312883a7cf"
+      },
+      "prior_source_revision": "git:dba53012e4b0af8d07d82ba8969b2aa1333ff1ea",
+      "records": [
+        "i18n/pilot/infusing-a-soul-project-card-2026-12-08.json"
+      ],
+      "review_method": "Exact-pair AI editorial review of the new Infusing a Soul catalog card for en-GB and es-MX, using each pair dictionary and the generated English card.",
+      "native_or_human_approval": false,
+      "release_accepted": false,
+      "reviewed_on": "2026-12-08"
     }
   },
   "fallback_metadata_update": "PNG fallback only; unchanged editorial text verified against d112ca4e by tests/test-murderbird-fallback-editorial.py; prior review limitations retained.",

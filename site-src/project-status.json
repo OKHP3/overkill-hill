@@ -180,17 +180,17 @@
       "route": "/projects/infusing-a-soul/",
       "kind": "detail",
       "availability": "Published build journal",
-      "maturity": "Agent online; Night Shift live; persona voice pending",
-      "reviewed": "2026-09-27",
-      "shelf": false,
-      "shelf_exception": "New build journal, held off the main shelf and menu until the pilot locale pages are refreshed.",
+      "maturity": "Two agents online; Glee-fully's authored soul not yet loaded",
+      "reviewed": "2026-12-08",
+      "shelf": true,
+      "shelf_exception": null,
       "evidence": {
         "tier": "source-described",
-        "summary": "Night Shift smoke test recorded 2026-09-24 on a home-hosted model; laptop failover and memory recall configured but not exercised.",
+        "summary": "Night Shift smoke test recorded 2026-09-24; the gateway update and the gpt-oss 20B reroute are recorded in the November 2026 runbook; failover and memory recall not exercised.",
         "source": "site-src/pages/projects/infusing-a-soul/index.main.html",
         "delivery": "unknown",
-        "revision": "f38799d6b631857592d4ee8fccabb1894cf644df",
-        "url": "https://github.com/OKHP3/infusing-a-soul/blob/f38799d6b631857592d4ee8fccabb1894cf644df/README.md"
+        "revision": "9c611892c0b0b0df42eb89171328a2f3d954d28e",
+        "url": "https://github.com/OKHP3/infusing-a-soul/blob/9c611892c0b0b0df42eb89171328a2f3d954d28e/docs/asus-gateway-runbook.md"
       }
     },
     {
