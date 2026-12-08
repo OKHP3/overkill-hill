@@ -3,8 +3,8 @@
   "base_revision": "git:08fdc3c3170a97576e19bfcab3b522937aa34eeb",
   "route": "/",
   "previous_normalized_sha256": "5db04e9af39ab92681689a150ec65f4324ddeb54c57bfabe2f73af4d8da3c813",
-  "normalized_sha256": "dc6d60fb8f0647a6b0398167f47671e292ec2dbbbccf4e0ac36f8b72ad8b91d8",
-  "scope": "Remove the capability-transition dialog from the homepage. The inline notice and transition page remain. Existing reviewed locale artifacts are retained; regional outputs remain noindex drafts. The US Blueprint social card is retained. The homepage stripe retains the existing canonical shared theme. The December 4 correction restores the existing website main stylesheet bytes and fingerprints.",
+  "normalized_sha256": "63a95236d4826eca07fc544789b83fc13ff63271a10a5287cc2d7a4ec4cb6288",
+  "scope": "Remove the capability-transition dialog from the homepage. The inline notice and transition page remain. Existing reviewed locale artifacts are retained; regional outputs remain noindex drafts. The US Blueprint social card is retained. The homepage stripe retains the existing canonical shared theme. The December 4 correction restores the existing website main stylesheet bytes and fingerprints. The December 8 update adds SHOAL to the shared English Projects menu; homepage copy and regional drafts are otherwise unchanged.",
   "review_status": "source-change-reviewed",
   "human_native_approved": false,
   "release_accepted": false
