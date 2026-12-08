@@ -1,0 +1,19 @@
+{
+  "artifact": "shoal-share-1200x630.jpg",
+  "purpose": "Open Graph and Twitter share card for /projects/shoal/",
+  "source": {
+    "repository": "https://github.com/OKHP3/shoal-ai-server",
+    "path": "assets/brand/social-preview.jpg",
+    "revision": "5eca08456e5662cb7ebfc0bd829efcd72e674835",
+    "sha256": "d94d51f64cef421b7d51a880f45010e479e8da9f1bd3742a41594bbf6065c9ae",
+    "dimensions": [1774, 887],
+    "mode": "RGB"
+  },
+  "derivative": {
+    "sha256": "e32480035e778f35807cdf79ebdc3d825b02b6b14a178cdda407635ea532ccbb",
+    "dimensions": [1200, 630],
+    "mode": "RGB",
+    "transformation": "Center crop to 1.905:1 at full height, Lanczos resize to 1200x630, progressive JPEG at quality 86"
+  },
+  "scope": "Share-card derivative of the SHOAL README hero, made 2026-12-08. The artwork is original to OKHP3/shoal-ai-server under its MIT license; this copy only serves the website's social metadata, which must point at a local production asset."
+}

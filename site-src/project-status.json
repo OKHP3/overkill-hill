@@ -194,6 +194,25 @@
       }
     },
     {
+      "id": "shoal",
+      "title": "SHOAL",
+      "route": "/projects/shoal/",
+      "kind": "detail",
+      "availability": "Published field guide",
+      "maturity": "Reference documentation; no hosted service",
+      "reviewed": "2026-12-08",
+      "shelf": true,
+      "shelf_exception": null,
+      "evidence": {
+        "tier": "source-described",
+        "summary": "Repository ships guides, reference builds and June 2026 research; the household reef is described from the owner's December 2026 account.",
+        "source": "site-src/pages/projects/shoal/index.main.html",
+        "delivery": "unknown",
+        "revision": "5eca08456e5662cb7ebfc0bd829efcd72e674835",
+        "url": "https://github.com/OKHP3/shoal-ai-server/blob/5eca08456e5662cb7ebfc0bd829efcd72e674835/README.md"
+      }
+    },
+    {
       "id": "mermaid-theme-builder",
       "title": "Mermaid Theme Builder",
       "route": "/projects/mermaid-theme-builder/",
