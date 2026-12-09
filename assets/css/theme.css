@@ -3549,8 +3549,14 @@ html[data-theme="light"] .pf-boundary-label--private    { color: #475569; }
   }
 
   .primary-nav .has-submenu:hover > .submenu,
-  .primary-nav .has-submenu:focus-within > .submenu {
+  .primary-nav .has-submenu:focus-within > .submenu,
+  .primary-nav .has-submenu > a[aria-expanded="true"] + .submenu {
     display: block;
+  }
+
+  /* Touch browsers can keep hover or focus after the dropdown is dismissed. */
+  .primary-nav .has-submenu > a[aria-expanded="false"] + .submenu {
+    display: none;
   }
 
   html[data-theme="light"] .primary-nav .submenu a {

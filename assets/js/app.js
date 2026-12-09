@@ -124,6 +124,70 @@ const BRAND_THEME_CONFIG = Object.freeze({
   });
 })();
 
+// Wide touch layouts need an explicit first tap because browsers can synthesize
+// hover and focus before the click. Keep the original link for direct navigation.
+function setupProjectsDropdown(nav, mobileLayout) {
+  const menu = nav?.querySelector('.has-submenu > a[href$="/projects/"] + .submenu');
+  if (!menu) return;
+
+  const link = menu.previousElementSibling;
+  const group = menu.parentElement;
+  const overview = document.createElement("li");
+  const destination = document.createElement("a");
+  const labels = { de: "Alle Projekte", es: "Todos los proyectos", fr: "Tous les projets" };
+  destination.textContent = labels[document.documentElement.lang.split("-")[0]] || "All Projects";
+  destination.href = link.getAttribute("href");
+  overview.append(destination);
+
+  let touchedLink = false;
+  function dismiss() {
+    if (link.getAttribute("aria-expanded") !== "true") return;
+    link.setAttribute("aria-expanded", "false");
+    overview.remove();
+  }
+
+  function restoreNativeMenu() {
+    link.removeAttribute("aria-expanded");
+    overview.remove();
+  }
+
+  document.addEventListener("pointerdown", (event) => {
+    // Some browsers send a MouseEvent for the click following a touch.
+    touchedLink = event.pointerType === "touch" && link.contains(event.target);
+    if (!group.contains(event.target)) dismiss();
+  }, true);
+
+  link.addEventListener("click", (event) => {
+    const touch = event.pointerType === "touch" || (!event.pointerType && touchedLink && event.detail > 0);
+    touchedLink = false;
+    if (!touch || mobileLayout.matches || event.defaultPrevented ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+        link.getAttribute("aria-expanded") === "true") return;
+    event.preventDefault();
+    if (![...menu.querySelectorAll("a")].some(item => item.href === link.href)) {
+      menu.prepend(overview);
+    }
+    link.setAttribute("aria-expanded", "true");
+    menu.scrollTop = 0;
+  });
+
+  document.addEventListener("focusin", (event) => {
+    if (!group.contains(event.target)) dismiss();
+    else if (event.target === link && link.getAttribute("aria-expanded") === "false") restoreNativeMenu();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || link.getAttribute("aria-expanded") !== "true") return;
+    link.focus({ preventScroll: true });
+    dismiss();
+  });
+  group.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse" && link.getAttribute("aria-expanded") === "false") {
+      restoreNativeMenu();
+    }
+  });
+  return restoreNativeMenu;
+}
+
 // ── 2. Page interactions: nav, year, theme toggle, scroll reveal ───────────
 document.addEventListener("DOMContentLoaded", () => {
   const header = document.querySelector(".site-header");
@@ -148,6 +212,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (navToggle && header) {
     const mobileNavQuery = window.matchMedia("(max-width: 768px)");
     const primaryNav = document.getElementById(navToggle.getAttribute("aria-controls"));
+    const resetProjectsMenu = setupProjectsDropdown(primaryNav, mobileNavQuery);
     let navWasOpen = false;
 
     function setNavAccessibility(open) {
@@ -182,6 +247,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     const syncNavOnViewportChange = () => {
+      resetProjectsMenu?.();
       if (!mobileNavQuery.matches) {
         navWasOpen = false;
         header.classList.remove("nav-open");

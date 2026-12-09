@@ -243,6 +243,41 @@ async function inspectReducedMotion(page, definition) {
   });
 }
 
+async function inspectLandscapeTouchNavigation(browser) {
+  const context = await browser.newContext({
+    viewport: { width: 844, height: 390 },
+    isMobile: true,
+    hasTouch: true,
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto(`${baseUrl}/`, { waitUntil: "load" });
+    const projects = page.locator('.primary-nav .has-submenu > a[href="/projects/"]');
+    const submenu = page.locator('.primary-nav .has-submenu > a[href="/projects/"] + .submenu');
+    const overview = submenu.getByRole("link", { name: "All Projects", exact: true });
+
+    await projects.tap();
+    if (page.url() !== `${baseUrl}/` || !await overview.isVisible()) {
+      return ["First tap on Our Projects must open the submenu and keep the homepage visible"];
+    }
+    await page.keyboard.press("Escape");
+    if (await submenu.isVisible()) {
+      return ["Escape must dismiss the Projects submenu after a touch interaction"];
+    }
+
+    await projects.tap();
+    const projectsUrl = `${baseUrl}/projects/`;
+    if (!await overview.isVisible() || await overview.evaluate(link => link.href) !== projectsUrl) {
+      return ["Reopening the submenu must expose the All Projects link to /projects/"];
+    }
+    await overview.tap();
+    await page.waitForURL(projectsUrl);
+    return [];
+  } finally {
+    await context.close();
+  }
+}
+
 async function inspectDraftWritingNavigation(browser) {
   const failures = [];
   for (const width of [1280, 320]) {
@@ -329,6 +364,9 @@ async function main() {
   let failures = 0;
 
   try {
+    const touchFailures = await inspectLandscapeTouchNavigation(browser);
+    failures += touchFailures.length;
+    touchFailures.forEach(failure => console.error(`FAIL  landscape touch: ${failure}`));
     const draftFailures = await inspectDraftWritingNavigation(browser);
     failures += draftFailures.length;
     draftFailures.forEach(failure => console.error(`FAIL  draft writing: ${failure}`));
