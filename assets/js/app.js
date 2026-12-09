@@ -152,13 +152,13 @@ function setupProjectsDropdown(nav, mobileLayout) {
   }
 
   document.addEventListener("pointerdown", (event) => {
-    // Some browsers send a MouseEvent for the click following a touch.
+    // WebKit can report a mouse click after a touch pointerdown.
     touchedLink = event.pointerType === "touch" && link.contains(event.target);
     if (!group.contains(event.target)) dismiss();
   }, true);
 
   link.addEventListener("click", (event) => {
-    const touch = event.pointerType === "touch" || (!event.pointerType && touchedLink && event.detail > 0);
+    const touch = event.pointerType === "touch" || (touchedLink && event.detail > 0);
     touchedLink = false;
     if (!touch || mobileLayout.matches || event.defaultPrevented ||
         event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
