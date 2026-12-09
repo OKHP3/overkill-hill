@@ -333,21 +333,6 @@ html {
    These overrides keep those surfaces readable without altering the layout.
    ─────────────────────────────────────────────────────────────────────── */
 
-/* Nav links — nav header stays dark; restore light text */
-html[data-theme="light"] .primary-nav a {
-  color: rgba(229, 231, 235, 0.68);
-}
-html[data-theme="light"] .primary-nav a[aria-current="page"],
-html[data-theme="light"] .primary-nav a.is-current {
-  color: var(--okh-orange);
-}
-
-/* Desktop dropdown — gets var(--color-surface) bg (white in light mode);
-   ensure the link text is dark enough to read on white */
-html[data-theme="light"] .primary-nav .submenu a {
-  color: var(--okh-teal);
-}
-
 /* Hero eyebrow — uses var(--color-muted) inside the always-dark hero stripe area */
 html[data-theme="light"] .hero-eyebrow {
   color: rgba(229, 231, 235, 0.6);
@@ -689,13 +674,19 @@ button {
   margin: 0;
   padding: 0;
   font-size: 0.9rem;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
 }
 
+/* The header and expanded mobile menu use a dark background in both themes. */
 .primary-nav a {
-  color: var(--color-muted);
+  color: var(--okh-gray);
+  font-weight: 400;
   text-decoration: none;
   position: relative;
+}
+
+.primary-nav > ul > li > a {
+  font-weight: 500;
 }
 
 .primary-nav a::after {
@@ -712,7 +703,7 @@ button {
 /* Current / active nav link */
 .primary-nav a[aria-current="page"],
 .primary-nav a.is-current {
-  color: var(--color-accent);
+  color: var(--okh-amber);
   font-weight: 600;
 }
 
@@ -3538,8 +3529,8 @@ html[data-theme="light"] .pf-boundary-label--private    { color: #475569; }
   }
 }
 
-/* Desktop dropdown behavior */
-@media (min-width: 768px) {
+/* Desktop dropdowns follow the site theme. Mobile submenus stay inline. */
+@media (width > 768px) {
   .primary-nav .has-submenu > .submenu {
     position: absolute;
     top: 100%;
@@ -3547,10 +3538,10 @@ html[data-theme="light"] .pf-boundary-label--private    { color: #475569; }
     margin-top: 0;
     padding: 0.5rem 0.75rem;
     min-width: 12rem;
+    max-height: calc(100vh - 3.75rem);
+    max-height: calc(100dvh - 3.75rem);
+    overflow-y: auto;
     border-radius: 0 0 4px 4px;
-
-    /* Adjust these to match each site's header bg/shadow */
-    background-color: #ffffff;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
 
     display: none;  /* hidden by default on larger screens */
@@ -3560,6 +3551,14 @@ html[data-theme="light"] .pf-boundary-label--private    { color: #475569; }
   .primary-nav .has-submenu:hover > .submenu,
   .primary-nav .has-submenu:focus-within > .submenu {
     display: block;
+  }
+
+  html[data-theme="light"] .primary-nav .submenu a {
+    color: var(--okh-teal);
+  }
+
+  html[data-theme="light"] .primary-nav .submenu a:is([aria-current="page"], .is-current) {
+    color: var(--color-link-hover);
   }
 
   /* Simple caret on the About parent */
@@ -3575,7 +3574,6 @@ html[data-theme="light"] .pf-boundary-label--private    { color: #475569; }
 }
 
 /* --- Mobile: keep submenu expanded & inline --- */
-/* Adjust breakpoint to match your existing nav breakpoint if needed */
 @media (max-width: 768px) {
   .primary-nav .has-submenu {
     position: static;
@@ -3654,6 +3652,9 @@ html[data-theme="light"] .pf-boundary-label--private    { color: #475569; }
   .primary-nav {
     position: fixed;
     inset: 3.75rem 0 auto 0;
+    max-height: calc(100vh - 3.75rem);
+    max-height: calc(100dvh - 3.75rem);
+    overflow-y: auto;
     background: #020617; /* default: OverKill blueprint */
     transform: translateY(-120%);
     transition: transform 0.2s ease;
@@ -5669,11 +5670,6 @@ html[data-theme="light"] body:not(.glee-main):not(.askjamie-main) .footer-column
 }
 html[data-theme="light"] body:not(.glee-main):not(.askjamie-main) .footer-bottom {
   color: rgba(229, 231, 235, 0.45);
-}/* Mobile nav — hardcoded dark; restore readable link color */
-@media (max-width: 768px) {
-  html[data-theme="light"] body:not(.glee-main):not(.askjamie-main) .primary-nav a {
-    color: rgba(229, 231, 235, 0.75);
-  }
 }
 
 @media (min-width: 768px) {
