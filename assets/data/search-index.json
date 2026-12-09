@@ -680,6 +680,7 @@
         "BPMN for Mermaid",
         "Mac Studio Local AI Workbench",
         "SHOAL",
+        "Infusing a Soul",
         "Prompt Forge",
         "MurderBird: Uncaged",
         "Glee-fully Chai Chasers",
@@ -1333,21 +1334,25 @@
         "The Night Shift runs",
         "Larry moves in, routes go tailnet",
         "A crypt of four",
+        "Skills by pack, not by hand",
+        "The update that half-happened",
+        "One brain for both agents",
+        "The heartbeat that never beat",
         "Queue",
         "Run",
         "Record",
         "Brief",
         "Topology"
       ],
-      "body": "Availability: Published build journal. Maturity: Agent online; Night Shift live; persona voice pending. Evidence: Night Shift smoke test recorded 2026-09-24 on a home-hosted model; laptop failover and memory recall configured but not exercised. Delivery: unknown. overkillhill.com / projects / infusing-a-soul September 2026 build journal Infusing a Soul Local AI is generic until you feed it your thinking. Agent online; Night Shift live; persona voice pending. Delivery unverified. Status and source Availability: Published build journal. Maturity: Agent online; Night Shift live; persona voice pending."
+      "body": "Availability: Published build journal. Maturity: Two agents online; Glee-fully's authored soul not yet loaded. Evidence: Night Shift smoke test recorded 2026-09-24; the gateway update and the gpt-oss 20B reroute are recorded in the November 2026 runbook; failover and memory recall not exercised. Delivery: unknown. overkillhill.com / projects / infusing-a-soul Build journal · September to December 2026 Infusing a Soul Local AI is generic until you feed it your thinking. Two agents online; Glee-fully's authored soul not yet loaded. Delivery unverified. Status and source Availability: Published build journal. Maturity: Two agents online; Glee-fully's authored soul not yet loaded."
     },
     {
       "url": "/projects/infusing-a-soul/#decisions",
       "title": "Key decisions — Infusing a Soul | OverKill Hill P³™",
       "category": "Project",
-      "description": "Architecture Key decisions The Mac serves, the laptop visits Heavy models and shared services live on the Mac. The laptop carries one small model and keeps its GPU for cheap work.",
+      "description": "Architecture Key decisions The Mac serves, the laptop visits Heavy models and shared services live on the Mac. The laptop keeps its GPU for small routing and utility models.",
       "headings": [],
-      "body": "Architecture Key decisions The Mac serves, the laptop visits Heavy models and shared services live on the Mac. The laptop carries one small model and keeps its GPU for cheap work. Config over installs The Companion and the OpenClaw CLI did most of the work. Nothing went on the laptop that the Mac already provides. Evidence over assurance Tool cards and file checks decide whether work happened. Model prose never does. Narrow tools for unattended work What runs at 1:00 AM can create files. It cannot run commands, delete, or reach out. Record what every change touches A cleanup on one layer broke another, and waited for a reboot to say so. Inference stays home No cloud model and no cloud memory fallback are in the loop.",
+      "body": "Architecture Key decisions The Mac serves, the laptop visits Heavy models and shared services live on the Mac. The laptop keeps its GPU for small routing and utility models. Config over installs The Companion and the OpenClaw CLI did most of the work. Nothing went on the laptop that the Mac already provides. Evidence over assurance Tool cards and file checks decide whether work happened. Model prose never does. Narrow tools for unattended work What runs at 1:00 AM can create files. It cannot run commands, delete, or reach out. Record what every change touches A cleanup on one layer broke another, and waited for a reboot to say so. Update by hand, with a backup The Companion updates itself. The gateway does not, and the agent is never the one that runs its own update.",
       "parent": "/projects/infusing-a-soul/"
     },
     {
@@ -1363,9 +1368,9 @@
       "url": "/projects/infusing-a-soul/#how-its-built",
       "title": "How it's built — Infusing a Soul | OverKill Hill P³™",
       "category": "Project",
-      "description": "Architecture · September 2026 How it's built Two machines. One agent host. Every token stays in the house. Topology The laptop hosts the gateway and the queue. The Mac hosts the brain.",
+      "description": "Architecture · September 2026 How it's built Two machines. One agent host. Every token stays in the house. Topology The laptop hosts Glee-fully's gateway and the queue. The Mac hosts the brain and Larry.",
       "headings": [],
-      "body": "Architecture · September 2026 How it's built Two machines. One agent host. Every token stays in the house. Topology The laptop hosts the gateway and the queue. The Mac hosts the brain. The tailnet connects them wherever the laptop happens to be. %%{init: {\"layout\":\"dagre\",\"look\":\"classic\",'theme': 'dark'}}%% flowchart TB subgraph Laptop[\"💻 ASUS laptop · daily driver · agent host\"] direction LR PS[\"PowerShell ns-* helpers\"] --> Gateway Companion[\"OpenClaw Windows Companion\"] --> Gateway[\"OpenClaw gateway\\nworkspace · Night Shift queue\"] Gateway -->|\"fallback + utility\"| Granite[\"Ollama · Granite 4.1 3B\\n100% GPU\"] end subgraph Mac[\"🖥️ Mac Studio · AI home server\"] direction LR LMS[\"LM Studio\\nMistral Small 3.2 24B\\nnomic embeddings\"] Services[\"Open WebUI · Qdrant · SearXNG\"] end Gateway…",
+      "body": "Architecture · September 2026 How it's built Two machines. One agent host. Every token stays in the house. Topology The laptop hosts Glee-fully's gateway and the queue. The Mac hosts the brain and Larry. The tailnet connects them, and nothing else can see the Mac's models. %%{init: {\"layout\":\"dagre\",\"look\":\"classic\",'theme': 'dark'}}%% flowchart TB subgraph Laptop[\"💻 ASUS laptop · daily driver · agent host\"] direction LR PS[\"PowerShell ns-* helpers\"] --> Gateway Companion[\"OpenClaw Windows Companion\"] --> Gateway[\"OpenClaw gateway\\nworkspace · Night Shift queue\"] Gateway -->|\"fallback + utility\"| Granite[\"Ollama · Granite 4.1 3B\\n100% GPU\"] end subgraph Mac[\"🖥️ Mac Studio · AI home server\"] direction LR Ollama[\"Ollama · gpt-oss 20B\\nTailscale Serve, tailnet only\"] LMS[\"LM Studio · nomic…",
       "parent": "/projects/infusing-a-soul/"
     },
     {
@@ -1381,9 +1386,9 @@
       "url": "/projects/infusing-a-soul/#next",
       "title": "What's next — Infusing a Soul | OverKill Hill P³™",
       "category": "Project",
-      "description": "Planned, Not Promised What's next Load Glee-fully's authored voice into the live workspace. Slim the Night Shift bootstrap so the laptop lifeboat can actually carry a run.",
+      "description": "Planned, Not Promised What's next Load Glee-fully's authored soul into the live workspace. Her tools made it. Her voice still hasn't. Slim the Night Shift bootstrap so the laptop lifeboat can actually carry a run.",
       "headings": [],
-      "body": "Planned, Not Promised What's next Load Glee-fully's authored voice into the live workspace. Slim the Night Shift bootstrap so the laptop lifeboat can actually carry a run. Exercise failover and memory recall for real, not just in config. Wire SearXNG web search so research tasks stop getting blocked. Morning brief to the phone, and tasks queued from it. Move the gateway to the Mac, so the laptop can finally sleep. The soul decides how it sounds. Everything else decides whether it works.",
+      "body": "Planned, Not Promised What's next Load Glee-fully's authored soul into the live workspace. Her tools made it. Her voice still hasn't. Slim the Night Shift bootstrap so the laptop lifeboat can actually carry a run. Exercise failover for real, and decide how memory reaches the Mac's embeddings now that LM Studio stays home. Get the heartbeat automation to deliver its first check-in. Apply the generated skill packs, starting with the two souls already running. Wire SearXNG web search so research tasks stop getting blocked. Morning brief to the phone, and tasks queued from it. Give the new MacBook Pro its own OpenClaw, and settle whether Glee-fully's gateway moves to the Studio so the laptop can finally sleep. The soul decides how it sounds. Everything else decides whether it works.",
       "parent": "/projects/infusing-a-soul/"
     },
     {
@@ -1428,7 +1433,7 @@
       "category": "Project",
       "description": "The Question Why two machines? The obvious objection: a Mac Studio is already an AI server. Why is a Windows laptop in the loop at all? Because the two machines are good at opposite things, and the build proved it the…",
       "headings": [],
-      "body": "The Question Why two machines? The obvious objection: a Mac Studio is already an AI server. Why is a Windows laptop in the loop at all? Because the two machines are good at opposite things, and the build proved it the hard way. Mac Studio M4 Max ASUS Vivobook Pro 15 Role AI home server Daily driver and agent host Model memory 36 GB unified 6 GB on an RTX 3050 Largest honest model it can hold Mistral Small 3.2 24B Granite 4.1 3B Carries The primary brain, embeddings, Qdrant, SearXNG, Open WebUI The OpenClaw gateway, the workspace, the Night Shift queue, a fallback model Can't do Hold two 24B models at once Run a model big enough to trust with a shell Where it lives On the desk, always on Wherever Jamie is The Mac is not optional.",
+      "body": "The Question Why two machines? The obvious objection: a Mac Studio is already an AI server. Why is a Windows laptop in the loop at all? Because the two machines are good at opposite things, and the build proved it the hard way. Mac Studio M4 Max ASUS Vivobook Pro 15 Role AI home server Daily driver and agent host Model memory 36 GB unified 6 GB on an RTX 3050 Agent model today gpt-oss 20B, shared by both agents Granite 4.1 3B Carries The primary brain, embeddings, Qdrant, SearXNG, Open WebUI, and Larry's own gateway Glee-fully's OpenClaw gateway, the workspace, the Night Shift queue, the small local models Can't do Hold two 20B-class models at once Run a model big enough to trust with a shell Where it lives On the desk, always on On the desk, docked to external monitors The Mac is not…",
       "parent": "/projects/infusing-a-soul/"
     },
     {
