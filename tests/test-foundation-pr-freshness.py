@@ -1,4 +1,5 @@
 import contextlib
+from email.message import Message
 import importlib.util
 import io
 import json
@@ -6,6 +7,7 @@ from pathlib import Path
 import re
 import tempfile
 import unittest
+from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlsplit
 from unittest.mock import patch
 
@@ -337,6 +339,58 @@ class FoundationFreshnessTests(unittest.TestCase):
         request = urlopen.call_args.args[0]
         self.assertEqual(request.get_method(), 'GET')
         self.assertNotIn('Authorization', request.headers)
+
+    def assert_api_http_diagnostic(self, status, response_headers, message):
+        path = '/repos/OKHP3/Glee-fullyTools/pulls?state=open'
+        headers = Message()
+        for name, value in response_headers.items():
+            headers[name] = value
+        body_marker = 'fixture-private-request-detail'
+        body = io.BytesIO(json.dumps({
+            'message': f'{message} ({body_marker})',
+        }).encode('utf-8'))
+        with (
+            HTTPError(f'{MODULE.API_ROOT}{path}', status, message, headers, body) as failure,
+            patch.object(MODULE, 'urlopen', side_effect=failure) as urlopen,
+        ):
+            with self.assertRaises(MODULE.GitHubAPIError) as error:
+                MODULE.api_get(path)
+
+        urlopen.assert_called_once()
+        self.assertEqual(urlopen.call_args.args[0].get_method(), 'GET')
+        diagnostic = str(error.exception)
+        self.assertIn(f'GET {path} (HTTP {status})', diagnostic)
+        self.assertIn('The scan is incomplete', diagnostic)
+        self.assertIn('did not evaluate foundation labels', diagnostic)
+        self.assertNotIn(body_marker, diagnostic)
+        return diagnostic
+
+    def test_api_authentication_and_permission_errors_have_distinct_guidance(self):
+        cases = (
+            (401, 'Bad credentials', 'GitHub rejected API authentication'),
+            (403, 'Resource not accessible', 'GitHub denied API access'),
+        )
+        for status, message, expected in cases:
+            with self.subTest(status=status):
+                diagnostic = self.assert_api_http_diagnostic(
+                    status, {'X-RateLimit-Remaining': '7'}, message,
+                )
+                self.assertTrue(diagnostic.startswith(expected), diagnostic)
+                self.assertIn('has read access to the repository and pull requests', diagnostic)
+
+    def test_api_rate_limits_tell_the_reader_to_wait_before_retrying(self):
+        cases = (
+            (429, {}, 'Too many requests'),
+            (403, {'X-RateLimit-Remaining': '0'}, 'Forbidden'),
+            (403, {'Retry-After': '60'}, 'Forbidden'),
+            (403, {}, 'API rate limit exceeded'),
+            (403, {}, 'You have exceeded a Secondary Rate Limit'),
+        )
+        for status, headers, message in cases:
+            with self.subTest(status=status, headers=headers, message=message):
+                diagnostic = self.assert_api_http_diagnostic(status, headers, message)
+                self.assertTrue(diagnostic.startswith('GitHub API rate limit reached'), diagnostic)
+                self.assertIn('Wait for the limit to reset or reduce request volume', diagnostic)
 
     def test_api_timeout_is_reported_as_a_bounded_diagnostic_error(self):
         with patch.object(MODULE, 'urlopen', side_effect=TimeoutError()):
