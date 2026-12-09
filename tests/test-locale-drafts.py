@@ -130,7 +130,7 @@ class LocaleDraftBuilderTests(unittest.TestCase):
             self.assertEqual(MODULE.canonical_text_hash(source), MODULE.canonical_text_hash(generated))
             self.assertNotEqual(MODULE.canonical_text_hash(source), MODULE.canonical_text_hash(changed))
 
-    def test_homepage_source_update_is_bound_to_the_retained_baseline(self):
+    def test_source_updates_are_bound_to_the_retained_baseline(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             base = root / MODULE._provenance.BASE_RECORD
@@ -142,8 +142,22 @@ class LocaleDraftBuilderTests(unittest.TestCase):
             payload = {"base_record": MODULE._provenance.BASE_RECORD, "route": "/",
                        "previous_normalized_sha256": "a" * 64, "normalized_sha256": "c" * 64}
             update.write_text(json.dumps(payload), encoding="utf-8")
+            navigation = root / MODULE._provenance.NAVIGATION_UPDATE
+            revised_routes = {"/": "d" * 64, "/about/": "e" * 64}
+            nav_record = {"previous_record": MODULE._provenance.HOMEPAGE_UPDATE,
+                          "previous_normalized_routes": {"/": "c" * 64, "/about/": "b" * 64},
+                          "normalized_routes": revised_routes}
+            navigation.write_text(json.dumps(nav_record), encoding="utf-8")
             shell = MODULE._provenance.load_release_shell(root)
-            self.assertEqual(shell["normalized_routes"], {"/": "c" * 64, "/about/": "b" * 64})
+            self.assertEqual(shell["normalized_routes"], revised_routes)
+            for invalid in ({"previous_normalized_routes": {"/": "c" * 64, "/about/": "a" * 64}},
+                            {"normalized_routes": {"/": "d" * 64}},
+                            {"normalized_routes": {"/": "invalid", "/about/": "e" * 64}}):
+                with self.subTest(invalid=invalid):
+                    navigation.write_text(json.dumps(nav_record | invalid), encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "invalid regional navigation source provenance"):
+                        MODULE._provenance.load_release_shell(root)
+            navigation.write_text(json.dumps(nav_record), encoding="utf-8")
             payload["previous_normalized_sha256"] = "d" * 64
             update.write_text(json.dumps(payload), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "invalid regional homepage source provenance"):
