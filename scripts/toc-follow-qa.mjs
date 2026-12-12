@@ -17,47 +17,47 @@ assert(menus.length > 0, 'Release inventory must contain sidebar menus');
 console.log(`Inventory: ${files.length} public pages, ${menus.length} sidebar menus, ${files.length - menus.length} without sidebar menus.`);
 const browser = await chromium.launch({ headless: true });
 let failures = 0;
-const geometry = (requireConvergence = false) => {
-  const toc = document.getElementById('toc-widget');
-  const r = toc.getBoundingClientRect();
-  const matrix = new DOMMatrixReadOnly(getComputedStyle(toc).transform);
-  const natural = r.top + scrollY - matrix.m42;
-  const footer = document.querySelector('.site-footer').getBoundingClientRect();
-  const stop = document.getElementById(toc.dataset.tocStopBefore)?.getBoundingClientRect();
-  const boundaryTop = Math.min(footer.top, stop?.top ?? footer.top);
-  const gap = Math.max(112, (document.querySelector('.site-header')?.getBoundingClientRect().height || 0) + 16);
-  const desiredTop = Math.max(gap, (innerHeight - r.height) / 2);
-  const maximum = Math.max(0, boundaryTop + scrollY - 32 - natural - r.height);
-  const expected = natural - scrollY + Math.min(Math.max(0, scrollY + desiredTop - natural), maximum);
-  const error = Math.abs(r.top - expected);
-  return requireConvergence ? error < 2 : { top: r.top, bottom: r.bottom, height: r.height, expected, error, footer: footer.top, natural, scroll: scrollY, maxScroll: document.documentElement.scrollHeight - innerHeight };
-};
+const geometry = (mode = 'current') => {
+  const measure = () => {
+    const toc = document.getElementById('toc-widget');
+    const r = toc.getBoundingClientRect();
+    const matrix = new DOMMatrixReadOnly(getComputedStyle(toc).transform);
+    const natural = r.top + scrollY - matrix.m42;
+    const footer = document.querySelector('.site-footer').getBoundingClientRect();
+    const stop = document.getElementById(toc.dataset.tocStopBefore)?.getBoundingClientRect();
+    const boundaryTop = Math.min(footer.top, stop?.top ?? footer.top);
+    const gap = Math.max(112, (document.querySelector('.site-header')?.getBoundingClientRect().height || 0) + 16);
+    const desiredTop = Math.max(gap, (innerHeight - r.height) / 2);
+    const maximum = Math.max(0, boundaryTop + scrollY - 32 - natural - r.height);
+    const expected = natural - scrollY + Math.min(Math.max(0, scrollY + desiredTop - natural), maximum);
+    const error = Math.abs(r.top - expected);
+    return { top: r.top, bottom: r.bottom, height: r.height, expected, error, footer: footer.top,
+      stop: stop?.top, natural, scroll: scrollY, maxScroll: document.documentElement.scrollHeight - innerHeight };
+  };
+  // waitForFunction needs a synchronous boolean on every animation frame.
+  if (mode === 'converged') return measure().error < 2;
+  if (mode !== 'stable') return measure();
 
-// A diagram's temporary render container can disappear after a breakpoint
-// change (FoundRy moved document scroll anchoring by 117px). Measure reduced
-// motion against stable layout inputs, without waiting for the TOC transform.
-const waitForStableLayoutFrames = async () => {
+  // Diagram rendering can shift the scroll anchor between Playwright calls.
+  // Return the sample that established stability. Waiting for the transform
+  // to converge here would hide delayed updates under reduced motion.
   let previous;
   let stable = 0;
   let timeout;
-  try {
-    await Promise.race([
-      new Promise((_, reject) => { timeout = setTimeout(() => reject(new Error('Layout did not stabilize within 5 seconds')), 5000); }),
-      (async () => {
-        for (let frame = 0; frame < 180; frame++) {
-          await new Promise(requestAnimationFrame);
-          const toc = document.getElementById('toc-widget');
-          const box = toc.getBoundingClientRect();
-          const translation = new DOMMatrixReadOnly(getComputedStyle(toc).transform).m42;
-          const inputs = [document.body.offsetHeight, scrollY, innerWidth, innerHeight, box.height, box.top + scrollY - translation];
-          stable = previous && inputs.every((value, index) => Math.abs(value - previous[index]) < 0.25) ? stable + 1 : 0;
-          previous = inputs;
-          if (stable === 3) return;
-        }
-        throw new Error('Layout did not stabilize within 180 animation frames');
-      })(),
-    ]);
-  } finally { clearTimeout(timeout); }
+  return Promise.race([
+    new Promise((_, reject) => { timeout = setTimeout(() => reject(new Error('Layout did not stabilize within 5 seconds')), 5000); }),
+    (async () => {
+      for (let frame = 0; frame < 180; frame++) {
+        await new Promise(requestAnimationFrame);
+        const sample = measure();
+        const inputs = [document.body.offsetHeight, sample.scroll, innerWidth, innerHeight, sample.height, sample.natural];
+        stable = previous && inputs.every((value, index) => Math.abs(value - previous[index]) < 0.25) ? stable + 1 : 0;
+        previous = inputs;
+        if (stable === 3) return sample;
+      }
+      throw new Error('Layout did not stabilize within 180 animation frames');
+    })(),
+  ]).finally(() => clearTimeout(timeout));
 };
 
 try {
@@ -114,7 +114,7 @@ try {
       assert(early.error > 2, 'Normal motion should visibly ease rather than jump into place');
       // A stationary sample can mean a delayed frame under CI load, not that
       // the menu reached its destination. Check the actual visible geometry.
-      await page.waitForFunction(geometry, true, { polling: 'raf', timeout: 10000 });
+      await page.waitForFunction(geometry, 'converged', { polling: 'raf', timeout: 10000 });
       const settled = await page.evaluate(geometry);
       assert(settled.error < 2, `Sidebar must settle into centered/bounded position: ${JSON.stringify(settled)}`);
       await page.evaluate(() => {
@@ -147,23 +147,18 @@ try {
         document.documentElement.style.scrollBehavior = 'auto';
         window.scrollTo(0, document.documentElement.scrollHeight * 0.55);
       });
-      await page.evaluate(waitForStableLayoutFrames);
-      const reduced = await page.evaluate(geometry);
+      const reduced = await page.evaluate(geometry, 'stable');
       assert(reduced.error < 2, `Mobile to desktop/reduced motion must follow immediately: ${JSON.stringify(reduced)}`);
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-      await page.evaluate(waitForStableLayoutFrames);
-      const bottom = await page.evaluate(geometry);
+      const bottom = await page.evaluate(geometry, 'stable');
       assert(bottom.bottom <= bottom.footer - 30, `Sidebar must clear footer: ${JSON.stringify(bottom)}`);
       if (route === '/writings/murderbird/') {
+        assert.equal(await page.locator('#toc-widget').getAttribute('data-toc-stop-before'), 'visual-record');
         for (const width of [1024, 1440]) {
           await page.setViewportSize({ width, height: 900 });
           await page.locator('#visual-record').scrollIntoViewIfNeeded();
-          await page.evaluate(waitForStableLayoutFrames);
-          const boundary = await page.evaluate(() => ({
-            tocBottom: document.getElementById('toc-widget').getBoundingClientRect().bottom,
-            galleryTop: document.getElementById('visual-record').getBoundingClientRect().top,
-          }));
-          assert(boundary.tocBottom <= boundary.galleryTop - 30,
+          const boundary = await page.evaluate(geometry, 'stable');
+          assert(boundary.bottom <= boundary.stop - 30,
             `TOC must stop before full-width visual record at ${width}px: ${JSON.stringify(boundary)}`);
         }
       }
@@ -186,9 +181,8 @@ try {
       document.documentElement.style.scrollBehavior = 'auto';
       window.scrollTo(0, document.documentElement.scrollHeight * 0.55);
     });
-    await legacy.evaluate(waitForStableLayoutFrames);
+    const box = await legacy.evaluate(geometry, 'stable');
     assert.deepEqual(legacyErrors, [], 'Legacy media-query subscriptions must not throw or abort shared script startup');
-    const box = await legacy.evaluate(geometry);
     assert(box.error < 2, `Legacy media-query API must activate centered follow: ${JSON.stringify(box)}`);
     console.log('PASS legacy MediaQueryList mobile-to-desktop follow');
   } catch (error) {
