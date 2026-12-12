@@ -401,9 +401,12 @@ def render_page(page: dict[str, str], csp_policies: dict[str, str], classify) ->
         redirects = alias_extras.select("script[data-page-redirect]:not([src])")
         if len(redirects) != 1:
             raise ValueError(f"{rel}: expected one inline page redirect script")
-        # Run the redirect before rendering the alias body. Otherwise the
-        # shared shell can start font loads that navigation immediately aborts.
-        rendered_head.head.append(redirects[0].extract())
+        # Keep the policy in force, then redirect before the shared shell can
+        # start analytics and font requests that navigation would interrupt.
+        policy = rendered_head.head.select_one('meta[http-equiv="Content-Security-Policy"]')
+        if policy is None:
+            raise ValueError(f"{rel}: missing content security policy before redirect")
+        policy.insert_after(redirects[0].extract())
         extras = str(alias_extras).lstrip("\n")
         refresh = rendered_head.new_tag("meta")
         refresh["http-equiv"] = "refresh"

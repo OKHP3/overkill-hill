@@ -103,7 +103,7 @@ test("reload observation waits for delayed navigation and rejects a broken butto
   }
 });
 
-test("legacy project redirects preserve bookmarks without starting fonts on the alias", async () => {
+test("legacy project redirects preserve bookmarks and leave fonts and analytics to the destination", async () => {
   const redirects = [
     ["/projects/skillz/", "/skillz-forge/", "#install-guide"],
     ["/projects/first-diagram-is-a-liar/", "/projects/diagram-truth/", "#main"],
@@ -122,18 +122,26 @@ test("legacy project redirects preserve bookmarks without starting fonts on the 
       await route.continue();
     });
     const aliasFontRequests = [];
+    const tagRequests = [];
     page.on("request", (request) => {
       if (request.resourceType() === "font" && fromAlias(request)) {
         aliasFontRequests.push(request.url());
+      }
+      const { hostname, pathname } = new URL(request.url());
+      if (hostname === "www.googletagmanager.com" && pathname === "/gtag/js") {
+        tagRequests.push(new URL(request.frame().url()).pathname);
       }
     });
     for (const [alias, destination, fragment] of redirects) {
       for (const legacy of [alias, `${alias}index.html`]) {
         const suffix = `?ref=bookmark%20test&mode=reader${fragment}`;
+        tagRequests.length = 0;
         await page.goto(`${baseUrl}${legacy}${suffix}`, { waitUntil: "commit" });
-        await page.waitForURL(`${baseUrl}${destination}${suffix}`, { waitUntil: "domcontentloaded" });
+        // Wait for the async tag request to settle before checking its initiator.
+        await page.waitForURL(`${baseUrl}${destination}${suffix}`, { waitUntil: "load" });
         assert.equal(await page.locator(fragment).count(), 1);
         assert.deepEqual(aliasFontRequests, [], `${legacy} started font requests before redirecting`);
+        assert.deepEqual(tagRequests, [destination], `${legacy} should load the Google tag only at the destination`);
         assert.equal(await page.evaluate(async () => {
           const faces = await document.fonts.load('16px "DM Sans"');
           return faces.some((face) => face.status === "loaded");
