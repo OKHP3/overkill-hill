@@ -99,6 +99,71 @@ try {
       console.error(`FAIL ${scenario}: ${error.message}`);
     } finally { await context.close(); }
   }
+  // Start with bare markup so the real controller must supply each brand's
+  // markers. Keep the CSS-only cases below independent of observer timing.
+  for (const brand of ['', 'glee-main', 'askjamie-main']) {
+    for (const mode of ['normal', 'reduced', 'missing', 'partial-failure']) {
+      const label = `${brand || 'primary'} ${mode}`;
+      const page = await browser.newPage({
+        viewport: { width: 1280, height: 800 },
+        reducedMotion: mode === 'reduced' ? 'reduce' : 'no-preference',
+      });
+      const errors = [];
+      page.on('pageerror', error => errors.push(error.message));
+      try {
+        await page.addInitScript(scenario => {
+          if (scenario === 'missing') delete window.IntersectionObserver;
+          if (scenario === 'partial-failure') {
+            const observe = window.IntersectionObserver.prototype.observe;
+            window.IntersectionObserver.prototype.observe = function (el) {
+              if (el.id === 'last') throw new Error('Second registration failed');
+              return observe.call(this, el);
+            };
+          }
+        }, mode);
+        await page.route('**/*', route => {
+          const url = route.request().url();
+          if (url === `${base}/reveal-controller`) {
+            return route.fulfill({ contentType: 'text/html', body: `<!doctype html>
+              <link rel="stylesheet" href="/assets/css/theme.css">
+              <script defer src="/assets/js/app.js"></script>
+              <body class="${brand}"><main>
+                <p id="first" class="reveal-on-scroll">First screen</p>
+                <div style="height: 150vh"></div>
+                <p id="last" class="reveal-on-scroll">Last screen</p>
+              </main></body>` });
+          }
+          return url.startsWith(base + '/') ? route.continue() : route.abort();
+        });
+        await page.goto(`${base}/reveal-controller`);
+        const first = page.locator('#first');
+        const last = page.locator('#last');
+        const marked = (item, name) => item.evaluate((el, key) => el.classList.contains(key), name);
+        if (mode === 'normal') {
+          await page.locator('#first.is-visible').waitFor({ timeout: 2500 });
+          assert.equal(await marked(first, 'is-reveal-animate'), false, 'No offscreen marker on initial content');
+          assert.equal(await marked(first, 'is-reveal-ready'), brand === 'askjamie-main');
+          assert.equal(await marked(last, 'is-visible'), false, 'Last screen still awaits intersection');
+          assert.equal(await marked(last, 'is-reveal-animate'), brand === 'glee-main', 'Glee opts in offscreen content');
+          assert.equal(await marked(last, 'is-reveal-ready'), brand === 'askjamie-main', 'Ask marks observed content');
+          await last.scrollIntoViewIfNeeded();
+          await page.locator('#last.is-visible').waitFor({ timeout: 2500 });
+          assert.equal(await last.evaluate(el => getComputedStyle(el).animationName), 'scroll-reveal-in');
+        } else {
+          for (const item of [first, last]) {
+            assert.equal(await marked(item, 'is-visible'), Boolean(brand), 'Preserve the fallback for each brand');
+          }
+        }
+        await page.waitForFunction(() => [...document.querySelectorAll('.reveal-on-scroll')].every(el =>
+          getComputedStyle(el).opacity === '1' && el.getBoundingClientRect().height > 0), null, { timeout: 2500 });
+        assert.deepEqual(errors, []);
+        console.log(`PASS reveal controller ${label}`);
+      } catch (error) {
+        failures++;
+        console.error(`FAIL reveal controller ${label}: ${error.message}`);
+      } finally { await page.close(); }
+    }
+  }
   // The stylesheet is shared, but Glee's controller opts in only initially
   // offscreen elements. Exercise that public class contract independently of
   // controller timing, retaining positive controls for the other two brands.
