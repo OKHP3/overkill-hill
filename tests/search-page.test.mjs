@@ -622,18 +622,25 @@ test("Glee hero heading contrasts with its actual paper panel in light, dark and
 });
 
 
-async function settleReadingGeometry(page, selector) {
+async function settleReadingGeometry(page, selector, { requireVisible = false } = {}) {
   let previous;
   let equal = 0;
   for (let attempt = 0; attempt < 100; attempt += 1) {
     await new Promise(resolve => setTimeout(resolve, 50));
-    const sample = await page.locator(selector).evaluate(element => {
+    const sample = await page.locator(selector).evaluate((element, checkTarget) => {
       const rect = element.getBoundingClientRect();
+      // A long smooth scroll can look stable before it starts. During article
+      // setup, count only samples with the destination below the sticky header.
+      if (checkTarget) {
+        const headerBottom = document.querySelector('header').getBoundingClientRect().bottom;
+        if (rect.top < Math.max(0, headerBottom) || rect.top >= innerHeight) return null;
+      }
       return { values: [scrollY, rect.top, rect.height, document.documentElement.scrollHeight], fonts: document.fonts.status };
-    });
-    equal = sample.fonts !== 'loading' && previous && sample.values.every((value, index) => Math.abs(value - previous[index]) < 0.25) ? equal + 1 : 0;
+    }, requireVisible);
+    equal = sample && sample.fonts !== 'loading' && previous &&
+      sample.values.every((value, index) => Math.abs(value - previous[index]) < 0.25) ? equal + 1 : 0;
     if (equal >= 4) return;
-    previous = sample.values;
+    previous = sample?.values;
   }
   assert.fail('Reading geometry did not settle');
 }
@@ -645,12 +652,12 @@ async function openArticleSection(page, articleHtml) {
   await dismissAnnouncement(page);
   await page.locator('a.okh-skip-link[href="#toc-widget"]').focus();
   await page.keyboard.press('Enter');
-  await settleReadingGeometry(page, '#toc-widget');
+  await settleReadingGeometry(page, '#toc-widget', { requireVisible: true });
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
   assert.equal(await page.locator(':focus').getAttribute('href'), '#the-cost-of-a-tidy-lie');
   await page.keyboard.press('Enter');
-  await settleReadingGeometry(page, '#the-cost-of-a-tidy-lie');
+  await settleReadingGeometry(page, '#the-cost-of-a-tidy-lie', { requireVisible: true });
 }
 
 async function openHistorySearch(page, query = 'first diagram') {
