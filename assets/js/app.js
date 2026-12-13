@@ -514,11 +514,18 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Optional scroll animation. Visibility never depends on this controller.
+  const gleeReveal = body.classList.contains("glee-main");
+  const askReveal = body.classList.contains("askjamie-main");
+  const revealEls = document.querySelectorAll(".reveal-on-scroll");
+  function showWithoutObserver() {
+    // Both sibling sites mark fallback content visible. On the primary site
+    // that same marker starts an animation, so leave the base style in place.
+    revealEls.forEach((el) => el.classList.toggle("is-visible", gleeReveal || askReveal));
+  }
   let revealObserver;
   try {
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
         typeof window.IntersectionObserver === "function") {
-      const revealEls = document.querySelectorAll(".reveal-on-scroll");
       revealObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -531,14 +538,22 @@ document.addEventListener("DOMContentLoaded", () => {
         { threshold: 0.15 }
       );
 
-      revealEls.forEach((el) => revealObserver.observe(el));
+      revealEls.forEach((el) => {
+        if (gleeReveal) {
+          const rect = el.getBoundingClientRect();
+          const startsInViewport = rect.bottom > 0 && rect.top < window.innerHeight;
+          el.classList.add(startsInViewport ? "is-visible" : "is-reveal-animate");
+        }
+        if (askReveal) el.classList.add("is-reveal-ready");
+        revealObserver.observe(el);
+      });
     } else {
-      document.querySelectorAll(".reveal-on-scroll").forEach((el) => el.classList.remove("is-visible"));
+      showWithoutObserver();
     }
   } catch (error) {
     // An unavailable enhancement must not interrupt anchors or other controls.
     revealObserver?.disconnect();
-    document.querySelectorAll(".reveal-on-scroll").forEach((el) => el.classList.remove("is-visible"));
+    showWithoutObserver();
   }
 
   // Smooth scroll for internal anchors
