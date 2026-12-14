@@ -786,22 +786,24 @@ document.addEventListener("DOMContentLoaded", () => {
 (function () {
   "use strict";
 
-  // French is the only reviewed, indexable locale. German and Spanish remain
-  // noindex drafts with intentionally empty indexes, so they search the
-  // English catalog until their publication gate explicitly promotes them.
-  const SEARCH_INDEXES = { fr: "/assets/data/search-index.fr.json" };
-  const pageLocale = (document.documentElement.lang || "en").toLowerCase().split("-", 1)[0];
-  const INDEX_URL = SEARCH_INDEXES[pageLocale] || "/assets/data/search-index.json";
-  const SEARCH_INDEX_TIMEOUT_MS = 10_000;
-  const usesEnglishFallback = pageLocale === "de" || pageLocale === "es";
-  const scopeNotice = usesEnglishFallback ? " Search English content." : "";
+  // AskJamie has only an English catalog. Glee's offline cache keys its
+  // English catalog by the short hash supplied by that page's build.
+  const isAskJamie = document.body.classList.contains("askjamie-main");
   const isGlee = () => document.body.classList.contains("glee-main");
+  const pageLocale = (document.documentElement.lang || "en").toLowerCase().split("-", 1)[0];
+  const indexVersion = isGlee() ? document.querySelector('meta[name="search-index-version"]')?.content : "";
+  const englishIndex = "/assets/data/search-index.json" +
+    (/^[a-f0-9]{8}$/.test(indexVersion) ? "?v=" + indexVersion : "");
+  const INDEX_URL = !isAskJamie && pageLocale === "fr" ? "/assets/data/search-index.fr.json" : englishIndex;
+  const SEARCH_INDEX_TIMEOUT_MS = 10_000;
+  const usesEnglishFallback = isAskJamie ? pageLocale !== "en" : pageLocale === "de" || pageLocale === "es";
+  const scopeNotice = usesEnglishFallback ? " Search English content." : "";
   const searchCopy = () => isGlee() ? {
     label: "Search Glee‑fully Tools",
     placeholder: "Search tools, branches, and everyday tasks…",
     introduction: "Find Tool-ettes, branch guides, and pages across the Glee‑fully Toolbox.",
     suggestions: ["resume", "budget", "scheduling", "travel", "journal"],
-  } : document.body.classList.contains("askjamie-main") ? {
+  } : isAskJamie ? {
     label: "Search AskJamie",
     placeholder: "Search tools, guides, and questions…",
     introduction: "Find tools, guides, and pages across AskJamie.",
