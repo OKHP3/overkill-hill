@@ -112,7 +112,7 @@ The second part turned to revenue. Ideas that only get stored do not earn; the w
 ### Stack-role map
 
 - **Notion:** headquarters; strategy, product definitions, IP inventory, launch plans and routing decisions.
-- **GitHub:** the factory.
+- **GitHub:** the factory. Expanded in the sibling extract [`github-as-product-factory-revenue-pipeline.md`](github-as-product-factory-revenue-pipeline.md).
 - **Replit:** the workshop.
 - **AI systems:** acceleration.
 - **Structured database layer:** named in the capture as a role without further detail.
