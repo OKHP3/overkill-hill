@@ -53,6 +53,57 @@ function makeSearchEntries() {
   return entries;
 }
 
+test("search requests only the brand's catalog and announces English fallback", async (t) => {
+  const browser = await chromium.launch();
+  const english = "/assets/data/search-index.json";
+  const french = "/assets/data/search-index.fr.json";
+  const version = "a12bc345";
+  try {
+    for (const [brand, lang, metadata, expected, fallback] of [
+      ["", "fr-FR", version, french, false],
+      ["", "en", version, english, false],
+      ["", "de-DE", null, english, true],
+      ["askjamie-main", "fr-CA", version, english, true],
+      ["askjamie-main", "es-MX", null, english, true],
+      ["askjamie-main", "en-GB", version, english, false],
+      ["glee-main", "fr-CA", version, french, false],
+      ["glee-main", "en-US", version, english + "?v=" + version, false],
+      ["glee-main", "es-ES", version, english + "?v=" + version, true],
+      ["glee-main", "en", null, english, false],
+      ["glee-main", "en", "A12BC345", english, false],
+      ["glee-main", "en", "a12bc345&amp;extra=1", english, false],
+    ]) {
+      await t.test(`${brand || "Forge"} ${lang} with ${metadata ?? "no version"}`, async () => {
+        const page = await browser.newPage();
+        try {
+          const requests = [];
+          const meta = metadata === null ? "" : `<meta name="search-index-version" content="${metadata}">`;
+          await page.route("**/catalog-fixture/**", route => route.fulfill({
+            contentType: "text/html",
+            body: `<!doctype html><html lang="${lang}"><head>${meta}
+              <script defer src="/assets/js/app.js"></script></head>
+              <body class="${brand}"><main><input id="search-page-input">
+              <p role="status" id="search-stats"></p><div id="search-results"></div></main></body></html>`,
+          }));
+          await page.route("**/assets/data/search-index*", route => {
+            requests.push(route.request().url());
+            return route.fulfill({ json: { entries: [{ url: "/brand-01/", title: "Omega", category: "Brand" }] } });
+          });
+          await page.goto(baseUrl + "/catalog-fixture/?q=omega");
+          await page.locator('#search-results a[href="/brand-01/"]').waitFor({ timeout: 5000 });
+          assert.deepEqual(requests, [baseUrl + expected]);
+          const status = await page.getByRole("main").getByRole("status").innerText();
+          assert.equal(status.includes("Search English content."), fallback);
+        } finally {
+          await page.close();
+        }
+      });
+    }
+  } finally {
+    await browser.close();
+  }
+});
+
 for (const overlayMode of [true, false]) {
   test(`search leaves composing and modified input keys to the browser (${overlayMode ? "overlay" : "page"})`, async () => {
     const browser = await chromium.launch({ headless: true });
