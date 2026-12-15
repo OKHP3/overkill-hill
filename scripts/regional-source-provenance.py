@@ -9,6 +9,7 @@ from pathlib import Path
 BASE_RECORD = "i18n/pilot/source-hashes-murderbird-stills-2026-09-06.json"
 HOMEPAGE_UPDATE = "i18n/pilot/regional-homepage-modal-removal.json"
 NAVIGATION_UPDATE = "i18n/pilot/regional-header-navigation.json"
+FOOTER_UPDATE = "i18n/pilot/regional-footer-reflow.json"
 
 
 def load_release_shell(root: Path) -> dict:
@@ -22,14 +23,17 @@ def load_release_shell(root: Path) -> dict:
             or not re.fullmatch(r"[0-9a-f]{64}", update.get("normalized_sha256", ""))):
         raise ValueError("invalid regional homepage source provenance")
     routes["/"] = update["normalized_sha256"]
-    navigation = json.loads((root / NAVIGATION_UPDATE).read_text(encoding="utf-8"))
-    revised_routes = navigation.get("normalized_routes")
-    if (navigation.get("previous_record") != HOMEPAGE_UPDATE
-            or navigation.get("previous_normalized_routes") != routes
-            or not isinstance(revised_routes, dict)
-            or revised_routes.keys() != routes.keys()
-            or not all(isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest)
-                       for digest in revised_routes.values())):
-        raise ValueError("invalid regional navigation source provenance")
-    shell["normalized_routes"] = revised_routes
+    previous = HOMEPAGE_UPDATE
+    for name, path in (("navigation", NAVIGATION_UPDATE), ("footer", FOOTER_UPDATE)):
+        record = json.loads((root / path).read_text(encoding="utf-8"))
+        revised = record.get("normalized_routes")
+        if (record.get("previous_record") != previous
+                or record.get("previous_normalized_routes") != routes
+                or not isinstance(revised, dict)
+                or revised.keys() != routes.keys()
+                or not all(isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest)
+                           for digest in revised.values())):
+            raise ValueError(f"invalid regional {name} source provenance")
+        routes, previous = revised, path
+    shell["normalized_routes"] = routes
     return shell

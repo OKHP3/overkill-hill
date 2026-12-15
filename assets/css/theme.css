@@ -5678,6 +5678,40 @@ html[data-theme="light"] body:not(.glee-main):not(.askjamie-main) .footer-bottom
   color: rgba(229, 231, 235, 0.45);
 }
 
+/* Keep footer text and focus rings inside the page as the reader enlarges text. */
+body:not(.glee-main):not(.askjamie-main) .site-footer {
+  container: forge-footer / inline-size;
+  overflow-wrap: break-word;
+}
+
+body:not(.glee-main):not(.askjamie-main) .footer-bottom > p:only-child {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+@container forge-footer (width < 40rem) {
+  .footer-grid,
+  .footer-bottom {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .footer-grid {
+    padding-inline: min(1.5rem, 7.5vw);
+  }
+  .footer-bottom {
+    padding-inline: min(1rem, 7.5vw);
+  }
+  .footer-bottom > p {
+    margin: 0;
+  }
+  .footer-built-with {
+    padding-left: 0;
+    white-space: normal;
+  }
+  .footer-bottom > span:empty {
+    display: none;
+  }
+}
+
 @media (min-width: 768px) {
   .latest-card {
     display: grid;
