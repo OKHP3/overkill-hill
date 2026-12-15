@@ -19,6 +19,23 @@ SPEC.loader.exec_module(MODULE)
 
 
 class LocaleDraftBuilderTests(unittest.TestCase):
+    def test_regional_footer_preserves_visible_address_and_wrap_point(self):
+        for route, rel in MODULE.ROUTES.items():
+            canonical = (ROOT / rel).read_text(encoding="utf-8")
+            reviewed = ROOT / "i18n/pilot/es-mx/reviewed" / MODULE.REVIEWED_ES_MX[rel]
+            for locale in ("en-gb", "es-mx"):
+                with self.subTest(locale=locale, route=route):
+                    dictionary, _ = MODULE.load_pair_contract(locale)
+                    page = (MODULE.build_en_gb(canonical, route, dictionary) if locale == "en-gb"
+                            else MODULE.build_es_mx(reviewed.read_text(encoding="utf-8"), canonical, route, dictionary))
+                    for html in (page, (ROOT / locale / rel).read_text(encoding="utf-8")):
+                        footer = MODULE.BeautifulSoup(html, "html.parser").select_one("footer.site-footer")
+                        mail = footer.select_one('a[href="mailto:contact@overkillhill.com"]')
+                        self.assertEqual(mail.get_text(), "contact@overkillhill.com")
+                        self.assertEqual([str(n) for n in mail.contents], ["contact@", "<wbr/>", "overkillhill.com"])
+                        if locale == "en-gb":
+                            self.assertIsNotNone(footer.select_one("h3 wbr"))
+
     def test_homepage_feature_survives_regional_regeneration(self):
         canonical = (ROOT / "index.html").read_text(encoding="utf-8")
         reviewed = (ROOT / "i18n/pilot/es-mx/reviewed/index.html").read_text(encoding="utf-8")
@@ -148,8 +165,22 @@ class LocaleDraftBuilderTests(unittest.TestCase):
                           "previous_normalized_routes": {"/": "c" * 64, "/about/": "b" * 64},
                           "normalized_routes": revised_routes}
             navigation.write_text(json.dumps(nav_record), encoding="utf-8")
+            footer = root / MODULE._provenance.FOOTER_UPDATE
+            final_routes = {"/": "f" * 64, "/about/": "1" * 64}
+            footer_record = {"previous_record": MODULE._provenance.NAVIGATION_UPDATE,
+                             "previous_normalized_routes": revised_routes, "normalized_routes": final_routes}
+            footer.write_text(json.dumps(footer_record), encoding="utf-8")
             shell = MODULE._provenance.load_release_shell(root)
-            self.assertEqual(shell["normalized_routes"], revised_routes)
+            self.assertEqual(shell["normalized_routes"], final_routes)
+            for invalid in ({"previous_record": MODULE._provenance.HOMEPAGE_UPDATE},
+                            {"previous_normalized_routes": final_routes},
+                            {"normalized_routes": {"/": "f" * 64}},
+                            {"normalized_routes": {"/": "invalid", "/about/": "1" * 64}}):
+                with self.subTest(invalid_footer=invalid):
+                    footer.write_text(json.dumps(footer_record | invalid), encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "invalid regional footer source provenance"):
+                        MODULE._provenance.load_release_shell(root)
+            footer.write_text(json.dumps(footer_record), encoding="utf-8")
             for invalid in ({"previous_normalized_routes": {"/": "c" * 64, "/about/": "a" * 64}},
                             {"normalized_routes": {"/": "d" * 64}},
                             {"normalized_routes": {"/": "invalid", "/about/": "e" * 64}}):

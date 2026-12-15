@@ -1,0 +1,21 @@
+{
+  "previous_record": "i18n/pilot/regional-header-navigation.json",
+  "previous_revision": "git:fd507306fe412b4d920ed875b06ea45cea528514",
+  "source_revision": "git:881878b44d10f9c157d5aa3c78b714855c0a0c78",
+  "scope": "The shared English footer adds optional line breaks before Hill and after the email address at sign. Removing exactly those two wbr elements restores the previous normalized hash of each route. Text, destinations and draft status are unchanged.",
+  "previous_normalized_routes": {
+    "/": "f838806600b5294f05a0e14f56ab7edc82691fb67d52f8413a3b341f7cf872f9",
+    "/about/": "5f4c708666d7ba574b9224050b468d2ba5952f5a4ab716e65bf7902a90ad89fa",
+    "/projects/": "66bcb735d26694e8891e72b0625a7c7093f84f7cc9aaf385446ed5316a1bd412",
+    "/contact/": "c6065cff7e64b2a278b22937cc6b3804da87dd6ae75f721cc4e5b7d4f7b48eea"
+  },
+  "normalized_routes": {
+    "/": "510e0a51d403488dbee7cee389a8d263758626ff0704f2b22a4376a8fab36eff",
+    "/about/": "496ef054a86a062f502c408faef9b17b929a060d7482bafac96e3fa561716253",
+    "/projects/": "c67068abd7eb03ace76c5b81ea6e96f9d902557a3d31338e50a5f43053531987",
+    "/contact/": "83e25a7c1909e40aca5d5ea504bd2723487c99879a3041909f9e0c0bddc75627"
+  },
+  "review_status": "source-change-reviewed",
+  "human_native_approved": false,
+  "release_accepted": false
+}

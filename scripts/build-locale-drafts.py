@@ -464,6 +464,13 @@ def build_es_mx(source: str, canonical: str, route: str, dictionary: dict) -> st
         )
         page = page.replace('</header>', notice + '</header>', 1)
     page = replace_navigation_identity(replace_locale_switch(page, 'es-mx', route), 'es-mx')
+    # Keep the wrap opportunity in the shared footer without editing the reviewed translation.
+    before, marker, rest = page.partition('<footer class="site-footer">')
+    footer, end, after = rest.partition('</footer>')
+    if not marker or not end:
+        raise SystemExit(f'Missing es-MX footer for {route}')
+    footer = footer.replace('>contact@overkillhill.com</a>', '>contact@<wbr>overkillhill.com</a>')
+    page = before + marker + footer + end + after
     return replace_homepage_hero(page, 'es-mx', canonical) if route == '/' else page
 
 
