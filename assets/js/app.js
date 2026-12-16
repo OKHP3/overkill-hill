@@ -262,6 +262,24 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Leave room for focused links when the Forge announcement wraps at large text sizes.
+  if (header?.querySelector(".site-specials--okh") && !body.matches(".askjamie-main, .glee-main")) {
+    const phone = window.matchMedia("(max-width: 599px)");
+    const root = document.documentElement;
+    const updateHeader = () => {
+      // Restoring sticky positioning mid-page can hide the link that still has focus.
+      if (phone.matches && window.scrollY > 0 && root.classList.contains("forge-tall-header")) return;
+      const tooTall = phone.matches && header.getBoundingClientRect().height > window.innerHeight / 2;
+      root.classList.toggle("forge-tall-header", tooTall);
+    };
+    updateHeader();
+    window.addEventListener("resize", updateHeader);
+    window.addEventListener("scroll", () => {
+      if (window.scrollY <= 0 && root.classList.contains("forge-tall-header")) updateHeader();
+    });
+    if (typeof ResizeObserver === "function") new ResizeObserver(updateHeader).observe(header);
+  }
+
   // Header shadow
   if (header) {
     window.addEventListener("scroll", () => {

@@ -19,18 +19,75 @@ async function checkFocus(page, href) {
     const link = document.activeElement;
     const style = getComputedStyle(link);
     const gap = parseFloat(style.outlineOffset) + parseFloat(style.outlineWidth);
+    const header = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0;
     return {
       href: link.getAttribute('href'),
       outline: style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) > 0,
       visible: link.offsetWidth > 0 && !scrollX && [...link.getClientRects()].filter(r => r.width).every(r =>
-        r.left >= gap && r.right <= innerWidth - gap && r.top >= gap && r.bottom <= innerHeight - gap &&
+        r.left >= gap && r.right <= innerWidth - gap && r.top >= Math.max(0, header) + gap && r.bottom <= innerHeight - gap &&
         link.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))),
     };
   });
   assert.deepEqual(result, { href, outline: true, visible: true });
 }
 
+async function settleLayout(page) {
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+}
+
+async function checkPageHeader() {
+  const page = await browser.newPage({ viewport: { width: 360, height: 720 }, reducedMotion: 'reduce' });
+  try {
+    const html = await read('projects/index.html');
+    const app = await read('assets/js/app.js');
+    await page.route('**/*', route => {
+      switch (new URL(route.request().url()).pathname) {
+        case '/projects/': return route.fulfill({ contentType: 'text/html', body: html });
+        case '/assets/css/theme.css': return route.fulfill({ contentType: 'text/css', body: css });
+        case '/assets/js/app.js': return route.fulfill({ contentType: 'application/javascript', body: app });
+        default: return route.abort();
+      }
+    });
+    await page.goto('https://footer.test/projects/');
+    const mail = page.locator('footer a[href^="mailto:"]');
+    for (const size of [16, 32, 16]) {
+      await page.evaluate(size => {
+        document.activeElement.blur();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        document.documentElement.style.fontSize = size + 'px';
+      }, size);
+      // A pending font transition can make focus appear to land below the banner.
+      await page.waitForFunction(size =>
+        getComputedStyle(document.querySelector('footer a[href^="mailto:"]')).fontSize === size + 'px', size);
+      await settleLayout(page);
+      const controls = await page.locator('.site-header').evaluate(header => {
+        const targets = header.querySelectorAll('.logo img, .lang-switch-toggle, .okh-search-trigger, .theme-toggle, .nav-toggle');
+        return [...targets].map(el => {
+          const rect = el.getBoundingClientRect();
+          return rect.width >= 36 && rect.left >= 0 && rect.right <= innerWidth &&
+            el.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+        });
+      });
+      assert.deepEqual(controls, [true, true, true, true, true]);
+      await mail.evaluate(link => link.focus());
+      await checkFocus(page, 'mailto:contact@overkillhill.com');
+      const headerBottom = await page.locator('.site-header').evaluate(el => el.getBoundingClientRect().bottom);
+      if (size === 32) {
+        assert.ok(headerBottom <= 0, 'Tall header must scroll away with the page');
+        for (const height of [1150, 720]) {
+          await page.setViewportSize({ width: 360, height });
+          await settleLayout(page);
+          await checkFocus(page, 'mailto:contact@overkillhill.com');
+        }
+      } else {
+        assert.ok(headerBottom > 0, 'Keep ordinary phone navigation visible');
+      }
+    }
+  } finally { await page.close(); }
+}
+
 try {
+  await checkPageHeader();
   for (const fonts of [true, false]) {
     const page = await browser.newPage({ reducedMotion: 'reduce' });
     try {

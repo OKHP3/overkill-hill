@@ -648,6 +648,15 @@ button {
   height: 3.75rem;
 }
 
+/* Let a tall phone header scroll away instead of covering the focused content. */
+html.forge-tall-header {
+  scroll-padding-top: 1rem;
+}
+
+.forge-tall-header .site-header {
+  position: relative;
+}
+
 /* Flex wrapper: search trigger + theme toggle, sits between nav and hamburger */
 .header-controls {
   display: flex;
@@ -3630,6 +3639,17 @@ html[data-theme="light"] .pf-boundary-label--private    { color: #475569; }
 }
 
 @media (max-width: 480px) {
+  /* Cap spacing around the icons so enlarged text cannot squeeze out the home link. */
+  body:not(.glee-main):not(.askjamie-main) .site-header:has(.site-specials--okh) {
+    .container { padding-inline: min(1.5rem, 24px); }
+    .logo { flex-shrink: 0; }
+    .header-controls { gap: min(0.5rem, 8px); }
+    .lang-switch-toggle,
+    .theme-toggle { max-width: 48px; max-height: 48px; }
+    .okh-search-trigger { padding-inline: min(0.75rem, 12px); }
+    .nav-toggle { padding-inline: min(0.5rem, 8px); }
+  }
+
   .site-header .lang-switch {
     margin-right: 0.35rem;
     padding-right: 0.35rem;
