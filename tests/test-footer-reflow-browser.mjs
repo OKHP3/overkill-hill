@@ -35,6 +35,42 @@ async function settleLayout(page) {
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 }
 
+async function checkWrappedMailTabOrder(page, mail) {
+  const legal = page.locator('footer a[href="/legal/"]');
+  const next = page.locator('footer a[href^="https://ko-fi.com/"]');
+  const address = 'mailto:contact@overkillhill.com';
+  await legal.focus();
+  // Start with just the first line visible. Native Tab may reveal the text
+  // without leaving room for the outline on the last line.
+  await mail.evaluate(link => {
+    const rects = [...link.getClientRects()].filter(rect => rect.width);
+    const first = rects[0];
+    if (rects.length < 2 || rects.at(-1).top <= first.top) throw new Error('Expected a wrapped footer address');
+    window.scrollBy({ top: first.bottom - innerHeight, behavior: 'instant' });
+  });
+  assert.ok(await mail.evaluate(link => link.getBoundingClientRect().bottom > innerHeight));
+  await page.keyboard.press('Tab');
+  await settleLayout(page);
+  await checkFocus(page, address);
+  await page.keyboard.press('Tab');
+  assert.ok(await next.evaluate(link => document.activeElement === link));
+  await mail.evaluate(link => {
+    window.scrollBy({ top: link.getBoundingClientRect().top + 2, behavior: 'instant' });
+  });
+  assert.ok(await mail.evaluate(link => link.getBoundingClientRect().top < 0));
+  await page.keyboard.press('Shift+Tab');
+  await settleLayout(page);
+  await checkFocus(page, address);
+
+  // Closing search restores focus without undoing a reader's manual scroll.
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await page.keyboard.press('/');
+  await page.waitForFunction(() => document.activeElement.matches('.okh-search-input'));
+  await page.keyboard.press('Escape');
+  await settleLayout(page);
+  assert.ok(await mail.evaluate(link => document.activeElement === link && window.scrollY === 0));
+}
+
 async function checkPageHeader() {
   const page = await browser.newPage({ viewport: { width: 360, height: 720 }, reducedMotion: 'reduce' });
   try {
@@ -79,6 +115,7 @@ async function checkPageHeader() {
           await settleLayout(page);
           await checkFocus(page, 'mailto:contact@overkillhill.com');
         }
+        await checkWrappedMailTabOrder(page, mail);
       } else {
         assert.ok(headerBottom > 0, 'Keep ordinary phone navigation visible');
       }
