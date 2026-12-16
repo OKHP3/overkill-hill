@@ -278,6 +278,25 @@ document.addEventListener("DOMContentLoaded", () => {
       if (window.scrollY <= 0 && root.classList.contains("forge-tall-header")) updateHeader();
     });
     if (typeof ResizeObserver === "function") new ResizeObserver(updateHeader).observe(header);
+
+    // Native Tab can reveal only the first line of the wrapped footer address.
+    const footerMail = document.querySelector('.site-footer a[href^="mailto:"]');
+    footerMail?.addEventListener("focus", () => {
+      requestAnimationFrame(() => {
+        if (!phone.matches || document.activeElement !== footerMail || !footerMail.matches(":focus-visible")) return;
+        const box = footerMail.getBoundingClientRect();
+        // Preserve intentional offscreen focus restoration when search closes.
+        if (box.bottom <= 0 || box.top >= window.innerHeight) return;
+        const gap = 8; // The 5px focus ring plus room for rounding.
+        const top = Math.max(0, header.getBoundingClientRect().bottom) + gap;
+        const bottom = window.innerHeight - gap;
+        if (box.height > bottom - top) return;
+        if (box.top < top || box.bottom > bottom) {
+          const delta = box.top < top ? Math.floor(box.top - top) : Math.ceil(box.bottom - bottom);
+          window.scrollBy({ top: delta, behavior: "instant" });
+        }
+      });
+    });
   }
 
   // Header shadow
