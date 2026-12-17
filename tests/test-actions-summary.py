@@ -2416,6 +2416,60 @@ class SummaryTests(unittest.TestCase):
             summary,
         )
 
+    def test_external_groups_local_diagnostics_without_printing_raw_urls(self):
+        report = self.load_fixture('external-runtime-local-failure.json')
+        path = '/projects/found-ry/'
+        asset = '/assets/vendor/mermaid/chunks/chart.mjs'
+        url = f'https://fixture.example{asset}?key=private-query#private-fragment'
+        report['localFailures'] = [
+            {'path': path, 'error': f'local HTTP error: 503 {url}'},
+            {'path': path, 'error': f'local request failed: {url} (net::ERR_ABORTED)'},
+        ]
+        report['summary']['localFailures'] = 2
+        code, summary = self.run_summary(report, 'external')
+        self.assertEqual(code, 1)
+        self.assertIn('2 first-party diagnostics', summary)
+        self.assertIn(f'| {path} | {asset} | HTTP 503, request aborted |', summary)
+        self.assertEqual(summary.count(asset), 1)
+        self.assertNotIn('private-', summary)
+        self.assertIn('| Content delivery | FAILED |', summary)
+
+    def test_external_bounds_local_evidence_and_withholds_untrusted_details(self):
+        report = self.load_fixture('external-runtime-local-failure.json')
+        report['localFailures'] = [
+            {'path': '/bad|[text](url)', 'error': 'navigation failed: private-detail'},
+            {'path': '/about/', 'error': 'local HTTP error: 500 https://secret@site.test/[x](y)'},
+            *({'path': f'/route-{index}/', 'error': 'navigation returned HTTP 404'}
+              for index in range(12)),
+        ]
+        report['summary']['localFailures'] = len(report['localFailures'])
+        code, summary = self.run_summary(report, 'external')
+        self.assertEqual(code, 1)
+        self.assertNotRegex(summary, r'private-detail|secret|bad\||\[x\]')
+        self.assertIn('| unknown route | unavailable | navigation failed |', summary)
+        self.assertIn('| /about/ | unavailable | HTTP 500 |', summary)
+        self.assertIn('Showing 12 of 14 route and resource pairs', summary)
+        self.assertNotIn('/route-10/', summary)
+
+    def test_external_invalid_local_evidence_cannot_produce_a_pass(self):
+        for failures in (None, [], ['error'], [{'path': '/', 'error': None}]):
+            with self.subTest(failures=failures):
+                report = self.load_fixture('external-runtime-local-failure.json')
+                report['localFailures'] = failures
+                code, summary = self.run_summary(report, 'external')
+                self.assertEqual(code, 1)
+                self.assertIn('| Evidence | UNKNOWN |', summary)
+                self.assertNotIn('| Content delivery | PASS |', summary)
+
+    def test_external_count_only_local_evidence_still_blocks(self):
+        report = self.load_fixture('external-runtime-local-failure.json')
+        del report['localFailures']
+        code, summary = self.run_summary(report, 'external')
+        self.assertEqual(code, 1)
+        self.assertIn('| Content delivery | FAILED |', summary)
+        self.assertIn('1 first-party diagnostic across', summary)
+        self.assertNotIn('| Route | Resource | Diagnostics |', summary)
+
     def test_external_upload_unavailable_keeps_report_results_visible(self):
         for fixture, expected_code, expected_result in (
             (
