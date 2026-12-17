@@ -268,6 +268,49 @@ def edge_summary(report):
     return lines, bool(failures)
 
 
+def local_failure_evidence(failures):
+    """Group paired HTTP and browser events without copying raw errors into Markdown."""
+    pairs = {}
+    for failure in failures:
+        if not isinstance(failure, dict):
+            raise ValueError('third-party report has malformed local failure evidence')
+        path = failure.get('path')
+        if not isinstance(path, str) or not re.fullmatch(r'/(?!/)[a-zA-Z0-9._/-]{0,199}', path):
+            path = 'unknown route'
+        error = failure.get('error')
+        if not isinstance(error, str):
+            raise ValueError('third-party report has malformed local failure evidence')
+        resource = 'unavailable'
+        reason = 'see report'
+        http = re.match(r'(?:local HTTP error: |navigation returned HTTP )([45]\d\d)(?: |$)', error)
+        if http:
+            reason = f'HTTP {http[1]}'
+        elif error.startswith('local request failed: '):
+            reason = 'request aborted' if error.endswith(' (net::ERR_ABORTED)') else 'request failed'
+        elif error.startswith('navigation '):
+            reason = 'navigation failed'
+        elif error == 'DOMContentLoaded was not observed within 5s':
+            reason = 'DOMContentLoaded timeout'
+
+        # Only expose ordinary static asset paths. Drop hosts, queries and fragments.
+        asset = re.match(
+            r'local (?:HTTP error: [45]\d\d|request failed:) https?://[a-zA-Z0-9.:-]+'
+            r'(/assets/[a-zA-Z0-9._/-]{1,192})(?=[?# ]|$)', error,
+        )
+        if asset:
+            resource = asset[1]
+        reasons = pairs.setdefault((path, resource), [])
+        if reason not in reasons:
+            reasons.append(reason)
+
+    lines = ['', '| Route | Resource | Diagnostics |', '| --- | --- | --- |']
+    for (path, resource), reasons in list(pairs.items())[:12]:
+        lines.append(f'| {cell(path)} | {cell(resource)} | {", ".join(reasons)} |')
+    if len(pairs) > 12:
+        lines += ['', f'Showing 12 of {len(pairs)} route and resource pairs. See the full report.']
+    return lines
+
+
 def external_summary(report):
     summary = report.get('summary')
     keys = ('routes', 'dependencies', 'available', 'externalOutages', 'localFailures', 'cspDiagnostics')
@@ -303,9 +346,11 @@ def external_summary(report):
             if isinstance(value, str) and value.strip():
                 browser_details.append(value.strip())
 
+    local_count = summary['localFailures']
+    noun = 'diagnostic' if local_count == 1 else 'diagnostics'
     lines = [
-        row('Content delivery', 'FAILED' if summary['localFailures'] else 'PASS',
-            f"{summary['localFailures']} local route failures across {summary['routes']} sampled routes"),
+        row('Content delivery', 'FAILED' if local_count else 'PASS',
+            f"{local_count} first-party {noun} across {summary['routes']} sampled routes"),
         row('Edge policy', 'NOT RUN', 'Use the separate live-edge report'),
         row('External availability', 'DEGRADED' if summary['externalOutages'] else ('PASS' if summary['dependencies'] else 'NOT RUN'),
             f"{summary['externalOutages']} outages; {summary['available']}/{summary['dependencies']} dependencies available"),
@@ -328,7 +373,13 @@ def external_summary(report):
             f'| {cell(route)} | {cell(url)} | {cell(error)} |'
             for route, url, error in failure_rows
         ]
-    return lines, bool(summary['localFailures'])
+    if 'localFailures' in report:
+        failures = report['localFailures']
+        if not isinstance(failures, list) or len(failures) != local_count:
+            raise ValueError('third-party report has inconsistent local failure evidence')
+        if failures:
+            lines += local_failure_evidence(failures)
+    return lines, bool(local_count)
 
 
 def main():
