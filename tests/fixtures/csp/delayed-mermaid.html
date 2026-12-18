@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Delayed Mermaid drawing</title>
+  </head>
+  <body>
+    <main>
+      <h1>Delayed Mermaid drawing</h1>
+      <div class="mermaid"><div>Measuring drawing</div></div>
+    </main>
+    <script>
+      setTimeout(() => {
+        document.querySelector(".mermaid").innerHTML =
+          '<svg><rect width="24" height="24"></rect></svg>';
+      }, 1500);
+    </script>
+  </body>
+</html>
