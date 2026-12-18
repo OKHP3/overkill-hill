@@ -3269,7 +3269,10 @@ for (const {
 
         assert.equal(shared.state, "unavailable");
         assert.equal(shared.cspBlocked, true);
-        assert.deepEqual(shared.routes, routePaths.slice(1));
+        // Only the policy-blocked and unavailable image pages use shared.png.
+        const sharedRoutes = ["/external-csp-shared.html", "/external-outage-shared.html"];
+        assert.deepEqual(shared.routes, sharedRoutes);
+        assert.deepEqual(shared.routeOutcomes.map(({ route }) => route), sharedRoutes);
         assert.ok(shared.responses.some(({ status }) => status === 503));
         const sharedCspOutcome = shared.routeOutcomes.find(
           ({ route }) => route === routePaths[1],
