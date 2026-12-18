@@ -12,7 +12,7 @@
  *   - CSP violations reported by the browser console
  *   - page-level JavaScript errors
  *   - failed local requests or local HTTP error responses
- *   - Mermaid render warnings or diagrams left without an SVG
+ *   - Mermaid render warnings or diagrams left without a drawing
  *
  * Usage:
  *   npm run test:csp
@@ -405,6 +405,22 @@ function writeFixtureSummary(reportPath) {
   console.log(rendered);
 }
 
+// Run in the page. Mermaid measures a nested SVG before installing the
+// drawing directly in its container. An empty SVG can already have a width.
+function inspectDiagrams({ originals, wait }) {
+  const diagrams = new Set([...originals, ...document.querySelectorAll(".mermaid")]);
+  const unrendered = [];
+  let index = 0;
+  for (const diagram of diagrams) {
+    index += 1;
+    const svg = diagram.matches("svg") ? diagram : diagram.querySelector(":scope > svg");
+    const box = svg?.isConnected ? svg.getBBox() : null;
+    if (!box || box.width <= 0 || box.height <= 0) unrendered.push(index);
+  }
+  if (wait) return unrendered.length === 0;
+  return { expected: diagrams.size, rendered: diagrams.size - unrendered.length, unrendered };
+}
+
 async function checkRoute(browser, path) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   const blockedExternal = new Set();
@@ -468,27 +484,32 @@ async function checkRoute(browser, path) {
     errors.push(`navigation failed: ${error.message.split("\n")[0]}`);
   }
 
-  let diagramCount = 0;
+  const originals = errors.length ? [] : await page.$$(".mermaid");
   if (!errors.length) {
-    diagramCount = await page.locator(".mermaid").count();
-    for (let index = 0; index < diagramCount; index += 1) {
-      await page.locator(".mermaid").nth(index).scrollIntoViewIfNeeded();
+    for (const diagram of originals) {
+      try {
+        await diagram.scrollIntoViewIfNeeded({ timeout: 5000 });
+      } catch (error) {
+        errors.push(`MERMAID: could not scroll to diagram: ${error.message.split("\n")[0]}`);
+      }
       await page.waitForTimeout(200);
     }
     await page.waitForTimeout(500);
+    if (originals.length) {
+      try {
+        await page.waitForFunction(inspectDiagrams, { originals, wait: true }, { timeout: 8000 });
+      } catch (error) {
+        if (error.name !== "TimeoutError") throw error;
+        errors.push("MERMAID: drawing content did not become ready within 8 seconds");
+      }
+    }
   }
 
-  const diagramState = await page.evaluate(() => {
-    const diagrams = [...document.querySelectorAll(".mermaid")];
-    return {
-      expected: diagrams.length,
-      rendered: diagrams.filter((diagram) => diagram.querySelector("svg")).length,
-      unrendered: diagrams
-        .map((diagram, index) => ({ diagram, index }))
-        .filter(({ diagram }) => !diagram.querySelector("svg"))
-        .map(({ index }) => index + 1),
-    };
-  }).catch(() => ({ expected: diagramCount, rendered: 0, unrendered: [] }));
+  const diagramState = await page.evaluate(inspectDiagrams, { originals, wait: false })
+    .catch((error) => {
+      errors.push(`MERMAID: inspection failed: ${error.message.split("\n")[0]}`);
+      return { expected: originals.length, rendered: 0, unrendered: [] };
+    });
 
   const cspViolations = consoleMessages.filter(
     ({ text }) => CSP_DIAGNOSTIC.test(text),

@@ -24,6 +24,8 @@ const fixtureFiles = new Map([
   ["/page-error.html", "page-error.html"],
   ["/missing-resource.html", "missing-resource.html"],
   ["/unrendered-mermaid.html", "unrendered-mermaid.html"],
+  ["/partial-mermaid.html", "partial-mermaid.html"],
+  ["/delayed-mermaid.html", "delayed-mermaid.html"],
   ["/external-network-failure.html", "external-network-failure.html"],
   ["/external-network-failure-shared.html", "external-network-failure-shared.html"],
   ["/external-repeated-network-failure.html", "external-repeated-network-failure.html"],
@@ -1316,6 +1318,23 @@ test("fails on a failed local resource", async () => {
   assert.notEqual(result.status, 0, result.output);
   const output = result.output;
   assert.match(output, /LOCAL HTTP ERROR: 404 .*missing-local\.png/);
+});
+
+test("Mermaid counts exclude empty SVGs and temporary measuring wrappers", async () => {
+  const result = await runCspQa("/partial-mermaid.html");
+  assert.equal(result.status, 1, result.output);
+  assert.match(result.output, /MERMAID: rendered 1\/3 diagrams \(missing #2, #3\)/);
+  assert.deepEqual(result.report.results[0].diagrams, {
+    expected: 3,
+    rendered: 1,
+    unrendered: [2, 3],
+  });
+});
+
+test("Mermaid waits for a delayed drawing to replace the measuring wrapper", async () => {
+  const result = await runCspQa("/delayed-mermaid.html");
+  assert.equal(result.status, 0, result.output);
+  assert.equal(result.report.results[0].diagrams.rendered, 1);
 });
 
 test("fails when a Mermaid diagram does not render", async () => {
@@ -3250,7 +3269,10 @@ for (const {
 
         assert.equal(shared.state, "unavailable");
         assert.equal(shared.cspBlocked, true);
-        assert.deepEqual(shared.routes, routePaths.slice(1));
+        // Only the policy-blocked and unavailable image pages use shared.png.
+        const sharedRoutes = ["/external-csp-shared.html", "/external-outage-shared.html"];
+        assert.deepEqual(shared.routes, sharedRoutes);
+        assert.deepEqual(shared.routeOutcomes.map(({ route }) => route), sharedRoutes);
         assert.ok(shared.responses.some(({ status }) => status === 503));
         const sharedCspOutcome = shared.routeOutcomes.find(
           ({ route }) => route === routePaths[1],
