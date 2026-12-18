@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { chromium } from "playwright";
-import { checkMermaidDiagrams, dismissTransitionAnnouncement } from "../scripts/screen-reader-tree-audit.mjs";
+import { checkMermaidDiagrams, dismissTransitionAnnouncement, waitForDiagramContent } from "../scripts/screen-reader-tree-audit.mjs";
 
 let browser;
 before(async () => { browser = await chromium.launch({ headless: true }); });
@@ -73,7 +73,7 @@ test("an absent or already dismissed announcement does not block the audit", asy
 test("named static carriers and standalone SVGs are each inspected once", async () => {
   const page = await browser.newPage();
   try {
-    await page.setContent('<div class="mermaid" role="img" aria-label="First diagram"><svg role="img" aria-label="Diagram nested"></svg></div><svg role="img" aria-label="Diagram standalone"></svg>');
+    await page.setContent('<div class="mermaid" role="img" aria-label="First diagram"><svg role="img" aria-label="Diagram nested"><rect width="20" height="10"/></svg></div><svg role="img" aria-label="Diagram standalone"><rect width="20" height="10"/></svg>');
     assert.deepEqual(await checkMermaidDiagrams(page), []);
   } finally { await page.close(); }
 });
@@ -99,10 +99,53 @@ test("a named carrier without a rendered SVG fails even with other named images"
   } finally { await page.close(); }
 });
 
+test("a named, sized Mermaid shell cannot borrow content from another diagram", async () => {
+  const page = await browser.newPage();
+  try {
+    await page.setContent(`
+      <div class="mermaid" role="img" aria-label="Populated diagram">
+        <svg><rect width="40" height="20"/></svg>
+      </div>
+      <div class="mermaid" role="img" aria-label="Pending diagram">
+        <svg width="200" height="100">
+          <title>Pending diagram</title>
+          <defs><marker id="arrow"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+          <g></g>
+        </svg>
+      </div>`);
+    assert.equal(await page.locator(".mermaid svg").nth(1).isVisible(), true);
+    assert.deepEqual(await checkMermaidDiagrams(page), ["Mermaid diagram 2: SVG has no drawing content"]);
+    const carriers = await page.$$(".mermaid");
+    await assert.rejects(waitForDiagramContent(page, carriers, 250), { name: "TimeoutError" });
+    await page.locator(".mermaid g").evaluate(group => {
+      group.innerHTML = '<circle cx="12" cy="12" r="10"/>';
+    });
+    await waitForDiagramContent(page, carriers);
+    assert.deepEqual(await checkMermaidDiagrams(page), []);
+  } finally { await page.close(); }
+});
+
+test("a temporary measurement drawing is not a finished Mermaid SVG", async () => {
+  const page = await browser.newPage();
+  try {
+    await page.setContent('<div class="mermaid" role="img" aria-label="Pending diagram"><div><svg><text>Measuring</text></svg></div></div>');
+    const carriers = await page.$$(".mermaid");
+    assert.deepEqual(await checkMermaidDiagrams(page), ["Mermaid diagram 1: no rendered SVG found"]);
+    await assert.rejects(waitForDiagramContent(page, carriers, 250), { name: "TimeoutError" });
+    await page.locator(".mermaid").evaluate(element => {
+      requestAnimationFrame(() => { element.innerHTML = '<svg><path d="M0 0L20 20"/></svg>'; });
+    });
+    await waitForDiagramContent(page, carriers);
+    assert.deepEqual(await checkMermaidDiagrams(page), []);
+    await page.locator(".mermaid").evaluate(element => element.remove());
+    await assert.rejects(waitForDiagramContent(page, carriers, 250), { name: "TimeoutError" });
+  } finally { await page.close(); }
+});
+
 test("unrelated named images cannot hide a diagram without its own name", async () => {
   const page = await browser.newPage();
   try {
-    await page.setContent('<img alt="Unrelated first image"><img alt="Unrelated second image"><div class="mermaid" role="img"><svg></svg></div>');
+    await page.setContent('<img alt="Unrelated first image"><img alt="Unrelated second image"><div class="mermaid" role="img"><svg><rect width="20" height="10"/></svg></div>');
     const client = await page.context().newCDPSession(page);
     try {
       await client.send("Accessibility.enable");
@@ -117,7 +160,7 @@ test("unrelated named images cannot hide a diagram without its own name", async 
 test("each carrier is checked even when another has the same name", async () => {
   const page = await browser.newPage();
   try {
-    await page.setContent('<div class="mermaid" role="img" aria-label="Shared diagram"><svg></svg></div><div class="mermaid" role="img" aria-label="Shared diagram"><svg></svg></div>');
+    await page.setContent('<div class="mermaid" role="img" aria-label="Shared diagram"><svg><rect width="20" height="10"/></svg></div><div class="mermaid" role="img" aria-label="Shared diagram"><svg><rect width="20" height="10"/></svg></div>');
     assert.deepEqual(await checkMermaidDiagrams(page), []);
     await page.locator(".mermaid").nth(1).evaluate((node) => node.removeAttribute("aria-label"));
     assert.deepEqual(await checkMermaidDiagrams(page), ["Mermaid diagram 2: accessible image needs a name of at least 8 characters"]);
@@ -127,7 +170,7 @@ test("each carrier is checked even when another has the same name", async () => 
 test("an ignored carrier cannot be replaced by a similarly named image", async () => {
   const page = await browser.newPage();
   try {
-    await page.setContent('<img alt="Shared diagram"><div class="mermaid" role="img" aria-label="Shared diagram" aria-hidden="true"><svg></svg></div>');
+    await page.setContent('<img alt="Shared diagram"><div class="mermaid" role="img" aria-label="Shared diagram" aria-hidden="true"><svg><rect width="20" height="10"/></svg></div>');
     assert.deepEqual(await checkMermaidDiagrams(page), ["Mermaid diagram 1: expected its own accessible image, found 0"]);
   } finally { await page.close(); }
 });
@@ -178,6 +221,26 @@ test("changing diagram identities are reported instead of silently skipped", asy
   assert.deepEqual(await checkMermaidDiagrams(page), ["Mermaid diagram identities changed during accessibility inspection"]);
   assert.equal(documentCalls, 4);
   assert.equal(detached, true);
+});
+
+test("replacing only the installed SVG invalidates the accessibility snapshot", async () => {
+  let svgId = 10;
+  const client = {
+    async send(method) {
+      if (method === "DOM.getDocument") {
+        return { root: {
+          nodeName: "DIV", attributes: ["class", "mermaid"], backendNodeId: 1,
+          children: [{ nodeName: "svg", backendNodeId: svgId++, children: [{ nodeName: "rect" }] }],
+        } };
+      }
+      if (method === "Accessibility.getFullAXTree") return { nodes: [] };
+      return {};
+    },
+    async detach() {},
+  };
+  const page = { context: () => ({ newCDPSession: async () => client }) };
+  assert.deepEqual(await checkMermaidDiagrams(page), ["Mermaid diagram identities changed during accessibility inspection"]);
+  assert.equal(svgId, 14);
 });
 
 test("a carrier without a backend identity cannot match an unrelated AX node", async () => {

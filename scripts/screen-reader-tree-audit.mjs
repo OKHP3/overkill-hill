@@ -64,7 +64,10 @@ function domAttributes(node) {
 // standalone SVG is discoverable only while its legacy role and name remain.
 function collectDiagramCarriers(root) {
   const diagrams = [];
-  function visit(node, diagram = null, inSvg = false) {
+  const drawing = new Set(["circle", "ellipse", "foreignobject", "image", "line", "path",
+    "polygon", "polyline", "rect", "text", "use"]);
+  const definitions = new Set(["defs", "clippath", "marker", "mask", "pattern", "symbol"]);
+  function visit(node, diagram = null, inSvg = false, inDefinition = false) {
     const tag = (node.nodeName || "").toLowerCase();
     const attrs = domAttributes(node);
     const classes = (attrs.class || "").split(/\s+/);
@@ -73,15 +76,22 @@ function collectDiagramCarriers(root) {
       (attrs.role === "img" && (attrs["aria-label"] || "").startsWith("Diagram "))
     );
     if (!diagram && (classes.includes("mermaid") || isStandaloneDiagram)) {
-      diagram = { backendId: node.backendNodeId, svgCarrier: tag === "svg", hasSvg: false, links: [] };
+      const svg = tag === "svg" ? node : node.children?.find((child) => child.nodeName.toLowerCase() === "svg");
+      diagram = {
+        backendId: node.backendNodeId, svgCarrier: tag === "svg",
+        svgId: svg?.backendNodeId, hasDrawing: false, links: [],
+      };
       diagrams.push(diagram);
     }
-    const insideSvg = inSvg || tag === "svg";
-    if (diagram && tag === "svg") diagram.hasSvg = true;
+    // Ignore the temporary measurement wrapper. Track the installed SVG's
+    // identity too, so a replacement during the AX snapshot triggers a retry.
+    const insideSvg = inSvg || (tag === "svg" && diagram && node.backendNodeId === diagram.svgId);
+    const definition = inDefinition || (insideSvg && definitions.has(tag));
+    if (diagram && insideSvg && !definition && drawing.has(tag)) diagram.hasDrawing = true;
     if (diagram && insideSvg && tag === "a" && (attrs.href || attrs["xlink:href"])) {
       diagram.links.push(node.backendNodeId);
     }
-    for (const child of node.children || []) visit(child, diagram, insideSvg);
+    for (const child of node.children || []) visit(child, diagram, insideSvg, definition);
   }
   visit(root);
   return diagrams;
@@ -130,10 +140,12 @@ export async function checkMermaidDiagrams(page) {
         failures.push(`${label}: missing DOM backend identity`);
         return;
       }
-      if (!diagram.hasSvg) {
+      if (!Number.isInteger(diagram.svgId)) {
         failures.push(`${label}: no rendered SVG found`);
         return;
       }
+      // Only the lazy Mermaid wrappers can contain a temporary measuring SVG.
+      if (!diagram.svgCarrier && !diagram.hasDrawing) failures.push(`${label}: SVG has no drawing content`);
       const roles = diagram.links.length
         ? (diagram.svgCarrier ? ["group", "graphics-document"] : ["group"])
         : ["image"];
@@ -194,6 +206,18 @@ export async function dismissTransitionAnnouncement(page, failures) {
   return true;
 }
 
+// Mermaid measures a temporary, full-width SVG inside a wrapper before it
+// installs the finished SVG. Wait for geometry on each original carrier.
+export async function waitForDiagramContent(page, carriers, timeout = 8000) {
+  if (!carriers.length) return;
+  await page.waitForFunction((elements) => elements.every((element) => {
+    const svg = element.matches("svg") ? element : element.querySelector(":scope > svg");
+    if (!svg?.isConnected) return false;
+    const box = svg.getBBox();
+    return box.width > 0 && box.height > 0;
+  }), carriers, { timeout });
+}
+
 async function auditPage(page, def) {
   const failures = [];
   await page.goto(`${baseUrl}${def.path}`, { waitUntil: "networkidle", timeout: 30000 });
@@ -214,13 +238,10 @@ async function auditPage(page, def) {
     await page.waitForTimeout(120);
   }
   try {
-    await page.waitForFunction(
-      () => [...document.querySelectorAll(".mermaid")].every((diagram) => diagram.querySelector("svg")),
-      undefined,
-      { timeout: 8000 },
-    );
-  } catch {
-    // Inspect the actual DOM below so an unrendered carrier is reported.
+    await waitForDiagramContent(page, diagramHandles);
+  } catch (error) {
+    if (error.name !== "TimeoutError") throw error;
+    failures.push("Mermaid drawing content did not become ready within 8 seconds");
   }
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(100);
