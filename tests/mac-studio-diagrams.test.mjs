@@ -42,17 +42,46 @@ test('Mac Studio token routing renders the authored seven-node graph', async () 
     // the authored graph or its error graphic rather than that partial SVG.
     await page.waitForFunction(() => {
       const node = document.querySelector('#how-its-built .mermaid');
+      const svg = node.querySelector(':scope > svg');
       return node.querySelector('.error-text') ||
-        (node.querySelectorAll('g.node').length === 7 && node.querySelectorAll('path.flowchart-link').length === 9);
+        (svg?.querySelectorAll('g.node').length === 7 && svg.querySelectorAll('path.flowchart-link').length === 9);
     });
     const errors = await diagram.locator('.error-text').allTextContents();
     assert.deepEqual(errors, [], JSON.stringify(warnings));
-    assert.equal(await diagram.locator('g.node').count(), 7);
-    const labels = await diagram.locator('.nodeLabel').allTextContents();
-    for (const label of ['Input surfaces', 'Token router', 'Ollama', 'LM Studio', 'mlx-lm', 'Cloud frontier', 'Output']) {
-      assert.ok(labels.some(text => text.includes(label)), `authored node preserved: ${label}`);
+    const svg = diagram.locator(':scope > svg');
+    assert.equal(await svg.count(), 1, 'Expected one installed token routing diagram');
+    const nodes = {
+      A: 'Input surfaces', B: 'Token router', C: 'Ollama', D: 'LM Studio',
+      E: 'mlx-lm', F: 'Cloud frontier', G: 'Output',
+    };
+    assert.equal(await svg.locator('g.node').count(), Object.keys(nodes).length);
+    for (const [id, label] of Object.entries(nodes)) {
+      // The renderer prefixes node IDs with a per-render diagram ID.
+      const labels = await svg.locator(`g.node[id*="-flowchart-${id}-"] .nodeLabel`).allTextContents();
+      assert.ok(labels.length === 1 && labels[0].includes(label), `expected node ${id} to identify ${label}`);
     }
-    assert.equal(await diagram.locator('path.flowchart-link').count(), 9);
+    const edges = await svg.locator('path.flowchart-link').evaluateAll(paths =>
+      paths.map(edge => ({
+        id: edge.getAttribute('data-id'),
+        directed: edge.getAttribute('marker-end')?.includes('pointEnd') ?? false,
+        length: edge.getTotalLength(),
+      })));
+    for (const edge of edges) {
+      assert.ok(edge.directed && edge.length > 0, `expected a directed path for ${edge.id}`);
+    }
+    assert.deepEqual(edges.map(edge => edge.id).sort(), [
+      'L_A_B_0', 'L_B_C_0', 'L_B_D_0', 'L_B_E_0', 'L_B_F_0',
+      'L_C_G_0', 'L_D_G_0', 'L_E_G_0', 'L_F_G_0',
+    ], 'Every model must route to Output');
+    const tiers = await svg.locator('.edgeLabel [data-id]').evaluateAll(labels =>
+      labels.map(label => [label.getAttribute('data-id'), label.textContent.trim()])
+        .filter(([, text]) => text).sort());
+    assert.deepEqual(tiers, [
+      ['L_B_C_0', 'Zero-cost tier'],
+      ['L_B_D_0', 'Zero-cost tier'],
+      ['L_B_E_0', 'Zero-cost tier'],
+      ['L_B_F_0', 'Precision tier'],
+    ], 'Only the cloud route uses the precision tier');
   } finally {
     await browser?.close();
     await new Promise(resolve => server.close(resolve));
