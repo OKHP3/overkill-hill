@@ -719,9 +719,18 @@
 <div class="diagram-block">
 <h3>Token Routing: How Requests Flow</h3>
 <p>Every query enters through one of the four input surfaces. Local models handle zero-cost inference; cloud models are reserved for precision tasks where cost is justified.</p>
-<div class="mermaid">
+<details class="project-record">
+<summary>Read the routing paths as text</summary>
+<p>A request from Open WebUI, Continue.dev, Claude Desktop, or Larry goes to the token router. The router chooses one of two paths.</p>
+<ul>
+<li><strong>Zero-cost tier.</strong> The request runs locally through Ollama, LM Studio, or mlx-lm.</li>
+<li><strong>Precision tier.</strong> The request goes to Claude, ChatGPT, Copilot, or Perplexity in the cloud.</li>
+</ul>
+<p>Either path can send the result to Notebook, GitHub, Notion, or the file system.</p>
+</details>
+<div class="mermaid" data-diagram-label="Token routing from four inputs through local or cloud models to shared output options">
 
-%%{init: {"layout":"dagre","look":"classic",'theme': 'dark', 'themeVariables': {'edgeLabelBackground': '#181f26'}}}%%
+%%{init: {"layout":"dagre","look":"classic","theme":"dark","themeVariables":{"edgeLabelBackground":"#181f26"},"themeCSS":"@media (prefers-reduced-motion: reduce) { * { transition-duration: 0s !important; } }"}}%%
 
 flowchart TD
 
