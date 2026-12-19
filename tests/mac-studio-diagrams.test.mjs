@@ -11,7 +11,10 @@ const pagePath = 'projects/mac-studio-local-ai-workbench/index.html';
 const baseline = process.env.MAC_DIAGRAM_BASELINE_REVISION && execFileSync(
   'git', ['show', `${process.env.MAC_DIAGRAM_BASELINE_REVISION}:${pagePath}`], { cwd: root });
 
-test('Mac Studio token routing renders the authored seven-node graph', async () => {
+test('Mac Studio token routing renders the authored seven-node graph', () => checkRouting('no-preference'));
+test('Mac Studio token routing works with reduced motion on a phone', () => checkRouting('reduce'));
+
+async function checkRouting(reducedMotion) {
   const server = http.createServer((request, response) => {
     const url = new URL(request.url, 'http://localhost');
     let file = path.resolve(root, '.' + decodeURIComponent(url.pathname));
@@ -31,13 +34,17 @@ test('Mac Studio token routing renders the authored seven-node graph', async () 
   let browser;
   try {
     browser = await chromium.launch();
-    const page = await browser.newPage();
+    const page = await browser.newPage({
+      reducedMotion,
+      viewport: reducedMotion === 'reduce' ? { width: 320, height: 844 } : { width: 1280, height: 720 },
+    });
     const warnings = [];
     page.on('console', message => {
       if (message.type() === 'warning') warnings.push(message.text());
     });
     await page.goto(`http://127.0.0.1:${server.address().port}/projects/mac-studio-local-ai-workbench/#how-its-built`);
     const diagram = page.locator('#how-its-built .mermaid').first();
+    await diagram.scrollIntoViewIfNeeded();
     // Mermaid inserts a temporary SVG before layout finishes. Wait for either
     // the authored graph or its error graphic rather than that partial SVG.
     await page.waitForFunction(() => {
@@ -82,8 +89,37 @@ test('Mac Studio token routing renders the authored seven-node graph', async () 
       ['L_B_E_0', 'Zero-cost tier'],
       ['L_B_F_0', 'Precision tier'],
     ], 'Only the cloud route uses the precision tier');
+
+    const block = page.locator('#how-its-built .diagram-block').first();
+    const routes = block.locator('details');
+    assert.equal(await block.locator('details + .mermaid').count(), 1, 'Routing text must precede the diagram');
+    assert.equal(await block.getByRole('img', {
+      name: 'Token routing from four inputs through local or cloud models to shared output options',
+      exact: true,
+    }).count(), 1);
+    assert.equal(await routes.count(), 1, 'Expected a text summary next to the routing diagram');
+    assert.equal(await routes.evaluate(el => el.open), false);
+    const toggle = routes.getByText('Read the routing paths as text', { exact: true });
+    await toggle.press('Enter');
+    assert.equal(await routes.evaluate(el => el.open), true);
+    assert.match(await routes.innerText(), /Open WebUI, Continue\.dev, Claude Desktop, or Larry goes to the token router/);
+    const paths = await routes.locator('li').allTextContents();
+    assert.equal(paths.length, 2);
+    assert.match(paths[0], /^Zero-cost tier\..*Ollama, LM Studio, or mlx-lm/);
+    assert.match(paths[1], /^Precision tier\..*Claude, ChatGPT, Copilot, or Perplexity/);
+    assert.match(await routes.innerText(), /Notebook, GitHub, Notion, or the file system/);
+    await toggle.press('Space');
+    assert.equal(await routes.evaluate(el => el.open), false);
+    assert.ok(await toggle.evaluate(el => el === document.activeElement));
+
+    // A nonzero transition on SVG geometry can break Mermaid's edge layout
+    // in Firefox and WebKit. Check the computed value even in Chromium.
+    if (reducedMotion === 'reduce') {
+      assert.equal(await svg.locator('g.node').first().evaluate(el =>
+        getComputedStyle(el).transitionDuration), '0s');
+    }
   } finally {
     await browser?.close();
     await new Promise(resolve => server.close(resolve));
   }
-});
+}
