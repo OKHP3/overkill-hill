@@ -267,15 +267,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const phone = window.matchMedia("(max-width: 599px)");
     const root = document.documentElement;
     const updateHeader = () => {
-      // Restoring sticky positioning mid-page can hide the link that still has focus.
-      if (phone.matches && window.scrollY > 0 && root.classList.contains("forge-tall-header")) return;
-      const tooTall = phone.matches && header.getBoundingClientRect().height > window.innerHeight / 2;
+      // While scrolled, don't move a focused menu away or cover a link by pinning the header again.
+      if (window.scrollY > 0 &&
+          (root.classList.contains("forge-tall-header") || header.contains(document.activeElement))) return;
+      const tooTall = header.getBoundingClientRect().height > window.innerHeight / 2;
       root.classList.toggle("forge-tall-header", tooTall);
     };
     updateHeader();
     window.addEventListener("resize", updateHeader);
+    header.addEventListener("focusout", (event) => {
+      if (!header.contains(event.relatedTarget)) requestAnimationFrame(updateHeader);
+    });
     window.addEventListener("scroll", () => {
-      if (window.scrollY <= 0 && root.classList.contains("forge-tall-header")) updateHeader();
+      if (window.scrollY <= 0) updateHeader();
     });
     if (typeof ResizeObserver === "function") new ResizeObserver(updateHeader).observe(header);
 

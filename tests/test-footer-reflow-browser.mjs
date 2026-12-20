@@ -105,6 +105,41 @@ async function checkPhoneMenu(page, size) {
   assert.ok(await toggle.evaluate(el => document.activeElement === el && el.getAttribute('aria-expanded') === 'false'));
 }
 
+async function checkLandscapeResize(page) {
+  const header = page.locator('.site-header');
+  const toggle = page.locator('.nav-toggle');
+  const position = () => header.evaluate(el => getComputedStyle(el).position);
+  await page.setViewportSize({ width: 667, height: 1200 });
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await settleLayout(page);
+  assert.equal(await position(), 'sticky');
+  await page.evaluate(() => window.scrollTo({ top: 1500, behavior: 'instant' }));
+  await toggle.focus();
+  await page.keyboard.press('Enter');
+  await page.locator('.primary-nav a:focus').waitFor({ state: 'visible' });
+  await page.setViewportSize({ width: 667, height: 375 });
+  await settleLayout(page);
+  const onScreen = el => {
+    const box = el.getBoundingClientRect();
+    return box.top >= 0 && box.bottom <= innerHeight &&
+      el.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+  };
+  assert.ok(await page.locator('.primary-nav a:focus').evaluate(onScreen), 'Keep the focused menu link visible');
+  await page.keyboard.press('Escape');
+  assert.ok(await page.locator('.nav-toggle:focus').evaluate(onScreen));
+  await page.locator('main .hero-eyebrow a').focus();
+  await settleLayout(page);
+  await checkFocus(page, '/#forge');
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = '16px';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+  await settleLayout(page);
+  await page.evaluate(() => window.scrollTo({ top: 800, behavior: 'instant' }));
+  assert.equal(await position(), 'sticky');
+  assert.ok(await toggle.evaluate(onScreen));
+}
+
 async function checkPageHeader() {
   const page = await browser.newPage({ viewport: { width: 360, height: 720 }, reducedMotion: 'reduce' });
   try {
@@ -155,6 +190,22 @@ async function checkPageHeader() {
         assert.ok(headerBottom > 0, 'Keep ordinary phone navigation visible');
       }
     }
+    for (const width of [667, 768, 769]) {
+      await page.setViewportSize({ width, height: 375 });
+      await page.evaluate(() => {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        document.documentElement.style.fontSize = '32px';
+      });
+      await settleLayout(page);
+      await page.locator('a[href="#main"]').focus();
+      await page.keyboard.press('Enter');
+      assert.ok(await page.locator('main:focus').count());
+      await page.keyboard.press('Tab');
+      await settleLayout(page);
+      assert.ok(await page.locator('main .hero-eyebrow a:focus').count());
+      await checkFocus(page, '/#forge');
+    }
+    await checkLandscapeResize(page);
   } finally { await page.close(); }
 }
 
