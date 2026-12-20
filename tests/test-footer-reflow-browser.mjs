@@ -71,6 +71,40 @@ async function checkWrappedMailTabOrder(page, mail) {
   assert.ok(await mail.evaluate(link => document.activeElement === link && window.scrollY === 0));
 }
 
+async function checkPhoneMenu(page, size) {
+  // A fixed menu can scroll sideways even when the document fits the phone.
+  const toggle = page.locator('.nav-toggle');
+  await toggle.focus();
+  await page.keyboard.press('Enter');
+  const menu = page.locator('.primary-nav');
+  await menu.locator('a:focus').waitFor({ state: 'visible' });
+  await settleLayout(page);
+  const overflow = await menu.evaluate(nav => nav.scrollWidth - nav.clientWidth);
+  assert.equal(overflow, 0, `Phone menu overflow at ${size}px root`);
+
+  const links = await menu.locator('a[href]').all();
+  for (const [index, link] of links.entries()) {
+    if (index) {
+      await page.keyboard.press('Tab');
+      await settleLayout(page);
+    }
+    const visible = await link.evaluate(el => {
+      const nav = el.closest('nav');
+      const panel = nav.getBoundingClientRect();
+      const box = el.getBoundingClientRect();
+      const style = getComputedStyle(el);
+      const gap = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+      return document.activeElement === el && el.matches(':focus-visible') && gap > 0 &&
+        nav.scrollLeft === 0 && box.left >= gap && box.right <= innerWidth - gap &&
+        box.top >= panel.top + gap && box.bottom <= panel.bottom - gap &&
+        el.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+    });
+    assert.ok(visible, `Menu link ${index + 1} at ${size}px root needs visible keyboard focus`);
+  }
+  await page.keyboard.press('Escape');
+  assert.ok(await toggle.evaluate(el => document.activeElement === el && el.getAttribute('aria-expanded') === 'false'));
+}
+
 async function checkPageHeader() {
   const page = await browser.newPage({ viewport: { width: 360, height: 720 }, reducedMotion: 'reduce' });
   try {
@@ -105,6 +139,7 @@ async function checkPageHeader() {
         });
       });
       assert.deepEqual(controls, [true, true, true, true, true]);
+      await checkPhoneMenu(page, size);
       await mail.evaluate(link => link.focus());
       await checkFocus(page, 'mailto:contact@overkillhill.com');
       const headerBottom = await page.locator('.site-header').evaluate(el => el.getBoundingClientRect().bottom);

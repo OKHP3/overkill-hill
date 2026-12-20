@@ -3648,6 +3648,13 @@ html[data-theme="light"] .pf-boundary-label--private    { color: #475569; }
     .theme-toggle { max-width: 48px; max-height: 48px; }
     .okh-search-trigger { padding-inline: min(0.75rem, 12px); }
     .nav-toggle { padding-inline: min(0.5rem, 8px); }
+
+    /* Let stacked links wrap inside the menu without the desktop dropdown minimum. */
+    .primary-nav > ul { padding-inline: min(1.5rem, 24px); }
+    .primary-nav .submenu {
+      min-width: 0;
+      padding-left: min(1.25rem, 20px);
+    }
   }
 
   .site-header .lang-switch {
