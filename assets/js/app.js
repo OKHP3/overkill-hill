@@ -279,6 +279,21 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     if (typeof ResizeObserver === "function") new ResizeObserver(updateHeader).observe(header);
 
+    // Tab can leave the second line of a wrapped link below the open menu.
+    const menu = header.querySelector(".primary-nav");
+    menu?.addEventListener("focusin", ({ target }) => {
+      requestAnimationFrame(() => {
+        if (!phone.matches || !header.classList.contains("nav-open") ||
+            document.activeElement !== target || !target.matches("a:focus-visible")) return;
+        const link = target.getBoundingClientRect();
+        const panel = menu.getBoundingClientRect();
+        const gap = 8; // Allow for the focus outline and rounding.
+        if (link.height + 2 * gap > panel.height) return;
+        if (link.top < panel.top + gap) menu.scrollTop -= Math.ceil(panel.top + gap - link.top);
+        else if (link.bottom > panel.bottom - gap) menu.scrollTop += Math.ceil(link.bottom - panel.bottom + gap);
+      });
+    });
+
     // Native Tab can reveal only the first line of the wrapped footer address.
     const footerMail = document.querySelector('.site-footer a[href^="mailto:"]');
     footerMail?.addEventListener("focus", () => {
