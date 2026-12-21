@@ -150,6 +150,39 @@ async function checkLandscapeResize(page) {
   await page.keyboard.press('Shift+Tab');
   await checkBanner();
 
+  // Open search before the next frame, with the top or bottom of the link clipped.
+  for (const edge of ['top', 'bottom']) {
+    await toggle.focus();
+    if (edge === 'bottom') {
+      // Fallback fonts may wrap onto fewer lines on another platform.
+      const bottom = await banner.evaluate(link => scrollY + link.getBoundingClientRect().bottom);
+      await page.setViewportSize({ width: 667, height: Math.min(375, Math.floor(bottom) - 12) });
+      await settleLayout(page);
+    }
+    await banner.evaluate((link, edge) => {
+      const box = link.getBoundingClientRect();
+      const top = edge === 'top' ? scrollY + box.top + 12 : scrollY + box.bottom - innerHeight - 12;
+      window.scrollTo({ top, behavior: 'instant' });
+    }, edge);
+    await settleLayout(page);
+    assert.ok(await banner.evaluate((link, edge) => {
+      const box = link.getBoundingClientRect();
+      return box.height + 16 <= innerHeight && box.top < innerHeight && box.bottom > 0 &&
+        (edge === 'top' ? box.top < 0 : box.bottom > innerHeight);
+    }, edge), `Start with the ${edge} of a fitting announcement clipped`);
+    await banner.evaluate(link => {
+      link.focus({ preventScroll: true });
+      link.dispatchEvent(new KeyboardEvent('keydown', { key: '/', bubbles: true, cancelable: true }));
+    });
+    await page.waitForFunction(() => document.activeElement.matches('.okh-search-input'));
+    const lockedScroll = await page.evaluate(() => scrollY);
+    await page.keyboard.press('Escape');
+    await checkBanner();
+    assert.equal(await page.evaluate(() => scrollY), lockedScroll);
+  }
+  await page.setViewportSize({ width: 667, height: 375 });
+  await settleLayout(page);
+
   // Closing search deliberately restores focus without moving the page.
   for (const offset of [300, 1200]) {
     await page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), offset);
