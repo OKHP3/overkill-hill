@@ -283,6 +283,26 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     if (typeof ResizeObserver === "function") new ResizeObserver(updateHeader).observe(header);
 
+    // After Escape the next Tab can arrive before the header's scroll event.
+    const announcement = header.querySelector(".site-specials--okh .site-specials-link");
+    announcement?.addEventListener("focus", (event) => {
+      if (event.relatedTarget?.closest?.(".okh-search-overlay")) return;
+      updateHeader();
+      requestAnimationFrame(() => {
+        if (document.activeElement !== announcement || !announcement.matches(":focus-visible") ||
+            !root.classList.contains("forge-tall-header") || header.classList.contains("nav-open") ||
+            document.querySelector('.okh-search-overlay[data-open="true"]')) return;
+        const box = announcement.getBoundingClientRect();
+        const gap = 8; // Leave room for the outline without centering the link.
+        if (box.bottom <= 0 || box.top >= window.innerHeight || box.height + 2 * gap > window.innerHeight) return;
+        const bottom = window.innerHeight - gap;
+        if (box.top < gap || box.bottom > bottom) {
+          const delta = box.top < gap ? Math.floor(box.top - gap) : Math.ceil(box.bottom - bottom);
+          window.scrollBy({ top: delta, behavior: "instant" });
+        }
+      });
+    });
+
     // Tab can leave the second line of a wrapped link below the open menu.
     const menu = header.querySelector(".primary-nav");
     menu?.addEventListener("focusin", ({ target }) => {

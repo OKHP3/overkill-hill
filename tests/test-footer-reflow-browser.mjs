@@ -127,9 +127,39 @@ async function checkLandscapeResize(page) {
   assert.ok(await page.locator('.primary-nav a:focus').evaluate(onScreen), 'Keep the focused menu link visible');
   await page.keyboard.press('Escape');
   assert.ok(await page.locator('.nav-toggle:focus').evaluate(onScreen));
-  await page.locator('main .hero-eyebrow a').focus();
+  const banner = page.locator('.site-specials--okh .site-specials-link');
+  const checkBanner = async () => {
+    await settleLayout(page);
+    assert.ok(await banner.evaluate(link => {
+      const box = link.getBoundingClientRect();
+      const style = getComputedStyle(link);
+      const gap = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+      const text = document.createRange();
+      text.selectNodeContents(link);
+      return link.matches(':focus-visible') && style.outlineStyle !== 'none' &&
+        parseFloat(style.outlineWidth) > 0 && box.top >= gap && box.bottom <= innerHeight - gap &&
+        box.left >= gap && box.right <= innerWidth - gap && [...text.getClientRects()].every(rect =>
+          link.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)));
+    }), 'Keep the wrapped Forge announcement and its outline visible');
+  };
+  await page.keyboard.press('Tab');
+  await checkBanner();
+  await page.keyboard.press('Tab');
   await settleLayout(page);
   await checkFocus(page, '/#forge');
+  await page.keyboard.press('Shift+Tab');
+  await checkBanner();
+
+  // Closing search deliberately restores focus without moving the page.
+  for (const offset of [300, 1200]) {
+    await page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), offset);
+    await page.keyboard.press('/');
+    await page.waitForFunction(() => document.activeElement.matches('.okh-search-input'));
+    await page.keyboard.press('Escape');
+    await settleLayout(page);
+    assert.ok(await banner.evaluate((link, y) => document.activeElement === link && scrollY === y, offset));
+  }
+
   await page.evaluate(() => {
     document.documentElement.style.fontSize = '16px';
     window.scrollTo({ top: 0, behavior: 'instant' });
