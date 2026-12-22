@@ -266,17 +266,36 @@ document.addEventListener("DOMContentLoaded", () => {
   if (header?.querySelector(".site-specials--okh") && !body.matches(".askjamie-main, .glee-main")) {
     const phone = window.matchMedia("(max-width: 599px)");
     const root = document.documentElement;
+    const announcement = header.querySelector(".site-specials--okh .site-specials-link");
+    const gap = 8; // Leave room for the outline without centering the link.
     const updateHeader = () => {
-      // While scrolled, don't move a focused menu away or cover a link by pinning the header again.
-      if (window.scrollY > 0 &&
-          (root.classList.contains("forge-tall-header") || header.contains(document.activeElement))) return;
-      const tooTall = header.getBoundingClientRect().height > window.innerHeight / 2;
-      root.classList.toggle("forge-tall-header", tooTall);
+      // Keep a focused menu pinned while search borrows focus. Don't pin over content.
+      const keepPosition = window.scrollY > 0 &&
+        (root.classList.contains("forge-tall-header") || header.contains(document.activeElement) ||
+         document.activeElement?.closest(".okh-search-overlay"));
+      if (!keepPosition) {
+        const tooTall = header.getBoundingClientRect().height > window.innerHeight / 2;
+        root.classList.toggle("forge-tall-header", tooTall);
+      }
+      // Measure relative to the header so a prior shift does not affect a second resize.
+      if (announcement && !root.classList.contains("forge-tall-header")) {
+        const box = announcement.getBoundingClientRect();
+        const bottom = box.bottom - header.getBoundingClientRect().top;
+        const shift = Math.floor(window.innerHeight - gap - bottom);
+        if (shift < 0 && box.height + 2 * gap <= window.innerHeight) {
+          header.style.setProperty("--forge-announcement-shift", `0 ${shift}px`);
+          return;
+        }
+      }
+      header.style.removeProperty("--forge-announcement-shift");
     };
     updateHeader();
     window.addEventListener("resize", updateHeader);
     header.addEventListener("focusout", (event) => {
-      if (!header.contains(event.relatedTarget)) requestAnimationFrame(updateHeader);
+      if (header.contains(event.relatedTarget)) return;
+      // Switch to the short-window padding before the browser scrolls to the first content link.
+      if (event.target === announcement && event.relatedTarget?.closest?.("main")) updateHeader();
+      else requestAnimationFrame(updateHeader);
     });
     window.addEventListener("scroll", () => {
       if (window.scrollY <= 0) updateHeader();
@@ -285,15 +304,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Reveal the focused announcement before a rapid search shortcut locks scrolling.
     // After Escape the next Tab can arrive before the header's scroll event.
-    const announcement = header.querySelector(".site-specials--okh .site-specials-link");
     announcement?.addEventListener("focus", (event) => {
-      if (event.relatedTarget?.closest?.(".okh-search-overlay")) return;
       updateHeader();
+      if (event.relatedTarget?.closest?.(".okh-search-overlay")) return;
       if (document.activeElement !== announcement || !announcement.matches(":focus-visible") ||
           !root.classList.contains("forge-tall-header") || header.classList.contains("nav-open") ||
           document.querySelector('.okh-search-overlay[data-open="true"]')) return;
       const box = announcement.getBoundingClientRect();
-      const gap = 8; // Leave room for the outline without centering the link.
       if (box.bottom <= 0 || box.top >= window.innerHeight || box.height + 2 * gap > window.innerHeight) return;
       const bottom = window.innerHeight - gap;
       if (box.top < gap || box.bottom > bottom) {
