@@ -193,6 +193,48 @@ async function checkLandscapeResize(page) {
     assert.ok(await banner.evaluate((link, y) => document.activeElement === link && scrollY === y, offset));
   }
 
+  // Scrolling over the pinned header leaves the page below the open menu.
+  await page.setViewportSize({ width: 667, height: 1200 });
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await settleLayout(page);
+  await toggle.focus();
+  await page.keyboard.press('Enter');
+  await page.locator('.primary-nav a:focus').waitFor({ state: 'visible' });
+  await page.evaluate(() => window.scrollTo({ top: 1500, behavior: 'instant' }));
+  const height = await banner.evaluate(el => Math.floor(el.getBoundingClientRect().bottom) - 12);
+  await page.setViewportSize({ width: 667, height });
+  await settleLayout(page);
+  assert.ok(await page.locator('.primary-nav a:focus').evaluate(onScreen));
+  const readingPosition = await page.evaluate(() => scrollY);
+  await page.keyboard.press('Escape');
+  await settleLayout(page);
+  assert.ok(readingPosition > 0 && await toggle.evaluate(onScreen));
+  assert.equal(await page.evaluate(() => scrollY), readingPosition, 'Escape should keep the reading position');
+  assert.ok(await banner.evaluate(el => el.getBoundingClientRect().bottom > innerHeight));
+  await page.keyboard.press('Tab');
+  await checkBanner();
+  for (const nextHeight of [height - 40, height + 180, height - 40]) {
+    await page.setViewportSize({ width: 667, height: nextHeight });
+    await checkBanner();
+    assert.equal(await page.evaluate(() => scrollY), readingPosition);
+    if (nextHeight > height) assert.equal(await header.evaluate(el => el.getBoundingClientRect().top), 0);
+  }
+  await page.keyboard.press('Shift+Tab');
+  await settleLayout(page);
+  assert.ok(await page.locator('.nav-toggle:focus').evaluate(onScreen));
+  assert.equal(await header.evaluate(el => el.getBoundingClientRect().top), 0);
+  assert.equal(await page.evaluate(() => scrollY), readingPosition, 'Reverse Tab should keep the reading position');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('/');
+  await page.waitForFunction(() => document.activeElement.matches('.okh-search-input'));
+  await page.keyboard.press('Escape');
+  await checkBanner();
+  assert.equal(await page.evaluate(() => scrollY), readingPosition);
+  await page.keyboard.press('Tab');
+  await settleLayout(page);
+  assert.ok(await page.locator('main .hero-eyebrow a:focus').count());
+  await checkFocus(page, '/#forge');
+
   await page.evaluate(() => {
     document.documentElement.style.fontSize = '16px';
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -201,6 +243,15 @@ async function checkLandscapeResize(page) {
   await page.evaluate(() => window.scrollTo({ top: 800, behavior: 'instant' }));
   assert.equal(await position(), 'sticky');
   assert.ok(await toggle.evaluate(onScreen));
+  await toggle.focus();
+  const normalPosition = await page.evaluate(() => scrollY);
+  await page.keyboard.press('Tab');
+  await checkBanner();
+  assert.equal(await page.evaluate(() => scrollY), normalPosition, 'A visible announcement should not move the page');
+  await page.keyboard.press('Shift+Tab');
+  await settleLayout(page);
+  assert.ok(await page.locator('.nav-toggle:focus').evaluate(onScreen));
+  assert.equal(await page.evaluate(() => scrollY), normalPosition);
 }
 
 async function checkPageHeader() {

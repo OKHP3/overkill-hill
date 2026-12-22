@@ -657,6 +657,16 @@ html.forge-tall-header {
   position: relative;
 }
 
+/* Anchor padding applies to the page below the pinned header. */
+html:not(.forge-tall-header):has(body:not(.glee-main, .askjamie-main) .site-specials--okh):has(.site-header :is(.nav-toggle, .site-specials-link):focus) {
+  scroll-padding-top: 0;
+}
+
+/* Reveal the link before native focus scrolling, and release it on blur. */
+.site-header:not(.nav-open):has(.site-specials--okh .site-specials-link:focus-visible) {
+  translate: var(--forge-announcement-shift, none);
+}
+
 /* Flex wrapper: search trigger + theme toggle, sits between nav and hamburger */
 .header-controls {
   display: flex;
