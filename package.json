@@ -23,6 +23,6 @@
   },
   "dependencies": {
     "playwright": "1.66.1",
-    "lighthouse": "13.9.0"
+    "lighthouse": "13.9.1"
   }
 }
