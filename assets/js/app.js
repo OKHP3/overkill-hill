@@ -196,6 +196,9 @@ document.addEventListener("DOMContentLoaded", () => {
     "#current-year, #current-year-about, #current-year-manifesto, #current-year-projects, #current-year-glee, #current-year-askjamie"
   );
   const body = document.body;
+  const forgeAnnouncement = header?.querySelector(".site-specials--okh") &&
+    !body.matches(".askjamie-main, .glee-main");
+  let dismissMenu;
 
   document.addEventListener("click", (event) => {
     const trigger = event.target instanceof Element ? event.target.closest("[data-gtag-event]") : null;
@@ -230,10 +233,17 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!open && returnFocus) navToggle.focus();
       if (open && primaryNav) {
         const firstLink = primaryNav.querySelector("a[href]");
-        if (firstLink) setTimeout(() => firstLink.focus(), 0);
+        if (firstLink) setTimeout(() => {
+          if (forgeAnnouncement) {
+            if (!navWasOpen) return;
+            primaryNav.scrollTop = 0;
+            firstLink.focus({ preventScroll: true });
+          } else firstLink.focus();
+        }, 0);
       }
     }
 
+    dismissMenu = () => setNavOpen(false, false);
     setNavAccessibility(false);
     navToggle.addEventListener("click", () => {
       setNavOpen(!navWasOpen, true);
@@ -242,7 +252,9 @@ document.addEventListener("DOMContentLoaded", () => {
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && navWasOpen && mobileNavQuery.matches) {
         event.preventDefault();
-        setNavOpen(false, true);
+        // Search owns focus restoration even before its input receives focus.
+        const searchOpen = forgeAnnouncement && document.querySelector('.okh-search-overlay[data-open="true"]');
+        setNavOpen(false, !searchOpen);
       }
     });
 
@@ -263,15 +275,16 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Leave room for focused links when the Forge announcement wraps at large text sizes.
-  if (header?.querySelector(".site-specials--okh") && !body.matches(".askjamie-main, .glee-main")) {
+  if (forgeAnnouncement) {
     const phone = window.matchMedia("(max-width: 599px)");
     const root = document.documentElement;
     const announcement = header.querySelector(".site-specials--okh .site-specials-link");
     const gap = 8; // Leave room for the outline without centering the link.
     const updateHeader = () => {
-      // Keep a focused menu pinned while search borrows focus. Don't pin over content.
+      // WebKit can move focus to the body between pressing and releasing a link.
       const keepPosition = window.scrollY > 0 &&
         (root.classList.contains("forge-tall-header") || header.contains(document.activeElement) ||
+         (document.activeElement === body && header.querySelector(".nav-open .primary-nav a[href]:active")) ||
          document.activeElement?.closest(".okh-search-overlay"));
       if (!keepPosition) {
         const tooTall = header.getBoundingClientRect().height > window.innerHeight / 2;
@@ -291,6 +304,12 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     updateHeader();
     window.addEventListener("resize", updateHeader);
+    document.addEventListener("focusin", ({ target }) => {
+      if (!header.classList.contains("nav-open") || !target.closest(".site-specials--okh, main")) return;
+      dismissMenu?.();
+      // After a canceled press, focus can enter the page without a header focusout.
+      if (target.closest("main") && window.scrollY > 0) updateHeader();
+    });
     header.addEventListener("focusout", (event) => {
       if (header.contains(event.relatedTarget)) return;
       // Switch to the short-window padding before the browser scrolls to the first content link.
@@ -325,7 +344,12 @@ document.addEventListener("DOMContentLoaded", () => {
       requestAnimationFrame(() => {
         if (!phone.matches || !header.classList.contains("nav-open") ||
             document.activeElement !== target || !target.matches("a:focus-visible")) return;
-        const link = target.getBoundingClientRect();
+        // WebKit can report the link box a page scroll away from its rendered text.
+        const box = target.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(target);
+        const text = range.getBoundingClientRect();
+        const link = text.height && (box.top > text.bottom || box.bottom < text.top) ? text : box;
         const panel = menu.getBoundingClientRect();
         const gap = 8; // Allow for the focus outline and rounding.
         if (link.height + 2 * gap > panel.height) return;
