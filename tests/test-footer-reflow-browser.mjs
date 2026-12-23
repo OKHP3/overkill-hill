@@ -341,6 +341,63 @@ async function checkMenuPress(page) {
   assert.ok(await page.locator('#forge').isVisible());
 }
 
+async function checkNavCollapse(page) {
+  // The other header checks deliberately exercise fallback fonts.
+  await page.route(/^https:\/\/footer\.test\/assets\/fonts\/[\w-]+\.woff2$/, async route => {
+    const path = new URL(route.request().url()).pathname;
+    return route.fulfill({ contentType: 'font/woff2', body: await readFile(new URL('..' + path, import.meta.url)) });
+  });
+  const resize = async width => {
+    await page.setViewportSize({ width, height: 375 });
+    await settleLayout(page);
+  };
+  const nav = page.locator('.primary-nav');
+  const first = nav.locator('a').first();
+  const toggle = page.locator('.nav-toggle');
+  const banner = page.locator('.site-specials-link');
+  for (const size of [16, 32]) {
+    await resize(768);
+    await page.goto('https://footer.test/projects/');
+    await page.evaluate(async size => {
+      document.documentElement.style.fontSize = size + 'px';
+      await document.fonts.ready;
+    }, size);
+    await settleLayout(page);
+    assert.ok(await page.evaluate(() => [...document.fonts].some(font => font.status === 'loaded')));
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    await page.locator('.primary-nav a:focus').waitFor({ state: 'visible' });
+    await resize(769);
+    assert.ok(await first.evaluate(el => el.matches(':focus')));
+    await resize(768);
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+    assert.equal(await nav.getAttribute('aria-hidden'), 'true');
+    assert.ok(await nav.evaluate(el => el.inert));
+    assert.ok(await toggle.evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return el.matches(':focus-visible') && rect.top >= 5 && rect.bottom <= innerHeight - 5 &&
+        el.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+    }), 'Collapsing the focused navigation should return focus to the visible menu button');
+    await page.keyboard.press('Tab');
+    assert.ok(await banner.evaluate(el => el.matches(':focus')));
+    await resize(769);
+    await resize(768);
+    assert.ok(await banner.evaluate(el => el.matches(':focus')), 'Keep focus outside the menu');
+
+    await resize(769);
+    await first.focus();
+    await page.evaluate(() => window.scrollTo({ top: 520, behavior: 'instant' }));
+    await settleLayout(page);
+    assert.ok(await first.evaluate(el => el.matches(':focus')));
+    const y = await page.evaluate(() => scrollY);
+    assert.ok(y > 0);
+    await resize(768);
+    assert.equal(await page.evaluate(() => scrollY), y);
+    // The enlarged header has scrolled out of view. The ordinary one stays pinned.
+    assert.equal(await toggle.evaluate(el => el.matches(':focus')), size === 16);
+  }
+}
+
 async function checkPageHeader() {
   const page = await browser.newPage({ viewport: { width: 360, height: 720 }, reducedMotion: 'reduce' });
   try {
@@ -410,6 +467,7 @@ async function checkPageHeader() {
     }
     await checkLandscapeResize(page);
     await checkMenuPress(page);
+    await checkNavCollapse(page);
   } finally { await page.close(); }
 }
 

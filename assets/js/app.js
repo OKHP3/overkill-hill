@@ -259,6 +259,18 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     const syncNavOnViewportChange = () => {
+      // Move focus before the collapsed menu becomes inert. Leave the reading
+      // position alone if the button and its focus ring have scrolled away.
+      if (forgeAnnouncement && mobileNavQuery.matches && !navWasOpen &&
+          primaryNav?.contains(document.activeElement) &&
+          !document.querySelector('.okh-search-overlay[data-open="true"]')) {
+        const box = navToggle.getBoundingClientRect();
+        const ring = 5; // 2px outline and 3px offset
+        if (box.top >= ring && box.bottom <= window.innerHeight - ring &&
+            box.left >= ring && box.right <= window.innerWidth - ring) {
+          navToggle.focus({ preventScroll: true });
+        }
+      }
       resetProjectsMenu?.();
       if (!mobileNavQuery.matches) {
         navWasOpen = false;
