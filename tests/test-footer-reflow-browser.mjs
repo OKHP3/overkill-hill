@@ -254,13 +254,102 @@ async function checkLandscapeResize(page) {
   assert.equal(await page.evaluate(() => scrollY), normalPosition);
 }
 
+async function checkMenuPress(page) {
+  await page.setViewportSize({ width: 767, height: 1200 });
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = '32px';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+  await settleLayout(page);
+  const toggle = page.locator('.nav-toggle');
+  const first = page.locator('.primary-nav a').first();
+  const open = async () => {
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    await page.locator('.primary-nav a:focus').waitFor({ state: 'visible' });
+    await settleLayout(page);
+    assert.ok(await first.evaluate(a => a === document.activeElement));
+  };
+  await open();
+  await page.evaluate(() => window.scrollTo({ top: 1500, behavior: 'instant' }));
+  await page.setViewportSize({ width: 767, height: 375 });
+  await settleLayout(page);
+  const offset = await page.evaluate(() => scrollY);
+  assert.ok(offset > 0);
+  const point = await first.evaluate(a => {
+    const text = document.createRange();
+    text.selectNodeContents(a);
+    const r = text.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  });
+  const hitsLink = () => first.evaluate((a, p) => a.contains(document.elementFromPoint(p.x, p.y)), point);
+  assert.ok(await hitsLink());
+  await page.mouse.move(point.x, point.y);
+  await page.mouse.down();
+  try {
+    // Model WebKit clearing link focus between mouse down and mouse up.
+    await first.evaluate(a => a.blur());
+    await settleLayout(page);
+    assert.ok(await hitsLink(), 'The pressed link must stay under the pointer after focus leaves');
+    await page.keyboard.press('Escape');
+    await settleLayout(page);
+  } finally {
+    await page.mouse.up();
+  }
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+  assert.ok(await toggle.evaluate(el => el === document.activeElement));
+  assert.equal(await page.evaluate(() => scrollY), offset);
+  for (const immediate of [true, false]) {
+    await open();
+    if (immediate) {
+      // Close in the same task, before the search input takes focus.
+      await page.evaluate(() => {
+        for (const key of ['/', 'Escape']) {
+          document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+        }
+      });
+    } else {
+      await page.keyboard.press('/');
+      await page.waitForFunction(() => document.activeElement.matches('.okh-search-input'));
+      await page.keyboard.press('Escape');
+    }
+    await settleLayout(page);
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+    assert.ok(await page.locator('.okh-search-trigger:focus').count());
+    assert.equal(await page.evaluate(() => scrollY), offset, 'Dismissing search should preserve the reading position');
+  }
+  await open();
+  await page.locator('.primary-nav a').last().focus();
+  for (let i = 0; i < 8 && !await page.locator('.site-specials-link:focus').count(); i++) {
+    await page.keyboard.press('Tab');
+    await settleLayout(page);
+  }
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+  assert.ok(await page.locator('.site-specials-link:focus').evaluate(a => {
+    const text = document.createRange();
+    text.selectNodeContents(a);
+    const lines = [...text.getClientRects()];
+    return a.matches(':focus-visible') && lines.length > 0 && lines.every(r =>
+      a.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)));
+  }));
+  await page.keyboard.press('Tab');
+  await settleLayout(page);
+  await checkFocus(page, '/#forge');
+  await open();
+  await first.click();
+  await page.waitForURL('https://footer.test/#forge');
+  assert.ok(await page.locator('#forge').isVisible());
+}
+
 async function checkPageHeader() {
   const page = await browser.newPage({ viewport: { width: 360, height: 720 }, reducedMotion: 'reduce' });
   try {
     const html = await read('projects/index.html');
+    const home = await read('index.html');
     const app = await read('assets/js/app.js');
     await page.route('**/*', route => {
       switch (new URL(route.request().url()).pathname) {
+        case '/': return route.fulfill({ contentType: 'text/html', body: home });
         case '/projects/': return route.fulfill({ contentType: 'text/html', body: html });
         case '/assets/css/theme.css': return route.fulfill({ contentType: 'text/css', body: css });
         case '/assets/js/app.js': return route.fulfill({ contentType: 'application/javascript', body: app });
@@ -320,6 +409,7 @@ async function checkPageHeader() {
       await checkFocus(page, '/#forge');
     }
     await checkLandscapeResize(page);
+    await checkMenuPress(page);
   } finally { await page.close(); }
 }
 
