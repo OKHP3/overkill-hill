@@ -343,6 +343,9 @@ async function checkMenuPress(page) {
 
 async function checkNavCollapse(page) {
   // The other header checks deliberately exercise fallback fonts.
+  const logo = await readFile(new URL('../assets/img/murderbird-v2-icon-nav-96.png', import.meta.url));
+  await page.route('https://footer.test/assets/img/murderbird-v2-icon-nav-96.png', route =>
+    route.fulfill({ contentType: 'image/png', body: logo }));
   await page.route(/^https:\/\/footer\.test\/assets\/fonts\/[\w-]+\.woff2$/, async route => {
     const path = new URL(route.request().url()).pathname;
     return route.fulfill({ contentType: 'font/woff2', body: await readFile(new URL('..' + path, import.meta.url)) });
@@ -355,7 +358,7 @@ async function checkNavCollapse(page) {
   const first = nav.locator('a').first();
   const toggle = page.locator('.nav-toggle');
   const banner = page.locator('.site-specials-link');
-  for (const size of [16, 32]) {
+  for (const size of [16, 24, 32]) {
     await resize(768);
     await page.goto('https://footer.test/projects/');
     await page.evaluate(async size => {
@@ -368,7 +371,28 @@ async function checkNavCollapse(page) {
     await page.keyboard.press('Enter');
     await page.locator('.primary-nav a:focus').waitFor({ state: 'visible' });
     await resize(769);
-    assert.ok(await first.evaluate(el => el.matches(':focus')));
+    assert.ok(await first.evaluate(el => {
+      const lines = [...el.getClientRects()].filter(box => box.width && box.height);
+      return el.matches(':focus-visible') && lines.length > 0 && lines.every(box =>
+        box.left >= 5 && box.right <= innerWidth - 5 && box.top >= 5 && box.bottom <= innerHeight - 5 &&
+        el.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)));
+    }), 'Keep the first link and its keyboard focus outline in view after widening');
+    const desktop = await nav.evaluate(menu => {
+      const header = menu.closest('.site-header');
+      const controls = header.querySelectorAll('.logo img, .lang-switch-toggle, .okh-search-trigger, .theme-toggle');
+      const visible = el => {
+        const box = el.getBoundingClientRect();
+        return box.width >= 36 && box.left >= 0 && box.right <= innerWidth &&
+          box.top >= 0 && box.bottom <= innerHeight &&
+          el.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+      };
+      return {
+        overflow: document.documentElement.scrollWidth - innerWidth,
+        controls: [...controls].map(visible),
+      };
+    });
+    assert.deepEqual(desktop, { overflow: 0, controls: [true, true, true, true] },
+      `Keep home, language, Search and theme visible after widening at ${size}px root`);
     await resize(768);
     assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
     assert.equal(await nav.getAttribute('aria-hidden'), 'true');
@@ -388,6 +412,14 @@ async function checkNavCollapse(page) {
     assert.ok(await banner.evaluate(el => el.matches(':focus')), 'Keep focus outside the menu');
 
     await resize(769);
+    for (const href of ['/projects/', '/writings/', '/about/']) {
+      const parent = nav.locator(`:scope > ul > li > a[href="${href}"]`);
+      await parent.focus();
+      assert.ok(await parent.evaluate(link => {
+        const box = link.nextElementSibling.getBoundingClientRect();
+        return box.width > 0 && box.left >= 0 && box.right <= innerWidth;
+      }), `Keep the ${href} dropdown inside the viewport`);
+    }
     await first.focus();
     await page.evaluate(() => window.scrollTo({ top: 520, behavior: 'instant' }));
     await settleLayout(page);
