@@ -26,6 +26,10 @@ API_ROOT = 'https://api.github.com'
 class GitHubAPIError(RuntimeError):
     """A bounded, non-sensitive GitHub API failure."""
 
+    def __init__(self, message, status_code=None):
+        super().__init__(message)
+        self.status_code = status_code
+
 
 def api_get(path):
     root = os.environ.get('GITHUB_API_URL', API_ROOT).rstrip('/')
@@ -83,7 +87,8 @@ def api_get(path):
                 'evaluate foundation labels.'
             ) from None
         raise GitHubAPIError(
-            f'GitHub API GET {path} returned HTTP {exc.code}'
+            f'GitHub API GET {path} returned HTTP {exc.code}',
+            status_code=exc.code,
         ) from None
     except URLError as exc:
         raise GitHubAPIError(
@@ -97,9 +102,34 @@ def api_get(path):
         raise GitHubAPIError(f'GitHub API GET {path} returned invalid JSON') from None
 
 
+def verify_foundation_label(get_json):
+    path = f'/repos/{OWNER}/{REPOSITORY}/labels/{FOUNDATION_PR_LABEL}'
+    try:
+        label = get_json(path)
+    except GitHubAPIError as exc:
+        if exc.status_code == 404:
+            raise GitHubAPIError(
+                f'Required setup error: the foundation tracking label '
+                f'"{FOUNDATION_PR_LABEL}" is missing or unavailable in '
+                f'{OWNER}/{REPOSITORY} (GitHub returned HTTP 404). Create or '
+                'restore the label, and verify repository access.'
+            ) from None
+        raise
+    if not isinstance(label, dict) or label.get('name') != FOUNDATION_PR_LABEL:
+        raise GitHubAPIError(
+            f'Required setup error: GitHub did not confirm the exact '
+            f'"{FOUNDATION_PR_LABEL}" tracking label in {OWNER}/{REPOSITORY}'
+        )
+    return {
+        'name': FOUNDATION_PR_LABEL,
+        'available': True,
+    }
+
+
 def list_open_foundation_prs(get_json):
     matches = []
-    for page in range(1, 11):
+    page = 1
+    while True:
         query = urlencode({
             'state': 'open',
             'base': BASE_BRANCH,
@@ -131,16 +161,13 @@ def list_open_foundation_prs(get_json):
                 raise GitHubAPIError(
                     'GitHub returned a pull request with invalid labels'
                 )
-            base_ref = base.get('ref')
-            if base_ref == BASE_BRANCH and any(
+            if base.get('ref') == BASE_BRANCH and any(
                 label['name'] == FOUNDATION_PR_LABEL for label in labels
             ):
                 matches.append(pull)
         if len(response) < PAGE_SIZE:
             return matches
-    raise GitHubAPIError(
-        'More than 1,000 open Glee pull requests; freshness scan was incomplete'
-    )
+        page += 1
 
 
 def compare_main_to_head(get_json, current_main_sha, head_sha):
@@ -224,6 +251,7 @@ def classify_open_pr(pull, current_main_sha, comparison):
 
 def collect_report(get_json=None):
     get_json = get_json or api_get
+    tracking_label = verify_foundation_label(get_json)
     branch = get_json(f'/repos/{OWNER}/{REPOSITORY}/branches/{BASE_BRANCH}')
     if not isinstance(branch, dict):
         raise GitHubAPIError('GitHub returned an invalid Glee main branch record')
@@ -284,6 +312,7 @@ def collect_report(get_json=None):
         return {
             'repository': f'{OWNER}/{REPOSITORY}',
             'baseBranch': BASE_BRANCH,
+            'trackingLabel': tracking_label,
             'currentBaseRevision': current_main_sha,
             'status': status,
             'openFoundationPullRequests': checks,
@@ -328,6 +357,7 @@ def collect_report(get_json=None):
     return {
         'repository': f'{OWNER}/{REPOSITORY}',
         'baseBranch': BASE_BRANCH,
+        'trackingLabel': tracking_label,
         'currentBaseRevision': current_main_sha,
         'status': 'NO_OPEN_FOUNDATION_PR',
         'openFoundationPullRequests': [],
@@ -357,6 +387,16 @@ def render_summary(report):
         f"Status: **{report.get('status', 'UNKNOWN')}**",
         '',
     ]
+    tracking_label = report.get('trackingLabel')
+    if tracking_label:
+        availability = (
+            'available' if tracking_label.get('available') else 'unavailable'
+        )
+        lines.extend([
+            f"Tracking label {inline_code(tracking_label.get('name', 'unknown'))}: "
+            f'**{availability}**',
+            '',
+        ])
     checks = report.get('openFoundationPullRequests', [])
     if checks:
         for check in checks:
