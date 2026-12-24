@@ -191,10 +191,10 @@ Path: `/projects/mermaid-theme-builder/`
 | Section ID | Heading | Notes |
 |---|---|---|
 | `#embed-tool` | *(embedded iframe)* | Live tool iframe at top of page; reload button included |
-| `#release` | Current Release | v0.16.0 metadata card — version, active sprint, license, runtime, live tool link, source link |
+| `#release` | Deployed app | v0.16.0 metadata card. The installation examples use the separately verified v0.14.0 Git tag. |
 | `#what-it-is` | A governance workbench, not a diagram editor | Is/Is-Not grid — two-column comparison of what the tool is and isn't |
 | `#why-this-exists` | What you get here that you don't get from prompting an LLM | Why-grid — LLM prompting vs. MTB side-by-side |
-| `#since-v06` | What shipped from v0.7 to v0.16 | 9 cards: Mermaid 13 themes, page stylesheets, Document Themes, Legibility Check, Color Vision Simulation, Saved Themes, Mermaid 13, 35 Diagram Families, Guides for People and Agents |
+| `#since-v06` | What shipped from v0.7 to v0.16 | Preserve `#since-v03` on the section label for existing links. Nine cards cover themes, publishing, accessibility, diagram families and guides. |
 | `#features` | What the builder does | Feature card grid — 16 cards covering all major capabilities |
 | `#roadmap` | Where the build is going | Progress track, 15 entries: V0.1 to v0.16.0 Shipped, v0.16.x Document Destinations active, Governance Profiles and v1.0 planned |
 | *(no ID — collapsibles block)* | User Guide / Palette Reference / FAQ | Three collapsible `<details>` sections: 6-step User Guide, 21-row Palette Reference variable table, FAQ with 11 Q&A pairs |
