@@ -32,7 +32,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -63,7 +63,7 @@ GITHUB_PAGES_ACCEPTED_LIMITATIONS = {
 HTML_CACHE_RE = re.compile(r"max-age=300\b", re.I)
 REVALIDATE_RE = re.compile(r"\bmust-revalidate\b", re.I)
 IMMUTABLE_RE = re.compile(r"\bimmutable\b", re.I)
-FINGERPRINT_RE = re.compile(r"(?:^|&)v=([0-9a-f]{8})(?:&|$)", re.I)
+FINGERPRINT_VALUE_RE = re.compile(r"([0-9a-f]{8})", re.I)
 COMMIT_RE = re.compile(r"[0-9a-f]{40}", re.I)
 ASSET_CONTENT_TYPES = {
     ".css": frozenset({"text/css"}),
@@ -154,8 +154,8 @@ def result(check: str, status: str, evidence: str, **extra: Any) -> dict[str, An
     return item
 
 
-def validate_report_shape(report: Any) -> None:
-    """Validate the declared schema, plus exact historical archive envelopes."""
+def validate_report_shape(report: Any, *, trusted_archive: bool = False) -> None:
+    """Validate the declared schema, optionally allowing the retained old envelope."""
     if not isinstance(report, dict):
         raise ValueError("live-edge report must be a JSON object")
 
@@ -175,13 +175,14 @@ def validate_report_shape(report: Any) -> None:
                 f"{version!r}; supported version: {LIVE_EDGE_SCHEMA_VERSION}"
             )
         required_report_fields = LIVE_EDGE_REPORT_FIELDS
-    elif set(report) != ARCHIVED_PRE_VERSION_EDGE_REPORT_FIELDS:
-        raise ValueError(
-            "live-edge report.schema_version is required for new reports; only "
-            "the exact pre-versioned archive envelope is accepted without it"
-        )
-    else:
+    elif set(report) == ARCHIVED_PRE_VERSION_EDGE_REPORT_FIELDS and trusted_archive:
         required_report_fields = tuple(ARCHIVED_PRE_VERSION_EDGE_REPORT_FIELDS)
+    else:
+        raise ValueError(
+            "live-edge report.schema_version is required for new reports; "
+            "the exact pre-versioned envelope is accepted only in trusted "
+            "archive context"
+        )
 
     missing = [field for field in required_report_fields if field not in report]
     if missing:
@@ -338,6 +339,25 @@ def check_asset_content_type(
     if expected is not None:
         return check_content_type(report, f"asset {path}", expected, response)
     return True
+
+
+def check_asset_cache_policy(
+    report: list[dict[str, Any]],
+    path: str,
+    response: dict[str, Any],
+    hosting: str,
+) -> None:
+    """Report asset cache policy separately from asset integrity."""
+    cache = response["headers"].get("cache-control", "")
+    passed = bool(IMMUTABLE_RE.search(cache)) and bool(
+        re.search(r"max-age=(?:[0-9]{8,}|31536000)\b", cache, re.I)
+    )
+    status = "PASS" if passed else "FAIL"
+    evidence = cache or "Cache-Control absent"
+    if hosting == "github-pages":
+        status = "BLOCKED"
+        evidence = GITHUB_PAGES_POLICY_NOTE
+    report.append(result(f"asset {path} cache policy", status, evidence))
 
 
 def check_first_party_content_type(
@@ -607,6 +627,12 @@ def _regex_can_start_after(
     }
 
 
+class _JavaScriptToken(NamedTuple):
+    kind: str
+    value: str | None
+    start: int
+
+
 def _javascript_tokens(source: str):
     """Yield code tokens, including template expressions but not template text."""
     operators = (
@@ -673,6 +699,7 @@ def _javascript_tokens(source: str):
                 index = len(source) if end < 0 else end + 2
                 continue
 
+            token_start = index
             this_after_control_paren = False
             this_after_block_close = False
             this_after_ambiguous_brace_close = False
@@ -769,7 +796,7 @@ def _javascript_tokens(source: str):
                         this_after_block_close = closed_brace is True
                         this_after_ambiguous_brace_close = closed_brace is None
 
-            yield token
+            yield _JavaScriptToken(token[0], token[1], token_start)
             previous = token
             after_control_paren = this_after_control_paren
             after_block_close = this_after_block_close
@@ -814,9 +841,9 @@ def _javascript_tokens(source: str):
 class _JavaScriptTokenStream:
     def __init__(self, source: str):
         self._tokens = iter(_javascript_tokens(source))
-        self._buffer: deque[tuple[str, str | None]] = deque()
+        self._buffer: deque[_JavaScriptToken] = deque()
 
-    def peek(self, offset: int = 0) -> tuple[str, str | None] | None:
+    def peek(self, offset: int = 0) -> _JavaScriptToken | None:
         while len(self._buffer) <= offset:
             try:
                 self._buffer.append(next(self._tokens))
@@ -824,11 +851,11 @@ class _JavaScriptTokenStream:
                 return None
         return self._buffer[offset]
 
-    def pop(self) -> tuple[str, str | None] | None:
+    def pop(self) -> _JavaScriptToken | None:
         token = self.peek()
         return self._buffer.popleft() if token is not None else None
 
-    def push(self, token: tuple[str, str | None]) -> None:
+    def push(self, token: _JavaScriptToken) -> None:
         self._buffer.appendleft(token)
 
 
@@ -841,21 +868,23 @@ def extract_javascript_imports(
     imports: list[str] = []
     seen: set[str] = set()
     scan_issue: str | None = None
+    stop_scanning = False
 
     def record(specifier: str | None) -> None:
-        nonlocal scan_issue
+        nonlocal scan_issue, stop_scanning
         if not specifier or specifier in seen:
             return
         if len(imports) >= max_imports:
             scan_issue = f"import count exceeds the {max_imports}-import limit"
+            stop_scanning = True
             return
         seen.add(specifier)
         imports.append(specifier)
 
-    previous: tuple[str, str | None] | None = None
+    previous: _JavaScriptToken | tuple[str, str | None] | None = None
     try:
         while (token := tokens.pop()) is not None:
-            kind, value = token
+            kind, value = token[:2]
             if kind != "identifier" or value not in {"import", "export"}:
                 previous = token
                 continue
@@ -871,11 +900,12 @@ def extract_javascript_imports(
                 if following is not None and following[0] == "string":
                     record(tokens.pop()[1])
                     previous = ("string", None)
-                    if scan_issue:
+                    if stop_scanning:
                         break
                     continue
                 if (
-                    following == ("punctuation", "(")
+                    following is not None
+                    and following[:2] == ("punctuation", "(")
                     and tokens.peek(1) is not None
                     and tokens.peek(1)[0] == "string"
                     and tokens.peek(2) is not None
@@ -886,11 +916,23 @@ def extract_javascript_imports(
                     # Do not consume the rest of import(...): an options object
                     # can itself contain executable literal import() expressions.
                     previous = ("string", None)
-                    if scan_issue:
+                    if stop_scanning:
                         break
                     continue
-                if following == ("punctuation", "("):
-                    # A computed import() is deliberately outside this literal-only scan.
+                if following is not None and following[:2] == (
+                    "punctuation",
+                    "(",
+                ):
+                    line_breaks = list(
+                        re.finditer(r"\r\n|[\r\n\u2028\u2029]", source[: token.start])
+                    )
+                    line = len(line_breaks) + 1
+                    line_start = line_breaks[-1].end() if line_breaks else 0
+                    column = token.start - line_start + 1
+                    scan_issue = scan_issue or (
+                        "computed dynamic import makes dependency discovery "
+                        f"incomplete at line {line}, column {column}"
+                    )
                     previous = token
                     continue
             elif tokens.peek() is None or tokens.peek()[1] not in {"*", "{"}:
@@ -905,7 +947,7 @@ def extract_javascript_imports(
                 if clause_token is None:
                     break
                 last_token = clause_token
-                clause_kind, clause_value = clause_token
+                clause_kind, clause_value = clause_token[:2]
                 if clause_kind == "punctuation":
                     if clause_value in {"{", "[", "("}:
                         depth += 1
@@ -938,8 +980,9 @@ def extract_javascript_imports(
                     "static import/export clause exceeds the "
                     f"{MAX_JS_IMPORT_CLAUSE_TOKENS}-token limit"
                 )
+                stop_scanning = True
             previous = last_token
-            if scan_issue:
+            if stop_scanning:
                 break
             if found:
                 continue
@@ -947,6 +990,22 @@ def extract_javascript_imports(
         scan_issue = scan_issue or str(exc)
 
     return imports, scan_issue
+
+
+def javascript_source_for_import_scan(body: bytes) -> tuple[str | None, str | None]:
+    """Decode JavaScript source conservatively and reject obvious HTML error pages."""
+    try:
+        source = body.decode("utf-8-sig")
+    except UnicodeDecodeError as exc:
+        return None, f"module response is not valid UTF-8 at byte {exc.start}"
+
+    if re.match(
+        r"\s*(?:<!doctype\s+html\b|<html\b|<head\b|<body\b)",
+        source,
+        re.IGNORECASE,
+    ):
+        return None, "module response body looks like HTML, not JavaScript"
+    return source, None
 
 
 def _same_http_origin(left: str, right: str) -> bool:
@@ -1211,6 +1270,24 @@ def check_hosting_path(
         )
 
 
+class DuplicateReleaseManifestKeyError(ValueError):
+    """Raised when a release manifest contains a repeated JSON object key."""
+
+
+def reject_duplicate_release_manifest_keys(
+    pairs: list[tuple[str, Any]],
+) -> dict[str, Any]:
+    """Build a JSON object only when its keys are unique."""
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise DuplicateReleaseManifestKeyError(
+                f"duplicate JSON key {key!r}"
+            )
+        result[key] = value
+    return result
+
+
 def check_release_manifest(
     report: list[dict[str, Any]],
     base: str,
@@ -1234,7 +1311,13 @@ def check_release_manifest(
         return
 
     try:
-        manifest = json.loads(response["body"])
+        manifest = json.loads(
+            response["body"],
+            object_pairs_hook=reject_duplicate_release_manifest_keys,
+        )
+    except DuplicateReleaseManifestKeyError as exc:
+        report.append(result(label, "FAIL", f"{exc} in release manifest"))
+        return
     except (ValueError, UnicodeDecodeError) as exc:
         report.append(result(label, "FAIL", f"invalid JSON: {exc}"))
         return
@@ -1254,8 +1337,17 @@ def check_release_manifest(
         )
     elif not isinstance(commit, str) or not COMMIT_RE.fullmatch(commit):
         report.append(result(label, "FAIL", f"malformed deployed commit {commit!r}"))
-    elif not isinstance(artifacts, dict):
+    elif "artifacts" not in manifest:
         report.append(result(label, "FAIL", "artifacts map is missing"))
+    elif not isinstance(artifacts, dict):
+        report.append(
+            result(
+                label,
+                "FAIL",
+                f"artifacts map must be a JSON object, received "
+                f"{type(artifacts).__name__}",
+            )
+        )
     else:
         evidence = (
             f"validated commit {commit}"
@@ -1487,6 +1579,8 @@ def main() -> int:
     # Check first-party assets and walk literal same-origin JavaScript imports.
     # Module sources are read as text only; this verifier never evaluates JS.
     assets: dict[str, str] = {}
+    asset_sources: dict[str, set[str]] = {}
+    asset_parents: dict[str, set[str]] = {}
     html_javascript_entrypoints: set[str] = set()
     js_asset_urls: set[str] = set()
     js_limit_reported = False
@@ -1500,7 +1594,11 @@ def main() -> int:
             js_limit_reported = True
 
     def add_asset(
-        asset_url: str, source: str, *, html_entrypoint: bool = False
+        asset_url: str,
+        source: str,
+        *,
+        html_entrypoint: bool = False,
+        parent: str | None = None,
     ) -> None:
         asset_url = asset_url.split("#", 1)[0]
         if not asset_url:
@@ -1509,6 +1607,9 @@ def main() -> int:
         if html_entrypoint and suffix in JAVASCRIPT_SUFFIXES:
             html_javascript_entrypoints.add(asset_url)
         if asset_url in assets:
+            asset_sources.setdefault(asset_url, set()).add(source)
+            if parent:
+                asset_parents.setdefault(asset_url, set()).add(parent)
             return
         if suffix in JAVASCRIPT_SUFFIXES:
             if len(js_asset_urls) >= MAX_JS_MODULES:
@@ -1519,6 +1620,9 @@ def main() -> int:
                 return
             js_asset_urls.add(asset_url)
         assets[asset_url] = asset_url
+        asset_sources.setdefault(asset_url, set()).add(source)
+        if parent:
+            asset_parents.setdefault(asset_url, set()).add(parent)
 
     inline_import_cache: dict[bytes, tuple[list[str], str | None]] = {}
     js_source_bytes = 0
@@ -1598,8 +1702,28 @@ def main() -> int:
         for asset_url in pending_assets:
             checked_assets.add(asset_url)
             parsed = urllib.parse.urlparse(asset_url)
-            fingerprint = FINGERPRINT_RE.search(parsed.query)
+            fingerprint_values = [
+                value
+                for name, value in urllib.parse.parse_qsl(
+                    parsed.query, keep_blank_values=True
+                )
+                if name == "v"
+            ]
             path = parsed.path
+            if len(fingerprint_values) > 1:
+                report.append(
+                    result(
+                        f"asset {path}",
+                        "FAIL",
+                        "duplicate v= fingerprint parameters make the asset URL ambiguous",
+                    )
+                )
+                continue
+            fingerprint = (
+                FINGERPRINT_VALUE_RE.fullmatch(fingerprint_values[0])
+                if fingerprint_values
+                else None
+            )
             local_path = ROOT / path.lstrip("/")
             expected_hash = (
                 hashlib.sha256(canonical_text_bytes(local_path)).hexdigest()[:8]
@@ -1639,32 +1763,50 @@ def main() -> int:
                 js_source_bytes += len(response.get("body", b""))
             mime_ok = True
             if response.get("ok") and response.get("status") == 200:
+                check_asset_cache_policy(report, path, response, args.hosting)
                 mime_ok = check_asset_content_type(report, path, response)
                 if suffix == ".css":
                     css_body = response["body"].decode("utf-8", errors="replace")
                     for match in CSS_ASSET_RE.finditer(css_body):
-                        add_asset(match.group("url"), f"stylesheet {path}")
-                if is_javascript and mime_ok and not response.get("truncated"):
-                    module_source = response["body"].decode(
-                        "utf-8", errors="replace"
+                        add_asset(
+                            match.group("url"),
+                            f"stylesheet {path}",
+                            parent=asset_url,
+                        )
+                if is_javascript and not response.get("truncated"):
+                    module_source, source_issue = javascript_source_for_import_scan(
+                        response["body"]
                     )
-                    imports, scan_issue = extract_javascript_imports(
-                        module_source
-                    )
-                    if scan_issue:
+                    if source_issue:
                         report.append(
                             result(
                                 f"JavaScript imports {path}",
                                 "BLOCKED",
-                                f"module import scan incomplete: {scan_issue}",
+                                f"module import scan incomplete: {source_issue}",
                             )
                         )
-                    for specifier in imports:
-                        dependency = resolve_javascript_import(
-                            args.base, asset_url, specifier
+                    else:
+                        imports, scan_issue = extract_javascript_imports(
+                            module_source
                         )
-                        if dependency:
-                            add_asset(dependency, f"module {path}")
+                        if scan_issue:
+                            report.append(
+                                result(
+                                    f"JavaScript imports {path}",
+                                    "BLOCKED",
+                                    f"module import scan incomplete: {scan_issue}",
+                                )
+                            )
+                        for specifier in imports:
+                            dependency = resolve_javascript_import(
+                                args.base, asset_url, specifier
+                            )
+                            if dependency:
+                                add_asset(
+                                    dependency,
+                                    f"module {path}",
+                                    parent=asset_url,
+                                )
             if response.get("truncated"):
                 if max_source_bytes < MAX_JS_SOURCE_BYTES:
                     truncation_evidence = (
@@ -1723,7 +1865,8 @@ def main() -> int:
                                 result(
                                     f"asset {path}",
                                     "PASS",
-                                    f"HTTP 200; SHA-256 {local_sha256[:12]} matches local module",
+                                    f"HTTP 200; SHA-256 {local_sha256[:12]} "
+                                    "matches local module",
                                 )
                             )
                 continue
@@ -1745,12 +1888,55 @@ def main() -> int:
                         )
                     )
                     continue
-                cache = response["headers"].get("cache-control", "")
-                passed = bool(IMMUTABLE_RE.search(cache)) and bool(re.search(r"max-age=(?:[0-9]{8,}|31536000)\b", cache, re.I))
-                asset_status = "PASS" if passed else "FAIL"
-                if args.hosting == "github-pages":
-                    asset_status = "BLOCKED"
-                report.append(result(f"asset {path}", asset_status, GITHUB_PAGES_POLICY_NOTE if args.hosting == "github-pages" else f"HTTP 200; {cache or 'Cache-Control absent'}"))
+                local_evidence = (
+                    f"local fingerprint {expected_hash}"
+                    if expected_hash
+                    else "local fingerprint unavailable"
+                )
+                mime_evidence = (
+                    f"MIME {response['headers'].get('content-type', '')!r} accepted"
+                    if mime_ok
+                    else f"MIME {response['headers'].get('content-type', '')!r} is not accepted"
+                )
+                report.append(
+                    result(
+                        f"asset {path}",
+                        "PASS" if mime_ok or is_javascript else "FAIL",
+                        f"HTTP 200; "
+                        + (f"{mime_evidence}; " if not is_javascript else "")
+                        + "URL fingerprint "
+                        f"{fingerprint.group(1).lower()} matches {local_evidence} "
+                        f"and live bytes {remote_hash}",
+                    )
+                )
+
+    # Resolve provenance after traversal so a later-discovered route or importer
+    # is retained even when the shared asset has already been fetched and scanned.
+    provenance_by_path: dict[str, set[str]] = {}
+    for asset_url in assets:
+        stack = [asset_url]
+        visited: set[str] = set()
+        sources: set[str] = set()
+        while stack:
+            current = stack.pop()
+            if current in visited:
+                continue
+            visited.add(current)
+            sources.update(asset_sources.get(current, ()))
+            stack.extend(asset_parents.get(current, ()))
+        path = urllib.parse.urlsplit(asset_url).path
+        provenance_by_path.setdefault(path, set()).update(sources)
+
+    for item in report:
+        check = item["check"]
+        if not isinstance(check, str) or item["status"] != "FAIL":
+            continue
+        for path, sources in provenance_by_path.items():
+            if check not in {f"asset {path}", f"asset {path} content type"}:
+                continue
+            if sources:
+                item["evidence"] += "; referenced by " + ", ".join(sorted(sources))
+            break
 
     failures = sum(item["status"] == "FAIL" for item in report)
     blocked = sum(item["status"] == "BLOCKED" for item in report)
