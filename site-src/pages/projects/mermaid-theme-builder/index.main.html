@@ -24,7 +24,7 @@
 </div>
 </div></section>
 <section class="container content-section project-introduction" aria-labelledby="project-introduction-title"><h2 id="project-introduction-title">About the project</h2><p class="hero-sub">Visual governance for AI-generated Mermaid diagrams.</p><p>
-            Paste Mermaid, detect the family, apply a reusable theme, preview live, and export renderer-aware code or prompt scaffolds. Browser-only. No login. No backend. Your diagram code, palette data, and exports stay in your browser. The interface, previews and exports use Google Fonts.
+            Paste Mermaid, choose a theme and preview the result. Export diagram code, an image or a prompt for an assistant. Your diagram and palette stay in the browser.
           </p></section>
 
 
@@ -168,7 +168,7 @@
 <li><span class="bullet">◆</span>A brand palette enforcer: presets for OverKill Hill P³, Glee-fully, and AskJamie, plus four utility palettes (Ocean Depth, Forest Sage, Slate Ember, Violet Mist)</li>
 <li><span class="bullet">◆</span>A prompt scaffold generator: designed to give AI tools brand guidance before generation</li>
 <li><span class="bullet">◆</span>A SKILL.md-packaged agent skill for headless diagram-governance workflows</li>
-<li><span class="bullet">◆</span>An open-source community contribution to the Mermaid.js ecosystem. MIT licensed. Free always.</li>
+<li><span class="bullet">◆</span>An independent, MIT-licensed community tool</li>
 </ul>
 </div>
 <div class="is-isnot-col is-isnot-col--isnot">
@@ -181,7 +181,7 @@
 <li><span class="bullet">•</span>Not affiliated with Mermaid.ai, Mermaid Chart, or any commercial Mermaid product</li>
 <li><span class="bullet">•</span>Not a replacement for Mermaid.js; a governance layer on top of it</li>
 <li><span class="bullet">•</span>Not a SaaS, not a subscription, not a freemium gate</li>
-<li><span class="bullet">•</span>No diagram or palette data leaves your browser: 100% client-side, no server, no account. Plausible counts page views, without cookies and without any diagram or palette data. UI fonts load from Google Fonts (fonts.googleapis.com).</li>
+<li><span class="bullet">•</span>Plausible counts page views without cookies. Google Fonts receives font requests. Neither receives your diagram or palette.</li>
 </ul>
 </div>
 </div>
@@ -207,7 +207,7 @@
 </div>
 </div>
 <div class="why-note">
-                <p>Design and apply a theme in your browser without an account. Plausible counts page views. Google Fonts receives font requests. Your diagram text and palette stay in the browser.</p>
+                <p>Apply the same theme to one diagram, a Markdown document or a site running Mermaid 13.</p>
               </div>
 </div>
 <!-- USER PERSONAS ───────────────────────────────────── -->
@@ -233,7 +233,7 @@
 <div aria-hidden="true" class="feature-icon">▤</div>
 <div>
 <h3>Documentation Teams</h3>
-<p>Maintain visual consistency across technical docs at scale. Export a shared theme once, apply it everywhere: GitHub, Confluence, Notion, Obsidian.</p>
+<p>Share one theme with your documentation team. Preview it on each publishing platform.</p>
 </div>
 </div>
 <div class="feature-item">
@@ -256,7 +256,7 @@
 <div class="content-block" data-search-index="" id="where-this-helps">
 <div class="section-label">Where This Helps Today</div>
 <h2>Six community pain points MTB addresses</h2>
-<p style="font-size:0.875rem;color:var(--color-muted);margin-bottom:1rem;line-height:1.7;">These aren't invented problems; they come from GitHub issues, Stack Overflow threads, community forums, and AI tool feedback. MTB doesn't fix Mermaid core behavior. It helps users avoid, detect, or route around known styling and renderer pitfalls.</p>
+<p style="font-size:0.875rem;color:var(--color-muted);margin-bottom:1rem;line-height:1.7;">Check for these common styling issues before publishing.</p>
 <div class="feature-grid">
 <div class="feature-item">
 <div aria-hidden="true" class="feature-icon">🎨</div>
@@ -532,7 +532,7 @@
 <div aria-hidden="true" class="feature-icon">◻</div>
 <div>
 <h3>SKILL.md Package</h3>
-<p>The governance logic ships as a 10-skill agent family (skills/README.md). AI tools and coding assistants can apply brand palettes and renderer profiles without opening the visual app.</p>
+<p>Use the agent package to apply a palette and renderer profile without opening the app.</p>
 </div>
 </div>
 <div class="feature-item">
@@ -580,22 +580,22 @@
 <div class="relationship-card">
 <span class="rel-tag">Foundation</span>
 <h3>Mermaid.js</h3>
-<p>The open-source diagram rendering engine. Mermaid Theme Builder is a governance layer that wraps and extends the Mermaid.js <code>themeVariables</code> system. No affiliation; an independent ecosystem contribution built on top of the same open library.</p>
+<p>Theme Builder uses the open-source Mermaid.js engine and its <code>themeVariables</code>.</p>
 </div>
 <div class="relationship-card">
 <span class="rel-tag">Distinct Product: No Affiliation</span>
 <h3>Mermaid.ai</h3>
-<p>A commercial AI-first diagram generation platform. Completely separate: no affiliation, no integration, no dependency. MTB works with the open Mermaid.js library directly. The distinction matters: Mermaid.js is the open standard; Mermaid.ai is a commercial product built on it.</p>
+<p>Mermaid Chart is a separate commercial platform. Theme Builder works independently.</p>
 </div>
 <div class="relationship-card">
 <span class="rel-tag">Sibling Project: OKH P³</span>
 <h3>BPMN for Mermaid</h3>
-<p>The structural sibling. BPMN for Mermaid extends Mermaid syntax toward BPMN-aligned diagram patterns. MTB is the styling and governance layer; BPMN for Mermaid is the structural extension layer. They are complementary: style what BPMN for Mermaid produces. <a href="/projects/bpmn-for-mermaid/" style="color:var(--okh-orange);">See the project →</a></p>
+<p>The independent plugin draws a process from <code>bpmn-beta</code> text. It needs a compatible host. <a href="/projects/bpmn-for-mermaid/" style="color:var(--okh-orange);">See the project →</a></p>
 </div>
 <div class="relationship-card">
 <span class="rel-tag">Agent Layer: Shipped</span>
 <h3>SKILL.md / Agent Workflows</h3>
-<p>MTB ships as part of a 10-skill agent family (skills/README.md in the repo). The SKILL.md format exposes its governance logic (palette definitions, renderer profiles, prompt scaffold patterns) as a machine-readable workflow that AI agents and coding assistants can consume without the visual UI.</p>
+<p>Each package has a <code>SKILL.md</code> entry point and can include scripts and examples.</p>
 </div>
 </div>
 </div>
@@ -669,8 +669,8 @@
 <li>Beta diagram families (sankey, kanban, block) exist in the library but are not supported by most hosted renderers yet.</li>
 <li>Mermaid.js version pinning varies by host, so the same code behaves differently in GitHub vs. Obsidian vs. Confluence.</li>
 </ul>
-<p style="font-size:0.9rem;color:var(--color-muted);line-height:1.7;">MTB tracks known renderer compatibility and flags styling choices that break in common deployment targets. The export profiles are built around these constraints. You find out before you paste, not after.</p>
-<p style="font-size:0.9rem;color:var(--color-muted);line-height:1.7;">For AI-generated diagrams this matters even more. An AI tool generating Mermaid has no renderer context; it produces valid Mermaid.js that may be useless in the target environment. A renderer-aware prompt scaffold closes that gap before generation begins.</p>
+<p style="font-size:0.9rem;color:var(--color-muted);line-height:1.7;">Choose a destination to check its known Mermaid version and styling limits before copying.</p>
+<p style="font-size:0.9rem;color:var(--color-muted);line-height:1.7;">Include the destination in your prompt so the assistant can use the same constraints.</p>
 </div>
 <!-- SKILL.MD ─────────────────────────────────────────── -->
 <div class="content-block">
@@ -678,7 +678,7 @@
 <h2>SKILL.md: headless diagram governance</h2>
 <div class="skill-block">
 <h3>What the SKILL.md package does</h3>
-<p>Mermaid Theme Builder ships as part of a 10-skill agent family (a machine-readable <code>SKILL.md</code> set indexed at <code>skills/README.md</code>) that exposes the tool's governance logic in a format AI agents and coding assistants can consume directly, without opening the visual app.</p>
+<p>The Theme Builder package is one of ten skills. Use it to apply a shared theme from an agent or CI job.</p>
 <p>The skill covers:</p>
 <ul>
 <li>Palette definition and brand token mapping</li>
@@ -687,7 +687,7 @@
 <li>Prompt scaffold generation with embedded palette and renderer constraints</li>
 <li>Diagram family classification and renderer-safe export rules</li>
 </ul>
-<p>Intended for: AI coding assistants, local agent workflows, CI/CD diagram validation pipelines, and headless diagram-governance scripts that need to apply consistent brand and renderer rules without human review at each step.</p>
+<p>Review the exported diagram in its destination before publishing.</p>
 <h3 style="margin-top:1rem;">Install in your AI coding assistant</h3>
 <p>For the current engine, see the <a href="https://github.com/OKHP3/mermaid-theme-builder/tree/4ff8bf85a212b6850d54fb581915cb7b27e61255/skills/okhp3-mermaid-theme-builder" rel="noopener noreferrer" target="_blank">v0.15.0 skill source</a>. It includes <code>check-drift.mjs</code> to find diagrams that lost the team theme. The installation examples below use the earlier, reviewed <code>v0.14.0</code> tag and verify commit <code>da276bd584b0fe1e99a8a9ed3e8af56696fa4ec4</code>. Each example starts from a project root, stages the package in a temporary directory, refuses to overwrite an existing destination, and copies the complete <code>okhp3-mermaid-theme-builder/</code> directory with its <code>SKILL.md</code>, <code>assets/</code>, <code>references/</code>, <code>scripts/</code>, and <code>tests/</code>.</p>
 <p><strong>Shell:</strong> Bash/POSIX shell. On Windows, run these examples in Git Bash or WSL, not PowerShell.</p>
@@ -1033,7 +1033,7 @@ cp -R "$package" .github/skills/okhp3-mermaid-theme-builder</pre>
 <div class="faq-list">
 <div class="faq-item">
 <p class="faq-q">Is this affiliated with Mermaid, Mermaid Chart, or Mermaid.ai?</p>
-<p class="faq-a">No. Mermaid Theme Builder is an independent community contribution to the open-source Mermaid.js ecosystem. It has no affiliation with Mermaid Chart (mermaidchart.com), Mermaid.ai, or any commercial Mermaid product. It is built on top of the open-source Mermaid.js library.</p>
+<p class="faq-a">No. This independent project uses the open-source Mermaid.js library. It has no affiliation with Mermaid Chart or Mermaid.ai.</p>
 </div>
 <div class="faq-item">
 <p class="faq-q">Is it free?</p>
@@ -1045,7 +1045,7 @@ cp -R "$package" .github/skills/okhp3-mermaid-theme-builder</pre>
 </div>
 <div class="faq-item">
 <p class="faq-q">Which Mermaid.js versions does it support?</p>
-<p class="faq-a">The app runs on Mermaid 13.0.0. Exports for GitHub, Notion, and other named hosts keep the settings that older versions read. The tool also surfaces known renderer breakpoints; the same code that works in the browser may fail silently in GitHub, Notion, or Confluence. The workbench flags those conflicts before you paste.</p>
+<p class="faq-a">The app uses Mermaid 13.0.0. Hosts such as GitHub and Notion choose their own versions. Select your destination and test the result there.</p>
 </div>
 <div class="faq-item">
 <p class="faq-q">Can I use the exported theme with Docusaurus, VitePress, or GitHub?</p>
@@ -1053,7 +1053,7 @@ cp -R "$package" .github/skills/okhp3-mermaid-theme-builder</pre>
 </div>
 <div class="faq-item">
 <p class="faq-q">Does it support dark/light mode preview toggle?</p>
-<p class="faq-a">Yes. Dark/light preview toggle shipped in v0.4.x. Set your target mode in the preview panel and the live preview reflects it. The contrast badge uses the background you select. Check the result against the actual page color after embedding.</p>
+<p class="faq-a">Yes. Choose a background in the preview. The contrast badge uses that color, so check the result on the final page too.</p>
 </div>
 <div class="faq-item">
 <p class="faq-q">Can I save and share my theme?</p>
@@ -1061,15 +1061,15 @@ cp -R "$package" .github/skills/okhp3-mermaid-theme-builder</pre>
 </div>
 <div class="faq-item">
 <p class="faq-q">Does it work on mobile?</p>
-<p class="faq-a">Companion mode only. On mobile you can browse palette presets and examples, copy prompt scaffolds, check renderer-safe export output, and review compatibility notes. The full workbench is desktop-first. On a phone, Theme, Preview, and Code show one task at a time.</p>
+<p class="faq-a">Mobile companion mode supports presets, examples, prompt copying and compatibility checks. Use a larger screen for the full workbench.</p>
 </div>
 <div class="faq-item">
 <p class="faq-q">What is SKILL.md and can I use it without the visual app?</p>
-<p class="faq-a">SKILL.md is a machine-readable agent skill inside a full package directory. Claude Code, Cursor, and GitHub Copilot each load the skill from their own project skill folder when the package directory includes SKILL.md plus any supporting files. The agent can apply brand palettes, select renderer profiles, and generate prompt scaffolds in headless workflows. It is part of a 10-skill family: theme building, architecture, BPMN-style flowcharts, data, publishing, repair, update, and governance, plus a core foundation skill and one for promoting skills between repositories.</p>
+<p class="faq-a"><code>SKILL.md</code> tells an assistant how to use a package. Install the entire folder for your client so it can also find scripts, references and palettes.</p>
 </div>
 <div class="faq-item">
 <p class="faq-q">What is the relationship between Mermaid Theme Builder and BPMN for Mermaid?</p>
-<p class="faq-a">They are sibling projects from OKH P³. BPMN for Mermaid extends Mermaid syntax toward BPMN-aligned structural patterns. Mermaid Theme Builder is the styling and governance layer. They are complementary: use MTB to govern the visual output of what BPMN for Mermaid produces. <a href="/projects/bpmn-for-mermaid/" style="color:var(--okh-orange);">See BPMN for Mermaid →</a></p>
+<p class="faq-a">Use Theme Builder for visual styling. Use the BPMN plugin to describe a process and render it in a compatible host. <a href="/projects/bpmn-for-mermaid/" style="color:var(--okh-orange);">See BPMN for Mermaid →</a></p>
 </div>
 <div class="faq-item">
 <p class="faq-q">How do I contribute or file a bug?</p>
