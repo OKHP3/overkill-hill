@@ -361,7 +361,7 @@
 <div aria-hidden="true" class="feature-icon">🎨</div>
 <div>
 <h3>Mermaid Theme Integration</h3>
-<p>Prototype uses theme-aware SVG styling; full Mermaid <code>getStyles</code>/theme-variable integration is planned for plugin packaging. Theme Builder palettes will apply once the theming hook is wired in.</p>
+<p>The published 0.1.1 plugin uses theme-aware SVG styling. The Mermaid 13 adapter, available as a source build, reads live Mermaid theme variables, so a Theme Builder palette applies to a <code>bpmn-beta</code> diagram the same way it applies to a flowchart.</p>
 </div>
 </div>
 <div class="feature-item">
@@ -410,7 +410,7 @@
 <li><span class="scope-no">✗</span> Not executable BPMN: no process engine, no token simulation, no runtime semantics.</li>
 <li><span class="scope-no">✗</span> Not BPMN XML round-tripping: no import or export of BPMN 2.0 XML files.</li>
 <li><span class="scope-no">✗</span> Not full BPMN 2.0 conformance: choreography, conversation, boundary events, transactions, and data objects are out of scope for v1.</li>
-<li><span class="scope-no">✗</span> Not a production Mermaid plugin yet: the upstream contribution path comes after the DSL stabilizes and the Langium parser is built.</li>
+<li><span class="scope-no">✗</span> Not a production Mermaid plugin yet: it ships as an external plugin, and any upstream path is coordinated through the existing Mermaid issues after the DSL stabilizes.</li>
 <li><span class="scope-no">✗</span> A replacement for BABOK, BPM CBOK, APQC, or any other body of knowledge -- it references these standards but does not reproduce them.</li>
 </ul>
 </div>
@@ -431,24 +431,31 @@
 </div>
 </li>
 <li class="progress-phase">
+<span class="progress-marker progress-marker--done">✓</span>
+<div class="progress-phase-content">
+<p class="progress-phase-title">v0.1: Pools, Lanes &amp; Plugin API <span class="phase-pill phase-pill--shipped">Shipped</span></p>
+<p class="progress-phase-desc">Pools, lanes, and message flows (all experimental) and a Mermaid External Diagram adapter. Published to npm as <code>@okhp3/mermaid-diagram-bpmn</code> 0.1.1, which pairs with Mermaid 12.4.1 and uses the legacy plugin API.</p>
+</div>
+</li>
+<li class="progress-phase">
 <span class="progress-marker progress-marker--active">→</span>
 <div class="progress-phase-content">
-<p class="progress-phase-title">v0.1: Pools, Lanes &amp; Plugin API <span class="phase-pill phase-pill--active">In Progress</span></p>
-<p class="progress-phase-desc">Pools and lanes implementation (required for Descriptive Conformance subset claim), complete v1 element set, port to Mermaid External Diagram API, Langium grammar prototype for the parser. Target: demo-ready for Mermaid community engagement on issue <a href="https://github.com/mermaid-js/mermaid/issues/7699" rel="noopener noreferrer" target="_blank">#7699</a>.</p>
+<p class="progress-phase-title">v0.2: Mermaid 13 Adapter <span class="phase-pill phase-pill--active">In Progress</span></p>
+<p class="progress-phase-desc">A source build targets the Mermaid 13 plugin API and is browser-tested against <code>mermaid@13.0.0</code>, with live theme variables and a plain-text drawing for terminals and code review. Not yet published to npm. A <a href="https://github.com/OKHP3/mermaid-diagram-bpmn/blob/main/docs/guide/README.md" rel="noopener noreferrer" target="_blank">user guide</a> and a one-page <a href="https://github.com/OKHP3/mermaid-diagram-bpmn/blob/main/docs/guide/agents.md" rel="noopener noreferrer" target="_blank">agent reference</a> are in the repository.</p>
 </div>
 </li>
 <li class="progress-phase">
 <span class="progress-marker progress-marker--planned">○</span>
 <div class="progress-phase-content">
 <p class="progress-phase-title">v1.0: Full Plugin <span class="phase-pill phase-pill--planned">Planned</span></p>
-<p class="progress-phase-desc">Langium grammar (replaces hand-written parser), npm publication, accessibility (<code>accTitle</code>/<code>accDescr</code> + ARIA metadata), theme integration, full test suite (Vitest), Mermaid PR gates (size &lt;200 KB, tests, docs).</p>
+<p class="progress-phase-desc">Accessibility (<code>accTitle</code>/<code>accDescr</code> + ARIA metadata), theme integration, full test suite (Vitest), Mermaid PR gates (size &lt;200 KB, tests, docs).</p>
 </div>
 </li>
 <li class="progress-phase">
 <span class="progress-marker progress-marker--planned">○</span>
 <div class="progress-phase-content">
 <p class="progress-phase-title">Upstream Proposal <span class="phase-pill phase-pill--planned">Future</span></p>
-<p class="progress-phase-desc">Mermaid core PR after v1.0 syntax stabilizes and community feedback from issue #7699 is incorporated. Requires maintainer acceptance, full docs, and a parity test corpus between the hand-written and Langium parsers.</p>
+<p class="progress-phase-desc">Mermaid core PR after v1.0 syntax stabilizes and community feedback from issue #7699 is incorporated. Coordinated through Mermaid issues #7699 and #8160 before any separate core proposal. Requires maintainer acceptance and full docs.</p>
 </div>
 </li>
 <li class="progress-phase">

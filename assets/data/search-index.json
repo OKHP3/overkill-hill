@@ -886,7 +886,7 @@
       "category": "Project",
       "description": "Build Progress Where the project is The prototype validates the core thesis. The next phase closes the gap to a complete External Diagram plugin that can be proposed upstream.",
       "headings": [],
-      "body": "Build Progress Where the project is The prototype validates the core thesis. The next phase closes the gap to a complete External Diagram plugin that can be proposed upstream. ✓ Prototype Shipped Hand-written line parser, heuristic topological layout, hand-written SVG renderer (no bpmn-js), five canonical example diagrams (linear process, gateway decision, pool/lane collaboration, multi-event order, parallel split), six-page React app (Home, Playground, DSL Reference, Architecture, Roadmap, About). Validates the core thesis: a Mermaid-native readable BPMN DSL can render BPMN-correct shapes without bpmn-js.",
+      "body": "Build Progress Where the project is The prototype validates the core thesis. The next phase closes the gap to a complete External Diagram plugin that can be proposed upstream. ✓ Prototype Shipped Hand-written line parser, heuristic topological layout, hand-written SVG renderer (no bpmn-js), five canonical example diagrams (linear process, gateway decision, pool/lane collaboration, multi-event order, parallel split), six-page React app (Home, Playground, DSL Reference, Architecture, Roadmap, About). Validates the core thesis: a Mermaid-native readable BPMN DSL can render BPMN-correct shapes without bpmn-js. ✓ v0.1: Pools, Lanes & Plugin API Shipped Pools, lanes, and message flows (all experimental) and a Mermaid External Diagram adapter.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
@@ -1634,7 +1634,7 @@
       "headings": [
         "About the project",
         "The Missing Layer",
-        "v0.6.1: Shipped Aug 2026",
+        "v0.14.0: Shipped Dec 2026",
         "A governance workbench, not a diagram editor",
         "What you get here that you don't get from prompting an LLM",
         "Who uses Mermaid Theme Builder",
@@ -1679,7 +1679,7 @@
         "Genuine ecosystem gap confirmed",
         "React 19 + Vite 8",
         "Tailwind CSS v4",
-        "Mermaid.js 11.16.0",
+        "Mermaid 13.0.0",
         "TypeScript 7.0 (strict)",
         "Playwright e2e Tests",
         "PWA-Ready",
@@ -1695,7 +1695,7 @@
         "SKILL.md Package",
         "Open Source, MIT License",
         "Look API: Classic, Neo, Hand-Drawn",
-        "Reference Tab: 31 Family Registry",
+        "Reference Tab: 35 Family Registry",
         "Multi-Diagram Splitting",
         "Vitest 4 Test Suite",
         "Mermaid.js",
@@ -1748,11 +1748,11 @@
     },
     {
       "url": "/projects/mermaid-theme-builder/#release",
-      "title": "v0.6.1: Shipped Aug 2026 — Mermaid Theme Builder | OverKill Hill P³™",
+      "title": "v0.14.0: Shipped Dec 2026 — Mermaid Theme Builder | OverKill Hill P³™",
       "category": "Project",
-      "description": "Current Release v0.6.1: Shipped Aug 2026 Version v0.6.1: shipped Aug 2026 Active Sprint v0.6.x Export & Workflow Polish License MIT: free always Runtime Browser-only · no server · no account Live Tool…",
+      "description": "Current Release v0.14.0: Shipped Dec 2026 Version v0.14.0: shipped Dec 2026 Active Sprint v0.14.x Documents & Native Theming License MIT: free always Runtime Browser-only · no server · no account Live Tool…",
       "headings": [],
-      "body": "Current Release v0.6.1: Shipped Aug 2026 Version v0.6.1: shipped Aug 2026 Active Sprint v0.6.x Export & Workflow Polish License MIT: free always Runtime Browser-only · no server · no account Live Tool okhp3.github.io/mermaid-theme-builder ↗ Source github.com/OKHP3/mermaid-theme-builder ↗ Mermaid.js v11.16.0; rendering portability varies by host renderer (v10/v11)",
+      "body": "Current Release v0.14.0: Shipped Dec 2026 Version v0.14.0: shipped Dec 2026 Active Sprint v0.14.x Documents & Native Theming License MIT: free always Runtime Browser-only · no server · no account Live Tool okhp3.github.io/mermaid-theme-builder ↗ Source github.com/OKHP3/mermaid-theme-builder ↗ Mermaid.js v11.16.0; rendering portability varies by host renderer (v10/v11)",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -1770,7 +1770,7 @@
       "category": "Project",
       "description": "Roadmap Where the build is going ✓ V0.1: Foundation Shipped Paste, detect, palette, preview, export. Four utility palettes. Prompt scaffold modal. GitHub Pages deploy.",
       "headings": [],
-      "body": "Roadmap Where the build is going ✓ V0.1: Foundation Shipped Paste, detect, palette, preview, export. Four utility palettes. Prompt scaffold modal. GitHub Pages deploy. ✓ V0.2: Brand System Shipped OverKill Hill P³, Glee-fully, and AskJamie brand palettes. Family-specific theming overlays. Extract mode. ✓ V0.3: Architecture Hardening Shipped React 19 + Vite + TypeScript monorepo. Compose tab. 5-tier typography hierarchy. ✓ V0.4: Renderer Intelligence Shipped 7 renderer profiles with parity matrix. Look API (Classic, Neo, Hand-Drawn). Dark/light/system preview. 26+ example files. Diff view. ✓ v0.6.1: Export & Workflow Polish Shipped The 10-skill family, Extract workflow, export preview pane, renderer-profiled exports, and the 31-family Reference registry.",
+      "body": "Roadmap Where the build is going ✓ V0.1: Foundation Shipped Paste, detect, palette, preview, export. Four utility palettes. Prompt scaffold modal. GitHub Pages deploy. ✓ V0.2: Brand System Shipped OverKill Hill P³, Glee-fully, and AskJamie brand palettes. Family-specific theming overlays. Extract mode. ✓ V0.3: Architecture Hardening Shipped React 19 + Vite + TypeScript monorepo. Compose tab. 5-tier typography hierarchy. ✓ V0.4: Renderer Intelligence Shipped 7 renderer profiles with parity matrix. Look API (Classic, Neo, Hand-Drawn). Dark/light/system preview. 26+ example files. Diff view. ✓ v0.5.x: SKILL.md Hardening Shipped Extract governance logic into a portable SKILL.md agent skill for Claude Code, Cursor, and GitHub Copilot. Test suite hardening.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -1779,7 +1779,7 @@
       "category": "Project",
       "description": "Since Architecture Hardening (V0.3) What shipped in v0.4 and v0.5 ⚐ Renderer Intelligence Moved from capability notes to active renderer profiles.",
       "headings": [],
-      "body": "Since Architecture Hardening (V0.3) What shipped in v0.4 and v0.5 ⚐ Renderer Intelligence Moved from capability notes to active renderer profiles. The workbench now selects export rules based on your target renderer, not just flags what might fail. ◑ Look API Support Mermaid v11.16.0 look API: Classic, Neo, and Hand-Drawn modes, with per-renderer warnings where support is inconsistent. Shipped in v0.4; hardened in v0.5. ◫ Reference Capability Registry 31 diagram-family capability matrix covering renderer × family × version combinations. Was implicit in v0.3; now a dedicated Reference tab.",
+      "body": "Since Architecture Hardening (V0.3) What shipped in v0.4 and v0.5 ⚐ Renderer Intelligence Moved from capability notes to active renderer profiles. The workbench now selects export rules based on your target renderer, not just flags what might fail. ◑ Look API Support Classic, Neo, and Hand-Drawn looks, with per-renderer warnings where support is inconsistent. Shipped in v0.4, hardened in v0.5, and moved to Mermaid 13.0.0 in v0.12. ◫ Reference Capability Registry A capability matrix covering renderer × family × version combinations. It began with 31 families and now tracks 35: 19 native, 16 partial, and 10 documented gaps. Was implicit in v0.3; now a dedicated Reference tab.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -1788,7 +1788,7 @@
       "category": "Project",
       "description": "Technical Stack What it's built on ⚛ React 19 + Vite 8 Modern component architecture with fast dev iteration. No framework lock-in; the governance logic is extractable independent of the React layer.",
       "headings": [],
-      "body": "Technical Stack What it's built on ⚛ React 19 + Vite 8 Modern component architecture with fast dev iteration. No framework lock-in; the governance logic is extractable independent of the React layer. ◑ Tailwind CSS v4 Utility-first styling with OKH Forge UI System v0.1.0 design tokens. Consistent visual language across the workbench's controls, previews, and export panels. ◫ Mermaid.js 11.16.0 Pinned to a specific version for reproducible rendering. The Look API, 31 diagram families, and full themeVariables coverage, all at a known, tested baseline. ◻ TypeScript 7.0 (strict) Strict mode throughout. Renderer profile types, diagram family unions, and export format contracts are all type-safe, not inferred at runtime.",
+      "body": "Technical Stack What it's built on ⚛ React 19 + Vite 8 Modern component architecture with fast dev iteration. No framework lock-in; the governance logic is extractable independent of the React layer. ◑ Tailwind CSS v4 Utility-first styling with OKH Forge UI System v0.1.0 design tokens. Consistent visual language across the workbench's controls, previews, and export panels. ◫ Mermaid 13.0.0 Pinned to a specific version for reproducible rendering. The three looks, 35 detected diagram families, and themeVariables coverage, all at a known, tested baseline. ◻ TypeScript 7.0 (strict) Strict mode throughout. Renderer profile types, diagram family unions, and export format contracts are all type-safe, not inferred at runtime.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -1797,7 +1797,7 @@
       "category": "Project",
       "description": "What This Is A governance workbench, not a diagram editor What It Is ◆ A visual workbench for defining and enforcing Mermaid diagram themes ◆ A renderer-aware export tool: flags what breaks in GitHub, GitLab, Obsidian,…",
       "headings": [],
-      "body": "What This Is A governance workbench, not a diagram editor What It Is ◆ A visual workbench for defining and enforcing Mermaid diagram themes ◆ A renderer-aware export tool: flags what breaks in GitHub, GitLab, Obsidian, Notion, Confluence ◆ A brand palette enforcer: presets for OverKill Hill P³, Glee-fully, and AskJamie, plus four utility palettes (Ocean Depth, Forest Sage, Slate Ember, Violet Mist) ◆ A prompt scaffold generator: designed to give AI tools brand guidance before generation ◆ A SKILL.md-packaged agent skill for headless diagram-governance workflows ◆ An open-source community contribution to the Mermaid.js ecosystem. MIT licensed. Free always.",
+      "body": "What This Is A governance workbench, not a diagram editor What It Is ◆ A visual workbench for defining and enforcing Mermaid diagram themes ◆ A renderer-aware export tool: flags what breaks in GitHub, GitLab, Obsidian, Notion, Confluence ◆ A brand palette enforcer: presets for OverKill Hill P³, Glee-fully, and AskJamie, plus four utility palettes (Ocean Depth, Forest Sage, Slate Ember, Violet Mist) ◆ A prompt scaffold generator: designed to give AI tools brand guidance before generation ◆ A SKILL.md-packaged agent skill for headless diagram-governance workflows ◆ A legibility check on every preview, and one theme across every diagram in a Markdown file ◆ An open-source community contribution to the Mermaid.js ecosystem. MIT licensed. Free always.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
