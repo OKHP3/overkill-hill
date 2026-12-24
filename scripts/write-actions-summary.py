@@ -127,7 +127,7 @@ def reject_duplicate_json_keys(pairs):
     return report
 
 
-def prepare_edge_report(report, *, trusted_archive=False):
+def prepare_edge_report(report):
     if not isinstance(report, dict):
         raise ValueError('live-edge report must be a JSON object')
 
@@ -147,19 +147,10 @@ def prepare_edge_report(report, *, trusted_archive=False):
                 'fields; required action: regenerate it with '
                 'scripts/verify-live-edge.py.'
             )
-    elif (
-        set(report) == ARCHIVED_PRE_VERSION_EDGE_REPORT_FIELDS
-        and trusted_archive
-    ):
-        # Retained reports are immutable. Keep their exact pre-versioned envelope
-        # readable only when the caller explicitly supplies archive context.
-        legacy_format = 'pre-versioned-archive'
     elif set(report) == ARCHIVED_PRE_VERSION_EDGE_REPORT_FIELDS:
-        raise ValueError(
-            'unversioned full live-edge reports are accepted only in trusted '
-            'archive context; required action: declare trusted archive context '
-            'or regenerate it with scripts/verify-live-edge.py.'
-        )
+        # Retained reports are immutable. Keep their exact pre-versioned envelope
+        # readable, but require a declared version for all other full reports.
+        legacy_format = 'pre-versioned-archive'
     else:
         raise ValueError(
             'unsupported live-edge report shape; required action: migrate it to '
@@ -226,10 +217,8 @@ def prepare_edge_report(report, *, trusted_archive=False):
     return report, legacy_format
 
 
-def edge_summary(report, *, trusted_archive=False):
-    report, legacy_format = prepare_edge_report(
-        report, trusted_archive=trusted_archive
-    )
+def edge_summary(report):
+    report, legacy_format = prepare_edge_report(report)
     legacy = legacy_format is not None
     checks = report['checks']
     # The verifier currently labels policy checks rather than emitting categories.
@@ -482,11 +471,6 @@ def main():
     parser.add_argument('--kind', choices=('edge', 'external'), required=True)
     parser.add_argument('--report', type=Path, required=True)
     parser.add_argument(
-        '--trusted-archive',
-        action='store_true',
-        help='allow the exact retained pre-versioned full live-edge envelope',
-    )
-    parser.add_argument(
         '--artifact-url',
         default=os.environ.get('ACTIONS_ARTIFACT_URL', ''),
         help='Direct URL for the uploaded report artifact',
@@ -514,10 +498,8 @@ def main():
         )
         if not isinstance(report, dict):
             raise ValueError('report must be a JSON object')
-        if args.trusted_archive and args.kind != 'edge':
-            raise ValueError('--trusted-archive is valid only with --kind edge')
         details, failed = (
-            edge_summary(report, trusted_archive=args.trusted_archive)
+            edge_summary(report)
             if args.kind == 'edge'
             else external_summary(report)
         )
