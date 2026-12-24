@@ -32,16 +32,16 @@ from pathlib import Path
 
 VERSION_CONFIG = {
     # The released version tag, e.g. "v0.6.0"
-    "current_version": "v0.14.0",
+    "current_version": "v0.15.0",
 
     # Month + year the version shipped, e.g. "August 2026"
     "shipped_date": "Dec 2026",
 
     # The active sprint series label, e.g. "v0.6.x"
-    "active_sprint": "v0.14.x",
+    "active_sprint": "v0.15.x",
 
     # The active sprint short name (no series prefix), e.g. "Ko-fi Artifacts"
-    "active_sprint_name": "Documents & Native Theming",
+    "active_sprint_name": "Mermaid 13 Themes",
 
     # The sprint being closed out (the one moving from Active → Shipped).
     # Set this to the old active_sprint label (e.g. "v0.5.x") when cutting a

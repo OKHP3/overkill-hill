@@ -182,7 +182,7 @@ python3 scripts/build-search-index.py --check
 
 Path: `/projects/mermaid-theme-builder/`
 
-**Current version:** v0.14.0 — shipped Aug 2026. Active sprint: v0.14.x Documents & Native Theming
+**Current version:** v0.15.0, shipped Dec 2026. Active sprint: v0.15.x Mermaid 13 Themes.
 
 **Live tool:** `okhp3.github.io/mermaid-theme-builder/` — browser-only, no login, MIT licensed.
 
@@ -191,19 +191,19 @@ Path: `/projects/mermaid-theme-builder/`
 | Section ID | Heading | Notes |
 |---|---|---|
 | `#embed-tool` | *(embedded iframe)* | Live tool iframe at top of page; reload button included |
-| `#release` | Current Release | v0.6.1 metadata card — version, active sprint, license, runtime, live tool link, source link |
+| `#release` | Current Release | v0.15.0 metadata card — version, active sprint, license, runtime, live tool link, source link |
 | `#what-it-is` | A governance workbench, not a diagram editor | Is/Is-Not grid — two-column comparison of what the tool is and isn't |
 | `#why-this-exists` | What you get here that you don't get from prompting an LLM | Why-grid — LLM prompting vs. MTB side-by-side |
-| `#since-v03` | What changed between v0.3 and v0.5 | 7 change cards: Renderer Intelligence, Look API Support, Reference Capability Registry, SKILL.md Agent Packaging, Multi-Diagram Splitting, Shareable URL State, Vitest 4 Test Suite |
+| `#since-v06` | What shipped from v0.7 to v0.15 | 9 cards: Mermaid 13 themes, page stylesheets, Document Themes, Legibility Check, Color Vision Simulation, Saved Themes, Mermaid 13, 35 Diagram Families, Guides for People and Agents |
 | `#features` | What the builder does | Feature card grid — 16 cards covering all major capabilities |
-| `#roadmap` | Where the build is going | Progress track — 10 entries: V0.1–V0.4 Shipped ✓, v0.5.x SKILL.md Hardening Shipped ✓, v0.6.1 Export & Workflow Polish Shipped ✓, v0.6.x Export & Workflow Polish ▶ (active), v0.7.x Session Persistence + Multi-Diagram Canvas, v0.8.x Collaboration + Governance Hardening, v1.0 Production Release (planned) |
+| `#roadmap` | Where the build is going | Progress track, 14 entries: V0.1 to v0.15.0 Shipped, v0.15.x Mermaid 13 Themes active, Governance Profiles and v1.0 planned |
 | *(no ID — collapsibles block)* | User Guide / Palette Reference / FAQ | Three collapsible `<details>` sections: 6-step User Guide, 21-row Palette Reference variable table, FAQ with 11 Q&A pairs |
-| *(no ID — builder's note + dev update)* | *(closing)* | Builder's Note blockquote, Development Update (May 2026), BPMN for Mermaid sibling link, builder sign-off |
+| *(no ID — builder's note + dev update)* | *(closing)* | Builder's Note blockquote, Development Update (December 2026), BPMN for Mermaid sibling link, builder sign-off |
 
 ### Sidebar Widgets
 
 1. **Start Now** — CTA button linking to the live GitHub Pages tool
-2. **Project Info** — meta card: Status, Build Phase, License, Type, Cost, Maintained by, Mermaid.js compat (v11.16.0); GitHub links (View, Issues, Contribute)
+2. **Project Info** — meta card: Status, Build Phase, License, Type, Cost, Maintained by, Mermaid.js version (13.0.0); GitHub links (View, Issues, Contribute)
 3. **Related Resources** — live app (Compose tab), GitHub repo, BPMN for Mermaid, Mermaid.js theming docs, themeVariables reference, FDIAL article, all projects
 
 ### Live page

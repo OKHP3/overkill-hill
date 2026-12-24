@@ -1,0 +1,21 @@
+{
+  "previous_record": "i18n/pilot/regional-footer-reflow.json",
+  "previous_revision": "git:b76d5e6fff9ff302ca3159f10e6731ed9d2dc071",
+  "source_revision": "git:b76d5e6fff9ff302ca3159f10e6731ed9d2dc071+project-status-working-tree",
+  "scope": "Update existing status units for Skillz Forge, Skillz Shield, Mermaid Theme Builder, BPMN for Mermaid and Diagram Truth. Correct both Mermaid project descriptions on /projects/. Preserve draft and release boundaries.",
+  "previous_normalized_routes": {
+    "/": "510e0a51d403488dbee7cee389a8d263758626ff0704f2b22a4376a8fab36eff",
+    "/about/": "496ef054a86a062f502c408faef9b17b929a060d7482bafac96e3fa561716253",
+    "/projects/": "c67068abd7eb03ace76c5b81ea6e96f9d902557a3d31338e50a5f43053531987",
+    "/contact/": "83e25a7c1909e40aca5d5ea504bd2723487c99879a3041909f9e0c0bddc75627"
+  },
+  "normalized_routes": {
+    "/": "cc1536a147991ce6792b9c0fe171a54af314aafc7653657d0eac338e6f6c14fd",
+    "/about/": "496ef054a86a062f502c408faef9b17b929a060d7482bafac96e3fa561716253",
+    "/projects/": "4d5822af5927e39d198e9e15cdbc8ba1409b3f1b8f55beb9617bdb15071178cd",
+    "/contact/": "83e25a7c1909e40aca5d5ea504bd2723487c99879a3041909f9e0c0bddc75627"
+  },
+  "review_status": "source-change-reviewed",
+  "human_native_approved": false,
+  "release_accepted": false
+}

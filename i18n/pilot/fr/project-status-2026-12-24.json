@@ -1,0 +1,82 @@
+{
+  "language_pair": "en-US -> fr-FR",
+  "source_locale": "en-US",
+  "target_locale": "fr-FR",
+  "direction": "one-way",
+  "source_register": "plainspoken",
+  "artifact_type": "html",
+  "source_base_revision": "b76d5e6fff9ff302ca3159f10e6731ed9d2dc071",
+  "status": "machine-drafted",
+  "review_status": "ai-reviewed",
+  "reviewed_on": "2026-12-24",
+  "review": {
+    "method": "Bounded AI editorial review of the changed status units, using the prior units, the pair dictionary where there is one, and the generated English pages.",
+    "complete": true,
+    "native_or_human": false,
+    "release_accepted": false
+  },
+  "native_or_human_approval": false,
+  "release_accepted": false,
+  "scope": "Update existing project status units for Skillz Forge, Skillz Shield, Diagram Truth, Mermaid Theme Builder and BPMN for Mermaid where present. Revise the two Mermaid project descriptions. Keep the existing page inventory and release state.",
+  "pages": [
+    {
+      "source_path": "index.html",
+      "source_sha256": "e6906a911d2553d699f47d9b782ce6a8db8be441cb5f531bb553e1d3c6df8ff4",
+      "target_path": "fr/index.html",
+      "target_sha256": "59b916ec8d010091f352af09a6cde310d4dc5c30e8048389c42abdc4379e4637",
+      "units": [
+        {
+          "project": "skillz",
+          "source_maturity": "Active build; package maturity varies",
+          "target_brief": "Construction active ; maturité variable selon les packages. Fonctionnement réel : non vérifié.",
+          "target_text": "Disponibilité : Projet de catalogue publié. Maturité : Construction active ; maturité variable selon les packages. Éléments probants : Description dans la source uniquement. Fonctionnement réel : non vérifié.",
+          "source_link_href": "https://github.com/OKHP3/skillz/blob/461fe764b8c9116d8c6c7ac6cf7037f5a8b0b144/README.md",
+          "reviewed": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "source_path": "projects/index.html",
+      "source_sha256": "bc0b55e09b422f8bde9f83960e488cc932f41197dcc573d24cd613df5f94b8da",
+      "target_path": "fr/projects/index.html",
+      "target_sha256": "a3f595ef8996de27ada1d5464b5bdd0b60c31e9bbf5ee82af581f1c98a76101d",
+      "units": [
+        {
+          "project": "skillz",
+          "source_maturity": "Active build; package maturity varies",
+          "target_brief": "Construction active ; maturité variable selon les packages. Fonctionnement réel : non vérifié.",
+          "target_text": "Disponibilité : Projet de catalogue publié. Maturité : Construction active ; maturité variable selon les packages. Éléments probants : Description dans la source uniquement. Fonctionnement réel : non vérifié.",
+          "source_link_href": "https://github.com/OKHP3/skillz/blob/461fe764b8c9116d8c6c7ac6cf7037f5a8b0b144/README.md",
+          "reviewed": "2026-12-24"
+        },
+        {
+          "project": "mermaid-theme-builder",
+          "source_maturity": "Release v0.15.0, December 2026",
+          "target_brief": "Version v0.15.0, décembre 2026. Fonctionnement réel : non vérifié.",
+          "target_text": "Disponibilité : Projet publié. Maturité : Version v0.15.0, décembre 2026. Éléments probants : Description dans la source uniquement. Fonctionnement réel : non vérifié.",
+          "source_link_href": "https://github.com/OKHP3/mermaid-theme-builder/blob/4ff8bf85a212b6850d54fb581915cb7b27e61255/CHANGELOG.md",
+          "reviewed": "2026-12-24"
+        },
+        {
+          "project": "bpmn-for-mermaid",
+          "source_maturity": "Pre-1.0 Mermaid plugin; syntax may still change",
+          "target_brief": "Plugin Mermaid antérieur à la version 1.0 ; la syntaxe peut encore changer. Fonctionnement réel : non vérifié.",
+          "target_text": "Disponibilité : Projet publié. Maturité : Plugin Mermaid antérieur à la version 1.0 ; la syntaxe peut encore changer. Éléments probants : Description dans la source uniquement. Fonctionnement réel : non vérifié.",
+          "source_link_href": "https://github.com/OKHP3/mermaid-diagram-bpmn/blob/38a435d1220d735025316717e8fed05a7d015f24/README.md",
+          "reviewed": "2026-12-24"
+        }
+      ],
+      "descriptions": [
+        {
+          "project": "mermaid-theme-builder",
+          "target_html": "Prévisualisez les thèmes de Mermaid 13, conservez les réglages de vos diagrammes et exportez du code, des images ou une feuille de style pour votre site."
+        },
+        {
+          "project": "bpmn-for-mermaid",
+          "target_html": "Décrivez un processus en <code>bpmn-beta</code> et prévisualisez-le dans l’éditeur. Cette extension indépendante de Mermaid prend en charge une partie de la notation descriptive BPMN 2.0."
+        }
+      ]
+    }
+  ],
+  "unresolved_terms": []
+}

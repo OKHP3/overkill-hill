@@ -1,0 +1,35 @@
+{
+  "source_locale": "en-US",
+  "target_locale": "de-DE",
+  "direction": "one-way",
+  "source_register": "plainspoken",
+  "source_base_revision": "3a4f8c5cd0ce76ec97362b84488974dd72f59d2f",
+  "voice_profile": "i18n/pilot/de/voice-profile.en-us.json",
+  "dictionary": "i18n/pilot/de/dictionary.en-us-de-de.json",
+  "status": "machine-drafted",
+  "review_status": "ai-reviewed",
+  "reviewed_on": "2026-12-24",
+  "native_or_human_approval": false,
+  "release_accepted": false,
+  "pages": [
+    {
+      "source_path": "projects/index.html",
+      "target_path": "de/projects/index.html",
+      "units": [],
+      "source_sha256": "bc0b55e09b422f8bde9f83960e488cc932f41197dcc573d24cd613df5f94b8da",
+      "target_sha256": "af95abcce8231ba24c098e3c01285b7621c125934d8aec99e8a5cd9c4e8cf8b0",
+      "descriptions": [
+        {
+          "project": "mermaid-theme-builder",
+          "target_html": "Teste Themes für Mermaid 13, behalte deine Diagrammeinstellungen bei und exportiere Code, Bilder oder ein Stylesheet für deine Website."
+        },
+        {
+          "project": "bpmn-for-mermaid",
+          "target_html": "Beschreibe einen Prozess in <code>bpmn-beta</code> und sieh dir die Vorschau im Editor an. Dieses unabhängige Mermaid-Plugin unterstützt einen Teil der beschreibenden BPMN-2.0-Notation."
+        }
+      ]
+    }
+  ],
+  "unresolved_terms": [],
+  "scope": "Revise the two Mermaid project descriptions. Keep the existing page inventory and release state."
+}

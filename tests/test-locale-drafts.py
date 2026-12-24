@@ -166,10 +166,15 @@ class LocaleDraftBuilderTests(unittest.TestCase):
                           "normalized_routes": revised_routes}
             navigation.write_text(json.dumps(nav_record), encoding="utf-8")
             footer = root / MODULE._provenance.FOOTER_UPDATE
-            final_routes = {"/": "f" * 64, "/about/": "1" * 64}
+            footer_routes = {"/": "f" * 64, "/about/": "1" * 64}
             footer_record = {"previous_record": MODULE._provenance.NAVIGATION_UPDATE,
-                             "previous_normalized_routes": revised_routes, "normalized_routes": final_routes}
+                             "previous_normalized_routes": revised_routes, "normalized_routes": footer_routes}
             footer.write_text(json.dumps(footer_record), encoding="utf-8")
+            status = root / MODULE._provenance.STATUS_UPDATE
+            final_routes = {"/": "2" * 64, "/about/": "1" * 64}
+            status_record = {"previous_record": MODULE._provenance.FOOTER_UPDATE,
+                             "previous_normalized_routes": footer_routes, "normalized_routes": final_routes}
+            status.write_text(json.dumps(status_record), encoding="utf-8")
             shell = MODULE._provenance.load_release_shell(root)
             self.assertEqual(shell["normalized_routes"], final_routes)
             for invalid in ({"previous_record": MODULE._provenance.HOMEPAGE_UPDATE},
@@ -181,6 +186,10 @@ class LocaleDraftBuilderTests(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, "invalid regional footer source provenance"):
                         MODULE._provenance.load_release_shell(root)
             footer.write_text(json.dumps(footer_record), encoding="utf-8")
+            status.write_text(json.dumps(status_record | {"previous_normalized_routes": final_routes}), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "invalid regional project status source provenance"):
+                MODULE._provenance.load_release_shell(root)
+            status.write_text(json.dumps(status_record), encoding="utf-8")
             for invalid in ({"previous_normalized_routes": {"/": "c" * 64, "/about/": "a" * 64}},
                             {"normalized_routes": {"/": "d" * 64}},
                             {"normalized_routes": {"/": "invalid", "/about/": "e" * 64}}):

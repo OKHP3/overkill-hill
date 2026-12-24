@@ -22,7 +22,7 @@
 </div>
 </div></section>
 <section class="container content-section project-introduction" aria-labelledby="project-introduction-title"><h2 id="project-introduction-title">About the project</h2><p class="hero-sub">Reusable capabilities from the OverKill Hill P³™ forge.</p><p>
-            Skillz turns recurring AI methods into portable, inspectable, versioned <code>SKILL.md</code> contracts that agents can load, compose, and improve. Discover, inspect, install, and contribute, entirely through the browser and GitHub.
+            Skillz turns recurring AI methods into portable, inspectable, versioned <code>SKILL.md</code> contracts that agents can load, compose, and improve. Browse the public catalog, inspect a package and its supporting files, then follow its install instructions. Propose changes on GitHub.
           </p></section>
 
 
@@ -133,7 +133,7 @@
 <li><span class="bullet">◆</span>A way to inspect and install <code>SKILL.md</code> files</li>
 <li><span class="bullet">◆</span>A way to compose curated or local skill stacks</li>
 <li><span class="bullet">◆</span>A GitHub collaboration bridge: issues, PRs, discussions</li>
-<li><span class="bullet">◆</span>Open source, browser-only, no login, free always</li>
+<li><span class="bullet">◆</span>Browse the public catalog without an account</li>
 </ul>
 </div>
 <div class="is-isnot-col is-isnot-col--isnot">
@@ -229,7 +229,7 @@
 <div style="margin-top:0.75rem;"><a data-gtag-category="forge-path" data-gtag-event="skillz_github_open" data-gtag-label="map" href="https://github.com/OKHP3/skillz" rel="noopener noreferrer" style="font-size:0.78rem;color:var(--okh-orange);" target="_blank">OKHP3/skillz ↗</a></div>
 </div>
 </div>
-<p style="font-size:0.78rem;color:var(--color-muted);margin-top:0.75rem;line-height:1.6;">The same capability asset (one <code>SKILL.md</code> file) is designed in Prompt Forge, packaged in Found‑Rᵧ, discovered via Skillz Forge, and maintained in GitHub. No duplication of surfaces. Each stage does one job.</p>
+<p style="font-size:0.78rem;color:var(--color-muted);margin-top:0.75rem;line-height:1.6;">Design a method in Prompt Forge, package it in Found‑Rᵧ, find it in Skillz Forge and maintain it on GitHub. Start at <code>SKILL.md</code> and keep the scripts, references and assets the package uses.</p>
 </div>
 <!-- CURRENT INVENTORY ───────────────────────────────── -->
 <div class="content-block card" data-search-index="" id="inventory">
@@ -352,8 +352,8 @@
 <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--okh-orange);margin-bottom:0.5rem;">Pathway 02</div>
 <h3 style="margin:0 0 0.5rem;font-size:1rem;">Process Documentation Pipeline</h3>
 <p style="font-size:0.825rem;color:var(--color-muted);margin-bottom:0.75rem;line-height:1.6;"><strong style="color:var(--color-fg);">The problem:</strong> Documenting a business process requires consistent vocabulary, BPMN-aligned structure, and reproducible output across team members and AI tools, none of which a one-off prompt delivers.</p>
-<p style="font-size:0.825rem;color:var(--color-muted);margin-bottom:0.75rem;line-height:1.6;"><strong style="color:var(--color-fg);">The skill family:</strong> <strong style="color:var(--color-fg);">Process Capture</strong>: BPMN for Mermaid structural patterns, swim-lane conventions, gateway semantics, and output format rules.</p>
-<p style="font-size:0.825rem;color:var(--color-muted);margin-bottom:0.75rem;line-height:1.6;"><strong style="color:var(--color-fg);">The artifact:</strong> A composable <code>SKILL.md</code> that maintains structural consistency across every diagram in the pipeline, from first draft to version-controlled deliverable.</p>
+<p style="font-size:0.825rem;color:var(--color-muted);margin-bottom:0.75rem;line-height:1.6;"><strong style="color:var(--color-fg);">The skill family:</strong> <strong style="color:var(--color-fg);">Process Capture</strong>: intake, roles, interviews, the current process, gaps and exceptions, the diagram, and the checks before publication. The skills are maintained with <a href="/projects/bpmn-for-mermaid/">BPMN for Mermaid</a>, whose parser tests what they produce.</p>
+<p style="font-size:0.825rem;color:var(--color-muted);margin-bottom:0.75rem;line-height:1.6;"><strong style="color:var(--color-fg);">The artifact:</strong> A reviewed process record in one Markdown file, with a <code>bpmn-beta</code> diagram, work instructions, and a responsibility matrix made from it.</p>
 <a data-gtag-category="pathway" data-gtag-event="skillz_live_app_open" data-gtag-label="process-capture" href="https://okhp3.github.io/skillz/" rel="noopener noreferrer" style="font-size:0.8rem;color:var(--okh-orange);" target="_blank">Browse Process Capture family in Skillz Forge ↗</a>
 </div>
 <div style="border:1px solid var(--color-border-subtle);border-left:3px solid var(--okh-orange);border-radius:var(--radius-md);padding:1.25rem;background:var(--color-surface);">
@@ -472,20 +472,20 @@
 <div class="content-block" data-search-index="" id="stack">
 <div class="section-label">Technical Stack</div>
 <h2>How Skillz Forge is built</h2>
-<p style="font-size:0.875rem;color:var(--color-muted);margin-bottom:1rem;line-height:1.7;">The Skillz Forge application is a static, client-side React SPA. There is no server, no database, and no authenticated runtime. The catalog is generated from repository content at build time.</p>
+<p style="font-size:0.875rem;color:var(--color-muted);margin-bottom:1rem;line-height:1.7;">The public catalog runs in your browser. Each build turns the skill packages in GitHub into a searchable catalog. You can compare skills and inspect their instructions without signing in.</p>
 <div class="feature-grid" style="margin-top:0.75rem;">
 <div class="feature-item">
 <div aria-hidden="true" class="feature-icon">&lt;/&gt;</div>
 <div>
 <h3>React + TypeScript</h3>
-<p>Component architecture with full type safety. No framework dependencies beyond React and Vite.</p>
+<p>React components display each package’s instructions, supporting resources and maturity. TypeScript describes the catalog records they read.</p>
 </div>
 </div>
 <div class="feature-item">
 <div aria-hidden="true" class="feature-icon">⚡</div>
 <div>
 <h3>Vite</h3>
-<p>Fast build toolchain. Static output deployed to GitHub Pages without a server or CDN dependency.</p>
+<p>Vite builds the catalog interface and its static assets for GitHub Pages.</p>
 </div>
 </div>
 <div class="feature-item">
@@ -499,7 +499,7 @@
 <div aria-hidden="true" class="feature-icon">◫</div>
 <div>
 <h3>Static generated catalog</h3>
-<p>Repository skill content is parsed at build time and emitted as a static JSON catalog. The application reads this catalog; it does not poll the GitHub API at runtime.</p>
+<p>Search uses a generated index. Opening a skill loads its details from the published catalog. New repository changes appear after the next successful deployment.</p>
 </div>
 </div>
 <div class="feature-item">
@@ -518,7 +518,7 @@
 </div>
 </div>
 <div class="skill-note" style="margin-top:1.25rem;">
-                The application does not claim server-side APIs, live GitHub polling, or authenticated collaboration. Those are planned capabilities listed in the roadmap below.
+                Reviewing a submission? The repository also contains a <a href="https://github.com/OKHP3/skillz/tree/main/artifacts/forge-review-desk" target="_blank" rel="noopener noreferrer">Review Desk</a> for examining proposed skills and a <a href="https://github.com/OKHP3/skillz/tree/main/artifacts/api-server" target="_blank" rel="noopener noreferrer">shared API server</a>. The public catalog on GitHub Pages runs independently of both. Use <a href="/skillz-forge/skillz-shield/">Skillz Shield</a> to inspect scan results for a specific revision.
               </div>
 </div>
 <!-- ROADMAP ──────────────────────────────────────────── -->
@@ -696,7 +696,7 @@ print("Installed complete package at", destination)</pre>
 <div class="faq-list">
 <div class="faq-item">
 <p class="faq-q">Is Skillz Forge free?</p>
-<p class="faq-a">Yes. Free now, free always. No subscription, no freemium gate, no account required. MIT licensed. The application and all skills in the public catalog are open source.</p>
+<p class="faq-a">Yes. You can browse the catalog without an account. The repository uses the MIT license. Check each package’s license, maturity and requirements before you install it.</p>
 </div>
 <div class="faq-item">
 <p class="faq-q">Do I need a GitHub account to use it?</p>
@@ -778,7 +778,7 @@ print("Installed complete package at", destination)</pre>
 </div>
 <div class="meta-item">
 <span class="meta-key">License</span>
-<span class="meta-val">MIT: free always</span>
+<span class="meta-val">MIT for the repository</span>
 </div>
 <div class="meta-item">
 <span class="meta-key">Cost</span>
@@ -786,7 +786,7 @@ print("Installed complete package at", destination)</pre>
 </div>
 <div class="meta-item">
 <span class="meta-key">Runtime</span>
-<span class="meta-val">Browser-only · no server · no account</span>
+<span class="meta-val">Public catalog · no account needed to browse</span>
 </div>
 <div class="meta-item">
 <span class="meta-key">Maintained by</span>
