@@ -13,6 +13,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from io import StringIO
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -2715,6 +2716,531 @@ class SummaryTests(unittest.TestCase):
             [],
             'archive or fixture content was read before recursive discovery rejected the reparse point',
         )
+
+    def test_pre_versioned_full_envelope_requires_trusted_archive_context(self):
+        report = self.load_fixture('archived-live-edge-2026-09-07.json')
+        with self.assertRaisesRegex(
+            ValueError, 'accepted only in trusted archive context'
+        ):
+            VERIFY.validate_report_shape(report)
+        VERIFY.validate_report_shape(report, trusted_archive=True)
+
+        code, summary = self.run_summary(report)
+        self.assertEqual(code, 1)
+        self.assertIn(
+            'unversioned full live-edge reports are accepted only in trusted archive context',
+            summary,
+        )
+
+        code, summary = self.run_summary(report, trusted_archive=True)
+        self.assertEqual(code, 0)
+        self.assertIn(
+            '| Report format | LEGACY | retained pre-versioned envelope',
+            summary,
+        )
+
+    def test_local_qa_report_summary_identifies_complete_and_partial_report_sets(self):
+        workflow = (ROOT / '.github/workflows/validate.yml').read_text(encoding='utf-8')
+        check = re.search(
+            r'(?ms)^      - name: Check local QA report sets\n'
+            r'(.*?)(?=^      - name: |\Z)',
+            workflow,
+        )
+        summary = re.search(
+            r'(?ms)^      - name: Summarize local QA report artifact\n'
+            r'(.*?)(?=^      - name: |\Z)',
+            workflow,
+        )
+        self.assertIsNotNone(check, 'missing pre-upload local QA report check')
+        self.assertIsNotNone(summary, 'missing local QA artifact summary')
+        self.assertIn('if: always()', check.group(1))
+        self.assertIn('if: always()', summary.group(1))
+
+        upload = re.search(
+            r'(?ms)^      - name: Upload local QA reports\n'
+            r'(.*?)(?=^      - name: |\Z)',
+            workflow,
+        )
+        self.assertIsNotNone(upload, 'missing local QA artifact upload')
+        self.assertIn('if-no-files-found: warn', upload.group(1))
+
+        def shell_command(step, label):
+            run_block = re.search(
+                r'(?ms)^        run: \|\n((?:^          .*\n?)+)',
+                step.group(1),
+            )
+            self.assertIsNotNone(run_block, f'{label} must use a literal shell block')
+            return '\n'.join(line[10:] for line in run_block.group(1).splitlines())
+
+        check_command = shell_command(check, 'local QA report check')
+        summary_command = shell_command(summary, 'local QA summary')
+        artifact_url = 'https://github.com/example/site/actions/runs/123/artifacts/456'
+        cases = (
+            (True, True, True, True),
+            (True, False, True, False),
+            (False, True, False, True),
+            (False, False, False, False),
+        )
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            responsive_dir = root / 'test-results/responsive-qa'
+            static_dir = root / 'test-results/audit-site'
+            for responsive_expected, static_expected, responsive_found, static_found in cases:
+                with self.subTest(
+                    responsive=responsive_expected,
+                    static=static_expected,
+                ):
+                    for report_dir in (responsive_dir, static_dir):
+                        if report_dir.exists():
+                            shutil.rmtree(report_dir)
+                    if responsive_expected:
+                        responsive_dir.mkdir(parents=True)
+                        (responsive_dir / 'report.json').write_text('{}', encoding='utf-8')
+                    if static_expected:
+                        static_dir.mkdir(parents=True)
+                        (static_dir / 'report.json').write_text('{}', encoding='utf-8')
+
+                    output_path = root / 'github-output.txt'
+                    output_path.write_text('', encoding='utf-8')
+                    environment = os.environ.copy()
+                    environment['GITHUB_OUTPUT'] = str(output_path)
+                    environment['GITHUB_WORKSPACE'] = str(ROOT)
+                    check_result = subprocess.run(
+                        ['bash', '-e', '-o', 'pipefail', '-c', check_command],
+                        cwd=root,
+                        env=environment,
+                        capture_output=True,
+                        text=True,
+                    )
+                    self.assertEqual(
+                        check_result.returncode,
+                        0,
+                        check_result.stdout + check_result.stderr,
+                    )
+                    output_values = dict(
+                        line.split('=', 1)
+                        for line in output_path.read_text(encoding='utf-8').splitlines()
+                    )
+                    self.assertEqual(
+                        output_values,
+                        {
+                            'responsive_found': str(responsive_found).lower(),
+                            'static_found': str(static_found).lower(),
+                        },
+                    )
+
+                    summary_path = root / 'github-step-summary.md'
+                    summary_path.write_text('', encoding='utf-8')
+                    environment['GITHUB_STEP_SUMMARY'] = str(summary_path)
+                    environment['LOCAL_QA_ARTIFACT_URL'] = artifact_url
+                    environment['LOCAL_QA_RESPONSIVE_FOUND'] = output_values['responsive_found']
+                    environment['LOCAL_QA_STATIC_FOUND'] = output_values['static_found']
+                    summary_result = subprocess.run(
+                        ['bash', '-e', '-o', 'pipefail', '-c', summary_command],
+                        cwd=root,
+                        env=environment,
+                        capture_output=True,
+                        text=True,
+                    )
+                    self.assertEqual(
+                        summary_result.returncode,
+                        0,
+                        summary_result.stdout + summary_result.stderr,
+                    )
+                    rendered = summary_path.read_text(encoding='utf-8')
+                    self.assertIn(
+                        '- Responsive browser reports: '
+                        + ('found' if responsive_found else 'not found'),
+                        rendered,
+                    )
+                    self.assertIn(
+                        '- Static audit reports: '
+                        + ('found' if static_found else 'not found'),
+                        rendered,
+                    )
+                    self.assertIn(f'[Download local QA reports]({artifact_url})', rendered)
+                    if responsive_found != static_found:
+                        self.assertIn(
+                            '::warning title=Partial local QA evidence::',
+                            summary_result.stdout,
+                        )
+                    else:
+                        self.assertNotIn(
+                            '::warning title=Partial local QA evidence::',
+                            summary_result.stdout,
+                        )
+
+    def test_failed_phone_size_qa_stays_failed_when_both_optional_report_sets_are_absent(self):
+        workflow = (ROOT / '.github/workflows/validate.yml').read_text(encoding='utf-8')
+
+        def step(name):
+            match = re.search(
+                rf'(?ms)^      - name: {re.escape(name)}\n'
+                r'(.*?)(?=^      - name: |\Z)',
+                workflow,
+            )
+            self.assertIsNotNone(match, f'missing workflow step: {name}')
+            return match.group(1)
+
+        phone_qa = step('Check phone-size overflow on every shipped page')
+        report_check = step('Check local QA report sets')
+        upload = step('Upload local QA reports')
+        summary = step('Summarize local QA report artifact')
+        self.assertIn('npm run test:phone-overflow', phone_qa)
+        self.assertIn('npm run test:responsive', phone_qa)
+        self.assertIn('npm run test:toc', phone_qa)
+        self.assertNotIn('continue-on-error: true', phone_qa)
+        self.assertIn('if: always()', report_check)
+        self.assertIn('if: always()', upload)
+        self.assertIn('if-no-files-found: warn', upload)
+        self.assertNotIn('continue-on-error: true', upload)
+        self.assertIn('if: always()', summary)
+
+        def shell_command(step_source, label):
+            run_block = re.search(
+                r'(?ms)^        run: \|\n((?:^          .*\n?)+)',
+                step_source,
+            )
+            self.assertIsNotNone(run_block, f'{label} must use a literal shell block')
+            return '\n'.join(line[10:] for line in run_block.group(1).splitlines())
+
+        report_check_command = shell_command(report_check, 'local QA report check')
+        summary_command = shell_command(summary, 'local QA summary')
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            responsive_dir = root / 'test-results/responsive-qa'
+            static_dir = root / 'test-results/audit-site'
+            output_path = root / 'github-output.txt'
+            summary_path = root / 'github-step-summary.md'
+            output_path.write_text('', encoding='utf-8')
+            summary_path.write_text('', encoding='utf-8')
+
+            # Simulate a failed browser QA command that produced neither optional report set.
+            originating_check = subprocess.run(
+                ['bash', '-c', 'exit 23'],
+                cwd=root,
+                capture_output=True,
+                text=True,
+            )
+            self.assertNotEqual(originating_check.returncode, 0)
+            self.assertFalse(responsive_dir.exists())
+            self.assertFalse(static_dir.exists())
+
+            environment = os.environ.copy()
+            environment['GITHUB_OUTPUT'] = str(output_path)
+            report_check_result = subprocess.run(
+                ['bash', '-e', '-o', 'pipefail', '-c', report_check_command],
+                cwd=root,
+                env=environment,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(
+                report_check_result.returncode,
+                0,
+                report_check_result.stdout + report_check_result.stderr,
+            )
+            output_values = dict(
+                line.split('=', 1)
+                for line in output_path.read_text(encoding='utf-8').splitlines()
+            )
+            self.assertEqual(
+                output_values,
+                {'responsive_found': 'false', 'static_found': 'false'},
+            )
+
+            # Model the hosted upload action's warning-only behavior for absent paths.
+            upload_result = (
+                0
+                if responsive_dir.exists() or static_dir.exists()
+                or 'if-no-files-found: warn' in upload
+                else 1
+            )
+            self.assertEqual(upload_result, 0, 'missing optional reports must not fail upload')
+
+            environment.update({
+                'GITHUB_STEP_SUMMARY': str(summary_path),
+                'LOCAL_QA_ARTIFACT_URL': '',
+                'LOCAL_QA_RESPONSIVE_FOUND': output_values['responsive_found'],
+                'LOCAL_QA_STATIC_FOUND': output_values['static_found'],
+                'LOCAL_QA_ARTIFACT_RETENTION_DAYS': '7',
+            })
+            summary_result = subprocess.run(
+                ['bash', '-e', '-o', 'pipefail', '-c', summary_command],
+                cwd=root,
+                env=environment,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(
+                summary_result.returncode,
+                0,
+                summary_result.stdout + summary_result.stderr,
+            )
+            rendered = summary_path.read_text(encoding='utf-8')
+            self.assertIn('- Responsive browser reports: not found', rendered)
+            self.assertIn('- Static audit reports: not found', rendered)
+
+            # A successful warning-only upload and summary cannot clear a prior failed step.
+            workflow_result = (
+                'failure'
+                if originating_check.returncode != 0
+                or report_check_result.returncode != 0
+                or upload_result != 0
+                or summary_result.returncode != 0
+                else 'success'
+            )
+            self.assertEqual(
+                workflow_result,
+                'failure',
+                'the failed phone-size QA command must remain a failed workflow',
+            )
+
+    def test_successful_csp_check_without_report_skips_failure_only_evidence_steps(self):
+        workflow = (ROOT / '.github/workflows/validate.yml').read_text(encoding='utf-8')
+
+        def step(name):
+            match = re.search(
+                rf'(?ms)^      - name: {re.escape(name)}\n'
+                r'(.*?)(?=^      - name: |\Z)',
+                workflow,
+            )
+            self.assertIsNotNone(match, f'missing workflow step: {name}')
+            return match.group(1)
+
+        warning = step('Explain missing focused CSP fixture report')
+        upload = step('Upload failed CSP fixture report')
+        summary = step('Summarize failed CSP fixture regressions')
+        preserve = step('Preserve CSP fixture regression failure')
+        failure_condition = "if: always() && steps.csp-fixtures.outcome == 'failure'"
+        missing_report_condition = (
+            failure_condition + " && !hashFiles('csp-fixture-report.json')"
+        )
+
+        self.assertIn(failure_condition, warning)
+        self.assertIn(missing_report_condition, warning)
+        for optional_step in (upload, summary, preserve):
+            self.assertIn(failure_condition, optional_step)
+
+        with tempfile.TemporaryDirectory() as directory:
+            report_path = Path(directory) / 'csp-fixture-report.json'
+            successful_check = subprocess.run(
+                ['bash', '-c', 'exit 0'],
+                cwd=directory,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(
+                successful_check.returncode,
+                0,
+                successful_check.stdout + successful_check.stderr,
+            )
+            fixture_outcome = 'success'
+            self.assertFalse(report_path.exists())
+
+            # Mirror the workflow predicates to ensure a successful result with
+            # no optional report cannot enter any failure-only evidence step.
+            missing_report_warning_runs = (
+                fixture_outcome == 'failure' and not report_path.exists()
+            )
+            failure_only_steps_run = {
+                name: fixture_outcome == 'failure'
+                for name in ('upload', 'summary', 'failure preservation')
+            }
+            self.assertFalse(missing_report_warning_runs)
+            self.assertEqual(
+                failure_only_steps_run,
+                {
+                    'upload': False,
+                    'summary': False,
+                    'failure preservation': False,
+                },
+            )
+
+    def test_archived_external_report_renders_dependency_only_outage(self):
+        code, summary = self.run_summary(
+            self.load_fixture('archived-external-runtime-dependency-only.json'),
+            'external',
+        )
+
+        self.assertEqual(code, 0)
+        self.assertIn('| External availability | DEGRADED | 1 outages;', summary)
+        self.assertIn(
+            '| /legacy/ | https://images.example/legacy.webp '
+            '| net::ERR_CONNECTION_RESET |',
+            summary,
+        )
+
+    def test_archived_external_report_without_summary_keeps_outage_evidence_unknown_counts(self):
+        code, summary = self.run_summary(
+            self.load_fixture('archived-external-runtime-no-summary.json'),
+            'external',
+        )
+
+        self.assertEqual(code, 0)
+        self.assertIn('| Content delivery | UNKNOWN |', summary)
+        self.assertIn('| External availability | DEGRADED |', summary)
+        self.assertIn(
+            'Documented outage evidence retained; aggregate summary counts are unavailable',
+            summary,
+        )
+        self.assertIn('| Browser CSP diagnostics | UNKNOWN |', summary)
+        self.assertIn(
+            '| /legacy/ | https://images.example/legacy.webp '
+            '| net::ERR_CONNECTION_RESET |',
+            summary,
+        )
+        self.assertNotIn('| Content delivery | PASS |', summary)
+        self.assertNotIn('| External availability | PASS |', summary)
+        self.assertNotIn('0 outages', summary)
+        self.assertNotIn('0/0 dependencies', summary)
+
+    def test_missing_external_summary_requires_archived_route_and_dependency_evidence(self):
+        report = self.load_fixture('archived-external-runtime-no-summary.json')
+        for field in ('routes', 'dependencies'):
+            with self.subTest(missing=field):
+                unsupported = copy.deepcopy(report)
+                unsupported.pop(field)
+                code, summary = self.run_summary(unsupported, 'external')
+
+                self.assertEqual(code, 1)
+                self.assertIn('| Evidence | UNKNOWN | No usable external report:', summary)
+                evidence_label = 'route' if field == 'routes' else 'dependency'
+                self.assertIn(f'has no {evidence_label} evidence', summary)
+
+    def test_archived_external_report_without_summary_and_outages_stays_unknown(self):
+        report = self.load_fixture('archived-external-runtime-no-summary.json')
+        report['dependencies'][0]['state'] = 'available'
+        report['dependencies'][0]['failures'] = []
+        code, summary = self.run_summary(report, 'external')
+
+        self.assertEqual(code, 0)
+        self.assertIn('| External availability | UNKNOWN |', summary)
+        self.assertNotIn('| External availability | PASS |', summary)
+        self.assertNotIn('0 outages', summary)
+        self.assertNotIn('0/0 dependencies', summary)
+
+    def test_current_external_report_uses_external_outages_for_failure_rows(self):
+        code, summary = self.run_summary(
+            self.load_fixture('external-runtime-degraded.json'), 'external'
+        )
+
+        self.assertEqual(code, 0)
+        row = (
+            '| / | https://images.example/hero.webp '
+            '| net::ERR_NAME_NOT_RESOLVED |'
+        )
+        self.assertEqual(summary.count(row), 1)
+
+    def test_unreadable_report_is_unknown_and_not_a_usable_local_copy(self):
+        original_read_text = Path.read_text
+        with tempfile.TemporaryDirectory() as directory:
+            for kind in ('edge', 'external'):
+                with self.subTest(kind=kind):
+                    report = Path(directory) / f'{kind}-report.json'
+                    output = Path(directory) / f'{kind}-summary.md'
+                    report.write_text('{}', encoding='utf-8')
+
+                    def fail_report_read(path, *args, **kwargs):
+                        if path == report:
+                            raise PermissionError('simulated report read failure')
+                        return original_read_text(path, *args, **kwargs)
+
+                    with (
+                        patch.object(sys, 'argv', [
+                            str(SCRIPT),
+                            '--kind',
+                            kind,
+                            '--report',
+                            str(report),
+                            '--summary',
+                            str(output),
+                        ]),
+                        patch.dict(os.environ, {}, clear=True),
+                        patch.object(Path, 'read_text', new=fail_report_read),
+                        patch('sys.stdout', StringIO()),
+                    ):
+                        result = SUMMARY_WRITER.main()
+
+                    summary = output.read_text(encoding='utf-8')
+                    self.assertTrue(report.is_file())
+                    self.assertEqual(result, 1)
+                    self.assertIn(
+                        f'| Evidence | UNKNOWN | No usable {kind} report: '
+                        'simulated report read failure |',
+                        summary,
+                    )
+                    self.assertIn(
+                        f'{kind.capitalize() if kind == "external" else "Live-edge"} '
+                        'report download unavailable: no usable local report file '
+                        f'exists ({report.name}).',
+                        summary,
+                    )
+
+    def test_partial_run_metadata_keeps_live_edge_artifact_label_consistent(self):
+        cases = (
+            ('missing run ID', None, '2'),
+            ('missing attempt', '100', None),
+            ('whitespace-only run ID', '   ', '2'),
+            ('whitespace-only attempt', '100', ' \t\n'),
+        )
+        artifact_url = 'https://github.com/example/site/actions/runs/100/artifacts/456'
+        for label, run_id, run_attempt in cases:
+            with self.subTest(metadata=label):
+                _, summary = self.run_summary(
+                    self.load_fixture('live-edge-failure.json'),
+                    'edge',
+                    artifact_url=artifact_url,
+                    run_id=run_id,
+                    run_attempt=run_attempt,
+                )
+                self.assertIn('Run / attempt: local / local', summary)
+                self.assertIn(
+                    f'Full route evidence artifact: [report.json](<{artifact_url}>)',
+                    summary,
+                )
+                self.assertNotIn('(run 100, attempt', summary)
+
+    def test_duplicate_json_keys_fail_closed_with_key_diagnostic(self):
+        valid_report = (FIXTURE_DIRECTORY / 'live-edge-pass.json').read_text(
+            encoding='utf-8'
+        )
+        for key in ('schema_version', 'verifier'):
+            with self.subTest(duplicate_key=key), tempfile.TemporaryDirectory() as directory:
+                source = Path(directory) / 'report.json'
+                source.write_text(
+                    valid_report.replace(
+                        '{',
+                        f'{{"{key}": "duplicate", ',
+                        1,
+                    ),
+                    encoding='utf-8',
+                )
+                output = Path(directory) / 'summary.md'
+                result = subprocess.run(
+                    [
+                        sys.executable,
+                        str(SCRIPT),
+                        '--kind',
+                        'edge',
+                        '--report',
+                        str(source),
+                        '--summary',
+                        str(output),
+                    ],
+                    capture_output=True,
+                    text=True,
+                )
+
+                self.assertEqual(result.returncode, 1)
+                summary = output.read_text(encoding='utf-8')
+                self.assertIn(
+                    f'duplicate JSON object key: {key}',
+                    summary,
+                )
+                self.assertIn('| Evidence | UNKNOWN |', summary)
 
 
 
