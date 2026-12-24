@@ -20,6 +20,9 @@ const repositoryRoot = join(testsDirectory, "..");
 const cspQaScript = join(repositoryRoot, "scripts", "csp-qa.mjs");
 const fixtureDirectory = join(testsDirectory, "fixtures", "csp");
 const fixtureFiles = new Map([
+  ["/external-csp-same-path-different-hosts.html", "external-csp-same-path-different-hosts.html"],
+  ["/external-redirect-healthy-one.html", "external-redirect-a.html"],
+  ["/external-redirect-healthy-two.html", "external-redirect-a.html"],
   ["/console-violation.html", "console-violation.html"],
   ["/page-error.html", "page-error.html"],
   ["/missing-resource.html", "missing-resource.html"],
@@ -162,6 +165,7 @@ async function serveFixture(request, response) {
     const fixture = await readFile(join(fixtureDirectory, fixtureName), "utf8");
     const renderedFixture = fixture
       .replaceAll("__EXTERNAL_BASE_URL__", externalBaseUrl)
+      .replaceAll("__EXTERNAL_OTHER_HOST_URL__", externalBaseUrl.replace("127.0.0.1", "localhost"))
       .replaceAll("__SECOND_EXTERNAL_BASE_URL__", secondExternalBaseUrl);
     if (path === "/external-csp-blocked.html") {
       observedCspBlockedFixtureResponse = renderedFixture;
@@ -207,7 +211,7 @@ before(async () => {
   externalServer = createServer((request, response) => {
     const requestUrl = new URL(request.url, "http://external-fixture");
     const path = requestUrl.pathname;
-    if (path === "/healthy.png") {
+    if (path === "/healthy.png" || path === "/same-path.png") {
       externalFixtureObservations.push({ path, method: request.method, status: 200 });
       response.writeHead(200, { "content-type": "image/png" });
       response.end(Buffer.from(
@@ -550,7 +554,7 @@ function runFixtureSummary(reportPath, summaryPath, artifactUrl = null) {
     `--fixture-summary=${reportPath}`,
     `--summary=${summaryPath}`,
   ];
-  if (artifactUrl) args.push(`--artifact-url=${artifactUrl}`);
+  if (artifactUrl !== null) args.push(`--artifact-url=${artifactUrl}`);
   return new Promise((resolve, reject) => {
     const child = spawn(
       process.execPath,
@@ -588,7 +592,53 @@ function assertExternalFailureReportContract(report) {
   assert.ok(Array.isArray(report.routes));
   assert.equal(typeof report.status, "string");
   assert.ok(report.summary && typeof report.summary === "object");
-  assert.equal(typeof report.summary.failureEvents, "number");
+  assert.ok(
+    Number.isInteger(report.summary.failureEvents) && report.summary.failureEvents >= 0,
+    "summary.failureEvents must be a finite, non-negative integer",
+  );
+
+  function verifyEvidence(container, prefix = "", dependencyUrl, parentRoute) {
+    for (const [collection, field, label] of [
+      ["cspEvidence", "blockedURI", "CSP evidence"],
+      ["timeouts", "url", "timeout"],
+    ]) {
+      const records = container[collection] ?? [];
+      assert.ok(Array.isArray(records), `${prefix}${collection} must be an array`);
+      for (const [index, record] of records.entries()) {
+        const url = record?.[field];
+        const route = record?.route;
+        const fallback = field === "url"
+          ? "unknown (timeout URL missing)"
+          : "unknown dependency (CSP blockedURI missing)";
+        const context = [
+          `${dependencyUrl || url || fallback} at ${prefix}${collection}[${index}]`,
+          `reported route ${route}${parentRoute ? ` under ${parentRoute}` : ""}`,
+        ].join(", ");
+        const routeLabel = `${label}${field === "url" ? "." : " "}route`;
+        const urlLabel = `${label}${field === "url" ? "." : " "}${field}`;
+        assert.ok(report.routes.includes(route), `${context}: ${routeLabel} is not in report.routes`);
+        assert.equal(typeof url, "string", `${context}: ${urlLabel} must be a string`);
+        assert.ok(url.trim(), `${context}: ${urlLabel} must be non-empty`);
+        if (dependencyUrl) {
+          assert.equal(url, dependencyUrl, `${context}: ${urlLabel} must match its dependency URL`);
+        }
+        if (parentRoute !== undefined) {
+          assert.equal(route, parentRoute, `${context}: ${routeLabel} must match the parent route`);
+        }
+      }
+    }
+  }
+
+  verifyEvidence(report);
+  for (const collection of ["dependencies", "externalOutages"]) {
+    for (const [index, item] of report[collection].entries()) {
+      const prefix = `${collection}[${index}].`;
+      verifyEvidence(item, prefix, item.url);
+      for (const [i, outcome] of (item.routeOutcomes ?? []).entries()) {
+        verifyEvidence(outcome, `${prefix}routeOutcomes[${i}].`, item.url, outcome.route);
+      }
+    }
+  }
 
   const failures = [
     ...report.dependencies.flatMap((dependency, dependencyIndex) => {
@@ -3495,7 +3545,8 @@ test("rejects invalid external-health budgets before browser startup or report c
 async function simulateExternalHealth({
   budget = 6500, lateHealthy = true, startup = null,
   pageCloseMs = 0, browserCloseMs = 0,
-  routeStatuses = null,
+  routeStatuses = null, browserName = "chromium", lateResponseStatus = 200,
+  disconnectOnRoute = null, includeCspEvidence = false,
 } = {}) {
   const source = await readFile(cspQaScript, "utf8");
   const entry = source.indexOf("\nif (fixtureSummaryArg) {");
@@ -3515,6 +3566,10 @@ async function simulateExternalHealth({
     addInitScript: async () => {},
     on: (name, handler) => { handlers[name] = handler; },
     goto: async (url) => {
+      if (new URL(url).pathname === disconnectOnRoute) {
+        handlers.disconnected();
+        throw new Error("Target page, context or browser has been closed");
+      }
       handlers.request(request);
       if (routeStatuses) {
         const status = routeStatuses[new URL(url).pathname];
@@ -3531,11 +3586,14 @@ async function simulateExternalHealth({
       if (lateHealthy && !responded && now >= 6250) {
         responded = true;
         handlers.response({
-          request: () => request, status: () => 200, statusText: () => "OK",
+          request: () => request, status: () => lateResponseStatus,
+          statusText: () => lateResponseStatus === 200 ? "OK" : "Service Unavailable",
         });
       }
     },
-    evaluate: async () => [],
+    evaluate: async () => includeCspEvidence
+      ? [{ blockedURI: "https://third.example/missing.png", effectiveDirective: "img-src" }]
+      : [],
     close: async () => { now += pageCloseMs; },
   };
   const browserType = {
@@ -3549,14 +3607,15 @@ async function simulateExternalHealth({
         throw error;
       }
       return {
-        version: () => "synthetic-browser-1.0",
+        version: () => "Synthetic browser 1.2",
+        on: (name, handler) => { handlers[name] = handler; },
         newPage: async () => page,
         close: async () => { now += browserCloseMs; },
       };
     },
   };
   const isolatedProcess = {
-    argv: ["node", cspQaScript, "--external-health",
+    argv: ["node", cspQaScript, "--external-health", `--browser=${browserName}`,
       "--base-url=https://first.example",
       `--paths=${routeStatuses ? Object.keys(routeStatuses).join(",") : "/only/"}`,
       "--report=memory.json", `--external-budget-ms=${budget}`],
@@ -3564,7 +3623,7 @@ async function simulateExternalHealth({
   };
   await runInNewContext(`${declarations}\nrunExternalHealth();`, {
     URL, Date: { now: () => now }, process: isolatedProcess,
-    chromium: browserType, firefox: {}, webkit: {},
+    chromium: browserType, firefox: browserType, webkit: browserType,
     createRequire, readFileSync,
     console: {
       log: (message) => logs.push(message),
@@ -3695,4 +3754,711 @@ test("accounts for page and browser close reaching the deadline", async () => {
     assert.equal(report.timeBudget.exceeded, true);
     if (options.pageCloseMs) assert.deepEqual(report.timeBudget.routesCutShort, ["/only/"]);
   }
+});
+
+test("diagnoses invalid dependency CSP evidence with URL and exact location", () => {
+  const report = makeSyntheticExternalFailureReport();
+  report.dependencies[1].cspEvidence = [{
+    route: "/not-checked.html",
+    blockedURI: report.dependencies[1].url,
+  }];
+
+  assertFailureDiagnosticContext(report, {
+    url: report.dependencies[1].url,
+    location: "dependencies[1].cspEvidence[0]",
+    reason: "CSP evidence route is not in report.routes",
+    actualRoute: "/not-checked.html",
+  });
+  assert.equal(report.status, "EXTERNAL_OUTAGE");
+});
+
+test("diagnoses malformed nested CSP evidence with parent route context", () => {
+  const report = makeSyntheticExternalFailureReport();
+  report.dependencies[1].routeOutcomes = [{
+    route: report.routes[0],
+    cspEvidence: [{
+      route: report.routes[1],
+      blockedURI: "https://wrong.test/resource.png",
+    }],
+  }];
+
+  assertFailureDiagnosticContext(report, {
+    url: report.dependencies[1].url,
+    location: "dependencies[1].routeOutcomes[0].cspEvidence[0]",
+    reason: "CSP evidence blockedURI must match its dependency URL",
+    parentRoute: report.routes[0],
+    actualRoute: report.routes[1],
+  });
+  assert.equal(report.status, "EXTERNAL_OUTAGE");
+});
+
+test("diagnoses missing CSP blocked URI with route and record location", () => {
+  const report = makeSyntheticExternalFailureReport();
+  report.cspEvidence = [{
+    route: report.routes[1],
+  }];
+
+  assertFailureDiagnosticContext(report, {
+    url: "unknown dependency (CSP blockedURI missing)",
+    location: "cspEvidence[0]",
+    reason: "CSP evidence blockedURI must be a string",
+    actualRoute: report.routes[1],
+  });
+});
+
+test("accepts valid CSP evidence in all current report collections", () => {
+  const report = makeSyntheticExternalFailureReport();
+  const dependencyEvidence = {
+    route: report.routes[0],
+    blockedURI: report.dependencies[0].url,
+  };
+  const outageEvidence = {
+    route: report.routes[1],
+    blockedURI: report.externalOutages[0].url,
+  };
+  report.cspEvidence = [dependencyEvidence];
+  report.dependencies[0].cspEvidence = [dependencyEvidence];
+  report.dependencies[0].routeOutcomes = [{
+    route: report.routes[0],
+    cspEvidence: [dependencyEvidence],
+  }];
+  report.externalOutages[0].cspEvidence = [outageEvidence];
+  report.externalOutages[0].routeOutcomes = [{
+    route: report.routes[1],
+    cspEvidence: [outageEvidence],
+  }];
+
+  assert.doesNotThrow(() => assertExternalFailureReportContract(report));
+  assert.equal(report.status, "EXTERNAL_OUTAGE");
+});
+
+test("diagnoses missing route in dependency timeouts with URL and location", () => {
+  const report = makeSyntheticExternalFailureReport();
+  report.dependencies[1].timeouts = [{ url: report.dependencies[1].url }];
+
+  assertFailureDiagnosticContext(report, {
+    url: report.dependencies[1].url,
+    location: "dependencies[1].timeouts[0]",
+    reason: "timeout.route",
+  });
+});
+
+test("diagnoses missing URL in dependency timeouts with dependency and location", () => {
+  const report = makeSyntheticExternalFailureReport();
+  report.dependencies[1].timeouts = [{ route: report.routes[1] }];
+
+  assertFailureDiagnosticContext(report, {
+    url: report.dependencies[1].url,
+    location: "dependencies[1].timeouts[0]",
+    reason: "timeout.url",
+    actualRoute: report.routes[1],
+  });
+});
+
+test("diagnoses malformed nested timeout evidence with route outcome context", () => {
+  const report = makeSyntheticExternalFailureReport();
+  report.dependencies[1].routeOutcomes = [{
+    route: report.routes[0],
+    timeouts: [{ route: "/not-checked.html" }],
+  }];
+
+  assertFailureDiagnosticContext(report, {
+    url: report.dependencies[1].url,
+    location: "dependencies[1].routeOutcomes[0].timeouts[0]",
+    reason: "timeout.route",
+    parentRoute: report.routes[0],
+    actualRoute: "/not-checked.html",
+  });
+});
+
+test("diagnoses missing URL in nested outage timeouts with route outcome context", () => {
+  const report = makeSyntheticExternalFailureReport();
+  report.externalOutages[0].routeOutcomes = [{
+    route: report.routes[0],
+    timeouts: [{ route: report.routes[0] }],
+  }];
+
+  assertFailureDiagnosticContext(report, {
+    url: report.externalOutages[0].url,
+    location: "externalOutages[0].routeOutcomes[0].timeouts[0]",
+    reason: "timeout.url",
+    parentRoute: report.routes[0],
+    actualRoute: report.routes[0],
+  });
+});
+
+test("validates report-wide timeout evidence at its exact location", () => {
+  const report = makeSyntheticExternalFailureReport();
+  report.timeouts = [{ route: report.routes[0] }];
+
+  assertFailureDiagnosticContext(report, {
+    url: "unknown (timeout URL missing)",
+    location: "timeouts[0]",
+    reason: "timeout.url",
+    actualRoute: report.routes[0],
+  });
+});
+
+test("accepts valid timeout evidence in all current report collections", () => {
+  const report = makeSyntheticExternalFailureReport();
+  const dependencyTimeout = {
+    route: report.routes[0],
+    url: report.dependencies[0].url,
+  };
+  const outageTimeout = {
+    route: report.routes[1],
+    url: report.externalOutages[0].url,
+  };
+  report.timeouts = [dependencyTimeout];
+  report.dependencies[0].timeouts = [dependencyTimeout];
+  report.dependencies[0].routeOutcomes = [{
+    route: report.routes[0],
+    timeouts: [dependencyTimeout],
+  }];
+  report.externalOutages[0].timeouts = [outageTimeout];
+  report.externalOutages[0].routeOutcomes = [{
+    route: report.routes[1],
+    timeouts: [outageTimeout],
+  }];
+
+  assert.doesNotThrow(() => assertExternalFailureReportContract(report));
+  assert.equal(report.status, "EXTERNAL_OUTAGE");
+});
+
+test("rejects invalid failureEvents totals with a clear diagnostic", () => {
+  for (const failureEvents of [-1, 1.5, NaN, Infinity, -Infinity]) {
+    const report = makeSyntheticExternalFailureReport();
+    report.summary.failureEvents = failureEvents;
+
+    assert.throws(
+      () => assertExternalFailureReportContract(report),
+      {
+        name: "AssertionError",
+        message: "summary.failureEvents must be a finite, non-negative integer",
+      },
+      `failureEvents=${failureEvents} should be rejected`,
+    );
+  }
+});
+
+test("accepts zero and positive integer failureEvents totals", () => {
+  for (const failureEvents of [0, 1, 42]) {
+    const report = makeSyntheticExternalFailureReport();
+    report.status = failureEvents === 0 ? "PASS" : "EXTERNAL_OUTAGE";
+    report.summary.failureEvents = failureEvents;
+
+    assert.doesNotThrow(() => assertExternalFailureReportContract(report));
+  }
+});
+
+test("does not render invalid artifact URL CLI values as Markdown links", async () => {
+  const reportDirectory = await mkdtemp(join(tmpdir(), "csp-summary-unsafe-link-"));
+  const reportPath = join(reportDirectory, "fixture-report.json");
+  const summaryPath = join(reportDirectory, "summary.md");
+  const invalidUrls = [
+    "",
+    "javascript:alert(1)",
+    "//github.com/example/site/actions/runs/123/artifacts/456",
+    "https://",
+    "https:///github.com/example/site/actions/runs/123/artifacts/456",
+    "https://[malformed",
+    "https://user@example.invalid/fixture",
+    "https://example.invalid/file\nname",
+    "https://example.invalid/report ",
+    " https://github.com/example/site/actions/runs/123/artifacts/456",
+    "http://github.com/example/site/actions/runs/123/artifacts/456",
+  ];
+
+  try {
+    await writeFile(reportPath, `${JSON.stringify({
+      version: 1,
+      mode: "csp-fixtures",
+      fixtures: [{ path: "/blocked.html", pass: false, errors: ["CSP: blocked"] }],
+    })}\n`);
+
+    for (const artifactUrl of invalidUrls) {
+      await writeFile(summaryPath, "");
+      const result = await runFixtureSummary(reportPath, summaryPath, artifactUrl);
+      assert.equal(result.status, 0, result.output);
+      const summary = await readFile(summaryPath, "utf8");
+      assert.doesNotMatch(summary, /Focused CSP evidence artifact: \[/, artifactUrl);
+      assert.match(
+        summary,
+        /Focused CSP evidence artifact: unavailable; no valid absolute HTTPS artifact URL was supplied\./,
+        artifactUrl,
+      );
+      if (artifactUrl) {
+        assert.doesNotMatch(summary, new RegExp(
+          artifactUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+        ));
+      }
+    }
+  } finally {
+    await rm(reportDirectory, { recursive: true, force: true });
+  }
+});
+
+test("marks unsupported focused CSP report formats unavailable and preserves artifact links", async () => {
+  const reportDirectory = await mkdtemp(join(tmpdir(), "csp-summary-unsupported-"));
+  const reportPath = join(reportDirectory, "fixture-report.json");
+  const summaryPath = join(reportDirectory, "summary.md");
+  const artifactUrl = "https://github.com/example/site/actions/runs/123/artifacts/456";
+  const unsupportedFormats = [
+    {
+      version: 2,
+      mode: "csp-fixtures",
+      expected: /unsupported version \(expected 1; found 2\)/,
+    },
+    {
+      version: 1,
+      mode: "future-fixtures",
+      expected: /unsupported mode \(expected csp-fixtures; found "future-fixtures"\)/,
+    },
+    {
+      version: 2,
+      mode: "future-fixtures",
+      expected: /unsupported version \(expected 1; found 2\) and mode \(expected csp-fixtures; found "future-fixtures"\)/,
+    },
+  ];
+
+  try {
+    for (const format of unsupportedFormats) {
+      await writeFile(reportPath, `${JSON.stringify({
+        version: format.version,
+        mode: format.mode,
+        fixtures: [{ path: "/unsupported.html", pass: false, errors: ["CSP: blocked"] }],
+      })}\n`);
+      await writeFile(summaryPath, "");
+
+      const result = await runFixtureSummary(reportPath, summaryPath, artifactUrl);
+      assert.equal(result.status, 0, result.output);
+      const summary = await readFile(summaryPath, "utf8");
+      assert.match(
+        summary,
+        /\| unavailable \| UNKNOWN \| unknown \| Focused CSP fixture report uses unsupported /,
+      );
+      assert.match(summary, format.expected);
+      assert.doesNotMatch(summary, /\/unsupported\.html|Fixture totals:/);
+      assert.match(
+        summary,
+        new RegExp(
+          String.raw`Focused CSP evidence artifact: \[csp-fixture-report\.json\]\(` +
+          artifactUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
+          String.raw`\)`,
+        ),
+      );
+    }
+  } finally {
+    await rm(reportDirectory, { recursive: true, force: true });
+  }
+});
+
+test("reports unreadable focused CSP reports without treating them as missing", async () => {
+  const reportDirectory = await mkdtemp(join(tmpdir(), "csp-summary-unreadable-"));
+  const summaryPath = join(reportDirectory, "summary.md");
+  const artifactUrl = "https://github.com/example/site/actions/runs/123/artifacts/456";
+
+  try {
+    // Reading a directory as a file reliably produces a non-ENOENT filesystem error,
+    // including when the test process runs with permission to read every file.
+    const result = await runFixtureSummary(reportDirectory, summaryPath, artifactUrl);
+    assert.equal(result.status, 0, result.output);
+    const summary = await readFile(summaryPath, "utf8");
+    assert.match(
+      summary,
+      /\| unavailable \| UNKNOWN \| unknown \| Could not read focused CSP fixture report:/,
+    );
+    assert.doesNotMatch(
+      summary,
+      /Focused CSP fixture report is missing|report file was missing/,
+    );
+    assert.match(
+      summary,
+      new RegExp(
+        String.raw`Focused CSP evidence artifact: \[csp-fixture-report\.json\]\(` +
+        artifactUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
+        String.raw`\)`,
+      ),
+    );
+  } finally {
+    await rm(reportDirectory, { recursive: true, force: true });
+  }
+});
+
+test("keeps fixtures with missing or non-boolean pass values UNKNOWN", async () => {
+  const reportDirectory = await mkdtemp(join(tmpdir(), "csp-summary-unknown-"));
+  const reportPath = join(reportDirectory, "fixture-report.json");
+  const summaryPath = join(reportDirectory, "summary.md");
+
+  try {
+    await writeFile(reportPath, `${JSON.stringify({
+      version: 1,
+      mode: "csp-fixtures",
+      fixtures: [
+        { path: "/missing-pass.html", errors: ["CSP: blocked"] },
+        {
+          path: "/non-boolean-pass.html",
+          pass: "false",
+          errors: ["PASS: no browser violations found"],
+        },
+      ],
+    })}\n`);
+
+    const result = await runFixtureSummary(reportPath, summaryPath);
+    assert.equal(result.status, 0, result.output);
+    const summary = await readFile(summaryPath, "utf8");
+    assert.match(
+      summary,
+      /\| \/missing-pass\.html \| UNKNOWN \| CSP \| CSP: blocked \|/,
+    );
+    assert.match(
+      summary,
+      /\| \/non-boolean-pass\.html \| UNKNOWN \| none observed \| PASS: no browser violations found \|/,
+    );
+    assert.match(summary, /Fixture totals: \*\*0 PASS\*\*, \*\*0 FAIL\*\*, \*\*2 UNKNOWN\*\*\./);
+  } finally {
+    await rm(reportDirectory, { recursive: true, force: true });
+  }
+});
+
+test("rejects empty entries in explicit external-health route lists before browser launch", async () => {
+  const reportDirectory = await mkdtemp(join(tmpdir(), "csp-empty-route-entry-"));
+  const reportPath = join(reportDirectory, "report.json");
+  try {
+    const result = await runCspQaCommand([
+      "--external-health",
+      "--paths=/one,,/two",
+      `--report=${reportPath}`,
+    ]);
+    assert.equal(result.status, 1, result.output);
+    assert.match(result.output, /--paths must not contain empty route entries/);
+    assert.doesNotMatch(result.output, /Browser engine:|External health:/);
+    assert.equal(existsSync(reportPath), false);
+  } finally {
+    await rm(reportDirectory, { recursive: true, force: true });
+  }
+});
+
+test("rejects query strings and fragments in explicit routes before browser launch", async () => {
+  const reportDirectory = await mkdtemp(join(tmpdir(), "csp-invalid-route-url-parts-"));
+  const invalidRoutes = [
+    {
+      route: "/external-healthy-only.html?cache-buster=1",
+      diagnostic: /Invalid --paths route: query strings are not allowed:/,
+    },
+    {
+      route: "/external-healthy-only.html#section",
+      diagnostic: /Invalid --paths route: fragments are not allowed:/,
+    },
+    {
+      route: "/external-healthy-only.html?",
+      diagnostic: /Invalid --paths route: query strings are not allowed:/,
+    },
+    {
+      route: "/external-healthy-only.html#",
+      diagnostic: /Invalid --paths route: fragments are not allowed:/,
+    },
+  ];
+  try {
+    for (const [index, { route, diagnostic }] of invalidRoutes.entries()) {
+      const reportPath = join(reportDirectory, `report-${index}.json`);
+      const result = await runCspQaCommand([
+        "--external-health",
+        `--paths=${route}`,
+        `--report=${reportPath}`,
+      ]);
+      assert.equal(result.status, 1, `route=${route}\n${result.output}`);
+      assert.match(result.output, diagnostic, `route=${route}\n${result.output}`);
+      assert.doesNotMatch(result.output, /Browser engine:|External health:/);
+      assert.equal(existsSync(reportPath), false, `invalid route=${route}`);
+    }
+  } finally {
+    await rm(reportDirectory, { recursive: true, force: true });
+  }
+});
+
+test("retains each route's successful redirect chain without creating outages or duplicate outcomes", async () => {
+  const reportDirectory = await mkdtemp(join(tmpdir(), "csp-healthy-redirect-routes-"));
+  const reportPath = join(reportDirectory, "report.json");
+  const routes = [
+    "/external-redirect-healthy-one.html",
+    "/external-redirect-healthy-two.html",
+  ];
+
+  try {
+    const observationStart = externalFixtureObservations.length;
+    const result = await runCspQa(routes.join(","), [
+      "--external-health",
+      `--report=${reportPath}`,
+    ]);
+    const fixtureRequests = externalFixtureObservations.slice(observationStart);
+    const report = JSON.parse(await readFile(reportPath, "utf8"));
+
+    assert.equal(result.status, 0, result.output);
+    assert.equal(report.status, "PASS", JSON.stringify(report, null, 2));
+    assert.deepEqual(report.routes, routes);
+    assert.equal(report.summary.routes, routes.length);
+    assert.equal(report.summary.dependencies, 2);
+    assert.equal(report.summary.available, 2);
+    assert.equal(report.summary.externalOutages, 0);
+    assert.equal(report.summary.failureEvents, 0);
+    assert.deepEqual(report.externalOutages, []);
+    assert.deepEqual(
+      fixtureRequests.map(({ path, method, status }) => ({ path, method, status }))
+        .sort((left, right) => left.path.localeCompare(right.path)),
+      [
+        { path: "/redirect-a.png", method: "GET", status: 302 },
+        { path: "/redirect-a.png", method: "GET", status: 302 },
+        { path: "/redirect-final.png", method: "GET", status: 200 },
+        { path: "/redirect-final.png", method: "GET", status: 200 },
+      ],
+    );
+
+    const redirect = report.dependencies.find(({ url }) => url.endsWith("/redirect-a.png"));
+    const finalResource = report.dependencies.find(({ url }) => url.endsWith("/redirect-final.png"));
+    assert.ok(redirect, JSON.stringify(report, null, 2));
+    assert.ok(finalResource, JSON.stringify(report, null, 2));
+    for (const dependency of [redirect, finalResource]) {
+      assert.equal(dependency.state, "available", dependency.url);
+      assert.deepEqual(dependency.routes, routes.slice().sort(), dependency.url);
+      assert.equal(dependency.requestCount, routes.length, dependency.url);
+      assert.deepEqual(dependency.routeOutcomes.map(({ route }) => route), routes.slice().sort());
+      assert.equal(
+        new Set(dependency.routeOutcomes.map(({ route }) => route)).size,
+        routes.length,
+        `each route should have exactly one outcome for ${dependency.url}`,
+      );
+      for (const routeOutcome of dependency.routeOutcomes) {
+        assert.equal(routeOutcome.state, "available", `${dependency.url}: ${routeOutcome.route}`);
+        assert.deepEqual(routeOutcome.responses.map(({ status }) => status), [
+          dependency === redirect ? 302 : 200,
+        ]);
+        assert.deepEqual(
+          routeOutcome.responses.map(({ route }) => route),
+          [routeOutcome.route],
+        );
+        assert.deepEqual(routeOutcome.failures, []);
+        assert.deepEqual(routeOutcome.timeouts, []);
+      }
+    }
+    assert.deepEqual(redirect.responses.map(({ status }) => status), [302, 302]);
+    assert.deepEqual(finalResource.responses.map(({ status }) => status), [200, 200]);
+    assert.deepEqual(redirect.failures, []);
+    assert.deepEqual(finalResource.failures, []);
+    assertExternalFailureReportContract(report);
+  } finally {
+    await rm(reportDirectory, { recursive: true, force: true });
+  }
+});
+
+test("keeps CSP attribution separate for different hosts sharing a resource path", async () => {
+  const reportDirectory = await mkdtemp(join(tmpdir(), "csp-same-path-hosts-"));
+  const reportPath = join(reportDirectory, "report.json");
+  const route = "/external-csp-same-path-different-hosts.html";
+  const allowedUrl = new URL("/same-path.png", externalBaseUrl).href;
+  const blockedUrl = new URL(
+    "/same-path.png",
+    externalBaseUrl.replace("127.0.0.1", "localhost"),
+  ).href;
+
+  try {
+    const result = await runCspQa(route, [
+      "--external-health",
+      `--report=${reportPath}`,
+    ]);
+    const report = JSON.parse(await readFile(reportPath, "utf8"));
+    const allowed = report.dependencies.find(({ url }) => url === allowedUrl);
+    const blocked = report.dependencies.find(({ url }) => url === blockedUrl);
+
+    assert.equal(report.status, "CSP_BLOCKED", result.output);
+    assert.equal(report.summary.dependencies, 2);
+    assert.equal(report.summary.cspEvidence, 1);
+    assert.equal(report.summary.externalOutages, 0);
+    assert.deepEqual(report.externalOutages, []);
+    assert.ok(allowed, JSON.stringify(report, null, 2));
+    assert.ok(blocked, JSON.stringify(report, null, 2));
+    assert.equal(new URL(allowed.url).pathname, "/same-path.png");
+    assert.equal(new URL(blocked.url).pathname, "/same-path.png");
+    assert.notEqual(new URL(allowed.url).origin, new URL(blocked.url).origin);
+    assert.equal(new URL(allowed.url).search, "");
+    assert.equal(new URL(blocked.url).search, "");
+
+    assert.equal(allowed.state, "available");
+    assert.equal(allowed.cspBlocked, false);
+    assert.deepEqual(allowed.cspEvidence, []);
+    assert.deepEqual(allowed.failures, []);
+    assert.ok(allowed.responses.some(({ status }) => status === 200));
+
+    assert.equal(blocked.state, "blocked-by-csp");
+    assert.equal(blocked.cspBlocked, true);
+    assert.equal(blocked.responses.length, 0);
+    assert.equal(blocked.cspEvidence.length, 1);
+    assert.equal(blocked.cspEvidence[0].blockedURI, blocked.url);
+    assert.deepEqual(
+      report.cspEvidence.map(({ blockedURI }) => blockedURI),
+      [blocked.url],
+    );
+    assert.equal(
+      report.externalOutages.some(({ url }) => url === blocked.url),
+      false,
+    );
+  } finally {
+    await rm(reportDirectory, { recursive: true, force: true });
+  }
+});
+
+test("rejects repeated external-health budgets before browser startup or report creation", async () => {
+  const reportDirectory = await mkdtemp(join(tmpdir(), "csp-duplicate-budget-"));
+  const repeatedValues = [
+    ["1500", "3000"],
+    ["1500", "1500"],
+  ];
+  try {
+    for (const [index, values] of repeatedValues.entries()) {
+      const reportPath = join(reportDirectory, `report-${index}.json`);
+      const result = await runCspQaCommand([
+        "--external-health",
+        "--paths=/external-healthy-only.html",
+        ...values.map((value) => `--external-budget-ms=${value}`),
+        `--report=${reportPath}`,
+      ]);
+      assert.equal(result.status, 1, `values=${values.join(",")}\n${result.output}`);
+      assert.match(
+        result.output,
+        /--external-budget-ms may be specified only once/,
+        `values=${values.join(",")}\n${result.output}`,
+      );
+      assert.doesNotMatch(result.output, /Browser engine:|External health:/);
+      assert.equal(existsSync(reportPath), false, `values=${values.join(",")}`);
+    }
+  } finally {
+    await rm(reportDirectory, { recursive: true, force: true });
+  }
+});
+
+test("summarizes distinct HTTP errors once for a shared dependency", async () => {
+  const routeStatuses = { "/not-found/": 404, "/unavailable/": 503 };
+  const { report, exitCode, logs } = await simulateExternalHealth({
+    budget: 20000, routeStatuses,
+  });
+
+  assert.equal(exitCode, 1);
+  assert.equal(report.status, "EXTERNAL_OUTAGE");
+  assert.equal(report.summary.externalOutages, 1);
+  assert.equal(report.externalOutages.length, 1);
+
+  const [dependency] = report.dependencies;
+  assert.equal(dependency.url, "https://third.example/late.png");
+  assert.equal(dependency.state, "unavailable");
+  assert.deepEqual(
+    dependency.responses.map(({ route, status }) => ({ route, status })),
+    Object.entries(routeStatuses).map(([route, status]) => ({ route, status })),
+  );
+  assert.deepEqual(
+    dependency.routeOutcomes.map(({ route, state, responses }) => ({
+      route,
+      state,
+      statuses: responses.map(({ status }) => status),
+    })),
+    [
+      { route: "/not-found/", state: "unavailable", statuses: [404] },
+      { route: "/unavailable/", state: "unavailable", statuses: [503] },
+    ],
+  );
+
+  const diagnostic = logs.find((line) => line.includes("EXTERNAL OUTAGE:"));
+  assert.ok(diagnostic, JSON.stringify(logs));
+  assert.match(diagnostic, /HTTP error on route\(s\): \/not-found\/, \/unavailable\//);
+  assert.match(diagnostic, /HTTP statuses: 404, 503/);
+  assert.equal((diagnostic.match(/404/g) || []).length, 1);
+  assert.equal((diagnostic.match(/503/g) || []).length, 1);
+});
+
+test("records the selected browser build without affecting outage classification", async () => {
+  const { report, exitCode } = await simulateExternalHealth({
+    budget: 20000,
+    routeStatuses: { "/healthy/": 200, "/outage/": 503 },
+    browserName: "firefox",
+  });
+  assert.equal(exitCode, 1);
+  assert.deepEqual(report.browser, {
+    engine: "firefox",
+    version: "Synthetic browser 1.2",
+  });
+  assert.equal(report.status, "EXTERNAL_OUTAGE");
+  assert.equal(report.summary.externalOutages, 1);
+});
+
+test("preserves completed route evidence when the browser disconnects mid-check", async () => {
+  const paths = {
+    "/completed/": 200,
+    "/interrupted/": 200,
+    "/unvisited/": 200,
+  };
+  const { report, exitCode, logs } = await simulateExternalHealth({
+    budget: 20000,
+    routeStatuses: paths,
+    disconnectOnRoute: "/interrupted/",
+    includeCspEvidence: true,
+  });
+
+  assert.equal(exitCode, 1);
+  assert.equal(report.status, "BROWSER_DISCONNECTED");
+  assert.deepEqual(report.browserInterruption, {
+    phase: "route-check",
+    status: "BROWSER_DISCONNECTED",
+    route: "/interrupted/",
+    routesSkipped: ["/unvisited/"],
+    message: "Target page, context or browser has been closed",
+  });
+  assert.equal(report.summary.routes, 1);
+  assert.equal(report.timeBudget.exceeded, false);
+  assert.deepEqual(report.dependencies.map(({ state }) => state).sort(), [
+    "available",
+    "blocked-by-csp",
+  ]);
+  assert.deepEqual(report.dependencies.flatMap(({ routes }) => routes), [
+    "/completed/",
+    "/completed/",
+  ]);
+  assert.equal(report.cspEvidence.length, 1);
+  assert.deepEqual(report.externalOutages, []);
+  assert.deepEqual(report.localFailures, []);
+  assert.equal(report.summary.externalOutages, 0);
+  assert.match(logs.join("\n"), /BROWSER DISCONNECTED while checking \/interrupted\//);
+  assert.match(logs.join("\n"), /ROUTE SKIPPED AFTER BROWSER DISCONNECT: \/unvisited\//);
+});
+
+test("keeps a late HTTP 503 as an outage with its original timeout evidence", async () => {
+  const { report, exitCode, now } = await simulateExternalHealth({
+    budget: 10000,
+    lateResponseStatus: 503,
+  });
+  assert.equal(exitCode, 1);
+  assert.equal(report.status, "EXTERNAL_OUTAGE");
+  assert.equal(report.summary.externalOutages, 1);
+  assert.equal(report.summary.timeouts, 1);
+  assert.equal(now, 7000, "the 1s follow-up window should remain bounded");
+  assert.deepEqual(report.timeouts, [{
+    route: "/only/",
+    url: report.dependencies[0].url,
+  }]);
+  assert.equal(report.externalOutages.length, 1);
+  const [dependency] = report.dependencies;
+  assert.equal(dependency.state, "unavailable");
+  assert.deepEqual(dependency.responses, [{
+    route: "/only/",
+    status: 503,
+    statusText: "Service Unavailable",
+  }]);
+  assert.deepEqual(dependency.timeouts, report.timeouts);
+  assert.deepEqual(dependency.routeOutcomes, [{
+    route: "/only/",
+    state: "unavailable",
+    cspBlocked: false,
+    responses: dependency.responses,
+    failures: [],
+    timeouts: report.timeouts,
+    cspEvidence: [],
+  }]);
 });

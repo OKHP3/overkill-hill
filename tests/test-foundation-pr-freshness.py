@@ -74,6 +74,8 @@ class FoundationFreshnessTests(unittest.TestCase):
         main_sha = '1' * 40
 
         def get_json(path):
+            if path.endswith('/labels/foundation-sync'):
+                return {'name': MODULE.FOUNDATION_PR_LABEL}
             if path.endswith('/branches/main'):
                 return {'commit': {'sha': main_sha}}
             if '/pulls?' in path:
@@ -86,6 +88,24 @@ class FoundationFreshnessTests(unittest.TestCase):
 
         return MODULE.collect_report(get_json)
 
+    def test_missing_foundation_label_fails_with_setup_guidance(self):
+        def get_json(path):
+            if path.endswith('/labels/foundation-sync'):
+                raise MODULE.GitHubAPIError(
+                    'GitHub API GET returned HTTP 404',
+                    status_code=404,
+                )
+            raise AssertionError(f'unexpected API request: {path}')
+
+        with self.assertRaisesRegex(
+            MODULE.GitHubAPIError,
+            'Required setup error: the foundation tracking label',
+        ) as error:
+            MODULE.collect_report(get_json)
+
+        self.assertIn(MODULE.FOUNDATION_PR_LABEL, str(error.exception))
+        self.assertIn('verify repository access', str(error.exception))
+
     def test_open_foundation_pr_on_second_page_is_reported(self):
         main_sha = '1' * 40
         detail = open_pr_detail(
@@ -95,6 +115,8 @@ class FoundationFreshnessTests(unittest.TestCase):
         requested_pages = []
 
         def get_json(path):
+            if path.endswith('/labels/foundation-sync'):
+                return {'name': MODULE.FOUNDATION_PR_LABEL}
             if path.endswith('/branches/main'):
                 return {'commit': {'sha': main_sha}}
             if '/pulls?' in path:
@@ -184,15 +206,27 @@ class FoundationFreshnessTests(unittest.TestCase):
                 lambda _path: [malformed]
             )
 
-    def test_full_thousand_pr_scan_limit_is_reported_as_incomplete(self):
+    def test_foundation_pr_scan_continues_beyond_one_thousand_prs(self):
         requested_pages = []
+        main_sha = '1' * 40
+        detail = open_pr_detail(
+            number=1001,
+            branch='feature/foundation-beyond-one-thousand',
+        )
 
         def get_json(path):
+            if path.endswith('/labels/foundation-sync'):
+                return {'name': MODULE.FOUNDATION_PR_LABEL}
             if path.endswith('/branches/main'):
-                return {'commit': {'sha': '1' * 40}}
+                return {'commit': {'sha': main_sha}}
             if '/pulls?' in path:
                 page = int(parse_qs(urlsplit(path).query)['page'][0])
                 requested_pages.append(page)
+                if page == 11:
+                    return [open_pr_summary(
+                        number=detail['number'],
+                        branch='feature/foundation-beyond-one-thousand',
+                    )]
                 return [
                     open_pr_summary(
                         number=number,
@@ -204,30 +238,29 @@ class FoundationFreshnessTests(unittest.TestCase):
                         page * MODULE.PAGE_SIZE + 1,
                     )
                 ]
+            if path.endswith(f"/pulls/{detail['number']}"):
+                return detail
+            if '/compare/' in path:
+                return {
+                    'status': 'identical',
+                    'ahead_by': 0,
+                    'behind_by': 0,
+                    'merge_base_commit': {'sha': main_sha},
+                }
             raise AssertionError(f'unexpected API request: {path}')
 
-        with tempfile.TemporaryDirectory() as directory:
-            report_path = Path(directory) / 'freshness.json'
-            summary_path = Path(directory) / 'summary.md'
-            with patch.object(MODULE, 'api_get', side_effect=get_json):
-                result = MODULE.main([
-                    '--report',
-                    str(report_path),
-                    '--summary',
-                    str(summary_path),
-                ])
+        report = MODULE.collect_report(get_json)
 
-            report = json.loads(report_path.read_text(encoding='utf-8'))
-            summary = summary_path.read_text(encoding='utf-8')
-
-        self.assertEqual(requested_pages, list(range(1, 11)))
-        self.assertEqual(result, 2)
-        self.assertEqual(report['status'], 'ERROR')
-        self.assertIn('scan was incomplete', report['error'])
-        self.assertNotEqual(report['status'], 'NO_OPEN_FOUNDATION_PR')
-        self.assertIn('status is unavailable', summary)
-        self.assertNotIn('No open foundation-sync pull request', summary)
-        self.assertIn('Do not treat this error', summary)
+        self.assertEqual(requested_pages, list(range(1, 12)))
+        self.assertEqual(report['status'], 'CURRENT')
+        self.assertEqual(
+            [check['number'] for check in report['openFoundationPullRequests']],
+            [detail['number']],
+        )
+        self.assertEqual(
+            report['openFoundationPullRequests'][0]['headBranch'],
+            'feature/foundation-beyond-one-thousand',
+        )
 
     def test_behind_open_pr_reports_current_revision_and_safe_update_action(self):
         current_sha = '1' * 40
@@ -301,6 +334,8 @@ class FoundationFreshnessTests(unittest.TestCase):
         }
 
         def get_json(path):
+            if path.endswith('/labels/foundation-sync'):
+                return {'name': MODULE.FOUNDATION_PR_LABEL}
             if path.endswith('/branches/main'):
                 return {'commit': {'sha': main_sha}}
             if '/pulls?' in path:
