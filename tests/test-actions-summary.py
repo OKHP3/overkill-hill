@@ -2816,6 +2816,15 @@ class SummaryTests(unittest.TestCase):
         self.assertNotIn('0 outages', summary)
         self.assertNotIn('0/0 dependencies', summary)
 
+    def test_archived_external_report_without_summary_shows_local_failure_routes(self):
+        report = self.load_fixture('external-runtime-local-failure.json')
+        report.pop('summary')
+        code, summary = self.run_summary(report, 'external')
+
+        self.assertEqual(code, 1)
+        self.assertIn('| Content delivery | FAILED |', summary)
+        self.assertIn('| /about/ | unavailable | HTTP 500 |', summary)
+
     def test_missing_external_summary_requires_archived_route_and_dependency_evidence(self):
         report = self.load_fixture('archived-external-runtime-no-summary.json')
         for field in ('routes', 'dependencies'):

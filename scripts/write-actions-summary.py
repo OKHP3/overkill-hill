@@ -419,6 +419,8 @@ def external_summary(report):
                 f'| {cell(route)} | {cell(url)} | {cell(error)} |'
                 for route, url, error in failure_rows
             ]
+        if has_local_failures:
+            lines += local_failure_evidence(local_failures)
         return lines, has_local_failures
 
 
