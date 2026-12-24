@@ -19,7 +19,7 @@ REPOSITORY = 'Glee-fullyTools'
 BASE_BRANCH = 'main'
 FOUNDATION_PR_LABEL = 'foundation-sync'
 HISTORICAL_PR_NUMBER = 42
-GRAPHQL_PAGE_SIZE = 100
+PAGE_SIZE = 100
 API_ROOT = 'https://api.github.com'
 
 
@@ -33,18 +33,13 @@ class GitHubAPIError(RuntimeError):
 
 def api_get(path):
     root = os.environ.get('GITHUB_API_URL', API_ROOT).rstrip('/')
-    headers = {
-        'Accept': 'application/vnd.github+json',
-        'User-Agent': 'okhp3-foundation-pr-freshness',
-        'X-GitHub-Api-Version': '2022-11-28',
-    }
-    if path.startswith('/graphql?'):
-        token = os.environ.get('GITHUB_TOKEN') or os.environ.get('GITHUB_PAT')
-        if token:
-            headers['Authorization'] = f'Bearer {token}'
     request = Request(
         f'{root}{path}',
-        headers=headers,
+        headers={
+            'Accept': 'application/vnd.github+json',
+            'User-Agent': 'okhp3-foundation-pr-freshness',
+            'X-GitHub-Api-Version': '2022-11-28',
+        },
         method='GET',
     )
     try:
@@ -133,80 +128,46 @@ def verify_foundation_label(get_json):
 
 def list_open_foundation_prs(get_json):
     matches = []
-    cursor = None
-    seen_cursors = set()
-    query = (
-        'query FoundationPullRequests($after: String) { '
-        f'repository(owner: "{OWNER}", name: "{REPOSITORY}") {{ '
-        f'pullRequests(first: {GRAPHQL_PAGE_SIZE}, after: $after, '
-        f'states: OPEN, baseRefName: "{BASE_BRANCH}") {{ '
-        'nodes { number baseRefName labels(first: 100) { nodes { name } } } '
-        'pageInfo { hasNextPage endCursor } '
-        '} } }'
-    )
+    page = 1
     while True:
-        variables = json.dumps({'after': cursor}, separators=(',', ':'))
+        query = urlencode({
+            'state': 'open',
+            'base': BASE_BRANCH,
+            'per_page': PAGE_SIZE,
+            'page': page,
+        })
         response = get_json(
-            '/graphql?' + urlencode({'query': query, 'variables': variables})
+            f'/repos/{OWNER}/{REPOSITORY}/pulls?{query}'
         )
-        if not isinstance(response, dict) or response.get('errors'):
-            raise GitHubAPIError('GitHub returned an invalid pull request query')
-        data = response.get('data')
-        repository = data.get('repository') if isinstance(data, dict) else None
-        pull_requests = (
-            repository.get('pullRequests')
-            if isinstance(repository, dict)
-            else None
-        )
-        if not isinstance(pull_requests, dict):
-            raise GitHubAPIError(
-                'GitHub returned an invalid open pull request list'
-            )
-        nodes = pull_requests.get('nodes')
-        page_info = pull_requests.get('pageInfo')
-        if not isinstance(nodes, list) or not isinstance(page_info, dict):
-            raise GitHubAPIError(
-                'GitHub returned an invalid open pull request list'
-            )
-        for pull in nodes:
+        if not isinstance(response, list):
+            raise GitHubAPIError('GitHub returned an invalid open pull request list')
+        for pull in response:
             if not isinstance(pull, dict):
                 raise GitHubAPIError(
                     'GitHub returned an invalid pull request entry'
                 )
-            base_ref = pull.get('baseRefName')
-            number = pull.get('number')
-            if not isinstance(base_ref, str) or not isinstance(number, int):
+            base = pull.get('base')
+            head = pull.get('head')
+            if not isinstance(base, dict) or not isinstance(head, dict):
                 raise GitHubAPIError(
-                    'GitHub returned a pull request without base or number details'
+                    'GitHub returned a pull request without base or head details'
                 )
             labels = pull.get('labels')
-            label_nodes = labels.get('nodes') if isinstance(labels, dict) else None
-            if not isinstance(label_nodes, list) or any(
+            if not isinstance(labels, list) or any(
                 not isinstance(label, dict)
                 or not isinstance(label.get('name'), str)
-                for label in label_nodes
+                for label in labels
             ):
                 raise GitHubAPIError(
                     'GitHub returned a pull request with invalid labels'
                 )
-            if base_ref == BASE_BRANCH and any(
-                label['name'] == FOUNDATION_PR_LABEL for label in label_nodes
+            if base.get('ref') == BASE_BRANCH and any(
+                label['name'] == FOUNDATION_PR_LABEL for label in labels
             ):
-                matches.append({'number': number})
-        has_next_page = page_info.get('hasNextPage')
-        if not isinstance(has_next_page, bool):
-            raise GitHubAPIError(
-                'GitHub returned invalid pull request pagination details'
-            )
-        if not has_next_page:
+                matches.append(pull)
+        if len(response) < PAGE_SIZE:
             return matches
-        next_cursor = page_info.get('endCursor')
-        if not isinstance(next_cursor, str) or next_cursor in seen_cursors:
-            raise GitHubAPIError(
-                'GitHub returned invalid pull request pagination details'
-            )
-        seen_cursors.add(next_cursor)
-        cursor = next_cursor
+        page += 1
 
 
 def compare_main_to_head(get_json, current_main_sha, head_sha):
