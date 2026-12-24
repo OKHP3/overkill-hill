@@ -792,18 +792,8 @@ html:not(.forge-tall-header):has(body:not(.glee-main, .askjamie-main) .site-spec
 }
 
 /* ========== Header: pilot-language dropdown switcher ========== */
-/* Rendered only on the four pilot routes (home, about, projects, contact)
-   and their /fr/, /de/, /es/ equivalents. English/USA is the default
-   shown on every EN page; a page's own locale flag shows once someone is
-   on a translated page. Click reveals the other options -- same
-   disclosure shape as the light/dark/system theme toggle, adapted for
-   real navigation since each option is a link to a different page
-   rather than a client-side state change.
-   Lives as its own header section: a flex sibling of nav.primary-nav
-   and .header-controls (search + display-mode switcher), never inside
-   the collapsible nav link list and never folded into the
-   search/theme-toggle cluster. The right-hand rule below is the visual
-   boundary that keeps it a distinct section from .header-controls. */
+/* The flag identifies the page locale. Keep the language links outside
+   the collapsible navigation, separated from Search and theme by a rule. */
 .site-header .lang-switch {
   position: relative;
   display: flex;
@@ -3550,6 +3540,27 @@ html[data-theme="light"] .pf-boundary-label--private    { color: #475569; }
 
 /* Desktop dropdowns follow the site theme. Mobile submenus stay inline. */
 @media (width > 768px) {
+  /* The row is 3.75rem tall. Track both dimensions so text resizing alone
+     refreshes the compact controls, even when the window stays the same width. */
+  body:not(.glee-main, .askjamie-main) .site-header:has(.site-specials--okh) .container {
+    container: forge-header / size;
+    padding-inline: min(1.5rem, 24px);
+    column-gap: 10px;
+  }
+
+  @container forge-header (width < 40rem) {
+    .logo { flex-shrink: 0; }
+    .primary-nav > ul { gap: 12px; }
+    .primary-nav .has-submenu:nth-last-child(-n + 2) > .submenu { left: auto; right: 0; }
+    .header-controls { gap: 8px; }
+    .site-header .lang-switch { margin-right: 8px; padding-right: 8px; }
+    .site-header .lang-switch-toggle,
+    .theme-toggle { max-width: 48px; max-height: 48px; }
+    .okh-search-trigger { width: 48px; height: 48px; padding: 0; justify-content: center; }
+    .okh-search-trigger kbd,
+    .okh-search-trigger .okh-search-label { display: none; }
+  }
+
   .primary-nav .has-submenu > .submenu {
     position: absolute;
     top: 100%;
@@ -3625,11 +3636,7 @@ html[data-theme="light"] .pf-boundary-label--private    { color: #475569; }
   }
 }
 
-/* Header now stays in flow (not the off-canvas nav panel) on narrow
-   viewports, so the language switcher stays visible next to the
-   hamburger -- same as the search trigger and theme toggle -- instead
-   of being buried at the bottom of the mobile nav link list. Tighten
-   its own spacing so it doesn't crowd the header-controls cluster. */
+/* Keep the language switcher beside the mobile controls when the menu closes. */
 @media (max-width: 768px) {
   .site-header .lang-switch {
     margin-right: 0.5rem;
