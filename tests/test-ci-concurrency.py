@@ -1334,6 +1334,7 @@ esac
             'Upload the validated Pages release artifact': ['site-release'],
             'Upload third-party runtime inventory': ['third-party-runtime-report.json'],
             'Upload live-edge monitoring report': ['assets/audit/live-edge-report.json'],
+            'Preserve BrandGuard font regression evidence': ['brandguard-font-report.json'],
         }
         uploads = artifact_upload_steps(VALIDATE)
         self.assertEqual(
