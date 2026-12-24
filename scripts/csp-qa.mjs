@@ -461,7 +461,7 @@ function writeFixtureSummary(reportPath) {
       `(available for ${CSP_FIXTURE_ARTIFACT_RETENTION_DAYS} days after upload).`,
     );
   } else {
-    lines.push(reportStatus === "missing" && !artifactUrlArg
+    lines.push(reportStatus === "missing"
       ? "Focused CSP evidence artifact: unavailable; the report file was missing, so the warning-only upload had nothing to retain."
       : artifactUrlArg === undefined
         ? "Focused CSP evidence artifact: unavailable; the warning-only upload returned no artifact URL. See the report diagnostic above."
