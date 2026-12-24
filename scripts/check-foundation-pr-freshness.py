@@ -19,23 +19,32 @@ REPOSITORY = 'Glee-fullyTools'
 BASE_BRANCH = 'main'
 FOUNDATION_PR_LABEL = 'foundation-sync'
 HISTORICAL_PR_NUMBER = 42
-PAGE_SIZE = 100
+GRAPHQL_PAGE_SIZE = 100
 API_ROOT = 'https://api.github.com'
 
 
 class GitHubAPIError(RuntimeError):
     """A bounded, non-sensitive GitHub API failure."""
 
+    def __init__(self, message, status_code=None):
+        super().__init__(message)
+        self.status_code = status_code
+
 
 def api_get(path):
     root = os.environ.get('GITHUB_API_URL', API_ROOT).rstrip('/')
+    headers = {
+        'Accept': 'application/vnd.github+json',
+        'User-Agent': 'okhp3-foundation-pr-freshness',
+        'X-GitHub-Api-Version': '2022-11-28',
+    }
+    if path.startswith('/graphql?'):
+        token = os.environ.get('GITHUB_TOKEN') or os.environ.get('GITHUB_PAT')
+        if token:
+            headers['Authorization'] = f'Bearer {token}'
     request = Request(
         f'{root}{path}',
-        headers={
-            'Accept': 'application/vnd.github+json',
-            'User-Agent': 'okhp3-foundation-pr-freshness',
-            'X-GitHub-Api-Version': '2022-11-28',
-        },
+        headers=headers,
         method='GET',
     )
     try:
@@ -83,7 +92,8 @@ def api_get(path):
                 'evaluate foundation labels.'
             ) from None
         raise GitHubAPIError(
-            f'GitHub API GET {path} returned HTTP {exc.code}'
+            f'GitHub API GET {path} returned HTTP {exc.code}',
+            status_code=exc.code,
         ) from None
     except URLError as exc:
         raise GitHubAPIError(
@@ -97,50 +107,106 @@ def api_get(path):
         raise GitHubAPIError(f'GitHub API GET {path} returned invalid JSON') from None
 
 
+def verify_foundation_label(get_json):
+    path = f'/repos/{OWNER}/{REPOSITORY}/labels/{FOUNDATION_PR_LABEL}'
+    try:
+        label = get_json(path)
+    except GitHubAPIError as exc:
+        if exc.status_code == 404:
+            raise GitHubAPIError(
+                f'Required setup error: the foundation tracking label '
+                f'"{FOUNDATION_PR_LABEL}" is missing or unavailable in '
+                f'{OWNER}/{REPOSITORY} (GitHub returned HTTP 404). Create or '
+                'restore the label, and verify repository access.'
+            ) from None
+        raise
+    if not isinstance(label, dict) or label.get('name') != FOUNDATION_PR_LABEL:
+        raise GitHubAPIError(
+            f'Required setup error: GitHub did not confirm the exact '
+            f'"{FOUNDATION_PR_LABEL}" tracking label in {OWNER}/{REPOSITORY}'
+        )
+    return {
+        'name': FOUNDATION_PR_LABEL,
+        'available': True,
+    }
+
+
 def list_open_foundation_prs(get_json):
     matches = []
-    for page in range(1, 11):
-        query = urlencode({
-            'state': 'open',
-            'base': BASE_BRANCH,
-            'per_page': PAGE_SIZE,
-            'page': page,
-        })
+    cursor = None
+    seen_cursors = set()
+    query = (
+        'query FoundationPullRequests($after: String) { '
+        f'repository(owner: "{OWNER}", name: "{REPOSITORY}") {{ '
+        f'pullRequests(first: {GRAPHQL_PAGE_SIZE}, after: $after, '
+        f'states: OPEN, baseRefName: "{BASE_BRANCH}") {{ '
+        'nodes { number baseRefName labels(first: 100) { nodes { name } } } '
+        'pageInfo { hasNextPage endCursor } '
+        '} } }'
+    )
+    while True:
+        variables = json.dumps({'after': cursor}, separators=(',', ':'))
         response = get_json(
-            f'/repos/{OWNER}/{REPOSITORY}/pulls?{query}'
+            '/graphql?' + urlencode({'query': query, 'variables': variables})
         )
-        if not isinstance(response, list):
-            raise GitHubAPIError('GitHub returned an invalid open pull request list')
-        for pull in response:
+        if not isinstance(response, dict) or response.get('errors'):
+            raise GitHubAPIError('GitHub returned an invalid pull request query')
+        data = response.get('data')
+        repository = data.get('repository') if isinstance(data, dict) else None
+        pull_requests = (
+            repository.get('pullRequests')
+            if isinstance(repository, dict)
+            else None
+        )
+        if not isinstance(pull_requests, dict):
+            raise GitHubAPIError(
+                'GitHub returned an invalid open pull request list'
+            )
+        nodes = pull_requests.get('nodes')
+        page_info = pull_requests.get('pageInfo')
+        if not isinstance(nodes, list) or not isinstance(page_info, dict):
+            raise GitHubAPIError(
+                'GitHub returned an invalid open pull request list'
+            )
+        for pull in nodes:
             if not isinstance(pull, dict):
                 raise GitHubAPIError(
                     'GitHub returned an invalid pull request entry'
                 )
-            base = pull.get('base')
-            head = pull.get('head')
-            if not isinstance(base, dict) or not isinstance(head, dict):
+            base_ref = pull.get('baseRefName')
+            number = pull.get('number')
+            if not isinstance(base_ref, str) or not isinstance(number, int):
                 raise GitHubAPIError(
-                    'GitHub returned a pull request without base or head details'
+                    'GitHub returned a pull request without base or number details'
                 )
             labels = pull.get('labels')
-            if not isinstance(labels, list) or any(
+            label_nodes = labels.get('nodes') if isinstance(labels, dict) else None
+            if not isinstance(label_nodes, list) or any(
                 not isinstance(label, dict)
                 or not isinstance(label.get('name'), str)
-                for label in labels
+                for label in label_nodes
             ):
                 raise GitHubAPIError(
                     'GitHub returned a pull request with invalid labels'
                 )
-            base_ref = base.get('ref')
             if base_ref == BASE_BRANCH and any(
-                label['name'] == FOUNDATION_PR_LABEL for label in labels
+                label['name'] == FOUNDATION_PR_LABEL for label in label_nodes
             ):
-                matches.append(pull)
-        if len(response) < PAGE_SIZE:
+                matches.append({'number': number})
+        has_next_page = page_info.get('hasNextPage')
+        if not isinstance(has_next_page, bool):
+            raise GitHubAPIError(
+                'GitHub returned invalid pull request pagination details'
+            )
+        if not has_next_page:
             return matches
-    raise GitHubAPIError(
-        'More than 1,000 open Glee pull requests; freshness scan was incomplete'
-    )
+        next_cursor = page_info.get('endCursor')
+        if not isinstance(next_cursor, str) or next_cursor in seen_cursors:
+            raise GitHubAPIError(
+                'GitHub returned invalid pull request pagination details'
+            )
+        seen_cursors.add(next_cursor)
+        cursor = next_cursor
 
 
 def compare_main_to_head(get_json, current_main_sha, head_sha):
@@ -224,6 +290,7 @@ def classify_open_pr(pull, current_main_sha, comparison):
 
 def collect_report(get_json=None):
     get_json = get_json or api_get
+    tracking_label = verify_foundation_label(get_json)
     branch = get_json(f'/repos/{OWNER}/{REPOSITORY}/branches/{BASE_BRANCH}')
     if not isinstance(branch, dict):
         raise GitHubAPIError('GitHub returned an invalid Glee main branch record')
@@ -284,6 +351,7 @@ def collect_report(get_json=None):
         return {
             'repository': f'{OWNER}/{REPOSITORY}',
             'baseBranch': BASE_BRANCH,
+            'trackingLabel': tracking_label,
             'currentBaseRevision': current_main_sha,
             'status': status,
             'openFoundationPullRequests': checks,
@@ -328,6 +396,7 @@ def collect_report(get_json=None):
     return {
         'repository': f'{OWNER}/{REPOSITORY}',
         'baseBranch': BASE_BRANCH,
+        'trackingLabel': tracking_label,
         'currentBaseRevision': current_main_sha,
         'status': 'NO_OPEN_FOUNDATION_PR',
         'openFoundationPullRequests': [],
@@ -357,6 +426,16 @@ def render_summary(report):
         f"Status: **{report.get('status', 'UNKNOWN')}**",
         '',
     ]
+    tracking_label = report.get('trackingLabel')
+    if tracking_label:
+        availability = (
+            'available' if tracking_label.get('available') else 'unavailable'
+        )
+        lines.extend([
+            f"Tracking label {inline_code(tracking_label.get('name', 'unknown'))}: "
+            f'**{availability}**',
+            '',
+        ])
     checks = report.get('openFoundationPullRequests', [])
     if checks:
         for check in checks:
