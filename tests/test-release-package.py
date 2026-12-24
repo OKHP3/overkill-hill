@@ -501,5 +501,6 @@ class ReleasePackageTests(unittest.TestCase):
                     exec(script, {})
                 api.assert_called_once_with(request, capture_output=True, text=True)
 
+
 if __name__ == "__main__":
     unittest.main()
