@@ -31,7 +31,7 @@ from pathlib import Path
 # Edit ONLY this block when cutting a new MTB release.
 
 VERSION_CONFIG = {
-    # The released version tag, e.g. "v0.6.0"
+    # The deployed app version. Verify Git tags separately for installation examples.
     "current_version": "v0.15.0",
 
     # Month + year the version shipped, e.g. "August 2026"

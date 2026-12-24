@@ -937,7 +937,7 @@
       "category": "Project",
       "description": "Current Prototype Status What's working, what's not Use the playground or build the 0.2.0 source candidate for Mermaid 13.0.0. On December 24, 2026, npm still distributes @okhp3/mermaid-diagram-bpmn 0.1.1.",
       "headings": [],
-      "body": "Current Prototype Status What's working, what's not Use the playground or build the 0.2.0 source candidate for Mermaid 13.0.0. On December 24, 2026, npm still distributes @okhp3/mermaid-diagram-bpmn 0.1.1. Pair that legacy package with Mermaid 12.4.1. It cannot run on Mermaid 13. ✓ Version 0.2.0 is a Mermaid 13 diagram plugin. It runs in the browser, in Node, and on Mermaid's command line. ✓ Draws events, activities, five gateways, data, notes, groups, pools, lanes, and flows, with markers for loops, repeated work, and compensation. ✓ The project tests text adaptations of 22 BPMN Model Interchange Working Group examples. The coverage page lists what five of them need that the language cannot write.",
+      "body": "Current Prototype Status What's working, what's not Use the playground or build the 0.2.0 source candidate for Mermaid 13.0.0. On December 24, 2026, npm still distributes @okhp3/mermaid-diagram-bpmn 0.1.1. Pair that legacy package with Mermaid 12.4.1. It cannot run on Mermaid 13. ✓ Version 0.2.0 is a Mermaid 13 diagram plugin. It runs in the browser, in Node, and on Mermaid's command line. ✓ Draws events, activities, five gateways, data, notes, groups, pools, lanes, and flows, with markers for loops, repeated work, and compensation. ✓ The project tests text adaptations of 22 BPMN Model Interchange Working Group examples. The coverage page lists the features the language cannot express in those examples.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
@@ -1778,9 +1778,9 @@
       "url": "/projects/mermaid-theme-builder/#release",
       "title": "v0.15.0: Shipped Dec 2026 — Mermaid Theme Builder | OverKill Hill P³™",
       "category": "Project",
-      "description": "Current Release v0.15.0: Shipped Dec 2026 Version v0.15.0: shipped Dec 2026 Active Sprint v0.15.x Mermaid 13 Themes License MIT: free always Runtime Browser-only · no server · no account Live Tool…",
+      "description": "Deployed app v0.15.0: Shipped Dec 2026 Version v0.15.0: shipped Dec 2026 Active Sprint v0.15.x Mermaid 13 Themes License MIT: free always Runtime Browser-only · no server · no account Live Tool…",
       "headings": [],
-      "body": "Current Release v0.15.0: Shipped Dec 2026 Version v0.15.0: shipped Dec 2026 Active Sprint v0.15.x Mermaid 13 Themes License MIT: free always Runtime Browser-only · no server · no account Live Tool okhp3.github.io/mermaid-theme-builder ↗ Source github.com/OKHP3/mermaid-theme-builder ↗ Mermaid.js 13.0.0 in the app; hosts such as GitHub and Notion run their own versions",
+      "body": "Deployed app v0.15.0: Shipped Dec 2026 Version v0.15.0: shipped Dec 2026 Active Sprint v0.15.x Mermaid 13 Themes License MIT: free always Runtime Browser-only · no server · no account Live Tool okhp3.github.io/mermaid-theme-builder ↗ Source github.com/OKHP3/mermaid-theme-builder ↗ Mermaid.js 13.0.0 in the app; hosts such as GitHub and Notion run their own versions",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
