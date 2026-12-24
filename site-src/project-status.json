@@ -47,8 +47,8 @@
       "route": "/projects/bpmn-for-mermaid/",
       "kind": "detail",
       "availability": "Published project",
-      "maturity": "Prototype; not a production Mermaid plugin",
-      "reviewed": "2026-09-07",
+      "maturity": "Pre-1.0 Mermaid plugin; syntax may still change",
+      "reviewed": "2026-12-24",
       "shelf": true,
       "shelf_exception": null,
       "evidence": {
@@ -56,8 +56,8 @@
         "summary": "Source description only.",
         "source": "site-src/pages/projects/bpmn-for-mermaid/index.main.html",
         "delivery": "unknown",
-        "revision": "98922aebf71d90b2b18ecc34c8b00a041fff51c7",
-        "url": "https://github.com/OKHP3/OverKill-Hill/blob/98922aebf71d90b2b18ecc34c8b00a041fff51c7/projects/bpmn-for-mermaid/index.html"
+        "revision": "3894563c48c7ef716f21642d2fd5b2d69cacf7a2",
+        "url": "https://github.com/OKHP3/mermaid-diagram-bpmn/blob/3894563c48c7ef716f21642d2fd5b2d69cacf7a2/README.md"
       }
     },
     {
@@ -218,8 +218,8 @@
       "route": "/projects/mermaid-theme-builder/",
       "kind": "detail",
       "availability": "Published project",
-      "maturity": "Reported release v0.6.1",
-      "reviewed": "2026-09-07",
+      "maturity": "Release v0.14.0, December 2026",
+      "reviewed": "2026-12-24",
       "shelf": true,
       "shelf_exception": null,
       "evidence": {
@@ -227,8 +227,8 @@
         "summary": "Source description only.",
         "source": "site-src/pages/projects/mermaid-theme-builder/index.main.html",
         "delivery": "unknown",
-        "revision": "98922aebf71d90b2b18ecc34c8b00a041fff51c7",
-        "url": "https://github.com/OKHP3/OverKill-Hill/blob/98922aebf71d90b2b18ecc34c8b00a041fff51c7/projects/mermaid-theme-builder/index.html"
+        "revision": "da276bd584b0fe1e99a8a9ed3e8af56696fa4ec4",
+        "url": "https://github.com/OKHP3/mermaid-theme-builder/blob/da276bd584b0fe1e99a8a9ed3e8af56696fa4ec4/CHANGELOG.md"
       }
     },
     {
@@ -257,7 +257,7 @@
       "kind": "detail",
       "availability": "Published catalog project",
       "maturity": "Active build; package maturity varies",
-      "reviewed": "2026-09-07",
+      "reviewed": "2026-12-24",
       "shelf": true,
       "shelf_exception": null,
       "evidence": {
@@ -265,8 +265,8 @@
         "summary": "Source description only.",
         "source": "site-src/pages/skillz-forge/index.main.html",
         "delivery": "unknown",
-        "revision": "98922aebf71d90b2b18ecc34c8b00a041fff51c7",
-        "url": "https://github.com/OKHP3/OverKill-Hill/blob/98922aebf71d90b2b18ecc34c8b00a041fff51c7/projects/skillz/index.html"
+        "revision": "17e4a13a2ac59b58a54b3606895561dbeb6d64cc",
+        "url": "https://github.com/OKHP3/skillz/blob/17e4a13a2ac59b58a54b3606895561dbeb6d64cc/README.md"
       }
     },
     {
@@ -389,8 +389,8 @@
       "route": "/skillz-forge/skillz-shield/",
       "kind": "detail",
       "availability": "Published project",
-      "maturity": "Active development; static security screening",
-      "reviewed": "2026-09-20",
+      "maturity": "Release v1.1.0, December 2026; static security screening",
+      "reviewed": "2026-12-24",
       "shelf": true,
       "shelf_exception": null,
       "evidence": {
@@ -398,8 +398,8 @@
         "summary": "Documented package screening with Cisco Skill Scanner and NVIDIA SkillSpector; scan results are not safety certification.",
         "source": "site-src/pages/skillz-forge/skillz-shield/index.main.html",
         "delivery": "unknown",
-        "revision": "d49ff6afbc4f53087f4bee9156ee47870985ab3e",
-        "url": "https://github.com/OKHP3/skillz-shield/blob/d49ff6afbc4f53087f4bee9156ee47870985ab3e/README.md"
+        "revision": "15e05f1be6eefe20e29944ed26bd373cf3e6d1f5",
+        "url": "https://github.com/OKHP3/skillz-shield/blob/15e05f1be6eefe20e29944ed26bd373cf3e6d1f5/README.md"
       }
     },
     {

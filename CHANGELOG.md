@@ -2,6 +2,15 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-24: Project pages follow their repositories again
+
+- BPMN for Mermaid: why the project exists, where a process, an agent skill and a run meet, which of four repositories
+  owns what, and the state of version 0.2.0 (source and playground) and npm (still 0.1.1).
+- Mermaid Theme Builder: from v0.6.1 to v0.14.0. New release card, shipped list and roadmap, Mermaid 13 facts, install
+  example pinned to the new tag, and a corrected privacy answer: the app counts page views with Plausible.
+- Skillz Forge and Skillz Shield: the process capture pathway as it works today, and Shield v1.1.0 on the GitHub Marketplace.
+- Status records for these four, with the matching units on the en-GB, es-MX and French pages.
+
 ## 2026-11-25: Mac Studio workbench upgrade skill
 
 - Add a November 2026 section to `/projects/mac-studio-local-ai-workbench/` announcing `okhp3-local-ai-stack-upgrade`, the stack upgrade routine published as a downloadable Agent Skill in OKHP3/skillz, with links to its Skillz Forge catalog page, `.skill` bundle, install guide and source folder.

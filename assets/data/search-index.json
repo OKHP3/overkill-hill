@@ -693,7 +693,7 @@
         "Protocol Libraries",
         "Ready to build your own?"
       ],
-      "body": "The Forge Projects from the Hill A sampling of the systems currently being forged at OverKill Hill P³™: some public-facing, some internal client work, all built with the same protocol-driven mindset. Selected work Project records distinguish published descriptions from verified operation. Skillz Forge Discoverable, inspectable, and installable Agent Skill contracts. Active build; package maturity varies. Operation unverified. Status and source Availability: Published catalog project. Maturity: Active build; package maturity varies. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-09-07)."
+      "body": "The Forge Projects from the Hill A sampling of the systems currently being forged at OverKill Hill P³™: some public-facing, some internal client work, all built with the same protocol-driven mindset. Selected work Project records distinguish published descriptions from verified operation. Skillz Forge Discoverable, inspectable, and installable Agent Skill contracts. Active build; package maturity varies. Operation unverified. Status and source Availability: Published catalog project. Maturity: Active build; package maturity varies. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-12-24)."
     },
     {
       "url": "/projects/abrahamic-reference-engine/",
@@ -871,7 +871,7 @@
         "Process Narrative Specification",
         "Need process architecture built to spec?"
       ],
-      "body": "Availability: Published project. Maturity: Prototype; not a production Mermaid plugin. Evidence: Source description only. Delivery: unknown. overkillhill.com / projects / bpmn-for-mermaid BPMN for Mermaid Text-first BPMN diagramming and a companion suite of Business Process Agent Skills. Prototype; not a production Mermaid plugin. Operation unverified. Status and source Availability: Published project. Maturity: Prototype; not a production Mermaid plugin. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-09-07)."
+      "body": "Availability: Published project. Maturity: Pre-1.0 Mermaid plugin; syntax may still change. Evidence: Source description only. Delivery: unknown. overkillhill.com / projects / bpmn-for-mermaid BPMN for Mermaid Text-first BPMN diagramming and a companion suite of Business Process Agent Skills. Pre-1.0 Mermaid plugin; syntax may still change. Operation unverified. Status and source Availability: Published project. Maturity: Pre-1.0 Mermaid plugin; syntax may still change. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-12-24)."
     },
     {
       "url": "/projects/bpmn-for-mermaid/#bp-skill",
@@ -1645,12 +1645,12 @@
       "headings": [
         "About the project",
         "The Missing Layer",
-        "v0.6.1: Shipped Aug 2026",
+        "v0.14.0: Shipped Dec 2026",
         "A governance workbench, not a diagram editor",
         "What you get here that you don't get from prompting an LLM",
         "Who uses Mermaid Theme Builder",
         "Six community pain points MTB addresses",
-        "What shipped in v0.4 and v0.5",
+        "What shipped from v0.7 to v0.14",
         "Hypothesis Validated",
         "What it's built on",
         "What the builder does",
@@ -1677,21 +1677,21 @@
         "Export fidelity",
         "Diagram-family limits",
         "AI-generated Mermaid drift",
-        "Renderer Intelligence",
-        "Look API Support",
-        "Reference Capability Registry",
-        "Agent Skill Family (SKILL.md)",
-        "Multi-Diagram Splitting",
-        "Shareable URL State",
-        "Vitest 4 Test Suite",
+        "Document Themes",
+        "Legibility Check",
+        "Color Vision Simulation",
+        "Saved Themes",
+        "Mermaid 13",
+        "35 Diagram Families",
+        "Guides for People and Agents",
         "98 sources analyzed",
         "Pain is real and documented",
         "No existing tool fills the gap",
         "Genuine ecosystem gap confirmed",
         "React 19 + Vite 8",
         "Tailwind CSS v4",
-        "Mermaid.js 11.16.0",
-        "TypeScript 7.0 (strict)",
+        "Mermaid.js 13.0.0",
+        "TypeScript 7 (strict)",
         "Playwright e2e Tests",
         "PWA-Ready",
         "Live Diagram Preview",
@@ -1705,10 +1705,10 @@
         "Pan / Zoom Canvas",
         "SKILL.md Package",
         "Open Source, MIT License",
-        "Look API: Classic, Neo, Hand-Drawn",
-        "Reference Tab: 31 Family Registry",
+        "Three Looks: Classic, Neo, Hand-Drawn",
+        "Reference Tab: 35 Family Registry",
         "Multi-Diagram Splitting",
-        "Vitest 4 Test Suite",
+        "Automated Test Suite",
         "Mermaid.js",
         "Mermaid.ai",
         "BPMN for Mermaid",
@@ -1719,7 +1719,7 @@
         "Useful subset, honestly scoped",
         "Need a Mermaid governance layer for your stack?"
       ],
-      "body": "Availability: Published project. Maturity: Reported release v0.6.1. Evidence: Source description only. Delivery: unknown. overkillhill.com / projects / mermaid-theme-builder Mermaid Theme Builder A visual workbench for designing, previewing, and exporting Mermaid diagram themes. Reported release v0.6.1. Operation unverified. Status and source Availability: Published project. Maturity: Reported release v0.6.1. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-09-07). Community Tool Open Source ⤢ Launch Theme Builder Read Research Report View Source on GitHub About the project Visual governance for AI-generated Mermaid diagrams."
+      "body": "Availability: Published project. Maturity: Release v0.14.0, December 2026. Evidence: Source description only. Delivery: unknown. overkillhill.com / projects / mermaid-theme-builder Mermaid Theme Builder A visual workbench for designing, previewing, and exporting Mermaid diagram themes. Release v0.14.0, December 2026. Operation unverified. Status and source Availability: Published project. Maturity: Release v0.14.0, December 2026. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-12-24). Community Tool Open Source ⤢ Launch Theme Builder Read Research Report View Source on GitHub About the project Visual governance for AI-generated Mermaid diagrams."
     },
     {
       "url": "/projects/mermaid-theme-builder/#features",
@@ -1752,18 +1752,18 @@
       "url": "/projects/mermaid-theme-builder/#related-resources",
       "title": "Related Resources — Mermaid Theme Builder | OverKill Hill P³™",
       "category": "Project",
-      "description": "Related Resources Live App: Compose Tab ↗ Live App: Apply Tab ↗ Live App: Extract Tab ↗ GitHub Repository ↗ Skill Family Manifest (FAMILY.md) ↗ SKILL.md Source ↗ BPMN for Mermaid (sibling) Mermaid.js Theming Docs ↗…",
+      "description": "Related Resources Live App: Compose Tab ↗ Live App: Apply Tab ↗ Live App: Extract Tab ↗ GitHub Repository ↗ Skill Catalog (README.md) ↗ SKILL.md Source ↗ BPMN for Mermaid (sibling) Mermaid.js Theming Docs ↗…",
       "headings": [],
-      "body": "Related Resources Live App: Compose Tab ↗ Live App: Apply Tab ↗ Live App: Extract Tab ↗ GitHub Repository ↗ Skill Family Manifest (FAMILY.md) ↗ SKILL.md Source ↗ BPMN for Mermaid (sibling) Mermaid.js Theming Docs ↗ themeVariables Reference ↗ Mermaid.js Syntax Reference ↗ The First Diagram is a Liar All OverKill Hill Projects",
+      "body": "Related Resources Live App: Compose Tab ↗ Live App: Apply Tab ↗ Live App: Extract Tab ↗ GitHub Repository ↗ Skill Catalog (README.md) ↗ SKILL.md Source ↗ BPMN for Mermaid (sibling) Mermaid.js Theming Docs ↗ themeVariables Reference ↗ Mermaid.js Syntax Reference ↗ The First Diagram is a Liar All OverKill Hill Projects",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
       "url": "/projects/mermaid-theme-builder/#release",
-      "title": "v0.6.1: Shipped Aug 2026 — Mermaid Theme Builder | OverKill Hill P³™",
+      "title": "v0.14.0: Shipped Dec 2026 — Mermaid Theme Builder | OverKill Hill P³™",
       "category": "Project",
-      "description": "Current Release v0.6.1: Shipped Aug 2026 Version v0.6.1: shipped Aug 2026 Active Sprint v0.6.x Export & Workflow Polish License MIT: free always Runtime Browser-only · no server · no account Live Tool…",
+      "description": "Current Release v0.14.0: Shipped Dec 2026 Version v0.14.0: shipped Dec 2026 Active Sprint v0.14.x Document Themes License MIT: free always Runtime Browser-only · no server · no account Live Tool…",
       "headings": [],
-      "body": "Current Release v0.6.1: Shipped Aug 2026 Version v0.6.1: shipped Aug 2026 Active Sprint v0.6.x Export & Workflow Polish License MIT: free always Runtime Browser-only · no server · no account Live Tool okhp3.github.io/mermaid-theme-builder ↗ Source github.com/OKHP3/mermaid-theme-builder ↗ Mermaid.js v11.16.0; rendering portability varies by host renderer (v10/v11)",
+      "body": "Current Release v0.14.0: Shipped Dec 2026 Version v0.14.0: shipped Dec 2026 Active Sprint v0.14.x Document Themes License MIT: free always Runtime Browser-only · no server · no account Live Tool okhp3.github.io/mermaid-theme-builder ↗ Source github.com/OKHP3/mermaid-theme-builder ↗ Mermaid.js 13.0.0 in the app; hosts such as GitHub and Notion run their own versions",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -1781,16 +1781,16 @@
       "category": "Project",
       "description": "Roadmap Where the build is going ✓ V0.1: Foundation Shipped Paste, detect, palette, preview, export. Four utility palettes. Prompt scaffold modal. GitHub Pages deploy.",
       "headings": [],
-      "body": "Roadmap Where the build is going ✓ V0.1: Foundation Shipped Paste, detect, palette, preview, export. Four utility palettes. Prompt scaffold modal. GitHub Pages deploy. ✓ V0.2: Brand System Shipped OverKill Hill P³, Glee-fully, and AskJamie brand palettes. Family-specific theming overlays. Extract mode. ✓ V0.3: Architecture Hardening Shipped React 19 + Vite + TypeScript monorepo. Compose tab. 5-tier typography hierarchy. ✓ V0.4: Renderer Intelligence Shipped 7 renderer profiles with parity matrix. Look API (Classic, Neo, Hand-Drawn). Dark/light/system preview. 26+ example files. Diff view. ✓ v0.6.1: Export & Workflow Polish Shipped The 10-skill family, Extract workflow, export preview pane, renderer-profiled exports, and the 31-family Reference registry.",
+      "body": "Roadmap Where the build is going ✓ V0.1: Foundation Shipped Paste, detect, palette, preview, export. Four utility palettes. Prompt scaffold modal. GitHub Pages deploy. ✓ V0.2: Brand System Shipped OverKill Hill P³, Glee-fully, and AskJamie brand palettes. Family-specific theming overlays. Extract mode. ✓ V0.3: Architecture Hardening Shipped React 19 + Vite + TypeScript monorepo. Compose tab. 5-tier typography hierarchy. ✓ V0.4: Renderer Intelligence Shipped 7 renderer profiles with parity matrix. Look API (Classic, Neo, Hand-Drawn). Dark/light/system preview. 26+ example files. Diff view. ✓ v0.5.x: SKILL.md Hardening Shipped Governance logic as portable SKILL.md agent skills for Claude Code, Cursor, and GitHub Copilot. Automated export and renderer-profile tests.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
-      "url": "/projects/mermaid-theme-builder/#since-v03",
-      "title": "What shipped in v0.4 and v0.5 — Mermaid Theme Builder | OverKill Hill P³™",
+      "url": "/projects/mermaid-theme-builder/#since-v06",
+      "title": "What shipped from v0.7 to v0.14 — Mermaid Theme Builder | OverKill Hill P³™",
       "category": "Project",
-      "description": "Since Architecture Hardening (V0.3) What shipped in v0.4 and v0.5 ⚐ Renderer Intelligence Moved from capability notes to active renderer profiles.",
+      "description": "Since August 2026 (v0.6.1) What shipped from v0.7 to v0.14 ▤ Document Themes Paste a whole Markdown document. The builder finds every Mermaid block, previews each one before and after, and saves the document with the…",
       "headings": [],
-      "body": "Since Architecture Hardening (V0.3) What shipped in v0.4 and v0.5 ⚐ Renderer Intelligence Moved from capability notes to active renderer profiles. The workbench now selects export rules based on your target renderer, not just flags what might fail. ◑ Look API Support Mermaid v11.16.0 look API: Classic, Neo, and Hand-Drawn modes, with per-renderer warnings where support is inconsistent. Shipped in v0.4; hardened in v0.5. ◫ Reference Capability Registry 31 diagram-family capability matrix covering renderer × family × version combinations. Was implicit in v0.3; now a dedicated Reference tab.",
+      "body": "Since August 2026 (v0.6.1) What shipped from v0.7 to v0.14 ▤ Document Themes Paste a whole Markdown document. The builder finds every Mermaid block, previews each one before and after, and saves the document with the changes you choose. Prose, existing settings, and skipped diagrams stay as they were. ◉ Legibility Check Every preview measures how many labels reach WCAG AA and lists each color pairing with its ratio. A sweep of all built-in themes and examples found 1,135 of 8,436 labels below AA before v0.13 and 10 after. ◐ Color Vision Simulation See any preview as a person with protanopia, deuteranopia, or tritanopia would, or without color. The simulation is approximate and never reaches an export.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -1799,7 +1799,7 @@
       "category": "Project",
       "description": "Technical Stack What it's built on ⚛ React 19 + Vite 8 Modern component architecture with fast dev iteration. No framework lock-in; the governance logic is extractable independent of the React layer.",
       "headings": [],
-      "body": "Technical Stack What it's built on ⚛ React 19 + Vite 8 Modern component architecture with fast dev iteration. No framework lock-in; the governance logic is extractable independent of the React layer. ◑ Tailwind CSS v4 Utility-first styling with OKH Forge UI System v0.1.0 design tokens. Consistent visual language across the workbench's controls, previews, and export panels. ◫ Mermaid.js 11.16.0 Pinned to a specific version for reproducible rendering. The Look API, 31 diagram families, and full themeVariables coverage, all at a known, tested baseline. ◻ TypeScript 7.0 (strict) Strict mode throughout. Renderer profile types, diagram family unions, and export format contracts are all type-safe, not inferred at runtime.",
+      "body": "Technical Stack What it's built on ⚛ React 19 + Vite 8 Modern component architecture with fast dev iteration. No framework lock-in; the governance logic is extractable independent of the React layer. ◑ Tailwind CSS v4 Utility-first styling with OKH Forge UI System v0.1.0 design tokens. Consistent visual language across the workbench's controls, previews, and export panels. ◫ Mermaid.js 13.0.0 Pinned to a specific version for reproducible rendering. Three looks, 35 diagram families, and themeVariables coverage, all at a known, tested baseline. ◻ TypeScript 7 (strict) Strict mode throughout. Renderer profile types, diagram family unions, and export format contracts are all type-safe, not inferred at runtime.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -2173,7 +2173,7 @@
         "GitHub as source of truth",
         "Need a custom Agent Skills system for your team?"
       ],
-      "body": "Availability: Published catalog project. Maturity: Active build; package maturity varies. Evidence: Source description only. Delivery: unknown. overkillhill.com / skillz-forge Skillz Forge A catalog of reusable, versioned Agent Skill contracts to discover, inspect, and install. Active build; package maturity varies. Operation unverified. Status and source Availability: Published catalog project. Maturity: Active build; package maturity varies. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-09-07)."
+      "body": "Availability: Published catalog project. Maturity: Active build; package maturity varies. Evidence: Source description only. Delivery: unknown. overkillhill.com / skillz-forge Skillz Forge A catalog of reusable, versioned Agent Skill contracts to discover, inspect, and install. Active build; package maturity varies. Operation unverified. Status and source Availability: Published catalog project. Maturity: Active build; package maturity varies. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-12-24)."
     },
     {
       "url": "/skillz-forge/#collaboration",
@@ -2303,7 +2303,7 @@
         "Review required",
         "Incomplete"
       ],
-      "body": "Availability: Published project. Maturity: Active development; static security screening. Evidence: Documented package screening with Cisco Skill Scanner and NVIDIA SkillSpector; scan results are not safety certification. Delivery: unknown. overkillhill.com / skillz-forge / skillz-shield Skillz Shield Security screening for Agent Skill packages, with findings and coverage from two scanning engines. Active development; static security screening. Operation unverified. Status and source Availability: Published project. Maturity: Active development; static security screening."
+      "body": "Availability: Published project. Maturity: Release v1.1.0, December 2026; static security screening. Evidence: Documented package screening with Cisco Skill Scanner and NVIDIA SkillSpector; scan results are not safety certification. Delivery: unknown. overkillhill.com / skillz-forge / skillz-shield Skillz Shield Security screening for Agent Skill packages, with findings and coverage from two scanning engines. Release v1.1.0, December 2026; static security screening. Operation unverified. Status and source Availability: Published project. Maturity: Release v1.1.0, December 2026; static security screening."
     },
     {
       "url": "/skillz-forge/skillz-shield/#boundaries",
@@ -2318,9 +2318,9 @@
       "url": "/skillz-forge/skillz-shield/#get-started",
       "title": "Add inspection to your skill repository — Skillz Shield | OverKill Hill P³™",
       "category": "Project",
-      "description": "Get Started Add inspection to your skill repository The reusable GitHub Action works independently of the websites. Follow the integration guide to pin a reviewed Shield commit, use a disposable GitHub-hosted runner…",
+      "description": "Get Started Add inspection to your skill repository The reusable GitHub Action is on the GitHub Marketplace and works independently of the websites. The current release is v1.1.0, from December 9, 2026.",
       "headings": [],
-      "body": "Get Started Add inspection to your skill repository The reusable GitHub Action works independently of the websites. Follow the integration guide to pin a reviewed Shield commit, use a disposable GitHub-hosted runner with read-only permissions, and keep scan state outside the source checkout. The integration guide and repository README maintain the installation steps and update behavior. Review the evidence and coverage for your own packages before relying on a result. Read the integration guide ↗ View the Action example ↗",
+      "body": "Get Started Add inspection to your skill repository The reusable GitHub Action is on the GitHub Marketplace and works independently of the websites. The current release is v1.1.0, from December 9, 2026. Follow the integration guide to pin a reviewed Shield commit, use a disposable GitHub-hosted runner with read-only permissions, and keep scan state outside the source checkout. The integration guide and repository README maintain the installation steps and update behavior. Review the evidence and coverage for your own packages before relying on a result. Read the integration guide ↗ View the Action example ↗",
       "parent": "/skillz-forge/skillz-shield/"
     },
     {
@@ -2347,7 +2347,7 @@
       "category": "Project",
       "description": "The Method From committed package to reviewable evidence 01 Select A committed change selects its skill package and supporting files. Draft packages are included. Application-only changes skip scanning.",
       "headings": [],
-      "body": "The Method From committed package to reviewable evidence 01 Select A committed change selects its skill package and supporting files. Draft packages are included. Application-only changes skip scanning. 02 Resolve Official stable scanner releases become immutable, verified artifacts for the run. The Shield integration stays pinned to a reviewed commit. 03 Inspect Cisco Skill Scanner and NVIDIA SkillSpector perform static analysis without executing submitted skill instructions, scripts, installers, or dependencies. 04 Review Maintainers receive sanitized findings, coverage, source revisions, package digests, and scanner identities. Missing analysis remains visible.",
+      "body": "The Method From committed package to reviewable evidence 01 Select A committed change selects its skill package and supporting files. Draft packages are included. Application-only changes skip scanning. 02 Resolve Official stable scanner releases become immutable, verified artifacts for the run. New releases are checked with the real engines every six hours. The Shield integration stays pinned to a reviewed commit. 03 Inspect Cisco Skill Scanner and NVIDIA SkillSpector perform static analysis without executing submitted skill instructions, scripts, installers, or dependencies. 04 Review Maintainers receive sanitized findings, coverage, source revisions, package digests, and scanner identities. Missing analysis remains visible.",
       "parent": "/skillz-forge/skillz-shield/"
     },
     {

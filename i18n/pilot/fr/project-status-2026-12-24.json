@@ -1,0 +1,72 @@
+{
+  "language_pair": "en-US -> fr-FR",
+  "source_locale": "en-US",
+  "target_locale": "fr-FR",
+  "direction": "one-way",
+  "source_register": "plainspoken",
+  "artifact_type": "html",
+  "source_base_revision": "b76d5e6fff9ff302ca3159f10e6731ed9d2dc071",
+  "status": "machine-drafted",
+  "review_status": "ai-reviewed",
+  "reviewed_on": "2026-12-24",
+  "review": {
+    "method": "Bounded AI editorial review of the changed status units, using the prior units, the pair dictionary where there is one, and the generated English pages.",
+    "complete": true,
+    "native_or_human": false,
+    "release_accepted": false
+  },
+  "native_or_human_approval": false,
+  "release_accepted": false,
+  "scope": "Only the status units of Skillz Forge, Skillz Shield, Mermaid Theme Builder and BPMN for Mermaid: maturity text, source link and review date. All other target content is preserved.",
+  "pages": [
+    {
+      "source_path": "index.html",
+      "source_sha256": "f0699625a2dac0e614685ea2e68ffbe6f328e426d2fb4ad7cb2b6056b3f2d70f",
+      "target_path": "fr/index.html",
+      "target_sha256": "716bcdf5b022247a56a664a7611c55d576121e6514eeb4ff3fb505d62464cc5b",
+      "units": [
+        {
+          "project": "skillz",
+          "source_maturity": "Active build; package maturity varies",
+          "target_brief": "Construction active ; maturité variable selon les packages. Fonctionnement réel : non vérifié.",
+          "target_text": "Disponibilité : Projet de catalogue publié. Maturité : Construction active ; maturité variable selon les packages. Éléments probants : Description dans la source uniquement. Fonctionnement réel : non vérifié.",
+          "source_link_href": "https://github.com/OKHP3/skillz/blob/17e4a13a2ac59b58a54b3606895561dbeb6d64cc/README.md",
+          "reviewed": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "source_path": "projects/index.html",
+      "source_sha256": "5d8299aa8fc08a4e7ff5448be863450887dc3c604d21348de1e85a0cd534c29d",
+      "target_path": "fr/projects/index.html",
+      "target_sha256": "749fffe6808a0ec5ccc25f292eeb598122087114a88194b295e255e79e8a537c",
+      "units": [
+        {
+          "project": "skillz",
+          "source_maturity": "Active build; package maturity varies",
+          "target_brief": "Construction active ; maturité variable selon les packages. Fonctionnement réel : non vérifié.",
+          "target_text": "Disponibilité : Projet de catalogue publié. Maturité : Construction active ; maturité variable selon les packages. Éléments probants : Description dans la source uniquement. Fonctionnement réel : non vérifié.",
+          "source_link_href": "https://github.com/OKHP3/skillz/blob/17e4a13a2ac59b58a54b3606895561dbeb6d64cc/README.md",
+          "reviewed": "2026-12-24"
+        },
+        {
+          "project": "mermaid-theme-builder",
+          "source_maturity": "Release v0.14.0, December 2026",
+          "target_brief": "Version v0.14.0, décembre 2026. Fonctionnement réel : non vérifié.",
+          "target_text": "Disponibilité : Projet publié. Maturité : Version v0.14.0, décembre 2026. Éléments probants : Description dans la source uniquement. Fonctionnement réel : non vérifié.",
+          "source_link_href": "https://github.com/OKHP3/mermaid-theme-builder/blob/da276bd584b0fe1e99a8a9ed3e8af56696fa4ec4/CHANGELOG.md",
+          "reviewed": "2026-12-24"
+        },
+        {
+          "project": "bpmn-for-mermaid",
+          "source_maturity": "Pre-1.0 Mermaid plugin; syntax may still change",
+          "target_brief": "Plugin Mermaid antérieur à la version 1.0 ; la syntaxe peut encore changer. Fonctionnement réel : non vérifié.",
+          "target_text": "Disponibilité : Projet publié. Maturité : Plugin Mermaid antérieur à la version 1.0 ; la syntaxe peut encore changer. Éléments probants : Description dans la source uniquement. Fonctionnement réel : non vérifié.",
+          "source_link_href": "https://github.com/OKHP3/mermaid-diagram-bpmn/blob/3894563c48c7ef716f21642d2fd5b2d69cacf7a2/README.md",
+          "reviewed": "2026-12-24"
+        }
+      ]
+    }
+  ],
+  "unresolved_terms": []
+}

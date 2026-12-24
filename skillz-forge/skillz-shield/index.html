@@ -195,7 +195,7 @@
 <a href="/skillz-forge/">skillz-forge</a><span>/</span>
 <span>skillz-shield</span>
 </nav>
-<h1 id="page-title">Skillz Shield</h1><p class="hero-sub">Security screening for Agent Skill packages, with findings and coverage from two scanning engines.</p><div data-project-status-disclosure="skillz-shield"><p data-project-status-brief="">Active development; static security screening. Operation unverified.</p><details><summary>Status and source</summary><!-- AUTOGEN:PROJECT-STATUS --><p data-project-status="skillz-shield"><span data-project-status-text="">Availability: Published project. Maturity: Active development; static security screening. Evidence: Documented package screening with Cisco Skill Scanner and NVIDIA SkillSpector; scan results are not safety certification. Delivery: unknown.</span> <a href="https://github.com/OKHP3/skillz-shield/blob/d49ff6afbc4f53087f4bee9156ee47870985ab3e/README.md">Source record</a> (reviewed 2026-09-20).</p><!-- /AUTOGEN:PROJECT-STATUS --><div class="tag-row" data-project-labels="">
+<h1 id="page-title">Skillz Shield</h1><p class="hero-sub">Security screening for Agent Skill packages, with findings and coverage from two scanning engines.</p><div data-project-status-disclosure="skillz-shield"><p data-project-status-brief="">Release v1.1.0, December 2026; static security screening. Operation unverified.</p><details><summary>Status and source</summary><!-- AUTOGEN:PROJECT-STATUS --><p data-project-status="skillz-shield"><span data-project-status-text="">Availability: Published project. Maturity: Release v1.1.0, December 2026; static security screening. Evidence: Documented package screening with Cisco Skill Scanner and NVIDIA SkillSpector; scan results are not safety certification. Delivery: unknown.</span> <a href="https://github.com/OKHP3/skillz-shield/blob/15e05f1be6eefe20e29944ed26bd373cf3e6d1f5/README.md">Source record</a> (reviewed 2026-12-24).</p><!-- /AUTOGEN:PROJECT-STATUS --><div class="tag-row" data-project-labels="">
 <span class="tag">Open Source</span>
 <span class="tag tag--accent">Agent Skill Security</span>
 <span class="tag">GitHub-Native</span>
@@ -224,7 +224,7 @@
 <h3>Select</h3><p>A committed change selects its skill package and supporting files. Draft packages are included. Application-only changes skip scanning.</p>
 </div></div>
 <div class="feature-item"><div aria-hidden="true" class="feature-icon">02</div><div>
-<h3>Resolve</h3><p>Official stable scanner releases become immutable, verified artifacts for the run. The Shield integration stays pinned to a reviewed commit.</p>
+<h3>Resolve</h3><p>Official stable scanner releases become immutable, verified artifacts for the run. New releases are checked with the real engines every six hours. The Shield integration stays pinned to a reviewed commit.</p>
 </div></div>
 <div class="feature-item"><div aria-hidden="true" class="feature-icon">03</div><div>
 <h3>Inspect</h3><p>Cisco Skill Scanner and NVIDIA SkillSpector perform static analysis without executing submitted skill instructions, scripts, installers, or dependencies.</p>
@@ -306,7 +306,7 @@
 <div class="content-block" data-search-index="" id="get-started">
 <div class="section-label">Get Started</div>
 <h2>Add inspection to your skill repository</h2>
-<p>The reusable GitHub Action works independently of the websites. Follow the integration guide to pin a reviewed Shield commit, use a disposable GitHub-hosted runner with read-only permissions, and keep scan state outside the source checkout.</p>
+<p>The reusable GitHub Action is on the <a href="https://github.com/marketplace/actions/skillz-shield" rel="noopener noreferrer" target="_blank">GitHub Marketplace</a> and works independently of the websites. The current release is v1.1.0, from December 9, 2026. Follow the integration guide to pin a reviewed Shield commit, use a disposable GitHub-hosted runner with read-only permissions, and keep scan state outside the source checkout.</p>
 <p>The integration guide and repository README maintain the installation steps and update behavior. Review the evidence and coverage for your own packages before relying on a result.</p>
 <div class="hero-ctas">
 <a class="btn btn-primary" href="https://okhp3.github.io/skillz-shield/integrate/" rel="noopener noreferrer" target="_blank">Read the integration guide ↗</a>
@@ -317,6 +317,7 @@
 <aside aria-label="Project information" class="sidebar-rail">
 <div class="sidebar-meta">
 <details class="project-record"><summary>Project details</summary><div class="meta-row">
+<div class="meta-item"><span class="meta-key">Release</span><span class="meta-val">v1.1.0, December 2026</span></div>
 <div class="meta-item"><span class="meta-key">Role</span><span class="meta-val">Agent Skill security screening</span></div>
 <div class="meta-item"><span class="meta-key">Engines</span><span class="meta-val">Cisco Skill Scanner<br/>NVIDIA SkillSpector</span></div>
 <div class="meta-item"><span class="meta-key">Runs in</span><span class="meta-val">GitHub Actions</span></div>

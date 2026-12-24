@@ -1,0 +1,83 @@
+{
+  "language_pair": "en-US -> es-MX",
+  "source_locale": "en-US",
+  "target_locale": "es-MX",
+  "direction": "one-way",
+  "source_register": "plainspoken",
+  "artifact_type": "html",
+  "source_base_revision": "b76d5e6fff9ff302ca3159f10e6731ed9d2dc071",
+  "voice_profile": "i18n/pilot/es-mx/voice-profile.en-us.json@1.0.0",
+  "dictionary": "i18n/pilot/es-mx/dictionary.en-us-es-mx.json@0.1.0",
+  "status": "machine-drafted",
+  "review_status": "ai-reviewed",
+  "reviewed_on": "2026-12-24",
+  "review": {
+    "method": "Bounded AI editorial review of the changed status units, using the prior units, the pair dictionary where there is one, and the generated English pages.",
+    "complete": true,
+    "native_or_human": false,
+    "release_accepted": false
+  },
+  "native_or_human_approval": false,
+  "release_accepted": false,
+  "scope": "Only the status units of Skillz Forge, Skillz Shield, Mermaid Theme Builder and BPMN for Mermaid: maturity text, source link and review date. All other target content is preserved.",
+  "pages": [
+    {
+      "source_path": "index.html",
+      "source_sha256": "f0699625a2dac0e614685ea2e68ffbe6f328e426d2fb4ad7cb2b6056b3f2d70f",
+      "target_path": "es-mx/index.html",
+      "target_sha256": "644a43c9cb12e0e6a611f6ed4fb148f072e5d9f485894cc84a4026bb75fc0162",
+      "units": [
+        {
+          "project": "skillz",
+          "source_maturity": "Active build; package maturity varies",
+          "target_brief": "En desarrollo activo; la madurez varía según el paquete. Entrega sin verificar.",
+          "target_text": "Disponibilidad: Proyecto de catálogo publicado. Madurez: En desarrollo activo; la madurez varía según el paquete. Evidencia: Solo la descripción de la fuente. Entrega: desconocida.",
+          "source_link_href": "https://github.com/OKHP3/skillz/blob/17e4a13a2ac59b58a54b3606895561dbeb6d64cc/README.md",
+          "reviewed": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "source_path": "projects/index.html",
+      "source_sha256": "5d8299aa8fc08a4e7ff5448be863450887dc3c604d21348de1e85a0cd534c29d",
+      "target_path": "es-mx/projects/index.html",
+      "target_sha256": "e0373d2524cb4afb102b66183751723a154db39d93b9794143ba1b5182776102",
+      "units": [
+        {
+          "project": "skillz",
+          "source_maturity": "Active build; package maturity varies",
+          "target_brief": "En desarrollo activo; la madurez varía según el paquete. Entrega sin verificar.",
+          "target_text": "Disponibilidad: Proyecto de catálogo publicado. Madurez: En desarrollo activo; la madurez varía según el paquete. Evidencia: Solo la descripción de la fuente. Entrega: desconocida.",
+          "source_link_href": "https://github.com/OKHP3/skillz/blob/17e4a13a2ac59b58a54b3606895561dbeb6d64cc/README.md",
+          "reviewed": "2026-12-24"
+        },
+        {
+          "project": "skillz-shield",
+          "source_maturity": "Release v1.1.0, December 2026; static security screening",
+          "target_brief": "Versión v1.1.0, diciembre de 2026; revisión estática de seguridad. Funcionamiento no verificado.",
+          "target_text": "Disponibilidad: Proyecto publicado. Madurez: Versión v1.1.0, diciembre de 2026; revisión estática de seguridad. Evidencia: Revisión documentada de paquetes con Cisco Skill Scanner y NVIDIA SkillSpector; los resultados no certifican su seguridad. Entrega: desconocida.",
+          "source_link_href": "https://github.com/OKHP3/skillz-shield/blob/15e05f1be6eefe20e29944ed26bd373cf3e6d1f5/README.md",
+          "reviewed": "2026-12-24"
+        },
+        {
+          "project": "mermaid-theme-builder",
+          "source_maturity": "Release v0.14.0, December 2026",
+          "target_brief": "Versión v0.14.0, diciembre de 2026. Entrega sin verificar.",
+          "target_text": "Disponibilidad: Proyecto publicado. Madurez: Versión v0.14.0, diciembre de 2026. Evidencia: Solo la descripción de la fuente. Entrega: desconocida.",
+          "source_link_href": "https://github.com/OKHP3/mermaid-theme-builder/blob/da276bd584b0fe1e99a8a9ed3e8af56696fa4ec4/CHANGELOG.md",
+          "reviewed": "2026-12-24"
+        },
+        {
+          "project": "bpmn-for-mermaid",
+          "source_maturity": "Pre-1.0 Mermaid plugin; syntax may still change",
+          "target_brief": "Plugin de Mermaid anterior a la versión 1.0; la sintaxis todavía puede cambiar. Entrega sin verificar.",
+          "target_text": "Disponibilidad: Proyecto publicado. Madurez: Plugin de Mermaid anterior a la versión 1.0; la sintaxis todavía puede cambiar. Evidencia: Solo la descripción de la fuente. Entrega: desconocida.",
+          "source_link_href": "https://github.com/OKHP3/mermaid-diagram-bpmn/blob/3894563c48c7ef716f21642d2fd5b2d69cacf7a2/README.md",
+          "reviewed": "2026-12-24"
+        }
+      ]
+    }
+  ],
+  "unresolved_terms": [],
+  "prior_incremental_review": "i18n/pilot/es-mx/murderbird-v1-2-live-exhibit-projects-review-2026-12-08.json"
+}
