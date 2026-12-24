@@ -56,8 +56,8 @@
         "summary": "Source description only.",
         "source": "site-src/pages/projects/bpmn-for-mermaid/index.main.html",
         "delivery": "unknown",
-        "revision": "3894563c48c7ef716f21642d2fd5b2d69cacf7a2",
-        "url": "https://github.com/OKHP3/mermaid-diagram-bpmn/blob/3894563c48c7ef716f21642d2fd5b2d69cacf7a2/README.md"
+        "revision": "38a435d1220d735025316717e8fed05a7d015f24",
+        "url": "https://github.com/OKHP3/mermaid-diagram-bpmn/blob/38a435d1220d735025316717e8fed05a7d015f24/README.md"
       }
     },
     {
@@ -67,7 +67,7 @@
       "kind": "detail",
       "availability": "Published project page",
       "maturity": "Interactive tutorial and evidence archive",
-      "reviewed": "2026-09-29",
+      "reviewed": "2026-12-24",
       "shelf": true,
       "shelf_exception": null,
       "evidence": {
@@ -75,8 +75,8 @@
         "summary": "Source description only.",
         "source": "site-src/pages/projects/diagram-truth/index.main.html",
         "delivery": "unknown",
-        "revision": "35ab169efb7965eaf7c0662c1069f08e41a4c277",
-        "url": "https://github.com/OKHP3/overkill-hill/blob/35ab169efb7965eaf7c0662c1069f08e41a4c277/site-src/pages/projects/diagram-truth/index.main.html"
+        "revision": "100e5a6daa6e1e91a89e9df9d7ae2b38b7ca7ef9",
+        "url": "https://github.com/OKHP3/first-diagram-is-a-liar/blob/100e5a6daa6e1e91a89e9df9d7ae2b38b7ca7ef9/README.md"
       }
     },
     {
@@ -218,7 +218,7 @@
       "route": "/projects/mermaid-theme-builder/",
       "kind": "detail",
       "availability": "Published project",
-      "maturity": "Release v0.14.0, December 2026",
+      "maturity": "Release v0.15.0, December 2026",
       "reviewed": "2026-12-24",
       "shelf": true,
       "shelf_exception": null,
@@ -227,8 +227,8 @@
         "summary": "Source description only.",
         "source": "site-src/pages/projects/mermaid-theme-builder/index.main.html",
         "delivery": "unknown",
-        "revision": "da276bd584b0fe1e99a8a9ed3e8af56696fa4ec4",
-        "url": "https://github.com/OKHP3/mermaid-theme-builder/blob/da276bd584b0fe1e99a8a9ed3e8af56696fa4ec4/CHANGELOG.md"
+        "revision": "4ff8bf85a212b6850d54fb581915cb7b27e61255",
+        "url": "https://github.com/OKHP3/mermaid-theme-builder/blob/4ff8bf85a212b6850d54fb581915cb7b27e61255/CHANGELOG.md"
       }
     },
     {
@@ -265,8 +265,8 @@
         "summary": "Source description only.",
         "source": "site-src/pages/skillz-forge/index.main.html",
         "delivery": "unknown",
-        "revision": "17e4a13a2ac59b58a54b3606895561dbeb6d64cc",
-        "url": "https://github.com/OKHP3/skillz/blob/17e4a13a2ac59b58a54b3606895561dbeb6d64cc/README.md"
+        "revision": "461fe764b8c9116d8c6c7ac6cf7037f5a8b0b144",
+        "url": "https://github.com/OKHP3/skillz/blob/461fe764b8c9116d8c6c7ac6cf7037f5a8b0b144/README.md"
       }
     },
     {

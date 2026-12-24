@@ -892,7 +892,7 @@
       "category": "Project",
       "description": "Build Progress Where the project is The prototype became a published plugin. Version 0.2.0 rebuilds it for Mermaid 13. ✓ Prototype Shipped Hand-written line parser, automatic layout, and SVG renderer with no bpmn-js.",
       "headings": [],
-      "body": "Build Progress Where the project is The prototype became a published plugin. Version 0.2.0 rebuilds it for Mermaid 13. ✓ Prototype Shipped Hand-written line parser, automatic layout, and SVG renderer with no bpmn-js. Showed that a readable text language can draw BPMN shapes inside Mermaid. ✓ v0.1: npm Plugin Shipped Published to npm in August 2026 for Mermaid 12.4.1 and earlier. ✓ v0.2: Mermaid 13 Built Rebuilt engine, the rest of the descriptive element set, position-aware errors, editor support, accessibility titles, theme colors, and tests. ○ v1.0: Stable Syntax Planned Lock the syntax after community feedback.",
+      "body": "Build Progress Where the project is The prototype became a published plugin. Version 0.2.0 rebuilds it for Mermaid 13. ✓ Prototype Shipped Hand-written line parser, automatic layout, and SVG renderer with no bpmn-js. Showed that a readable text language can draw BPMN shapes inside Mermaid. ✓ v0.1: npm Plugin Shipped Published to npm in August 2026. Use the tested pairing with Mermaid 12.4.1. ✓ v0.2: Mermaid 13 Built Rebuilt engine, the rest of the descriptive element set, position-aware errors, editor support, accessibility titles, theme colors, and tests. ○ v1.0: Stable Syntax Planned Lock the syntax after community feedback.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
@@ -928,16 +928,16 @@
       "category": "Project",
       "description": "Project Surfaces Where to find the project ▶ Try the Playground ↗ In-browser parser and SVG renderer. Paste bpmn-beta, see output. ◻ GitHub Repo ↗ Full source, DSL spec, architecture notes, and decision log.",
       "headings": [],
-      "body": "Project Surfaces Where to find the project ▶ Try the Playground ↗ In-browser parser and SVG renderer. Paste bpmn-beta, see output. ◻ GitHub Repo ↗ Full source, DSL spec, architecture notes, and decision log. ⬡ Agent Skills Browser ↗ Browse and download the 15 core BP-SKILL agent skills, one at a time or as a suite ZIP, with variable layer templates. ☰ User Guide ↗ A first diagram, every construct with a picture, embedding, and troubleshooting. One page is written for AI agents.",
+      "body": "Project Surfaces Where to find the project ▶ Try the Playground ↗ In-browser parser and SVG renderer. Paste bpmn-beta, see output. ◻ GitHub Repo ↗ Full source, DSL spec, architecture notes, and decision log. ⬡ Agent Skills Browser ↗ Browse and download the 15 core BP-SKILL agent skills, one at a time or as a suite ZIP, with variable layer templates. ☰ User Guide ↗ A first diagram, every construct with a picture, embedding, and troubleshooting. For an assistant, start with the agent quick reference .",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
       "url": "/projects/bpmn-for-mermaid/#prototype-status",
       "title": "What's working, what's not — BPMN for Mermaid | OverKill Hill P³™",
       "category": "Project",
-      "description": "Current Prototype Status What's working, what's not The playground and the source on GitHub are version 0.2.0, for Mermaid 13. It is not on npm yet.",
+      "description": "Current Prototype Status What's working, what's not Use the playground or build the 0.2.0 source candidate for Mermaid 13.0.0. On December 24, 2026, npm still distributes @okhp3/mermaid-diagram-bpmn 0.1.1.",
       "headings": [],
-      "body": "Current Prototype Status What's working, what's not The playground and the source on GitHub are version 0.2.0, for Mermaid 13. It is not on npm yet. As of December 23, 2026, npm has @okhp3/mermaid-diagram-bpmn 0.1.1, which needs Mermaid 12.4.1 or earlier and does not work on Mermaid 13. ✓ Version 0.2.0 is a Mermaid 13 diagram plugin. It runs in the browser, in Node, and on Mermaid's command line. ✓ Draws events, activities, five gateways, data, notes, groups, pools, lanes, and flows, with markers for loops, repeated work, and compensation. ✓ Reads and draws the 22 reference models of the BPMN Model Interchange Working Group in the project's own tests. The coverage page lists what five of them need that the language cannot write.",
+      "body": "Current Prototype Status What's working, what's not Use the playground or build the 0.2.0 source candidate for Mermaid 13.0.0. On December 24, 2026, npm still distributes @okhp3/mermaid-diagram-bpmn 0.1.1. Pair that legacy package with Mermaid 12.4.1. It cannot run on Mermaid 13. ✓ Version 0.2.0 is a Mermaid 13 diagram plugin. It runs in the browser, in Node, and on Mermaid's command line. ✓ Draws events, activities, five gateways, data, notes, groups, pools, lanes, and flows, with markers for loops, repeated work, and compensation. ✓ The project tests text adaptations of 22 BPMN Model Interchange Working Group examples. The coverage page lists what five of them need that the language cannot write.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
@@ -988,14 +988,14 @@
         "Prompts, Mermaid, and renders archived",
         "Specialty records archived",
         "Council-Assisted Scoring documented in v0.5",
-        "Process Knowledge current writing",
+        "Process Knowledge published",
         "Source before polish.",
         "Comparison needs conditions.",
         "Disagreement is useful data.",
         "ROY is a heuristic.",
         "Make the handoff survive."
       ],
-      "body": "Availability: Published project page. Maturity: Interactive tutorial and evidence archive. Evidence: Source description only. Delivery: unknown. overkillhill.com / projects / diagram-truth Diagram Truth The workbench for turning a tidy first diagram into a more honest one. Interactive tutorial and evidence archive. Step 3 observed September 29, 2026; full tutorial acceptance unverified. Status and source Availability: Published project page. Maturity: Interactive tutorial and evidence archive. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-09-29)."
+      "body": "Availability: Published project page. Maturity: Interactive tutorial and evidence archive. Evidence: Source description only. Delivery: unknown. overkillhill.com / projects / diagram-truth Diagram Truth The workbench for turning a tidy first diagram into a more honest one. Interactive tutorial and evidence archive. Step 3 observed September 29, 2026; full tutorial acceptance unverified. Status and source Availability: Published project page. Maturity: Interactive tutorial and evidence archive. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-12-24)."
     },
     {
       "url": "/projects/diagram-truth/#companion",
@@ -1656,16 +1656,16 @@
       "url": "/projects/mermaid-theme-builder/",
       "title": "Mermaid Theme Builder | OverKill Hill P³™",
       "category": "Project",
-      "description": "Visual governance for AI-generated Mermaid diagrams. Define a theme once, apply it anywhere, export styled code and LLM prompt scaffolds. Free, MIT licensed.",
+      "description": "Preview Mermaid 13 themes, preserve diagram settings and export code, images or page CSS. Check a Markdown file or give an agent the same theme.",
       "headings": [
         "About the project",
         "The Missing Layer",
-        "v0.14.0: Shipped Dec 2026",
+        "v0.15.0: Shipped Dec 2026",
         "A governance workbench, not a diagram editor",
         "What you get here that you don't get from prompting an LLM",
         "Who uses Mermaid Theme Builder",
         "Six community pain points MTB addresses",
-        "What shipped from v0.7 to v0.14",
+        "What shipped from v0.7 to v0.15",
         "Hypothesis Validated",
         "What it's built on",
         "What the builder does",
@@ -1692,6 +1692,8 @@
         "Export fidelity",
         "Diagram-family limits",
         "AI-generated Mermaid drift",
+        "Mermaid 13 themes",
+        "One stylesheet for a site",
         "Document Themes",
         "Legibility Check",
         "Color Vision Simulation",
@@ -1734,7 +1736,7 @@
         "Useful subset, honestly scoped",
         "Need a Mermaid governance layer for your stack?"
       ],
-      "body": "Availability: Published project. Maturity: Release v0.14.0, December 2026. Evidence: Source description only. Delivery: unknown. overkillhill.com / projects / mermaid-theme-builder Mermaid Theme Builder A visual workbench for designing, previewing, and exporting Mermaid diagram themes. Release v0.14.0, December 2026. Operation unverified. Status and source Availability: Published project. Maturity: Release v0.14.0, December 2026. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-12-24). Community Tool Open Source ⤢ Launch Theme Builder Read Research Report View Source on GitHub About the project Visual governance for AI-generated Mermaid diagrams."
+      "body": "Availability: Published project. Maturity: Release v0.15.0, December 2026. Evidence: Source description only. Delivery: unknown. overkillhill.com / projects / mermaid-theme-builder Mermaid Theme Builder A visual workbench for designing, previewing, and exporting Mermaid diagram themes. Release v0.15.0, December 2026. Operation unverified. Status and source Availability: Published project. Maturity: Release v0.15.0, December 2026. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-12-24). Community Tool Open Source ⤢ Launch Theme Builder Read Research Report View Source on GitHub About the project Visual governance for AI-generated Mermaid diagrams."
     },
     {
       "url": "/projects/mermaid-theme-builder/#features",
@@ -1751,7 +1753,7 @@
       "category": "Project",
       "description": "Built For Who uses Mermaid Theme Builder ◈ Enterprise Architects Need repeatable visual standards across hundreds of diagrams. One governed theme applies consistently: no manual re-styling after every AI generation.",
       "headings": [],
-      "body": "Built For Who uses Mermaid Theme Builder ◈ Enterprise Architects Need repeatable visual standards across hundreds of diagrams. One governed theme applies consistently: no manual re-styling after every AI generation. ⚡ AI Power Users Generate 10+ diagrams per week through LLMs. Prompt scaffolds keep every output on-brand from generation one: no follow-up style cycles. ▤ Documentation Teams Maintain visual consistency across technical docs at scale. Export a shared theme once, apply it everywhere: GitHub, Confluence, Notion, Obsidian. ◎ Product Managers Create stakeholder-ready architecture diagrams that look intentional, not auto-generated. Clean presentation styling without manual CSS work. </> Developers Document systems with consistent styling baked in.",
+      "body": "Built For Who uses Mermaid Theme Builder ◈ Enterprise Architects Need repeatable visual standards across hundreds of diagrams. One governed theme applies consistently: no manual re-styling after every AI generation. ⚡ AI Power Users Give an assistant your theme and target renderer before it drafts the diagram. Check the result in the place you plan to publish it. ▤ Documentation Teams Maintain visual consistency across technical docs at scale. Export a shared theme once, apply it everywhere: GitHub, Confluence, Notion, Obsidian. ◎ Product Managers Create stakeholder-ready architecture diagrams that look intentional, not auto-generated. Clean presentation styling without manual CSS work. </> Developers Document systems with consistent styling baked in.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -1774,11 +1776,11 @@
     },
     {
       "url": "/projects/mermaid-theme-builder/#release",
-      "title": "v0.14.0: Shipped Dec 2026 — Mermaid Theme Builder | OverKill Hill P³™",
+      "title": "v0.15.0: Shipped Dec 2026 — Mermaid Theme Builder | OverKill Hill P³™",
       "category": "Project",
-      "description": "Current Release v0.14.0: Shipped Dec 2026 Version v0.14.0: shipped Dec 2026 Active Sprint v0.14.x Document Themes License MIT: free always Runtime Browser-only · no server · no account Live Tool…",
+      "description": "Current Release v0.15.0: Shipped Dec 2026 Version v0.15.0: shipped Dec 2026 Active Sprint v0.15.x Mermaid 13 Themes License MIT: free always Runtime Browser-only · no server · no account Live Tool…",
       "headings": [],
-      "body": "Current Release v0.14.0: Shipped Dec 2026 Version v0.14.0: shipped Dec 2026 Active Sprint v0.14.x Document Themes License MIT: free always Runtime Browser-only · no server · no account Live Tool okhp3.github.io/mermaid-theme-builder ↗ Source github.com/OKHP3/mermaid-theme-builder ↗ Mermaid.js 13.0.0 in the app; hosts such as GitHub and Notion run their own versions",
+      "body": "Current Release v0.15.0: Shipped Dec 2026 Version v0.15.0: shipped Dec 2026 Active Sprint v0.15.x Mermaid 13 Themes License MIT: free always Runtime Browser-only · no server · no account Live Tool okhp3.github.io/mermaid-theme-builder ↗ Source github.com/OKHP3/mermaid-theme-builder ↗ Mermaid.js 13.0.0 in the app; hosts such as GitHub and Notion run their own versions",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -1787,7 +1789,7 @@
       "category": "Project",
       "description": "Research Validation Hypothesis Validated Built against a validated research hypothesis, not shipped on a hunch. ◉ 98 sources analyzed GitHub issues, Stack Overflow threads, enterprise documentation, and community…",
       "headings": [],
-      "body": "Research Validation Hypothesis Validated Built against a validated research hypothesis, not shipped on a hunch. ◉ 98 sources analyzed GitHub issues, Stack Overflow threads, enterprise documentation, and community forums, all pointing to the same gap in the Mermaid ecosystem. ◆ Pain is real and documented Users across every major LLM tool report the same struggle: Mermaid theming is inconsistent, renderer-dependent, and invisible to AI generation workflows. ⊕ No existing tool fills the gap No tool combines theme governance + LLM scaffolding + renderer-awareness in a single, free, browser-based workbench. This is the gap MTB fills.",
+      "body": "Research Validation Hypothesis Validated Built against a validated research hypothesis, not shipped on a hunch. ◉ 98 sources analyzed GitHub issues, Stack Overflow threads, enterprise documentation, and community forums, all pointing to the same gap in the Mermaid ecosystem. ◆ Pain is real and documented Users across every major LLM tool report the same struggle: Mermaid theming is inconsistent, renderer-dependent, and invisible to AI generation workflows. ⊕ No existing tool fills the gap Compare the preview with the target renderer and reuse the same theme in your next prompt or document. ◱ Genuine ecosystem gap confirmed The product fills a documented gap at the intersection of diagram-as-code and AI generation, not an incremental improvement on an existing tool category.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -1801,11 +1803,11 @@
     },
     {
       "url": "/projects/mermaid-theme-builder/#since-v06",
-      "title": "What shipped from v0.7 to v0.14 — Mermaid Theme Builder | OverKill Hill P³™",
+      "title": "What shipped from v0.7 to v0.15 — Mermaid Theme Builder | OverKill Hill P³™",
       "category": "Project",
-      "description": "Since August 2026 (v0.6.1) What shipped from v0.7 to v0.14 ▤ Document Themes Paste a whole Markdown document. The builder finds every Mermaid block, previews each one before and after, and saves the document with the…",
+      "description": "Since August 2026 (v0.6.1) What shipped from v0.7 to v0.15 ▤ Mermaid 13 themes Compare 34 themeable diagram types in Compose. Apply keeps the title, layout and curve settings you wrote.",
       "headings": [],
-      "body": "Since August 2026 (v0.6.1) What shipped from v0.7 to v0.14 ▤ Document Themes Paste a whole Markdown document. The builder finds every Mermaid block, previews each one before and after, and saves the document with the changes you choose. Prose, existing settings, and skipped diagrams stay as they were. ◉ Legibility Check Every preview measures how many labels reach WCAG AA and lists each color pairing with its ratio. A sweep of all built-in themes and examples found 1,135 of 8,436 labels below AA before v0.13 and 10 after. ◐ Color Vision Simulation See any preview as a person with protanopia, deuteranopia, or tritanopia would, or without color. The simulation is approximate and never reaches an export.",
+      "body": "Since August 2026 (v0.6.1) What shipped from v0.7 to v0.15 ▤ Mermaid 13 themes Compare 34 themeable diagram types in Compose. Apply keeps the title, layout and curve settings you wrote. Choose a destination to see its export in the preview and diff. The default export targets Mermaid 10 through 13. ◐ One stylesheet for a site Export a page theme as CSS for Mermaid 13. Set a dark theme for readers who prefer it, or use the switch already on your site. For a single figure, download SVG or PNG with the theme background and font. ▤ Document Themes Paste a whole Markdown document. The builder finds every Mermaid block, previews each one before and after, and saves the document with the changes you choose. Prose, existing settings, and skipped diagrams stay as they were.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -1841,7 +1843,7 @@
       "category": "Project",
       "description": "Why This Exists What you get here that you don't get from prompting an LLM ✗ Prompting an LLM Generates CSS variable blobs you paste and re-prompt until something looks right.",
       "headings": [],
-      "body": "Why This Exists What you get here that you don't get from prompting an LLM ✗ Prompting an LLM Generates CSS variable blobs you paste and re-prompt until something looks right. No live preview, no iteration feedback, result varies by model. No renderer awareness; you find out what breaks when you paste it. ✓ Mermaid Theme Builder Pick a color, see every diagram type update instantly. Export as a themeVariables block, a Markdown style bootstrap, or a renderer-aware prompt scaffold. The scaffold gives AI tools brand guidance before generation; check the result in your target renderer. This is a visual governance layer for the Mermaid.js ecosystem, not a commercial product, not a SaaS, not a competitor to Mermaid.ai. It runs entirely in your browser. No account. No data collected.",
+      "body": "Why This Exists What you get here that you don't get from prompting an LLM ✗ Prompting an LLM Generates CSS variable blobs you paste and re-prompt until something looks right. No live preview, no iteration feedback, result varies by model. No renderer awareness; you find out what breaks when you paste it. ✓ Mermaid Theme Builder Pick a color, see every diagram type update instantly. Export as a themeVariables block, a Markdown style bootstrap, or a renderer-aware prompt scaffold. The scaffold gives AI tools brand guidance before generation; check the result in your target renderer. Design and apply a theme in your browser without an account. Plausible counts page views. Google Fonts receives font requests. Your diagram text and palette stay in the browser.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -2303,7 +2305,7 @@
       "category": "Project",
       "description": "Honest Scope A discovery workbench, not a marketplace Skillz Forge Is ◆ A public Agent Skills discovery workbench ◆ A generated catalog of repository skill content ◆ A way to inspect and install SKILL.md files ◆ A way…",
       "headings": [],
-      "body": "Honest Scope A discovery workbench, not a marketplace Skillz Forge Is ◆ A public Agent Skills discovery workbench ◆ A generated catalog of repository skill content ◆ A way to inspect and install SKILL.md files ◆ A way to compose curated or local skill stacks ◆ A GitHub collaboration bridge: issues, PRs, discussions ◆ Open source, browser-only, no login, free always Skillz Forge Is Not • Not a replacement for GitHub • Not an authenticated social network • Not a hosted agent runtime • Not a guarantee that every skill is production-ready • Not a marketplace requiring payment or account creation • Not a second Prompt Forge • Not a claim that all skills are complete or validated",
+      "body": "Honest Scope A discovery workbench, not a marketplace Skillz Forge Is ◆ A public Agent Skills discovery workbench ◆ A generated catalog of repository skill content ◆ A way to inspect and install SKILL.md files ◆ A way to compose curated or local skill stacks ◆ A GitHub collaboration bridge: issues, PRs, discussions ◆ Browse the public catalog without an account Skillz Forge Is Not • Not a replacement for GitHub • Not an authenticated social network • Not a hosted agent runtime • Not a guarantee that every skill is production-ready • Not a marketplace requiring payment or account creation • Not a second Prompt Forge • Not a claim that all skills are complete or validated",
       "parent": "/skillz-forge/"
     },
     {

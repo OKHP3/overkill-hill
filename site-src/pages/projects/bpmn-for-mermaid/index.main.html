@@ -153,8 +153,8 @@
 <div class="feature-item">
 <div aria-hidden="true" class="feature-icon">☰</div>
 <div>
-<h3><a href="https://github.com/OKHP3/mermaid-diagram-bpmn/tree/main/docs/guide" rel="noopener noreferrer" target="_blank">User Guide ↗</a></h3>
-<p>A first diagram, every construct with a picture, embedding, and troubleshooting. One page is written for AI agents.</p>
+<h3><a href="https://github.com/OKHP3/mermaid-diagram-bpmn/blob/main/docs/guide/README.md" rel="noopener noreferrer" target="_blank">User Guide ↗</a></h3>
+<p>A first diagram, every construct with a picture, embedding, and troubleshooting. For an assistant, start with the <a href="https://okhp3.github.io/mermaid-diagram-bpmn/llms.txt" rel="noopener noreferrer" target="_blank">agent quick reference</a>.</p>
 </div>
 </div>
 </div>
@@ -290,18 +290,18 @@
 <h2>What's working, what's not</h2>
 <div class="status-callout">
 <!-- PUBLISH-DAY: update the next paragraph when 0.2.0 is on npm. -->
-<p id="npm-status">The playground and the source on GitHub are version 0.2.0, for Mermaid 13. It is not on npm yet. As of December 23, 2026, npm has <code>@okhp3/mermaid-diagram-bpmn</code> 0.1.1, which needs Mermaid 12.4.1 or earlier and does not work on Mermaid 13.</p>
+<p id="npm-status">Use the playground or build the <a href="https://github.com/OKHP3/mermaid-diagram-bpmn/blob/main/docs/mermaid-compatibility.md" rel="noopener noreferrer" target="_blank">0.2.0 source candidate</a> for Mermaid 13.0.0. On December 24, 2026, npm still distributes <code>@okhp3/mermaid-diagram-bpmn</code> 0.1.1. Pair that legacy package with Mermaid 12.4.1. It cannot run on Mermaid 13.</p>
 <ul>
 <li><span class="s-ok">✓</span> Version 0.2.0 is a Mermaid 13 diagram plugin. It runs in the browser, in Node, and on Mermaid's command line.</li>
 <li><span class="s-ok">✓</span> Draws events, activities, five gateways, data, notes, groups, pools, lanes, and flows, with markers for loops, repeated work, and compensation.</li>
-<li><span class="s-ok">✓</span> Reads and draws the 22 reference models of the BPMN Model Interchange Working Group in the project's own tests. The <a href="https://github.com/OKHP3/mermaid-diagram-bpmn/blob/main/app/docs/conformance.md" rel="noopener noreferrer" target="_blank">coverage page</a> lists what five of them need that the language cannot write.</li>
+<li><span class="s-ok">✓</span> The project tests text adaptations of 22 BPMN Model Interchange Working Group examples. The <a href="https://github.com/OKHP3/mermaid-diagram-bpmn/blob/main/app/docs/conformance.md" rel="noopener noreferrer" target="_blank">coverage page</a> lists what five of them need that the language cannot write.</li>
 <li><span class="s-ok">✓</span> Also draws the process in text characters, for terminals, code comments, and pull requests.</li>
 <li><span class="s-ok">✓</span> Every line of a file is understood or reported with its position.</li>
 <li><span class="s-ok">✓</span> Editor support through Mermaid's language server: errors while typing, hover, rename, completion, and outline.</li>
 <li><span class="s-warn">⚠</span> Pre-1.0. The syntax can still change.</li>
 <li><span class="s-ok">✓</span> BP-SKILL v0.3 agent skill suite: 15 core SKILL.md files, 9 variable layer templates, Process Narrative Specification schema, eval suite.</li>
 <li><span class="s-ok">✓</span> Agent Skills browser at /skills in the playground app, with single-file and suite ZIP downloads.</li>
-<li><span class="s-ok">✓</span> A <a href="https://github.com/OKHP3/mermaid-diagram-bpmn/tree/main/docs/guide" rel="noopener noreferrer" target="_blank">user guide</a> for people, with one page that an AI agent can work from.</li>
+<li><span class="s-ok">✓</span> A <a href="https://github.com/OKHP3/mermaid-diagram-bpmn/blob/main/docs/guide/README.md" rel="noopener noreferrer" target="_blank">user guide</a> for people, with one page that an AI agent can work from.</li>
 </ul>
 </div>
 </div>
@@ -328,7 +328,7 @@
 </div>
 </div>
 <div class="why-note">
-                This is an <strong>independent open-source Mermaid plugin</strong>, not a commercial product. It is not part of Mermaid. Mermaid issue <a href="https://github.com/mermaid-js/mermaid/issues/9252" rel="noopener noreferrer" target="_blank">#9252</a> proposes a first-party BPMN diagram with the same keyword. It was open and undecided on December 23, 2026.
+                This is an <strong>independent open-source Mermaid plugin</strong>, not a commercial product. It is not part of Mermaid. Mermaid issue <a href="https://github.com/mermaid-js/mermaid/issues/9252" rel="noopener noreferrer" target="_blank">#9252</a> proposes a first-party BPMN diagram with the same keyword. The proposal was still open on December 24, 2026.
               </div>
 </div>
 <!-- WHERE IT FITS ────────────────────────────────── -->
@@ -481,7 +481,7 @@
 <span class="progress-marker progress-marker--done">✓</span>
 <div class="progress-phase-content">
 <p class="progress-phase-title">v0.1: npm Plugin <span class="phase-pill phase-pill--shipped">Shipped</span></p>
-<p class="progress-phase-desc">Published to npm in August 2026 for Mermaid 12.4.1 and earlier.</p>
+<p class="progress-phase-desc">Published to npm in August 2026. Use the tested pairing with Mermaid 12.4.1.</p>
 </div>
 </li>
 <li class="progress-phase">
@@ -668,7 +668,7 @@
 </div>
 <div class="faq-item">
 <p class="faq-q">What if Mermaid ships its own BPMN diagram?</p>
-<p class="faq-a"><a href="https://github.com/mermaid-js/mermaid/issues/9252" rel="noopener noreferrer" target="_blank">Issue #9252</a> proposes a first-party Mermaid BPMN diagram with the same keyword and another spelling. It was open and undecided on December 23, 2026. Version 0.2.0 reads both spellings. Before a Mermaid diagram with this keyword ships, this plugin <a href="https://github.com/mermaid-js/mermaid/issues/9252#issuecomment-8021898901" rel="noopener noreferrer" target="_blank">will move to a keyword of its own</a>, and the change will be documented for anyone who has both installed.</p>
+<p class="faq-a"><a href="https://github.com/mermaid-js/mermaid/issues/9252" rel="noopener noreferrer" target="_blank">Issue #9252</a> proposes a first-party Mermaid BPMN diagram with the same keyword and another spelling. The proposal was still open on December 24, 2026. Version 0.2.0 reads both spellings. Before a Mermaid diagram with this keyword ships, this plugin <a href="https://github.com/mermaid-js/mermaid/issues/9252#issuecomment-8021898901" rel="noopener noreferrer" target="_blank">will move to a keyword of its own</a>, and the change will be documented for anyone who has both installed.</p>
 </div>
 <div class="faq-item">
 <p class="faq-q">Can I render this in GitHub or GitLab today?</p>
@@ -696,7 +696,7 @@
 <blockquote>
 <p>Mermaid has flowcharts, sequence diagrams, Gantt charts, entity-relationship diagrams, state diagrams, mindmaps, and more. But if you need to show a business process to a process analyst, accurately and in a way they can read without you explaining your notation, Mermaid has nothing.</p>
 <p>BPMN is the standard. It has been since 2004. It has ISO status. It's taught in enterprise architecture programs. And it's conspicuously absent from Mermaid's diagram type library.</p>
-<p><em>bpmn-beta is the bridge. Not the whole spec. Not an XML importer. A readable, Mermaid-native syntax that renders BPMN shapes, the ones people actually use, and fits inside a Markdown code fence.</em></p>
+<p><em>Write a process in a <code>bpmn-beta</code> code fence. Use the playground or a host with this independent plugin registered to render it. Keep the text alongside the process it describes.</em></p>
 </blockquote>
 <p class="builder-sig">OverKill Hill P³ · May 2026</p>
 </div>
@@ -736,7 +736,7 @@
 </div>
 <div class="meta-item">
 <span class="meta-key">Mermaid compatibility</span>
-<span class="meta-val">0.2.0: Mermaid 13. 0.1.1: 12.4.1 or earlier.</span>
+<span class="meta-val">0.2.0: Mermaid 13. 0.1.1: pin Mermaid 12.4.1.</span>
 </div>
 <div class="meta-item">
 <span class="meta-key">Created</span>

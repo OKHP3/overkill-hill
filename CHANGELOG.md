@@ -6,10 +6,11 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 
 - BPMN for Mermaid: why the project exists, where a process, an agent skill and a run meet, which of four repositories
   owns what, and the state of version 0.2.0 (source and playground) and npm (still 0.1.1).
-- Mermaid Theme Builder: from v0.6.1 to v0.14.0. New release card, shipped list and roadmap, Mermaid 13 facts, install
-  example pinned to the new tag, and a corrected privacy answer: the app counts page views with Plausible.
+- Mermaid Theme Builder now describes the deployed v0.15.0 app, Mermaid 13 themes, site CSS, preserved diagram settings
+  and the drift check. The installation examples still verify the published v0.14.0 tag.
 - Skillz Forge and Skillz Shield: the process capture pathway as it works today, and Shield v1.1.0 on the GitHub Marketplace.
-- Status records for these four, with the matching units on the en-GB, es-MX and French pages.
+- Diagram Truth marks the Final Cut as published and links the reading edition and field guide.
+- Refresh project status sources and correct the two Mermaid summaries in English and five regional versions.
 - BPMN for Mermaid, SHOAL and the Mac Studio workbench: the project links are cards again. Their old classes had no
   style rules, so the links ran together as one paragraph.
 

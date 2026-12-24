@@ -19,36 +19,36 @@
   },
   "native_or_human_approval": false,
   "release_accepted": false,
-  "scope": "Only the status units of Skillz Forge, Skillz Shield, Mermaid Theme Builder and BPMN for Mermaid: maturity text, source link and review date. All other target content is preserved.",
+  "scope": "Update existing project status units for Skillz Forge, Skillz Shield, Diagram Truth, Mermaid Theme Builder and BPMN for Mermaid where present. Revise the two Mermaid project descriptions. Keep the existing page inventory and release state.",
   "pages": [
     {
       "source_path": "index.html",
-      "source_sha256": "f0699625a2dac0e614685ea2e68ffbe6f328e426d2fb4ad7cb2b6056b3f2d70f",
+      "source_sha256": "e6906a911d2553d699f47d9b782ce6a8db8be441cb5f531bb553e1d3c6df8ff4",
       "target_path": "en-gb/index.html",
-      "target_sha256": "615cd650b96dd7e62e6f0eb467967baec5dd31677d5e2fc4557b1e438de4fa96",
+      "target_sha256": "0cbe987d286b937c2d85f69e44f41b1f106839f744271e5670859afee326f877",
       "units": [
         {
           "project": "skillz",
           "source_maturity": "Active build; package maturity varies",
           "target_brief": "Active build; package maturity varies. Delivery unverified.",
           "target_text": "Availability: Published catalog project. Maturity: Active build; package maturity varies. Evidence: Source description only. Delivery: unknown.",
-          "source_link_href": "https://github.com/OKHP3/skillz/blob/17e4a13a2ac59b58a54b3606895561dbeb6d64cc/README.md",
+          "source_link_href": "https://github.com/OKHP3/skillz/blob/461fe764b8c9116d8c6c7ac6cf7037f5a8b0b144/README.md",
           "reviewed": "2026-12-24"
         }
       ]
     },
     {
       "source_path": "projects/index.html",
-      "source_sha256": "5d8299aa8fc08a4e7ff5448be863450887dc3c604d21348de1e85a0cd534c29d",
+      "source_sha256": "bc0b55e09b422f8bde9f83960e488cc932f41197dcc573d24cd613df5f94b8da",
       "target_path": "en-gb/projects/index.html",
-      "target_sha256": "d56f4523a7f4ac3ba7355efec66475547580ba75498aea03f608ad17342cddf3",
+      "target_sha256": "4970ce5279a3158c38190e037199500e76685246821a26ea187a2f7971ab4a34",
       "units": [
         {
           "project": "skillz",
           "source_maturity": "Active build; package maturity varies",
           "target_brief": "Active build; package maturity varies. Delivery unverified.",
           "target_text": "Availability: Published catalog project. Maturity: Active build; package maturity varies. Evidence: Source description only. Delivery: unknown.",
-          "source_link_href": "https://github.com/OKHP3/skillz/blob/17e4a13a2ac59b58a54b3606895561dbeb6d64cc/README.md",
+          "source_link_href": "https://github.com/OKHP3/skillz/blob/461fe764b8c9116d8c6c7ac6cf7037f5a8b0b144/README.md",
           "reviewed": "2026-12-24"
         },
         {
@@ -61,10 +61,10 @@
         },
         {
           "project": "mermaid-theme-builder",
-          "source_maturity": "Release v0.14.0, December 2026",
-          "target_brief": "Release v0.14.0, December 2026. Delivery unverified.",
-          "target_text": "Availability: Published project. Maturity: Release v0.14.0, December 2026. Evidence: Source description only. Delivery: unknown.",
-          "source_link_href": "https://github.com/OKHP3/mermaid-theme-builder/blob/da276bd584b0fe1e99a8a9ed3e8af56696fa4ec4/CHANGELOG.md",
+          "source_maturity": "Release v0.15.0, December 2026",
+          "target_brief": "Release v0.15.0, December 2026. Delivery unverified.",
+          "target_text": "Availability: Published project. Maturity: Release v0.15.0, December 2026. Evidence: Source description only. Delivery: unknown.",
+          "source_link_href": "https://github.com/OKHP3/mermaid-theme-builder/blob/4ff8bf85a212b6850d54fb581915cb7b27e61255/CHANGELOG.md",
           "reviewed": "2026-12-24"
         },
         {
@@ -72,8 +72,26 @@
           "source_maturity": "Pre-1.0 Mermaid plugin; syntax may still change",
           "target_brief": "Pre-1.0 Mermaid plugin; syntax may still change. Delivery unverified.",
           "target_text": "Availability: Published project. Maturity: Pre-1.0 Mermaid plugin; syntax may still change. Evidence: Source description only. Delivery: unknown.",
-          "source_link_href": "https://github.com/OKHP3/mermaid-diagram-bpmn/blob/3894563c48c7ef716f21642d2fd5b2d69cacf7a2/README.md",
+          "source_link_href": "https://github.com/OKHP3/mermaid-diagram-bpmn/blob/38a435d1220d735025316717e8fed05a7d015f24/README.md",
           "reviewed": "2026-12-24"
+        },
+        {
+          "project": "diagram-truth",
+          "source_maturity": "Interactive tutorial and evidence archive",
+          "target_brief": "Interactive tutorial and evidence archive. Step 3 observed 29 September 2026; full tutorial acceptance unverified.",
+          "target_text": "Availability: Published project page. Maturity: Interactive tutorial and evidence archive. Evidence: Source description only. Delivery: unknown.",
+          "source_link_href": "https://github.com/OKHP3/first-diagram-is-a-liar/blob/100e5a6daa6e1e91a89e9df9d7ae2b38b7ca7ef9/README.md",
+          "reviewed": "2026-12-24"
+        }
+      ],
+      "descriptions": [
+        {
+          "project": "mermaid-theme-builder",
+          "target_html": "Preview Mermaid 13 themes, keep your diagram settings and export code, images or a stylesheet for your site."
+        },
+        {
+          "project": "bpmn-for-mermaid",
+          "target_html": "Write a process in <code>bpmn-beta</code> and preview it in the playground. This independent Mermaid plugin covers a descriptive subset of BPMN 2.0."
         }
       ]
     }
