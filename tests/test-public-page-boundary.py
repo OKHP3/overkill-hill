@@ -39,6 +39,145 @@ def load_script(name: str):
     return module
 
 
+def discovers_html_by_source_pattern(source: str) -> bool:
+    """Recognize explicit and dynamically assembled HTML discovery patterns."""
+    source = re.sub(r"\\\s*\n", " ", source)
+    direct_discovery = re.compile(
+        r"iter_public_html_files|is_public_page_path|"
+        r"\.(?:rglob|glob)\s*\(\s*[\"'][^\"']*\.html|"
+        r"git\s+ls-files[^\n]*\.html|"
+        r"\bfind\b[^\n]*(?:-iname?\s+[\"'][^\"']*\.html[\"']|\.html\b)|"
+        r"(?:\*\*/)?\*\.html\b|"
+        r"\b(?:find|iter)_html_files\s*\(",
+        re.IGNORECASE,
+    )
+    if direct_discovery.search(source):
+        return True
+
+    has_enumeration = re.search(
+        r"\.(?:rglob|glob)\s*\(|\bglob(?:\.sync)?\s*\(|"
+        r"os\.(?:walk|scandir)\s*\(",
+        source,
+        re.IGNORECASE,
+    )
+    has_html_suffix = re.search(r"[\"']\.html[\"']", source, re.IGNORECASE)
+    has_suffix_check = re.search(
+        r"\.suffix\b|\.endswith\s*\(", source, re.IGNORECASE
+    )
+    if has_enumeration and has_html_suffix and has_suffix_check:
+        return True
+
+    # An extension or glob may be assembled from fragments, kept in a named
+    # extension variable, or interpolated. Do not treat arbitrary HTML markup
+    # (for example, a selector named "html") as evidence of page discovery.
+    has_assembled_html_literal = re.search(
+        r"[\"'][^\"']*(?:\*\.|\.)[\"']\s*\+\s*[\"']html[\"']|"
+        r"[\"']html[\"']\s*\+\s*[\"'][^\"']*(?:\*\.|\.)[\"']",
+        source,
+        re.IGNORECASE,
+    )
+    has_html_extension_variable = re.search(
+        r"\b(?:html[_-]?(?:ext|extension|suffix)|(?:ext|extension|suffix)[_-]?html|"
+        r"ext|extension|suffix)\s*=\s*[\"']\.?html[\"']",
+        source,
+        re.IGNORECASE,
+    )
+    has_html_pattern_variable = re.search(
+        r"\b(?:html[_-]?pattern|glob[_-]?pattern|pattern)\s*=\s*[\"']"
+        r"[^\"']*\.html[\"']",
+        source,
+        re.IGNORECASE,
+    )
+    has_html_format_pattern = re.search(
+        r"[\"'][^\"']*(?:\*\.|\.)\{[^\"']*\}[^\"']*[\"']\s*\.format"
+        r"\s*\([^)]*[\"']html[\"']",
+        source,
+        re.IGNORECASE,
+    )
+    has_dynamic_assembly = re.search(
+        r"\+|f[\"']|`[^`]*\$\{|\.format\s*\(",
+        source,
+        re.IGNORECASE,
+    )
+    has_glob = re.search(
+        r"\.(?:rglob|glob)\s*\(|\bglob(?:\.sync)?\s*\(",
+        source,
+        re.IGNORECASE,
+    )
+    if (
+        has_glob
+        and (
+            (has_html_pattern_variable or has_html_format_pattern)
+            or (
+                has_dynamic_assembly
+                and (
+                    has_assembled_html_literal
+                    or has_html_extension_variable
+                )
+            )
+        )
+    ) or (
+        has_suffix_check
+        and (
+            has_html_extension_variable
+            or has_assembled_html_literal
+            or has_html_format_pattern
+        )
+        and has_dynamic_assembly
+    ):
+        return True
+
+    # Walking is a discovery mechanism only when coupled to an HTML-specific
+    # suffix check; generic walks used for JSON/assets are not page scanners.
+    return bool(
+        re.search(r"os\.(?:walk|scandir)\s*\(", source, re.IGNORECASE)
+        and has_suffix_check
+        and (
+            has_assembled_html_literal
+            or has_html_extension_variable
+            or re.search(r"[\"']\.html[\"']", source, re.IGNORECASE)
+        )
+    )
+
+
+def active_workflow_files(workflows_dir: Path) -> list[Path]:
+    """Return active workflow files, excluding nested archive directories."""
+    return sorted(
+        path
+        for path in Path(workflows_dir).iterdir()
+        if path.is_file() and path.suffix.lower() in {".yml", ".yaml"}
+    )
+
+
+def workflow_run_commands(source: str) -> list[str]:
+    """Extract inline and block-scalar run commands from workflow YAML."""
+    lines = source.splitlines()
+    commands: list[str] = []
+    index = 0
+    while index < len(lines):
+        match = re.match(r"^(\s*)(-\s+)?run:\s*(.*)$", lines[index])
+        if not match:
+            index += 1
+            continue
+
+        indent = len(match.group(1)) + len(match.group(2) or "")
+        value = match.group(3).strip()
+        if value in {"|", "|-", "|+", ">", ">-", ">+"}:
+            index += 1
+            block = []
+            while index < len(lines):
+                line = lines[index]
+                if line.strip() and len(line) - len(line.lstrip()) <= indent:
+                    break
+                block.append(line)
+                index += 1
+            commands.append("\n".join(block))
+        else:
+            commands.append(value)
+            index += 1
+    return commands
+
+
 class ExternalArchiveRetryTests(unittest.TestCase):
     def test_transient_failure_then_success(self) -> None:
         links = load_script("check-links")
@@ -75,14 +214,6 @@ class ExternalArchiveRetryTests(unittest.TestCase):
 
 class PublicPageBoundaryTests(unittest.TestCase):
     def test_active_html_scanners_are_registered_and_boundary_checked(self) -> None:
-        discovery = re.compile(
-            r"iter_public_html_files|is_public_page_path|"
-            r"\.(?:rglob|glob)\s*\(\s*[\"'][^\"']*\.html|"
-            r"os\.(?:walk|scandir)\s*\(|"
-            r"git\s+ls-files[^\n]*\.html|"
-            r"\b(?:find|iter)_html_files\s*\(",
-            re.IGNORECASE,
-        )
         registry = public_page_boundary.HTML_SCANNER_REGISTRY
         self.assertTrue(registry)
 
@@ -98,7 +229,7 @@ class PublicPageBoundaryTests(unittest.TestCase):
             ):
                 continue
             source = path.read_text(encoding="utf-8", errors="replace")
-            if discovery.search(source):
+            if discovers_html_by_source_pattern(source):
                 candidates.add(path.name)
         self.assertEqual(
             candidates,
@@ -161,6 +292,94 @@ class PublicPageBoundaryTests(unittest.TestCase):
             dict(registry_rows),
             registry,
             "README scanner inventory must match the executable registry",
+        )
+
+    def test_scanner_detection_catches_assembled_html_but_not_other_inventories(self) -> None:
+        html_bypasses = (
+            'pattern = "*." + "html"\nroot.glob(pattern)\n',
+            'extension = "html"\nroot.glob("*." + extension)\n',
+            'extension = "html"\nif path.suffix == "." + extension:\n    scan(path)\n',
+            'extension = "html"\nif path.name.endswith("." + extension):\n    scan(path)\n',
+            'const extension = "html";\nglob("**/*." + extension);\n',
+            'const extension = "html";\nglob(`**/*.${extension}`);\n',
+            'pattern = "*.{}".format("html")\nroot.glob(pattern)\n',
+            'suffix = "." + "html"\nif path.suffix == suffix:\n    scan(path)\n',
+            'pattern = "*.html"\nroot.glob(pattern)\n',
+        )
+        for source in html_bypasses:
+            with self.subTest(source=source):
+                self.assertTrue(discovers_html_by_source_pattern(source))
+
+        non_html_inventories = (
+            'for path in root.rglob("*.json"):\n    load(path)\n',
+            'extension = "json"\nif path.suffix == "." + extension:\n    load(path)\n',
+            'for path in root.glob("*.png"):\n    optimize(path)\n',
+            'for path in root.rglob("*"):\n    if path.suffix in {".png", ".woff2"}:\n        process(path)\n',
+            'for directory, names, files in os.walk(root):\n    inspect_json(files)\n',
+        )
+        for source in non_html_inventories:
+            with self.subTest(source=source):
+                self.assertFalse(discovers_html_by_source_pattern(source))
+
+    def test_active_workflows_do_not_inline_discover_html_files(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="workflow-html-inventory-") as directory:
+            workflows = Path(directory)
+            archived = workflows / "archive"
+            archived.mkdir()
+            (workflows / "active.yml").write_text(
+                "steps:\n"
+                "  - run: |\n"
+                "      find . -type f -name '*.html' -print\n",
+                encoding="utf-8",
+            )
+            (workflows / "assets.yaml").write_text(
+                "steps:\n"
+                "  - run: |\n"
+                "      find assets -type f -name '*.json' -print\n",
+                encoding="utf-8",
+            )
+            (workflows / "glob.yml").write_text(
+                "steps:\n"
+                "  - run: |\n"
+                "      for page in **/*.html; do echo \"$page\"; done\n",
+                encoding="utf-8",
+            )
+            (archived / "old.yml").write_text(
+                "steps:\n"
+                "  - run: |\n"
+                "      git ls-files '*.html'\n",
+                encoding="utf-8",
+            )
+
+            files = active_workflow_files(workflows)
+            self.assertEqual(
+                {path.name for path in files},
+                {"active.yml", "assets.yaml", "glob.yml"},
+            )
+            active_discoveries = [
+                (path.name, command)
+                for path in files
+                for command in workflow_run_commands(
+                    path.read_text(encoding="utf-8")
+                )
+                if discovers_html_by_source_pattern(command)
+            ]
+            self.assertEqual(
+                {path for path, _ in active_discoveries},
+                {"active.yml", "glob.yml"},
+            )
+
+        candidates = [
+            f"{path.relative_to(ROOT).as_posix()} run command"
+            for path in active_workflow_files(ROOT / ".github" / "workflows")
+            for command in workflow_run_commands(path.read_text(encoding="utf-8"))
+            if discovers_html_by_source_pattern(command)
+        ]
+        self.assertEqual(
+            candidates,
+            [],
+            "active workflows must delegate HTML discovery to a registered script "
+            "or add a documented, tested exception",
         )
 
     def test_html_inventories_share_boundary_and_keep_narrow_exceptions(self) -> None:
@@ -328,6 +547,27 @@ class PublicPageBoundaryTests(unittest.TestCase):
                 "es-mx/about/index.html": (
                     "<main><p>Vosotros usáis el ordenador.</p></main>"
                 ),
+                "en-gb/visible-prose/index.html": (
+                    "<html><head><title>favorite</title>"
+                    '<meta name="description" content="color gray neighbor traveling">'
+                    "</head><body>"
+                    '<main title="favorite color" data-copy="gray">'
+                    '<p hidden>favorite color</p>'
+                    '<p aria-hidden="true">gray neighbor</p>'
+                    '<p style="display: none">traveling</p>'
+                    "<p>Our favorite color is gray; a neighbor is traveling.</p>"
+                    "</main></body></html>"
+                ),
+                "es-mx/visible-prose/index.html": (
+                    "<html><head><title>vosotros</title>"
+                    '<meta name="description" content="ordenador">'
+                    "</head><body>"
+                    '<main title="vosotros ordenador" alt="ordenador">'
+                    '<p hidden>Vosotros usáis el ordenador.</p>'
+                    '<p aria-hidden="true">Vosotros usáis el ordenador.</p>'
+                    "<p>Vosotros usáis el ordenador.</p>"
+                    "</main></body></html>"
+                ),
                 "fr/about/index.html": "<main><p>Our favorite color is gray.</p></main>",
                 "i18n/pilot/es-mx/reviewed/index.html": (
                     "<main><p>Vosotros usáis el ordenador.</p></main>"
@@ -349,8 +589,20 @@ class PublicPageBoundaryTests(unittest.TestCase):
                     for path in voice.find_locale_html_files("es-mx", root)
                 }
                 self.assertEqual(en_us_paths, {"index.html", "fr/about/index.html"})
-                self.assertEqual(en_gb_paths, {"en-gb/about/index.html"})
-                self.assertEqual(es_mx_paths, {"es-mx/about/index.html"})
+                self.assertEqual(
+                    en_gb_paths,
+                    {
+                        "en-gb/about/index.html",
+                        "en-gb/visible-prose/index.html",
+                    },
+                )
+                self.assertEqual(
+                    es_mx_paths,
+                    {
+                        "es-mx/about/index.html",
+                        "es-mx/visible-prose/index.html",
+                    },
+                )
 
                 en_us_findings = voice.lint_file(root / "index.html")
                 en_gb_findings = voice.lint_locale_file(
@@ -368,6 +620,41 @@ class PublicPageBoundaryTests(unittest.TestCase):
                     {finding.label for finding in es_mx_findings},
                     {"Spain Spanish: vosotros", "Spain Spanish: ordenador"},
                 )
+                en_gb_visible_findings = voice.lint_locale_file(
+                    root / "en-gb/visible-prose/index.html", "en-gb"
+                )
+                self.assertEqual(
+                    {finding.label for finding in en_gb_visible_findings},
+                    {
+                        "US spelling: favorite",
+                        "US spelling: color",
+                        "US spelling: gray",
+                        "US spelling: neighbor",
+                        "US spelling: traveling",
+                    },
+                )
+                self.assertEqual(len(en_gb_visible_findings), 5)
+                self.assertTrue(
+                    all(
+                        "Our favorite color is gray; a neighbor is traveling."
+                        in finding.excerpt
+                        for finding in en_gb_visible_findings
+                    )
+                )
+                es_mx_visible_findings = voice.lint_locale_file(
+                    root / "es-mx/visible-prose/index.html", "es-mx"
+                )
+                self.assertEqual(
+                    {finding.label for finding in es_mx_visible_findings},
+                    {"Spain Spanish: vosotros", "Spain Spanish: ordenador"},
+                )
+                self.assertEqual(len(es_mx_visible_findings), 2)
+                self.assertTrue(
+                    all(
+                        finding.excerpt == "Vosotros usáis el ordenador."
+                        for finding in es_mx_visible_findings
+                    )
+                )
 
                 with tempfile.TemporaryDirectory(prefix="voice-locale-baseline-") as baseline_dir:
                     baseline_path = Path(baseline_dir) / "baseline.json"
@@ -375,6 +662,16 @@ class PublicPageBoundaryTests(unittest.TestCase):
                         baseline_path,
                         en_us_findings,
                         {"en-gb": en_gb_findings, "es-mx": es_mx_findings},
+                    )
+                    written_baseline = json.loads(
+                        baseline_path.read_text(encoding="utf-8")
+                    )
+                    self.assertEqual(
+                        written_baseline["locale_rule_fingerprints"],
+                        {
+                            locale: voice.locale_rule_fingerprint(locale)
+                            for locale in ("en-gb", "es-mx")
+                        },
                     )
                     self.assertEqual(
                         voice.load_baseline(baseline_path),
@@ -387,6 +684,29 @@ class PublicPageBoundaryTests(unittest.TestCase):
                             "es-mx": Counter(f.identity for f in es_mx_findings),
                         },
                     )
+                    changed_en_gb_rules = [
+                        *voice.VOICE_LOCALE_PATTERNS["en-gb"],
+                        (
+                            "US spelling: analyze",
+                            re.compile(r"\banalyze\b", re.IGNORECASE),
+                            "use 'analyse'",
+                        ),
+                    ]
+                    with patch.dict(
+                        voice.VOICE_LOCALE_PATTERNS,
+                        {"en-gb": changed_en_gb_rules},
+                    ):
+                        # en-US remains readable independently of locale rule
+                        # changes; only the locale baseline is invalidated.
+                        self.assertEqual(
+                            voice.load_baseline(baseline_path),
+                            Counter(finding.identity for finding in en_us_findings),
+                        )
+                        with self.assertRaisesRegex(
+                            ValueError,
+                            r"locale rule profile for en-gb has changed",
+                        ):
+                            voice.load_locale_baselines(baseline_path)
 
         baseline_path = SCRIPTS / "voice-lint-baseline.json"
         self.assertEqual(
