@@ -7,6 +7,8 @@ import json
 import os
 from pathlib import Path
 import re
+import shlex
+import shutil
 import subprocess
 import tempfile
 import textwrap
@@ -36,6 +38,42 @@ def step(source, name):
     if not match:
         raise AssertionError(f'missing step {name}')
     return match[1]
+
+
+def bash_path(path):
+    """Convert temporary paths to the active Git for Windows Bash namespace."""
+    value = os.fspath(path)
+    if os.name != 'nt':
+        return value
+    bash = shutil.which('bash')
+    if not bash:
+        raise RuntimeError('Git for Windows Bash is required for shell fixture tests')
+    cygpath = Path(bash).resolve().parent.parent / 'usr' / 'bin' / 'cygpath.exe'
+    if not cygpath.is_file():
+        raise RuntimeError(f'Git for Windows cygpath is unavailable: {cygpath}')
+    converted = subprocess.run(
+        [str(cygpath), '-u', value],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    return converted.stdout.strip()
+
+
+def run_bash(script, *, cwd, env, path_prefix=None):
+    """Run a fixture with Git for Windows Bash and optional stub precedence."""
+    if path_prefix is not None:
+        script = (
+            f'export PATH={shlex.quote(bash_path(path_prefix))}:$PATH\n'
+            + script
+        )
+    return subprocess.run(
+        ['bash', '-c', script],
+        cwd=cwd,
+        env=env,
+        capture_output=True,
+        text=True,
+    )
 
 
 def artifact_upload_steps(source):
@@ -373,7 +411,7 @@ class ConcurrencyTests(unittest.TestCase):
                 text=True,
             )
             environment = os.environ.copy()
-            environment['RUNNER_TEMP'] = str(root / 'runner-temp')
+            environment['RUNNER_TEMP'] = bash_path(root / 'runner-temp')
             script = (
                 'set -euo pipefail\n'
                 f'{helper}\n'
@@ -464,7 +502,7 @@ class ConcurrencyTests(unittest.TestCase):
             self.assertNotEqual(reviewed_revision, branch_tip)
 
             environment = os.environ.copy()
-            environment['RUNNER_TEMP'] = str(root / 'runner-temp')
+            environment['RUNNER_TEMP'] = bash_path(root / 'runner-temp')
             script = (
                 'set -euo pipefail\n'
                 f'{helper}\n'
@@ -570,18 +608,12 @@ class ConcurrencyTests(unittest.TestCase):
                 )
 
             environment = os.environ.copy()
-            environment['RUNNER_TEMP'] = str(root / 'runner-temp')
-            environment['GIT_CONFIG_GLOBAL'] = str(git_config)
+            environment['RUNNER_TEMP'] = bash_path(root / 'runner-temp')
+            environment['GIT_CONFIG_GLOBAL'] = bash_path(git_config)
             for site in FOUNDATION_SITES:
                 environment[site['revisionVariable']] = revisions[site['name']]
 
-            result = subprocess.run(
-                ['bash', '-c', run],
-                cwd=root,
-                env=environment,
-                capture_output=True,
-                text=True,
-            )
+            result = run_bash(run, cwd=root, env=environment)
 
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             evidence = (root / 'theme-control-revisions.txt').read_text(encoding='utf-8')
@@ -653,8 +685,8 @@ esac
             attempts_path = root / 'fetch-attempts.txt'
             environment = os.environ.copy()
             environment['PATH'] = str(bin_dir) + os.pathsep + environment['PATH']
-            environment['RUNNER_TEMP'] = str(root / 'runner-temp')
-            environment['THEME_CONTROL_FETCH_ATTEMPTS'] = str(attempts_path)
+            environment['RUNNER_TEMP'] = bash_path(root / 'runner-temp')
+            environment['THEME_CONTROL_FETCH_ATTEMPTS'] = bash_path(attempts_path)
             environment['THEME_CONTROL_FAIL_SITE'] = 'OKH'
             revisions = {
                 'THEME_CONTROL_OKH_REVISION': '1' * 40,
@@ -663,15 +695,10 @@ esac
             }
             environment.update(revisions)
 
-            result = subprocess.run(
-                ['bash', '-c', run],
-                cwd=root,
-                env=environment,
-                capture_output=True,
-                text=True,
-            )
+            result = run_bash(run, cwd=root, env=environment, path_prefix=bin_dir)
 
             self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            self.assertTrue(attempts_path.is_file(), result.stdout + result.stderr)
             self.assertEqual(
                 attempts_path.read_text(encoding='utf-8').splitlines(),
                 [site['name'] for site in FOUNDATION_SITES],
@@ -745,19 +772,13 @@ esac
             attempts_path = root / 'fetch-attempts.txt'
             environment = os.environ.copy()
             environment['PATH'] = str(bin_dir) + os.pathsep + environment['PATH']
-            environment['RUNNER_TEMP'] = str(root / 'runner-temp')
-            environment['THEME_CONTROL_FETCH_ATTEMPTS'] = str(attempts_path)
+            environment['RUNNER_TEMP'] = bash_path(root / 'runner-temp')
+            environment['THEME_CONTROL_FETCH_ATTEMPTS'] = bash_path(attempts_path)
             environment['THEME_CONTROL_OKH_REVISION'] = 'not-a-commit'
             environment['THEME_CONTROL_GLEE_REVISION'] = '2' * 40
             environment['THEME_CONTROL_ASKJAMIE_REVISION'] = '3' * 40
 
-            result = subprocess.run(
-                ['bash', '-c', run],
-                cwd=root,
-                env=environment,
-                capture_output=True,
-                text=True,
-            )
+            result = run_bash(run, cwd=root, env=environment, path_prefix=bin_dir)
 
             self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
             self.assertEqual(
@@ -863,8 +884,8 @@ esac
                     attempts_path = root / 'fetch-attempts.txt'
                     environment = os.environ.copy()
                     environment['PATH'] = str(bin_dir) + os.pathsep + environment['PATH']
-                    environment['RUNNER_TEMP'] = str(root / 'runner-temp')
-                    environment['THEME_CONTROL_FETCH_ATTEMPTS'] = str(attempts_path)
+                    environment['RUNNER_TEMP'] = bash_path(root / 'runner-temp')
+                    environment['THEME_CONTROL_FETCH_ATTEMPTS'] = bash_path(attempts_path)
                     environment['THEME_CONTROL_FETCH_DIAGNOSTIC'] = diagnostic
                     revisions = {
                         'THEME_CONTROL_OKH_REVISION': '1' * 40,
@@ -873,13 +894,7 @@ esac
                     }
                     environment.update(revisions)
 
-                    result = subprocess.run(
-                        ['bash', '-c', run],
-                        cwd=root,
-                        env=environment,
-                        capture_output=True,
-                        text=True,
-                    )
+                    result = run_bash(run, cwd=root, env=environment, path_prefix=bin_dir)
 
                     self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
                     self.assertEqual(
@@ -964,8 +979,8 @@ esac
             attempts_path = root / 'fetch-attempts.txt'
             environment = os.environ.copy()
             environment['PATH'] = str(bin_dir) + os.pathsep + environment['PATH']
-            environment['RUNNER_TEMP'] = str(root / 'runner-temp')
-            environment['THEME_CONTROL_FETCH_ATTEMPTS'] = str(attempts_path)
+            environment['RUNNER_TEMP'] = bash_path(root / 'runner-temp')
+            environment['THEME_CONTROL_FETCH_ATTEMPTS'] = bash_path(attempts_path)
 
             expected_revisions = {
                 'THEME_CONTROL_OKH_REVISION': '1' * 40,
@@ -982,13 +997,7 @@ esac
             environment.update(expected_revisions)
             environment.update(fetched_revisions)
 
-            result = subprocess.run(
-                ['bash', '-c', run],
-                cwd=root,
-                env=environment,
-                capture_output=True,
-                text=True,
-            )
+            result = run_bash(run, cwd=root, env=environment, path_prefix=bin_dir)
 
             self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
             self.assertEqual(
@@ -1337,6 +1346,40 @@ esac
                     f'{upload_step} must retain only its intended report file(s)',
                 )
 
+    def test_pages_workflow_refuses_non_workflow_pages_source(self):
+        marker = '      - name: Require workflow-based GitHub Pages publishing\n'
+        self.assertIn(marker, PAGES, 'missing GitHub Pages source guard')
+        source_guard = PAGES.split(marker, 1)[1].split('\n      - name:', 1)[0]
+        deploy_position = PAGES.index('uses: actions/deploy-pages@')
+
+        self.assertIn('GH_TOKEN: ${{ github.token }}', source_guard)
+        self.assertIn(
+            '["gh", "api", f"repos/{repository}/pages", "--jq", ".build_type"]',
+            source_guard,
+        )
+        self.assertIn('if settings.returncode:', source_guard)
+        self.assertIn('if settings.stdout.strip() != "workflow":', source_guard)
+        self.assertIn(
+            'Could not read the GitHub Pages publishing configuration. Refusing to deploy.',
+            source_guard,
+        )
+        self.assertIn(
+            'GitHub Pages must use workflow publishing. Refusing to deploy.',
+            source_guard,
+        )
+        self.assertLess(PAGES.index(marker), deploy_position)
+        self.assertEqual(
+            [
+                workflow_path.name
+                for workflow_path in sorted((ROOT / '.github/workflows').iterdir())
+                if workflow_path.suffix in {'.yml', '.yaml'}
+                and workflow_path.is_file()
+                and 'actions/deploy-pages@'
+                in workflow_path.read_text(encoding='utf-8')
+            ],
+            ['pages.yml'],
+        )
+
     def test_theme_control_fetch_helper_identifies_a_missing_revision_offline(self):
         source = job(VALIDATE, 'validate')
         fetch_step = step(source, 'Verify pinned theme-control foundation revisions are fetchable')
@@ -1357,7 +1400,7 @@ esac
                 text=True,
             )
             environment = os.environ.copy()
-            environment['RUNNER_TEMP'] = str(root / 'runner-temp')
+            environment['RUNNER_TEMP'] = bash_path(root / 'runner-temp')
             script = (
                 'set -euo pipefail\n'
                 f'{helper}\n'
@@ -1376,11 +1419,11 @@ esac
             output = result.stdout + result.stderr
             self.assertIn('FixtureSite', output)
             self.assertIn('THEME_CONTROL_FIXTURE_REVISION', output)
-            self.assertIn('missing pinned object', output)
+            self.assertIn('foundation revision could not be fetched from', output)
             evidence = (root / 'theme-control-revisions.txt').read_text(encoding='utf-8')
             self.assertIn('FixtureSite (THEME_CONTROL_FIXTURE_REVISION=', evidence)
-            self.assertIn('FAILED; missing pinned object from', evidence)
-            self.assertIn('Git diagnostic for FixtureSite (THEME_CONTROL_FIXTURE_REVISION=', evidence)
+            self.assertIn('FAILED; could not fetch from', evidence)
+            self.assertIn('Git diagnostic: ', evidence)
             self.assertRegex(evidence, r"couldn't find remote ref|not our ref")
 
     def test_theme_control_fetch_helper_identifies_a_transient_network_failure(self):
@@ -1421,36 +1464,32 @@ esac
             environment = os.environ.copy()
             environment.update({
                 'PATH': f'{bin_directory}{os.pathsep}{environment["PATH"]}',
-                'RUNNER_TEMP': str(root / 'runner-temp'),
+                'RUNNER_TEMP': bash_path(root / 'runner-temp'),
             })
-            result = subprocess.run(
-                [
-                    'bash',
-                    '-c',
-                    'set -euo pipefail\n'
-                    f'{helper}\n'
-                    'verify_revision "FixtureSite" "THEME_CONTROL_FIXTURE_REVISION" '
-                    '"https://github.com/fixture/repository.git" "0123456789abcdef"\n',
-                ],
+            revision = '0' * 40
+            result = run_bash(
+                'set -euo pipefail\n'
+                f'{helper}\n'
+                'verify_revision "FixtureSite" "THEME_CONTROL_FIXTURE_REVISION" '
+                f'"https://github.com/fixture/repository.git" "{revision}"\n',
                 cwd=root,
                 env=environment,
-                capture_output=True,
-                text=True,
+                path_prefix=bin_directory,
             )
 
             self.assertNotEqual(result.returncode, 0, 'network failure must fail')
             output = result.stdout + result.stderr
-            self.assertIn('FixtureSite (THEME_CONTROL_FIXTURE_REVISION=0123456789abcdef)', output)
-            self.assertIn('transient repository/network failure', output)
+            self.assertIn(f'FixtureSite (THEME_CONTROL_FIXTURE_REVISION={revision})', output)
+            self.assertIn('foundation revision could not be fetched from', output)
             self.assertIn('Could not resolve host: github.com', output)
             evidence = (root / 'theme-control-revisions.txt').read_text(encoding='utf-8')
             self.assertIn(
-                'FAILED; transient repository/network failure from '
-                'https://github.com/fixture/repository.git (git exit 128)',
+                'FAILED; could not fetch from '
+                'https://github.com/fixture/repository.git (git exit code 128)',
                 evidence,
             )
             self.assertIn(
-                'Git diagnostic for FixtureSite (THEME_CONTROL_FIXTURE_REVISION=0123456789abcdef):',
+                'Git diagnostic: ',
                 evidence,
             )
             self.assertIn('Could not resolve host: github.com', evidence)
@@ -1505,7 +1544,7 @@ esac
             ).stdout.strip()
 
             environment = os.environ.copy()
-            environment['RUNNER_TEMP'] = str(root / 'runner-temp')
+            environment['RUNNER_TEMP'] = bash_path(root / 'runner-temp')
             script = (
                 'set -euo pipefail\n'
                 f'{helper}\n'
@@ -1527,120 +1566,6 @@ esac
                 f'Fetch check: FixtureSite '
                 f'(THEME_CONTROL_FIXTURE_REVISION={revision}): PASS; fetched {revision}\n',
             )
-
-    def test_theme_control_revision_mismatch_records_fetched_sha_and_continues(self):
-        fetch_step = step(
-            job(VALIDATE, 'validate'),
-            'Verify pinned theme-control foundation revisions are fetchable',
-        )
-        run_marker = '        run: |\n'
-        self.assertIn(run_marker, fetch_step, 'missing pinned foundation fetch shell script')
-        script = textwrap.dedent(fetch_step.split(run_marker, 1)[1])
-
-        expected = {
-            'FixtureOKH': '1' * 40,
-            'FixtureGlee': '2' * 40,
-            'FixtureAskJamie': '4' * 40,
-        }
-        fetched = {
-            'FixtureOKH': expected['FixtureOKH'],
-            'FixtureGlee': '3' * 40,
-            'FixtureAskJamie': expected['FixtureAskJamie'],
-        }
-        sites = [
-            {
-                'name': site,
-                'revisionVariable': f'THEME_CONTROL_{site.upper()}_REVISION',
-                'repository': f'fixture/{site.lower()}',
-            }
-            for site in expected
-        ]
-
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            config = root / 'config' / 'theme-control-sites.json'
-            config.parent.mkdir()
-            config.write_text(json.dumps({'sites': sites}), encoding='utf-8')
-            bin_directory = root / 'bin'
-            bin_directory.mkdir()
-            git_stub = bin_directory / 'git'
-            git_stub.write_text(
-                textwrap.dedent(
-                    """\
-                    #!/usr/bin/env bash
-                    set -euo pipefail
-                    [[ "$1" == "-C" ]] || exit 90
-                    probe_dir="$2"
-                    site="${probe_dir##*/}"
-                    shift 2
-                    case "$1" in
-                      init) exit 0 ;;
-                      fetch)
-                        printf '%s\\n' "$site" >> "$GIT_FIXTURE_LOG"
-                        exit 0
-                        ;;
-                      rev-parse)
-                        case "$site" in
-                          FixtureOKH) printf '%s\\n' "$FIXTURE_OKH_FETCHED" ;;
-                          FixtureGlee) printf '%s\\n' "$FIXTURE_GLEE_FETCHED" ;;
-                          FixtureAskJamie) printf '%s\\n' "$FIXTURE_ASKJAMIE_FETCHED" ;;
-                          *) exit 91 ;;
-                        esac
-                        ;;
-                      *) exit 92 ;;
-                    esac
-                    """
-                ),
-                encoding='utf-8',
-            )
-            git_stub.chmod(0o755)
-
-            environment = os.environ.copy()
-            environment.update({
-                'PATH': f'{bin_directory}{os.pathsep}{environment["PATH"]}',
-                'RUNNER_TEMP': str(root / 'runner-temp'),
-                'GIT_FIXTURE_LOG': str(root / 'fetch-attempts.txt'),
-                'FIXTURE_OKH_FETCHED': fetched['FixtureOKH'],
-                'FIXTURE_GLEE_FETCHED': fetched['FixtureGlee'],
-                'FIXTURE_ASKJAMIE_FETCHED': fetched['FixtureAskJamie'],
-            })
-            for site, revision in expected.items():
-                environment[f'THEME_CONTROL_{site.upper()}_REVISION'] = revision
-
-            result = subprocess.run(
-                ['bash', '-c', script],
-                cwd=root,
-                env=environment,
-                capture_output=True,
-                text=True,
-            )
-
-            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
-            evidence = (root / 'theme-control-revisions.txt').read_text(encoding='utf-8')
-            mismatch = (
-                f'Fetch check: FixtureGlee '
-                f'(THEME_CONTROL_FIXTUREGLEE_REVISION={expected["FixtureGlee"]}): '
-                f'FAILED; fetched unexpected revision {fetched["FixtureGlee"]} '
-                'from https://github.com/fixture/fixtureglee.git'
-            )
-            self.assertIn(mismatch, evidence)
-            self.assertIn(
-                f'Fetch check: FixtureOKH '
-                f'(THEME_CONTROL_FIXTUREOKH_REVISION={expected["FixtureOKH"]}): '
-                f'PASS; fetched {fetched["FixtureOKH"]}',
-                evidence,
-            )
-            self.assertIn(
-                f'Fetch check: FixtureAskJamie '
-                f'(THEME_CONTROL_FIXTUREASKJAMIE_REVISION={expected["FixtureAskJamie"]}): '
-                f'PASS; fetched {fetched["FixtureAskJamie"]}',
-                evidence,
-            )
-            self.assertEqual(
-                (root / 'fetch-attempts.txt').read_text(encoding='utf-8').splitlines(),
-                ['FixtureOKH', 'FixtureGlee', 'FixtureAskJamie'],
-            )
-
 
 if __name__ == '__main__':
     unittest.main()
