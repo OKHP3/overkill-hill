@@ -100,6 +100,44 @@ def context(
     return locals()
 
 
+def artifact_paths(upload_step):
+    match = re.search(r'(?m)^(\s+)path:\s*(.*)$', upload_step)
+    if not match:
+        raise AssertionError('missing upload path')
+
+    value = match[2].strip()
+    if value != '|':
+        return [value]
+
+    indent = len(match[1])
+    paths = []
+    for line in upload_step[match.end():].splitlines():
+        if line.strip() and len(line) - len(line.lstrip()) <= indent:
+            break
+        if line.strip():
+            paths.append(line.strip())
+    return paths
+
+
+def job_output(source, job_name, output_name):
+    source_job = job(source, job_name)
+    match = re.search(
+        rf'(?m)^      {re.escape(output_name)}: (.+)$',
+        source_job,
+    )
+    if not match:
+        raise AssertionError(f'missing output {job_name}.{output_name}')
+    return match[1]
+
+
+def render_github_expressions(template, context):
+    return re.sub(
+        r'\$\{\{\s*github\.(run_id|run_attempt|sha)\s*\}\}',
+        lambda found: context[found[1]],
+        template,
+    )
+
+
 class ConcurrencyTests(unittest.TestCase):
     def test_theme_control_revision_summary_uses_each_configured_foundation_once(self):
         summary_step = step(job(VALIDATE, 'validate'), 'Record reviewed theme-control revisions')
@@ -1210,6 +1248,398 @@ esac
         self.assertTrue(third_party_name.startswith('third-party-runtime-'))
         self.assertTrue(live_edge_name.startswith('live-edge-monitor-'))
         self.assertNotEqual(third_party_name, live_edge_name)
+
+    def test_pages_release_output_matches_uploaded_artifact_name(self):
+        synthetic_run = context(
+            run_id='200',
+            run_attempt='3',
+            sha='0123456789abcdef',
+        )
+        release_output = render_github_expressions(
+            job_output(VALIDATE, 'validate', 'release_artifact_name'),
+            synthetic_run,
+        )
+        uploaded_artifact = artifact_name(
+            VALIDATE,
+            'Upload the validated Pages release artifact',
+            synthetic_run,
+        )
+
+        self.assertNotIn(
+            '${{',
+            release_output,
+            'jobs.validate.outputs.release_artifact_name has an unsupported expression',
+        )
+        self.assertNotIn(
+            '${{',
+            uploaded_artifact,
+            'Upload the validated Pages release artifact with.name has an unsupported expression',
+        )
+        self.assertEqual(
+            release_output,
+            uploaded_artifact,
+            'jobs.validate.outputs.release_artifact_name must match '
+            'Upload the validated Pages release artifact with.name',
+        )
+
+    def test_validation_artifacts_upload_only_their_intended_reports(self):
+        expected_paths = {
+            'Upload shared-foundation fingerprint report': ['foundation-fingerprint-report.json'],
+            'Upload local QA reports': [
+                'test-results/responsive-qa/',
+                'test-results/audit-site/',
+            ],
+            'Upload failed CSP fixture report': ['csp-fixture-report.json'],
+            'Upload theme-control revision evidence': ['theme-control-revisions.txt'],
+            'Upload contrast audit report for fork pull requests': [
+                'contrast-report.txt',
+                'contrast-exit-code.txt',
+            ],
+            'Upload the validated Pages release artifact': ['site-release'],
+            'Upload third-party runtime inventory': ['third-party-runtime-report.json'],
+            'Upload live-edge monitoring report': ['assets/audit/live-edge-report.json'],
+        }
+        uploads = artifact_upload_steps(VALIDATE)
+        self.assertEqual(
+            set(uploads),
+            set(expected_paths),
+            'update the expected paths when validation artifact uploads change',
+        )
+
+        allowed_report_directories = {
+            'test-results/responsive-qa/',
+            'test-results/audit-site/',
+            'site-release',
+        }
+        for upload_step, expected in expected_paths.items():
+            with self.subTest(upload_step=upload_step):
+                paths = artifact_paths(uploads[upload_step])
+                self.assertTrue(paths, f'{upload_step} must declare at least one upload path')
+                for path in paths:
+                    self.assertNotIn(path, {'.', './'}, f'{upload_step} cannot upload the repository root')
+                    self.assertFalse(path.startswith('/'), f'{upload_step} cannot upload an absolute path')
+                    self.assertFalse(path.startswith('./'), f'{upload_step} cannot use a root-relative broad path')
+                    self.assertNotIn('..', Path(path.rstrip('/')).parts,
+                                     f'{upload_step} cannot upload paths outside the workspace')
+                    self.assertFalse(
+                        re.search(r'[*?\[\]]', path),
+                        f'{upload_step} cannot use broad wildcard upload paths',
+                    )
+                    if path.endswith('/') or path == 'site-release':
+                        self.assertIn(
+                            path,
+                            allowed_report_directories,
+                            f'{upload_step} can only upload purpose-specific report directories',
+                        )
+                self.assertEqual(
+                    paths,
+                    expected,
+                    f'{upload_step} must retain only its intended report file(s)',
+                )
+
+    def test_theme_control_fetch_helper_identifies_a_missing_revision_offline(self):
+        source = job(VALIDATE, 'validate')
+        fetch_step = step(source, 'Verify pinned theme-control foundation revisions are fetchable')
+        function_match = re.search(
+            r'(?ms)^          verify_revision\(\) \{\n.*?^          \}',
+            fetch_step,
+        )
+        self.assertIsNotNone(function_match, 'missing workflow verify_revision helper')
+        helper = textwrap.dedent(function_match.group(0))
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            fixture_repository = root / 'empty-foundation.git'
+            subprocess.run(
+                ['git', 'init', '--bare', str(fixture_repository)],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            environment = os.environ.copy()
+            environment['RUNNER_TEMP'] = str(root / 'runner-temp')
+            script = (
+                'set -euo pipefail\n'
+                f'{helper}\n'
+                'verify_revision "FixtureSite" "THEME_CONTROL_FIXTURE_REVISION" '
+                f'"{fixture_repository}" "{"1" * 40}"\n'
+            )
+            result = subprocess.run(
+                ['bash', '-c', script],
+                cwd=root,
+                env=environment,
+                capture_output=True,
+                text=True,
+            )
+
+            self.assertNotEqual(result.returncode, 0, 'unavailable revision must fail')
+            output = result.stdout + result.stderr
+            self.assertIn('FixtureSite', output)
+            self.assertIn('THEME_CONTROL_FIXTURE_REVISION', output)
+            self.assertIn('missing pinned object', output)
+            evidence = (root / 'theme-control-revisions.txt').read_text(encoding='utf-8')
+            self.assertIn('FixtureSite (THEME_CONTROL_FIXTURE_REVISION=', evidence)
+            self.assertIn('FAILED; missing pinned object from', evidence)
+            self.assertIn('Git diagnostic for FixtureSite (THEME_CONTROL_FIXTURE_REVISION=', evidence)
+            self.assertRegex(evidence, r"couldn't find remote ref|not our ref")
+
+    def test_theme_control_fetch_helper_identifies_a_transient_network_failure(self):
+        source = job(VALIDATE, 'validate')
+        fetch_step = step(source, 'Verify pinned theme-control foundation revisions are fetchable')
+        function_match = re.search(
+            r'(?ms)^          verify_revision\(\) \{\n.*?^          \}',
+            fetch_step,
+        )
+        self.assertIsNotNone(function_match, 'missing workflow verify_revision helper')
+        helper = textwrap.dedent(function_match.group(0))
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            bin_directory = root / 'bin'
+            bin_directory.mkdir()
+            git_stub = bin_directory / 'git'
+            git_stub.write_text(
+                textwrap.dedent(
+                    """\
+                    #!/usr/bin/env bash
+                    set -euo pipefail
+                    [[ "$1" == "-C" ]] || exit 90
+                    shift 2
+                    case "$1" in
+                      init) exit 0 ;;
+                      fetch)
+                        printf '%s\\n' "fatal: unable to access 'https://github.com/fixture/repository.git/': Could not resolve host: github.com" >&2
+                        exit 128
+                        ;;
+                      *) exit 91 ;;
+                    esac
+                    """
+                ),
+                encoding='utf-8',
+            )
+            git_stub.chmod(0o755)
+            environment = os.environ.copy()
+            environment.update({
+                'PATH': f'{bin_directory}{os.pathsep}{environment["PATH"]}',
+                'RUNNER_TEMP': str(root / 'runner-temp'),
+            })
+            result = subprocess.run(
+                [
+                    'bash',
+                    '-c',
+                    'set -euo pipefail\n'
+                    f'{helper}\n'
+                    'verify_revision "FixtureSite" "THEME_CONTROL_FIXTURE_REVISION" '
+                    '"https://github.com/fixture/repository.git" "0123456789abcdef"\n',
+                ],
+                cwd=root,
+                env=environment,
+                capture_output=True,
+                text=True,
+            )
+
+            self.assertNotEqual(result.returncode, 0, 'network failure must fail')
+            output = result.stdout + result.stderr
+            self.assertIn('FixtureSite (THEME_CONTROL_FIXTURE_REVISION=0123456789abcdef)', output)
+            self.assertIn('transient repository/network failure', output)
+            self.assertIn('Could not resolve host: github.com', output)
+            evidence = (root / 'theme-control-revisions.txt').read_text(encoding='utf-8')
+            self.assertIn(
+                'FAILED; transient repository/network failure from '
+                'https://github.com/fixture/repository.git (git exit 128)',
+                evidence,
+            )
+            self.assertIn(
+                'Git diagnostic for FixtureSite (THEME_CONTROL_FIXTURE_REVISION=0123456789abcdef):',
+                evidence,
+            )
+            self.assertIn('Could not resolve host: github.com', evidence)
+
+    def test_theme_control_fetch_helper_records_a_successful_pinned_revision_offline(self):
+        source = job(VALIDATE, 'validate')
+        fetch_step = step(source, 'Verify pinned theme-control foundation revisions are fetchable')
+        function_match = re.search(
+            r'(?ms)^          verify_revision\(\) \{\n.*?^          \}',
+            fetch_step,
+        )
+        self.assertIsNotNone(function_match, 'missing workflow verify_revision helper')
+        helper = textwrap.dedent(function_match.group(0))
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            fixture_repository = root / 'foundation'
+            fixture_repository.mkdir()
+            subprocess.run(
+                ['git', 'init', '--quiet', str(fixture_repository)],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            fixture_file = fixture_repository / 'foundation.txt'
+            fixture_file.write_text('pinned foundation fixture\n', encoding='utf-8')
+            subprocess.run(
+                ['git', '-C', str(fixture_repository), 'add', 'foundation.txt'],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            commit_environment = os.environ.copy()
+            commit_environment.update({
+                'GIT_AUTHOR_NAME': 'Fixture',
+                'GIT_AUTHOR_EMAIL': 'fixture@example.invalid',
+                'GIT_COMMITTER_NAME': 'Fixture',
+                'GIT_COMMITTER_EMAIL': 'fixture@example.invalid',
+            })
+            subprocess.run(
+                ['git', '-C', str(fixture_repository), 'commit', '--quiet', '-m', 'fixture'],
+                check=True,
+                capture_output=True,
+                text=True,
+                env=commit_environment,
+            )
+            revision = subprocess.run(
+                ['git', '-C', str(fixture_repository), 'rev-parse', 'HEAD'],
+                check=True,
+                capture_output=True,
+                text=True,
+            ).stdout.strip()
+
+            environment = os.environ.copy()
+            environment['RUNNER_TEMP'] = str(root / 'runner-temp')
+            script = (
+                'set -euo pipefail\n'
+                f'{helper}\n'
+                'verify_revision "FixtureSite" "THEME_CONTROL_FIXTURE_REVISION" '
+                f'"{fixture_repository}" "{revision}"\n'
+            )
+            result = subprocess.run(
+                ['bash', '-c', script],
+                cwd=root,
+                env=environment,
+                capture_output=True,
+                text=True,
+            )
+
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            evidence = (root / 'theme-control-revisions.txt').read_text(encoding='utf-8')
+            self.assertEqual(
+                evidence,
+                f'Fetch check: FixtureSite '
+                f'(THEME_CONTROL_FIXTURE_REVISION={revision}): PASS; fetched {revision}\n',
+            )
+
+    def test_theme_control_revision_mismatch_records_fetched_sha_and_continues(self):
+        fetch_step = step(
+            job(VALIDATE, 'validate'),
+            'Verify pinned theme-control foundation revisions are fetchable',
+        )
+        run_marker = '        run: |\n'
+        self.assertIn(run_marker, fetch_step, 'missing pinned foundation fetch shell script')
+        script = textwrap.dedent(fetch_step.split(run_marker, 1)[1])
+
+        expected = {
+            'FixtureOKH': '1' * 40,
+            'FixtureGlee': '2' * 40,
+            'FixtureAskJamie': '4' * 40,
+        }
+        fetched = {
+            'FixtureOKH': expected['FixtureOKH'],
+            'FixtureGlee': '3' * 40,
+            'FixtureAskJamie': expected['FixtureAskJamie'],
+        }
+        sites = [
+            {
+                'name': site,
+                'revisionVariable': f'THEME_CONTROL_{site.upper()}_REVISION',
+                'repository': f'fixture/{site.lower()}',
+            }
+            for site in expected
+        ]
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            config = root / 'config' / 'theme-control-sites.json'
+            config.parent.mkdir()
+            config.write_text(json.dumps({'sites': sites}), encoding='utf-8')
+            bin_directory = root / 'bin'
+            bin_directory.mkdir()
+            git_stub = bin_directory / 'git'
+            git_stub.write_text(
+                textwrap.dedent(
+                    """\
+                    #!/usr/bin/env bash
+                    set -euo pipefail
+                    [[ "$1" == "-C" ]] || exit 90
+                    probe_dir="$2"
+                    site="${probe_dir##*/}"
+                    shift 2
+                    case "$1" in
+                      init) exit 0 ;;
+                      fetch)
+                        printf '%s\\n' "$site" >> "$GIT_FIXTURE_LOG"
+                        exit 0
+                        ;;
+                      rev-parse)
+                        case "$site" in
+                          FixtureOKH) printf '%s\\n' "$FIXTURE_OKH_FETCHED" ;;
+                          FixtureGlee) printf '%s\\n' "$FIXTURE_GLEE_FETCHED" ;;
+                          FixtureAskJamie) printf '%s\\n' "$FIXTURE_ASKJAMIE_FETCHED" ;;
+                          *) exit 91 ;;
+                        esac
+                        ;;
+                      *) exit 92 ;;
+                    esac
+                    """
+                ),
+                encoding='utf-8',
+            )
+            git_stub.chmod(0o755)
+
+            environment = os.environ.copy()
+            environment.update({
+                'PATH': f'{bin_directory}{os.pathsep}{environment["PATH"]}',
+                'RUNNER_TEMP': str(root / 'runner-temp'),
+                'GIT_FIXTURE_LOG': str(root / 'fetch-attempts.txt'),
+                'FIXTURE_OKH_FETCHED': fetched['FixtureOKH'],
+                'FIXTURE_GLEE_FETCHED': fetched['FixtureGlee'],
+                'FIXTURE_ASKJAMIE_FETCHED': fetched['FixtureAskJamie'],
+            })
+            for site, revision in expected.items():
+                environment[f'THEME_CONTROL_{site.upper()}_REVISION'] = revision
+
+            result = subprocess.run(
+                ['bash', '-c', script],
+                cwd=root,
+                env=environment,
+                capture_output=True,
+                text=True,
+            )
+
+            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            evidence = (root / 'theme-control-revisions.txt').read_text(encoding='utf-8')
+            mismatch = (
+                f'Fetch check: FixtureGlee '
+                f'(THEME_CONTROL_FIXTUREGLEE_REVISION={expected["FixtureGlee"]}): '
+                f'FAILED; fetched unexpected revision {fetched["FixtureGlee"]} '
+                'from https://github.com/fixture/fixtureglee.git'
+            )
+            self.assertIn(mismatch, evidence)
+            self.assertIn(
+                f'Fetch check: FixtureOKH '
+                f'(THEME_CONTROL_FIXTUREOKH_REVISION={expected["FixtureOKH"]}): '
+                f'PASS; fetched {fetched["FixtureOKH"]}',
+                evidence,
+            )
+            self.assertIn(
+                f'Fetch check: FixtureAskJamie '
+                f'(THEME_CONTROL_FIXTUREASKJAMIE_REVISION={expected["FixtureAskJamie"]}): '
+                f'PASS; fetched {fetched["FixtureAskJamie"]}',
+                evidence,
+            )
+            self.assertEqual(
+                (root / 'fetch-attempts.txt').read_text(encoding='utf-8').splitlines(),
+                ['FixtureOKH', 'FixtureGlee', 'FixtureAskJamie'],
+            )
 
 
 if __name__ == '__main__':

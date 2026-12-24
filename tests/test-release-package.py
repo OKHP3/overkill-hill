@@ -501,6 +501,31 @@ class ReleasePackageTests(unittest.TestCase):
                     exec(script, {})
                 api.assert_called_once_with(request, capture_output=True, text=True)
 
+    def test_pages_workflow_refuses_non_actions_repository_source(self) -> None:
+        pages_workflow = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+        publishing_guide = (ROOT / "docs/publishing.md").read_text(encoding="utf-8")
+        workflow_dir = ROOT / ".github/workflows"
+        source_guard = pages_workflow.split(
+            "      - name: Require GitHub Actions as the repository Pages source\n", 1
+        )[1].split("\n      - name:", 1)[0]
+        pages_deployments = [
+            workflow_path.name
+            for workflow_path in sorted(workflow_dir.iterdir())
+            if workflow_path.suffix in {".yml", ".yaml"}
+            and workflow_path.is_file()
+            and "actions/deploy-pages@" in workflow_path.read_text(encoding="utf-8")
+        ]
+
+        self.assertIn("GH_TOKEN: ${{ github.token }}", source_guard)
+        self.assertIn('gh api "repos/${GITHUB_REPOSITORY}/pages" --jq \'.build_type\'', source_guard)
+        self.assertIn('[[ "$build_type" != "workflow" ]]', source_guard)
+        self.assertIn("refusing deployment", source_guard)
+        self.assertIn("needs: validate", pages_workflow)
+        self.assertIn("source must be **GitHub Actions**", publishing_guide)
+        self.assertIn("source.branch", publishing_guide)
+        self.assertIn("do not mean that", publishing_guide)
+        self.assertEqual(pages_deployments, ["pages.yml"])
+
 
 if __name__ == "__main__":
     unittest.main()
