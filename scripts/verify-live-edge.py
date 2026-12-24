@@ -31,6 +31,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, NamedTuple
 
@@ -897,11 +898,58 @@ class _JavaScriptTokenStream:
         self._buffer.appendleft(token)
 
 
+# ADR-0001 shares this bootstrap across three sites. Bind only its exact
+# selector and call site to the body classes in the fetched HTML.
+BRAND_LOADER = re.compile(
+    r'function loadBrandModule\(\) \{\s+const body = document\.body;\s+'
+    r'const moduleUrl = body\.classList\.contains\("glee-main"\)\s+'
+    r'\? "(?P<glee>/assets/js/glee-site-enhancements\.js\?v=[0-9a-f]{8})"\s+'
+    r': body\.classList\.contains\("askjamie-main"\)\s+'
+    r'\? "(?P<ask>/assets/js/askjamie-analytics\.js)"\s+: null;\s+'
+    r'if \(moduleUrl\) \{\s+(?P<call>import\(moduleUrl\))\.catch\('
+)
+
+
+class _BodyClasses(HTMLParser):
+    classes: set[str] | None = None
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "body":
+            if self.classes is None:
+                self.classes = set()
+            for name, value in attrs:
+                if name == "class" and value:
+                    self.classes.update(value.split())
+
+
+def resolve_brand_loader(
+    source: str, pages: dict[str, str]
+) -> tuple[int, list[str]] | None:
+    loader = BRAND_LOADER.search(source)
+    if not loader or not pages:
+        return None
+    selected: set[str] = set()
+    for html in pages.values():
+        parser = _BodyClasses()
+        parser.feed(html)
+        parser.close()
+        if parser.classes is None:
+            return None
+        if "glee-main" in parser.classes:
+            selected.add(loader["glee"])
+        elif "askjamie-main" in parser.classes:
+            selected.add(loader["ask"])
+    return loader.start("call"), sorted(selected)
+
+
 def extract_javascript_imports(
     source: str,
     max_imports: int = MAX_JS_IMPORTS_PER_MODULE,
+    *,
+    foundation_pages: dict[str, str] | None = None,
 ) -> tuple[list[str], str | None]:
-    """Find literal static, re-export, and dynamic imports without evaluating JavaScript."""
+    """Find literal imports and the shared site's brand selection without running JS."""
+    brand = resolve_brand_loader(source, foundation_pages) if foundation_pages else None
     tokens = _JavaScriptTokenStream(source)
     imports: list[str] = []
     seen: set[str] = set()
@@ -961,6 +1009,13 @@ def extract_javascript_imports(
                     "punctuation",
                     "(",
                 ):
+                    if brand is not None and token.start == brand[0]:
+                        for specifier in brand[1]:
+                            record(specifier)
+                        if stop_scanning:
+                            break
+                        previous = token
+                        continue
                     line_breaks = list(
                         re.finditer(r"\r\n|[\r\n\u2028\u2029]", source[: token.start])
                     )
@@ -1825,7 +1880,8 @@ def main() -> int:
                         )
                     else:
                         imports, scan_issue = extract_javascript_imports(
-                            module_source
+                            module_source,
+                            foundation_pages=bodies if path == "/assets/js/app.js" else None,
                         )
                         if scan_issue:
                             report.append(
