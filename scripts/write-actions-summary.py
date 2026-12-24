@@ -118,6 +118,15 @@ def state(checks):
     return 'PASS' if statuses else 'NOT RUN'
 
 
+def reject_duplicate_json_keys(pairs):
+    report = {}
+    for key, value in pairs:
+        if key in report:
+            raise ValueError(f'duplicate JSON object key: {key}')
+        report[key] = value
+    return report
+
+
 def prepare_edge_report(report):
     if not isinstance(report, dict):
         raise ValueError('live-edge report must be a JSON object')
@@ -314,11 +323,35 @@ def local_failure_evidence(failures):
 def external_summary(report):
     summary = report.get('summary')
     keys = ('routes', 'dependencies', 'available', 'externalOutages', 'localFailures', 'cspDiagnostics')
-    if not isinstance(summary, dict) or any(type(summary.get(key)) is not int or summary[key] < 0 for key in keys):
+    archived_without_summary = 'summary' not in report
+    if archived_without_summary:
+        routes = report.get('routes')
+        dependencies = report.get('dependencies')
+        if not isinstance(routes, list) or not routes:
+            raise ValueError('archived third-party report has no route evidence')
+        if not isinstance(dependencies, list) or not dependencies:
+            raise ValueError('archived third-party report has no dependency evidence')
+    if not archived_without_summary and (
+        not isinstance(summary, dict)
+        or any(type(summary.get(key)) is not int or summary[key] < 0 for key in keys)
+    ):
         raise ValueError('third-party report has missing or invalid counts')
-    if summary['routes'] == 0:
+    if not archived_without_summary and summary['routes'] == 0:
         raise ValueError('third-party report sampled no routes')
-    outages = report.get('externalOutages', [])
+    if 'externalOutages' in report:
+        outages = report['externalOutages']
+    else:
+        # Older archived reports may keep outage evidence only on dependency
+        # records. Use this compatibility path only when the canonical array is
+        # absent so current reports retain their existing rendered output.
+        dependencies = report.get('dependencies', [])
+        if not isinstance(dependencies, list):
+            raise ValueError('third-party report has invalid dependency evidence')
+        outages = [
+            dependency for dependency in dependencies
+            if isinstance(dependency, dict)
+            and dependency.get('state') in {'unavailable', 'no-response'}
+        ]
     if not isinstance(outages, list):
         raise ValueError('third-party report has invalid external outage evidence')
     failure_rows = []
@@ -337,6 +370,59 @@ def external_summary(report):
             url = outage.get('url') or 'unknown dependency'
             error = failure.get('errorText') or 'unknown failure'
             failure_rows.append((route, url, error))
+
+    if archived_without_summary:
+        local_failures = report.get('localFailures', [])
+        if not isinstance(local_failures, list):
+            raise ValueError('third-party report has invalid local failure evidence')
+        has_local_failures = bool(local_failures)
+        has_csp_evidence = bool(report.get('cspDiagnostics') or report.get('cspEvidence'))
+        lines = [
+            row(
+                'Content delivery',
+                'FAILED' if has_local_failures else 'UNKNOWN',
+                'Archived report has no summary counters; local route totals are unavailable',
+            ),
+            row('Edge policy', 'NOT RUN', 'Use the separate live-edge report'),
+            row(
+                'External availability',
+                'DEGRADED' if outages else 'UNKNOWN',
+                (
+                    'Documented outage evidence retained; aggregate summary counts are unavailable'
+                    if outages
+                    else 'Archived report has no summary counters; dependency health is unknown'
+                ),
+            ),
+            row(
+                'Browser CSP diagnostics',
+                'WARN' if has_csp_evidence else 'UNKNOWN',
+                (
+                    'Archived report has CSP evidence; aggregate summary counts are unavailable'
+                    if has_csp_evidence
+                    else 'Archived report has no summary counters; diagnostic totals are unavailable'
+                ),
+            ),
+            '',
+            'Archived report predates summary counters; route and dependency evidence remains available below.',
+            'External outages and CSP diagnostics are non-blocking health signals. Confirmed local route failures fail this monitor.',
+            'This browser monitor does not verify the deployed release SHA.',
+        ]
+        if failure_rows:
+            lines += [
+                '',
+                'External failure evidence (archived failures without route attribution are shown as unknown route):',
+                '',
+                '| Route | Dependency | Failure |',
+                '| --- | --- | --- |',
+            ]
+            lines += [
+                f'| {cell(route)} | {cell(url)} | {cell(error)} |'
+                for route, url, error in failure_rows
+            ]
+        if has_local_failures:
+            lines += local_failure_evidence(local_failures)
+        return lines, has_local_failures
+
 
     browser = report.get('browser')
     browser_details = []
@@ -393,7 +479,9 @@ def main():
     )
     parser.add_argument('--summary', type=Path, default=os.environ.get('GITHUB_STEP_SUMMARY'))
     args = parser.parse_args()
-    artifact_url = args.artifact_url if is_valid_artifact_url(args.artifact_url) else ''
+    artifact_url_supplied = bool(args.artifact_url)
+    artifact_url_valid = is_valid_artifact_url(args.artifact_url)
+    artifact_url = args.artifact_url if artifact_url_valid else ''
     run_context = workflow_run_context()
     run_label = (
         f'{run_context[0]} / {run_context[1]}'
@@ -406,10 +494,17 @@ def main():
              '', '| Area | State | Evidence |', '| --- | --- | --- |']
     report_available = False
     try:
-        report = json.loads(args.report.read_text(encoding='utf-8'))
+        report = json.loads(
+            args.report.read_text(encoding='utf-8'),
+            object_pairs_hook=reject_duplicate_json_keys,
+        )
         if not isinstance(report, dict):
             raise ValueError('report must be a JSON object')
-        details, failed = (edge_summary if args.kind == 'edge' else external_summary)(report)
+        details, failed = (
+            edge_summary(report)
+            if args.kind == 'edge'
+            else external_summary(report)
+        )
         lines.extend(details)
         report_available = True
     except (OSError, ValueError) as exc:
@@ -459,6 +554,12 @@ def main():
         ]
     else:
         lines += ['', f'Full route evidence file: {cell(args.report.name)}. Check the upload step for artifact availability.', '']
+    if artifact_url_supplied and not artifact_url_valid:
+        lines += [
+            '',
+            'Configured artifact URL was supplied but is invalid; it was not linked.',
+            '',
+        ]
     rendered = '\n'.join(lines)
     if args.summary:
         with args.summary.open('a', encoding='utf-8') as output:

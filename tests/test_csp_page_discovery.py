@@ -104,6 +104,47 @@ class CspPageDiscoveryTests(unittest.TestCase):
             r"new-story\.html.*does not exist as a regular HTML file; generate the page",
         )
 
+    def test_empty_manifest_fails_with_actionable_error(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            manifest = root / "site-src" / "pages.json"
+            manifest.parent.mkdir(parents=True)
+            manifest.write_text(json.dumps({"pages": []}), encoding="utf-8")
+            with patch.object(csp, "ROOT", root), patch.object(
+                csp.subprocess, "run", return_value=SimpleNamespace(stdout="index.html\n")
+            ):
+                with self.assertRaisesRegex(
+                    csp.CspPageManifestError,
+                    r'pages\.json: "pages" must not be empty.*Regenerate the source page inventory',
+                ):
+                    csp.all_pages()
+
+    def test_duplicate_public_manifest_route_fails_with_actionable_error(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            manifest = root / "site-src" / "pages.json"
+            manifest.parent.mkdir(parents=True)
+            (root / "new-story.html").write_text("<main>Story</main>", encoding="utf-8")
+            manifest.write_text(
+                json.dumps(
+                    {
+                        "pages": [
+                            {"path": "new-story.html"},
+                            {"path": "new-story.html"},
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            with patch.object(csp, "ROOT", root), patch.object(
+                csp.subprocess, "run", return_value=SimpleNamespace(stdout="index.html\n")
+            ):
+                with self.assertRaisesRegex(
+                    csp.CspPageManifestError,
+                    r"duplicate public route 'new-story\.html' in page entries 1 and 2",
+                ):
+                    csp.all_pages()
+
     def test_outside_root_manifest_route_fails_with_actionable_error(self) -> None:
         self.assert_manifest_route_error(
             {"path": "../outside.html"},

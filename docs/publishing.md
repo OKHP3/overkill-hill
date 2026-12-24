@@ -24,6 +24,13 @@ concurrency group queues deployments.
 The deployment job uses read-only contents access, Pages write access, and
 OIDC permission.
 
+Before downloading the artifact, the deploy job checks the Pages source.
+Run `gh api repos/OKHP3/overkill-hill/pages --jq .build_type` to confirm it.
+The expected result is `workflow`. If the API is unavailable or returns a
+different value, deployment stops. Check the workflow log and the repository's
+Pages settings before retrying. A passing validation run alone cannot confirm
+that Pages published the artifact.
+
 Pages upload and deployment both use
 `github-pages-<run-id>-<deployment-attempt>`. A full rerun creates a new
 validation artifact. A deploy-only rerun consumes the earlier successful
