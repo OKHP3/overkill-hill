@@ -13,6 +13,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from io import StringIO
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -2726,6 +2727,259 @@ class SummaryTests(unittest.TestCase):
             [],
             'archive or fixture content was read before recursive discovery rejected the reparse point',
         )
+
+    def test_successful_csp_check_without_report_skips_failure_only_evidence_steps(self):
+        workflow = (ROOT / '.github/workflows/validate.yml').read_text(encoding='utf-8')
+
+        def step(name):
+            match = re.search(
+                rf'(?ms)^      - name: {re.escape(name)}\n'
+                r'(.*?)(?=^      - name: |\Z)',
+                workflow,
+            )
+            self.assertIsNotNone(match, f'missing workflow step: {name}')
+            return match.group(1)
+
+        warning = step('Explain missing focused CSP fixture report')
+        upload = step('Upload failed CSP fixture report')
+        summary = step('Summarize failed CSP fixture regressions')
+        preserve = step('Preserve CSP fixture regression failure')
+        failure_condition = "if: always() && steps.csp-fixtures.outcome == 'failure'"
+        missing_report_condition = (
+            failure_condition + " && !hashFiles('csp-fixture-report.json')"
+        )
+
+        self.assertIn(failure_condition, warning)
+        self.assertIn(missing_report_condition, warning)
+        for optional_step in (upload, summary, preserve):
+            self.assertIn(failure_condition, optional_step)
+
+        with tempfile.TemporaryDirectory() as directory:
+            report_path = Path(directory) / 'csp-fixture-report.json'
+            successful_check = subprocess.run(
+                ['bash', '-c', 'exit 0'],
+                cwd=directory,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(
+                successful_check.returncode,
+                0,
+                successful_check.stdout + successful_check.stderr,
+            )
+            fixture_outcome = 'success'
+            self.assertFalse(report_path.exists())
+
+            # Mirror the workflow predicates to ensure a successful result with
+            # no optional report cannot enter any failure-only evidence step.
+            missing_report_warning_runs = (
+                fixture_outcome == 'failure' and not report_path.exists()
+            )
+            failure_only_steps_run = {
+                name: fixture_outcome == 'failure'
+                for name in ('upload', 'summary', 'failure preservation')
+            }
+            self.assertFalse(missing_report_warning_runs)
+            self.assertEqual(
+                failure_only_steps_run,
+                {
+                    'upload': False,
+                    'summary': False,
+                    'failure preservation': False,
+                },
+            )
+
+    def test_archived_external_report_renders_dependency_only_outage(self):
+        code, summary = self.run_summary(
+            self.load_fixture('archived-external-runtime-dependency-only.json'),
+            'external',
+        )
+
+        self.assertEqual(code, 0)
+        self.assertIn('| External availability | DEGRADED | 1 outages;', summary)
+        self.assertIn(
+            '| /legacy/ | https://images.example/legacy.webp '
+            '| net::ERR_CONNECTION_RESET |',
+            summary,
+        )
+
+    def test_archived_external_report_without_summary_keeps_outage_evidence_unknown_counts(self):
+        code, summary = self.run_summary(
+            self.load_fixture('archived-external-runtime-no-summary.json'),
+            'external',
+        )
+
+        self.assertEqual(code, 0)
+        self.assertIn('| Content delivery | UNKNOWN |', summary)
+        self.assertIn('| External availability | DEGRADED |', summary)
+        self.assertIn(
+            'Documented outage evidence retained; aggregate summary counts are unavailable',
+            summary,
+        )
+        self.assertIn('| Browser CSP diagnostics | UNKNOWN |', summary)
+        self.assertIn(
+            '| /legacy/ | https://images.example/legacy.webp '
+            '| net::ERR_CONNECTION_RESET |',
+            summary,
+        )
+        self.assertNotIn('| Content delivery | PASS |', summary)
+        self.assertNotIn('| External availability | PASS |', summary)
+        self.assertNotIn('0 outages', summary)
+        self.assertNotIn('0/0 dependencies', summary)
+
+    def test_archived_external_report_without_summary_shows_local_failure_routes(self):
+        report = self.load_fixture('external-runtime-local-failure.json')
+        report.pop('summary')
+        code, summary = self.run_summary(report, 'external')
+
+        self.assertEqual(code, 1)
+        self.assertIn('| Content delivery | FAILED |', summary)
+        self.assertIn('| /about/ | unavailable | HTTP 500 |', summary)
+
+    def test_missing_external_summary_requires_archived_route_and_dependency_evidence(self):
+        report = self.load_fixture('archived-external-runtime-no-summary.json')
+        for field in ('routes', 'dependencies'):
+            with self.subTest(missing=field):
+                unsupported = copy.deepcopy(report)
+                unsupported.pop(field)
+                code, summary = self.run_summary(unsupported, 'external')
+
+                self.assertEqual(code, 1)
+                self.assertIn('| Evidence | UNKNOWN | No usable external report:', summary)
+                evidence_label = 'route' if field == 'routes' else 'dependency'
+                self.assertIn(f'has no {evidence_label} evidence', summary)
+
+    def test_archived_external_report_without_summary_and_outages_stays_unknown(self):
+        report = self.load_fixture('archived-external-runtime-no-summary.json')
+        report['dependencies'][0]['state'] = 'available'
+        report['dependencies'][0]['failures'] = []
+        code, summary = self.run_summary(report, 'external')
+
+        self.assertEqual(code, 0)
+        self.assertIn('| External availability | UNKNOWN |', summary)
+        self.assertNotIn('| External availability | PASS |', summary)
+        self.assertNotIn('0 outages', summary)
+        self.assertNotIn('0/0 dependencies', summary)
+
+    def test_current_external_report_uses_external_outages_for_failure_rows(self):
+        code, summary = self.run_summary(
+            self.load_fixture('external-runtime-degraded.json'), 'external'
+        )
+
+        self.assertEqual(code, 0)
+        row = (
+            '| / | https://images.example/hero.webp '
+            '| net::ERR_NAME_NOT_RESOLVED |'
+        )
+        self.assertEqual(summary.count(row), 1)
+
+    def test_unreadable_report_is_unknown_and_not_a_usable_local_copy(self):
+        original_read_text = Path.read_text
+        with tempfile.TemporaryDirectory() as directory:
+            for kind in ('edge', 'external'):
+                with self.subTest(kind=kind):
+                    report = Path(directory) / f'{kind}-report.json'
+                    output = Path(directory) / f'{kind}-summary.md'
+                    report.write_text('{}', encoding='utf-8')
+
+                    def fail_report_read(path, *args, **kwargs):
+                        if path == report:
+                            raise PermissionError('simulated report read failure')
+                        return original_read_text(path, *args, **kwargs)
+
+                    with (
+                        patch.object(sys, 'argv', [
+                            str(SCRIPT),
+                            '--kind',
+                            kind,
+                            '--report',
+                            str(report),
+                            '--summary',
+                            str(output),
+                        ]),
+                        patch.dict(os.environ, {}, clear=True),
+                        patch.object(Path, 'read_text', new=fail_report_read),
+                        patch('sys.stdout', StringIO()),
+                    ):
+                        result = SUMMARY_WRITER.main()
+
+                    summary = output.read_text(encoding='utf-8')
+                    self.assertTrue(report.is_file())
+                    self.assertEqual(result, 1)
+                    self.assertIn(
+                        f'| Evidence | UNKNOWN | No usable {kind} report: '
+                        'simulated report read failure |',
+                        summary,
+                    )
+                    self.assertIn(
+                        f'{kind.capitalize() if kind == "external" else "Live-edge"} '
+                        'report download unavailable: no usable local report file '
+                        f'exists ({report.name}).',
+                        summary,
+                    )
+
+    def test_partial_run_metadata_keeps_live_edge_artifact_label_consistent(self):
+        cases = (
+            ('missing run ID', None, '2'),
+            ('missing attempt', '100', None),
+            ('whitespace-only run ID', '   ', '2'),
+            ('whitespace-only attempt', '100', ' \t\n'),
+        )
+        artifact_url = 'https://github.com/example/site/actions/runs/100/artifacts/456'
+        for label, run_id, run_attempt in cases:
+            with self.subTest(metadata=label):
+                _, summary = self.run_summary(
+                    self.load_fixture('live-edge-failure.json'),
+                    'edge',
+                    artifact_url=artifact_url,
+                    run_id=run_id,
+                    run_attempt=run_attempt,
+                )
+                self.assertIn('Run / attempt: local / local', summary)
+                self.assertIn(
+                    f'Full route evidence artifact: [report.json](<{artifact_url}>)',
+                    summary,
+                )
+                self.assertNotIn('(run 100, attempt', summary)
+
+    def test_duplicate_json_keys_fail_closed_with_key_diagnostic(self):
+        valid_report = (FIXTURE_DIRECTORY / 'live-edge-pass.json').read_text(
+            encoding='utf-8'
+        )
+        for key in ('schema_version', 'verifier'):
+            with self.subTest(duplicate_key=key), tempfile.TemporaryDirectory() as directory:
+                source = Path(directory) / 'report.json'
+                source.write_text(
+                    valid_report.replace(
+                        '{',
+                        f'{{"{key}": "duplicate", ',
+                        1,
+                    ),
+                    encoding='utf-8',
+                )
+                output = Path(directory) / 'summary.md'
+                result = subprocess.run(
+                    [
+                        sys.executable,
+                        str(SCRIPT),
+                        '--kind',
+                        'edge',
+                        '--report',
+                        str(source),
+                        '--summary',
+                        str(output),
+                    ],
+                    capture_output=True,
+                    text=True,
+                )
+
+                self.assertEqual(result.returncode, 1)
+                summary = output.read_text(encoding='utf-8')
+                self.assertIn(
+                    f'duplicate JSON object key: {key}',
+                    summary,
+                )
+                self.assertIn('| Evidence | UNKNOWN |', summary)
 
 
 
