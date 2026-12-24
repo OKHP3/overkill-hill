@@ -40,6 +40,19 @@ def step(source, name):
     return match[1]
 
 
+def find_cygpath(bash):
+    """Find cygpath for either Git/bin/bash.exe or Git/usr/bin/bash.exe."""
+    candidates = (
+        bash.parent / 'cygpath.exe',
+        bash.parent.parent / 'usr' / 'bin' / 'cygpath.exe',
+    )
+    for candidate in candidates:
+        if candidate.is_file():
+            return candidate
+    checked = ', '.join(str(candidate) for candidate in candidates)
+    raise RuntimeError(f'Git for Windows cygpath is unavailable; checked {checked}')
+
+
 def bash_path(path):
     """Convert temporary paths to the active Git for Windows Bash namespace."""
     value = os.fspath(path)
@@ -48,9 +61,7 @@ def bash_path(path):
     bash = shutil.which('bash')
     if not bash:
         raise RuntimeError('Git for Windows Bash is required for shell fixture tests')
-    cygpath = Path(bash).resolve().parent.parent / 'usr' / 'bin' / 'cygpath.exe'
-    if not cygpath.is_file():
-        raise RuntimeError(f'Git for Windows cygpath is unavailable: {cygpath}')
+    cygpath = find_cygpath(Path(bash).resolve())
     converted = subprocess.run(
         [str(cygpath), '-u', value],
         check=True,
@@ -177,6 +188,21 @@ def render_github_expressions(template, context):
 
 
 class ConcurrencyTests(unittest.TestCase):
+    def test_cygpath_is_found_from_both_git_for_windows_bash_locations(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / 'Git'
+            tools = root / 'usr' / 'bin'
+            tools.mkdir(parents=True)
+            (root / 'bin').mkdir()
+            cygpath = tools / 'cygpath.exe'
+            for bash in (root / 'bin' / 'bash.exe', tools / 'bash.exe'):
+                with self.subTest(bash=bash.relative_to(root).as_posix()):
+                    cygpath.unlink(missing_ok=True)
+                    with self.assertRaisesRegex(RuntimeError, 'cygpath is unavailable'):
+                        find_cygpath(bash)
+                    cygpath.touch()
+                    self.assertEqual(find_cygpath(bash), cygpath)
+
     def test_theme_control_revision_summary_uses_each_configured_foundation_once(self):
         summary_step = step(job(VALIDATE, 'validate'), 'Record reviewed theme-control revisions')
         run_match = re.search(r'(?ms)^\s+run: \|\n(?P<run>.*)\Z', summary_step)
