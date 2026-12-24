@@ -296,6 +296,10 @@ function showUniverseRenderFailure(node) {
     "The diagram could not be displayed. Use the links below to browse these pages.";
 }
 
+// Mermaid maintains shared renderer state across separate run() calls.
+// Keep lazy diagrams in one queue so simultaneous calls cannot reuse SVG IDs.
+let mermaidRenderQueue = Promise.resolve();
+
 function renderOne(node) {
   if (node.dataset.mermaidRendered === "1") return;
   node.dataset.mermaidRendered = "1";
@@ -305,7 +309,13 @@ function renderOne(node) {
   }
   node.textContent = resolveThemeColors(node.textContent);
   loadMermaid()
-    .then((mermaid) => mermaid.run({ nodes: [node] }))
+    .then((mermaid) => {
+      const rendering = mermaidRenderQueue.then(() => mermaid.run({ nodes: [node] }));
+      // A failed diagram keeps its own rejection/fallback, while later diagrams
+      // can still render instead of inheriting that failure.
+      mermaidRenderQueue = rendering.catch(() => {});
+      return rendering;
+    })
     .then(() => enhanceMermaidLinks(node))
     .catch((err) => {
       showUniverseRenderFailure(node);
