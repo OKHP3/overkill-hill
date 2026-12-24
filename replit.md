@@ -49,6 +49,13 @@ and QA workflows, but has no `[deployment]` table, `deploymentTarget`,
 path, and regression tests remain in the repository; `.replit` does not invoke
 them for Replit publication. Do not use Replit Deploy or Publish for this site.
 
+Before changing preview settings, compare `git rev-parse --show-toplevel`
+with `git worktree list` and confirm which checkout the Replit Run button
+uses. A check in a detached worktree only describes that copy of `.replit`.
+In the active workspace, verify that `Start application` waits for port 5000
+and that the webview maps local port 5000 to external port 80. Confirm the
+preview opens before replacing any port settings from a saved branch.
+
 The prior A18 audit did not verify a connected Replit checkout or live exposure.
 That historical finding does not change the current publication boundary above.
 The preview and report checks assume a trusted local checkout, not concurrent

@@ -7,6 +7,8 @@ import json
 import os
 from pathlib import Path
 import re
+import shlex
+import shutil
 import subprocess
 import tempfile
 import textwrap
@@ -36,6 +38,53 @@ def step(source, name):
     if not match:
         raise AssertionError(f'missing step {name}')
     return match[1]
+
+
+def find_cygpath(bash):
+    """Find cygpath for either Git/bin/bash.exe or Git/usr/bin/bash.exe."""
+    candidates = (
+        bash.parent / 'cygpath.exe',
+        bash.parent.parent / 'usr' / 'bin' / 'cygpath.exe',
+    )
+    for candidate in candidates:
+        if candidate.is_file():
+            return candidate
+    checked = ', '.join(str(candidate) for candidate in candidates)
+    raise RuntimeError(f'Git for Windows cygpath is unavailable; checked {checked}')
+
+
+def bash_path(path):
+    """Convert temporary paths to the active Git for Windows Bash namespace."""
+    value = os.fspath(path)
+    if os.name != 'nt':
+        return value
+    bash = shutil.which('bash')
+    if not bash:
+        raise RuntimeError('Git for Windows Bash is required for shell fixture tests')
+    cygpath = find_cygpath(Path(bash).resolve())
+    converted = subprocess.run(
+        [str(cygpath), '-u', value],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    return converted.stdout.strip()
+
+
+def run_bash(script, *, cwd, env, path_prefix=None):
+    """Run a fixture with Git for Windows Bash and optional stub precedence."""
+    if path_prefix is not None:
+        script = (
+            f'export PATH={shlex.quote(bash_path(path_prefix))}:$PATH\n'
+            + script
+        )
+    return subprocess.run(
+        ['bash', '-c', script],
+        cwd=cwd,
+        env=env,
+        capture_output=True,
+        text=True,
+    )
 
 
 def artifact_upload_steps(source):
@@ -100,7 +149,60 @@ def context(
     return locals()
 
 
+def artifact_paths(upload_step):
+    match = re.search(r'(?m)^(\s+)path:\s*(.*)$', upload_step)
+    if not match:
+        raise AssertionError('missing upload path')
+
+    value = match[2].strip()
+    if value != '|':
+        return [value]
+
+    indent = len(match[1])
+    paths = []
+    for line in upload_step[match.end():].splitlines():
+        if line.strip() and len(line) - len(line.lstrip()) <= indent:
+            break
+        if line.strip():
+            paths.append(line.strip())
+    return paths
+
+
+def job_output(source, job_name, output_name):
+    source_job = job(source, job_name)
+    match = re.search(
+        rf'(?m)^      {re.escape(output_name)}: (.+)$',
+        source_job,
+    )
+    if not match:
+        raise AssertionError(f'missing output {job_name}.{output_name}')
+    return match[1]
+
+
+def render_github_expressions(template, context):
+    return re.sub(
+        r'\$\{\{\s*github\.(run_id|run_attempt|sha)\s*\}\}',
+        lambda found: context[found[1]],
+        template,
+    )
+
+
 class ConcurrencyTests(unittest.TestCase):
+    def test_cygpath_is_found_from_both_git_for_windows_bash_locations(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / 'Git'
+            tools = root / 'usr' / 'bin'
+            tools.mkdir(parents=True)
+            (root / 'bin').mkdir()
+            cygpath = tools / 'cygpath.exe'
+            for bash in (root / 'bin' / 'bash.exe', tools / 'bash.exe'):
+                with self.subTest(bash=bash.relative_to(root).as_posix()):
+                    cygpath.unlink(missing_ok=True)
+                    with self.assertRaisesRegex(RuntimeError, 'cygpath is unavailable'):
+                        find_cygpath(bash)
+                    cygpath.touch()
+                    self.assertEqual(find_cygpath(bash), cygpath)
+
     def test_theme_control_revision_summary_uses_each_configured_foundation_once(self):
         summary_step = step(job(VALIDATE, 'validate'), 'Record reviewed theme-control revisions')
         run_match = re.search(r'(?ms)^\s+run: \|\n(?P<run>.*)\Z', summary_step)
@@ -164,6 +266,7 @@ class ConcurrencyTests(unittest.TestCase):
             'Upload local QA reports': 'local-qa-',
             'Upload failed CSP fixture report': 'csp-fixture-regressions-',
             'Upload theme-control revision evidence': 'theme-control-revisions-',
+            'Preserve BrandGuard font regression evidence': 'brandguard-font-regressions-',
             'Upload contrast audit report for fork pull requests': 'contrast-audit-',
             'Upload the validated Pages release artifact': 'validated-site-',
             'Upload third-party runtime inventory': 'third-party-runtime-',
@@ -335,7 +438,7 @@ class ConcurrencyTests(unittest.TestCase):
                 text=True,
             )
             environment = os.environ.copy()
-            environment['RUNNER_TEMP'] = str(root / 'runner-temp')
+            environment['RUNNER_TEMP'] = bash_path(root / 'runner-temp')
             script = (
                 'set -euo pipefail\n'
                 f'{helper}\n'
@@ -426,7 +529,7 @@ class ConcurrencyTests(unittest.TestCase):
             self.assertNotEqual(reviewed_revision, branch_tip)
 
             environment = os.environ.copy()
-            environment['RUNNER_TEMP'] = str(root / 'runner-temp')
+            environment['RUNNER_TEMP'] = bash_path(root / 'runner-temp')
             script = (
                 'set -euo pipefail\n'
                 f'{helper}\n'
@@ -532,18 +635,12 @@ class ConcurrencyTests(unittest.TestCase):
                 )
 
             environment = os.environ.copy()
-            environment['RUNNER_TEMP'] = str(root / 'runner-temp')
-            environment['GIT_CONFIG_GLOBAL'] = str(git_config)
+            environment['RUNNER_TEMP'] = bash_path(root / 'runner-temp')
+            environment['GIT_CONFIG_GLOBAL'] = bash_path(git_config)
             for site in FOUNDATION_SITES:
                 environment[site['revisionVariable']] = revisions[site['name']]
 
-            result = subprocess.run(
-                ['bash', '-c', run],
-                cwd=root,
-                env=environment,
-                capture_output=True,
-                text=True,
-            )
+            result = run_bash(run, cwd=root, env=environment)
 
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             evidence = (root / 'theme-control-revisions.txt').read_text(encoding='utf-8')
@@ -615,8 +712,8 @@ esac
             attempts_path = root / 'fetch-attempts.txt'
             environment = os.environ.copy()
             environment['PATH'] = str(bin_dir) + os.pathsep + environment['PATH']
-            environment['RUNNER_TEMP'] = str(root / 'runner-temp')
-            environment['THEME_CONTROL_FETCH_ATTEMPTS'] = str(attempts_path)
+            environment['RUNNER_TEMP'] = bash_path(root / 'runner-temp')
+            environment['THEME_CONTROL_FETCH_ATTEMPTS'] = bash_path(attempts_path)
             environment['THEME_CONTROL_FAIL_SITE'] = 'OKH'
             revisions = {
                 'THEME_CONTROL_OKH_REVISION': '1' * 40,
@@ -625,15 +722,10 @@ esac
             }
             environment.update(revisions)
 
-            result = subprocess.run(
-                ['bash', '-c', run],
-                cwd=root,
-                env=environment,
-                capture_output=True,
-                text=True,
-            )
+            result = run_bash(run, cwd=root, env=environment, path_prefix=bin_dir)
 
             self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            self.assertTrue(attempts_path.is_file(), result.stdout + result.stderr)
             self.assertEqual(
                 attempts_path.read_text(encoding='utf-8').splitlines(),
                 [site['name'] for site in FOUNDATION_SITES],
@@ -707,19 +799,13 @@ esac
             attempts_path = root / 'fetch-attempts.txt'
             environment = os.environ.copy()
             environment['PATH'] = str(bin_dir) + os.pathsep + environment['PATH']
-            environment['RUNNER_TEMP'] = str(root / 'runner-temp')
-            environment['THEME_CONTROL_FETCH_ATTEMPTS'] = str(attempts_path)
+            environment['RUNNER_TEMP'] = bash_path(root / 'runner-temp')
+            environment['THEME_CONTROL_FETCH_ATTEMPTS'] = bash_path(attempts_path)
             environment['THEME_CONTROL_OKH_REVISION'] = 'not-a-commit'
             environment['THEME_CONTROL_GLEE_REVISION'] = '2' * 40
             environment['THEME_CONTROL_ASKJAMIE_REVISION'] = '3' * 40
 
-            result = subprocess.run(
-                ['bash', '-c', run],
-                cwd=root,
-                env=environment,
-                capture_output=True,
-                text=True,
-            )
+            result = run_bash(run, cwd=root, env=environment, path_prefix=bin_dir)
 
             self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
             self.assertEqual(
@@ -825,8 +911,8 @@ esac
                     attempts_path = root / 'fetch-attempts.txt'
                     environment = os.environ.copy()
                     environment['PATH'] = str(bin_dir) + os.pathsep + environment['PATH']
-                    environment['RUNNER_TEMP'] = str(root / 'runner-temp')
-                    environment['THEME_CONTROL_FETCH_ATTEMPTS'] = str(attempts_path)
+                    environment['RUNNER_TEMP'] = bash_path(root / 'runner-temp')
+                    environment['THEME_CONTROL_FETCH_ATTEMPTS'] = bash_path(attempts_path)
                     environment['THEME_CONTROL_FETCH_DIAGNOSTIC'] = diagnostic
                     revisions = {
                         'THEME_CONTROL_OKH_REVISION': '1' * 40,
@@ -835,13 +921,7 @@ esac
                     }
                     environment.update(revisions)
 
-                    result = subprocess.run(
-                        ['bash', '-c', run],
-                        cwd=root,
-                        env=environment,
-                        capture_output=True,
-                        text=True,
-                    )
+                    result = run_bash(run, cwd=root, env=environment, path_prefix=bin_dir)
 
                     self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
                     self.assertEqual(
@@ -926,8 +1006,8 @@ esac
             attempts_path = root / 'fetch-attempts.txt'
             environment = os.environ.copy()
             environment['PATH'] = str(bin_dir) + os.pathsep + environment['PATH']
-            environment['RUNNER_TEMP'] = str(root / 'runner-temp')
-            environment['THEME_CONTROL_FETCH_ATTEMPTS'] = str(attempts_path)
+            environment['RUNNER_TEMP'] = bash_path(root / 'runner-temp')
+            environment['THEME_CONTROL_FETCH_ATTEMPTS'] = bash_path(attempts_path)
 
             expected_revisions = {
                 'THEME_CONTROL_OKH_REVISION': '1' * 40,
@@ -944,13 +1024,7 @@ esac
             environment.update(expected_revisions)
             environment.update(fetched_revisions)
 
-            result = subprocess.run(
-                ['bash', '-c', run],
-                cwd=root,
-                env=environment,
-                capture_output=True,
-                text=True,
-            )
+            result = run_bash(run, cwd=root, env=environment, path_prefix=bin_dir)
 
             self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
             self.assertEqual(
@@ -1211,6 +1285,315 @@ esac
         self.assertTrue(live_edge_name.startswith('live-edge-monitor-'))
         self.assertNotEqual(third_party_name, live_edge_name)
 
+    def test_pages_release_output_matches_uploaded_artifact_name(self):
+        synthetic_run = context(
+            run_id='200',
+            run_attempt='3',
+            sha='0123456789abcdef',
+        )
+        release_output = render_github_expressions(
+            job_output(VALIDATE, 'validate', 'release_artifact_name'),
+            synthetic_run,
+        )
+        uploaded_artifact = artifact_name(
+            VALIDATE,
+            'Upload the validated Pages release artifact',
+            synthetic_run,
+        )
+
+        self.assertNotIn(
+            '${{',
+            release_output,
+            'jobs.validate.outputs.release_artifact_name has an unsupported expression',
+        )
+        self.assertNotIn(
+            '${{',
+            uploaded_artifact,
+            'Upload the validated Pages release artifact with.name has an unsupported expression',
+        )
+        self.assertEqual(
+            release_output,
+            uploaded_artifact,
+            'jobs.validate.outputs.release_artifact_name must match '
+            'Upload the validated Pages release artifact with.name',
+        )
+
+    def test_validation_artifacts_upload_only_their_intended_reports(self):
+        expected_paths = {
+            'Upload shared-foundation fingerprint report': ['foundation-fingerprint-report.json'],
+            'Upload local QA reports': [
+                'test-results/responsive-qa/',
+                'test-results/audit-site/',
+            ],
+            'Upload failed CSP fixture report': ['csp-fixture-report.json'],
+            'Upload theme-control revision evidence': ['theme-control-revisions.txt'],
+            'Upload contrast audit report for fork pull requests': [
+                'contrast-report.txt',
+                'contrast-exit-code.txt',
+            ],
+            'Upload the validated Pages release artifact': ['site-release'],
+            'Upload third-party runtime inventory': ['third-party-runtime-report.json'],
+            'Upload live-edge monitoring report': ['assets/audit/live-edge-report.json'],
+            'Preserve BrandGuard font regression evidence': ['brandguard-font-report.json'],
+        }
+        uploads = artifact_upload_steps(VALIDATE)
+        self.assertEqual(
+            set(uploads),
+            set(expected_paths),
+            'update the expected paths when validation artifact uploads change',
+        )
+
+        allowed_report_directories = {
+            'test-results/responsive-qa/',
+            'test-results/audit-site/',
+            'site-release',
+        }
+        for upload_step, expected in expected_paths.items():
+            with self.subTest(upload_step=upload_step):
+                paths = artifact_paths(uploads[upload_step])
+                self.assertTrue(paths, f'{upload_step} must declare at least one upload path')
+                for path in paths:
+                    self.assertNotIn(path, {'.', './'}, f'{upload_step} cannot upload the repository root')
+                    self.assertFalse(path.startswith('/'), f'{upload_step} cannot upload an absolute path')
+                    self.assertFalse(path.startswith('./'), f'{upload_step} cannot use a root-relative broad path')
+                    self.assertNotIn('..', Path(path.rstrip('/')).parts,
+                                     f'{upload_step} cannot upload paths outside the workspace')
+                    self.assertFalse(
+                        re.search(r'[*?\[\]]', path),
+                        f'{upload_step} cannot use broad wildcard upload paths',
+                    )
+                    if path.endswith('/') or path == 'site-release':
+                        self.assertIn(
+                            path,
+                            allowed_report_directories,
+                            f'{upload_step} can only upload purpose-specific report directories',
+                        )
+                self.assertEqual(
+                    paths,
+                    expected,
+                    f'{upload_step} must retain only its intended report file(s)',
+                )
+
+    def test_pages_workflow_refuses_non_workflow_pages_source(self):
+        marker = '      - name: Require workflow-based GitHub Pages publishing\n'
+        self.assertIn(marker, PAGES, 'missing GitHub Pages source guard')
+        source_guard = PAGES.split(marker, 1)[1].split('\n      - name:', 1)[0]
+        deploy_position = PAGES.index('uses: actions/deploy-pages@')
+
+        self.assertIn('GH_TOKEN: ${{ github.token }}', source_guard)
+        self.assertIn(
+            '["gh", "api", f"repos/{repository}/pages", "--jq", ".build_type"]',
+            source_guard,
+        )
+        self.assertIn('if settings.returncode:', source_guard)
+        self.assertIn('if settings.stdout.strip() != "workflow":', source_guard)
+        self.assertIn(
+            'Could not read the GitHub Pages publishing configuration. Refusing to deploy.',
+            source_guard,
+        )
+        self.assertIn(
+            'GitHub Pages must use workflow publishing. Refusing to deploy.',
+            source_guard,
+        )
+        self.assertLess(PAGES.index(marker), deploy_position)
+        self.assertEqual(
+            [
+                workflow_path.name
+                for workflow_path in sorted((ROOT / '.github/workflows').iterdir())
+                if workflow_path.suffix in {'.yml', '.yaml'}
+                and workflow_path.is_file()
+                and 'actions/deploy-pages@'
+                in workflow_path.read_text(encoding='utf-8')
+            ],
+            ['pages.yml'],
+        )
+
+    def test_theme_control_fetch_helper_identifies_a_missing_revision_offline(self):
+        source = job(VALIDATE, 'validate')
+        fetch_step = step(source, 'Verify pinned theme-control foundation revisions are fetchable')
+        function_match = re.search(
+            r'(?ms)^          verify_revision\(\) \{\n.*?^          \}',
+            fetch_step,
+        )
+        self.assertIsNotNone(function_match, 'missing workflow verify_revision helper')
+        helper = textwrap.dedent(function_match.group(0))
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            fixture_repository = root / 'empty-foundation.git'
+            subprocess.run(
+                ['git', 'init', '--bare', str(fixture_repository)],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            environment = os.environ.copy()
+            environment['RUNNER_TEMP'] = bash_path(root / 'runner-temp')
+            script = (
+                'set -euo pipefail\n'
+                f'{helper}\n'
+                'verify_revision "FixtureSite" "THEME_CONTROL_FIXTURE_REVISION" '
+                f'"{fixture_repository}" "{"1" * 40}"\n'
+            )
+            result = subprocess.run(
+                ['bash', '-c', script],
+                cwd=root,
+                env=environment,
+                capture_output=True,
+                text=True,
+            )
+
+            self.assertNotEqual(result.returncode, 0, 'unavailable revision must fail')
+            output = result.stdout + result.stderr
+            self.assertIn('FixtureSite', output)
+            self.assertIn('THEME_CONTROL_FIXTURE_REVISION', output)
+            self.assertIn('foundation revision could not be fetched from', output)
+            evidence = (root / 'theme-control-revisions.txt').read_text(encoding='utf-8')
+            self.assertIn('FixtureSite (THEME_CONTROL_FIXTURE_REVISION=', evidence)
+            self.assertIn('FAILED; could not fetch from', evidence)
+            self.assertIn('Git diagnostic: ', evidence)
+            self.assertRegex(evidence, r"couldn't find remote ref|not our ref")
+
+    def test_theme_control_fetch_helper_identifies_a_transient_network_failure(self):
+        source = job(VALIDATE, 'validate')
+        fetch_step = step(source, 'Verify pinned theme-control foundation revisions are fetchable')
+        function_match = re.search(
+            r'(?ms)^          verify_revision\(\) \{\n.*?^          \}',
+            fetch_step,
+        )
+        self.assertIsNotNone(function_match, 'missing workflow verify_revision helper')
+        helper = textwrap.dedent(function_match.group(0))
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            bin_directory = root / 'bin'
+            bin_directory.mkdir()
+            git_stub = bin_directory / 'git'
+            git_stub.write_text(
+                textwrap.dedent(
+                    """\
+                    #!/usr/bin/env bash
+                    set -euo pipefail
+                    [[ "$1" == "-C" ]] || exit 90
+                    shift 2
+                    case "$1" in
+                      init) exit 0 ;;
+                      fetch)
+                        printf '%s\\n' "fatal: unable to access 'https://github.com/fixture/repository.git/': Could not resolve host: github.com" >&2
+                        exit 128
+                        ;;
+                      *) exit 91 ;;
+                    esac
+                    """
+                ),
+                encoding='utf-8',
+            )
+            git_stub.chmod(0o755)
+            environment = os.environ.copy()
+            environment.update({
+                'PATH': f'{bin_directory}{os.pathsep}{environment["PATH"]}',
+                'RUNNER_TEMP': bash_path(root / 'runner-temp'),
+            })
+            revision = '0' * 40
+            result = run_bash(
+                'set -euo pipefail\n'
+                f'{helper}\n'
+                'verify_revision "FixtureSite" "THEME_CONTROL_FIXTURE_REVISION" '
+                f'"https://github.com/fixture/repository.git" "{revision}"\n',
+                cwd=root,
+                env=environment,
+                path_prefix=bin_directory,
+            )
+
+            self.assertNotEqual(result.returncode, 0, 'network failure must fail')
+            output = result.stdout + result.stderr
+            self.assertIn(f'FixtureSite (THEME_CONTROL_FIXTURE_REVISION={revision})', output)
+            self.assertIn('foundation revision could not be fetched from', output)
+            self.assertIn('Could not resolve host: github.com', output)
+            evidence = (root / 'theme-control-revisions.txt').read_text(encoding='utf-8')
+            self.assertIn(
+                'FAILED; could not fetch from '
+                'https://github.com/fixture/repository.git (git exit code 128)',
+                evidence,
+            )
+            self.assertIn(
+                'Git diagnostic: ',
+                evidence,
+            )
+            self.assertIn('Could not resolve host: github.com', evidence)
+
+    def test_theme_control_fetch_helper_records_a_successful_pinned_revision_offline(self):
+        source = job(VALIDATE, 'validate')
+        fetch_step = step(source, 'Verify pinned theme-control foundation revisions are fetchable')
+        function_match = re.search(
+            r'(?ms)^          verify_revision\(\) \{\n.*?^          \}',
+            fetch_step,
+        )
+        self.assertIsNotNone(function_match, 'missing workflow verify_revision helper')
+        helper = textwrap.dedent(function_match.group(0))
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            fixture_repository = root / 'foundation'
+            fixture_repository.mkdir()
+            subprocess.run(
+                ['git', 'init', '--quiet', str(fixture_repository)],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            fixture_file = fixture_repository / 'foundation.txt'
+            fixture_file.write_text('pinned foundation fixture\n', encoding='utf-8')
+            subprocess.run(
+                ['git', '-C', str(fixture_repository), 'add', 'foundation.txt'],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            commit_environment = os.environ.copy()
+            commit_environment.update({
+                'GIT_AUTHOR_NAME': 'Fixture',
+                'GIT_AUTHOR_EMAIL': 'fixture@example.invalid',
+                'GIT_COMMITTER_NAME': 'Fixture',
+                'GIT_COMMITTER_EMAIL': 'fixture@example.invalid',
+            })
+            subprocess.run(
+                ['git', '-C', str(fixture_repository), 'commit', '--quiet', '-m', 'fixture'],
+                check=True,
+                capture_output=True,
+                text=True,
+                env=commit_environment,
+            )
+            revision = subprocess.run(
+                ['git', '-C', str(fixture_repository), 'rev-parse', 'HEAD'],
+                check=True,
+                capture_output=True,
+                text=True,
+            ).stdout.strip()
+
+            environment = os.environ.copy()
+            environment['RUNNER_TEMP'] = bash_path(root / 'runner-temp')
+            script = (
+                'set -euo pipefail\n'
+                f'{helper}\n'
+                'verify_revision "FixtureSite" "THEME_CONTROL_FIXTURE_REVISION" '
+                f'"{fixture_repository}" "{revision}"\n'
+            )
+            result = subprocess.run(
+                ['bash', '-c', script],
+                cwd=root,
+                env=environment,
+                capture_output=True,
+                text=True,
+            )
+
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            evidence = (root / 'theme-control-revisions.txt').read_text(encoding='utf-8')
+            self.assertEqual(
+                evidence,
+                f'Fetch check: FixtureSite '
+                f'(THEME_CONTROL_FIXTURE_REVISION={revision}): PASS; fetched {revision}\n',
+            )
 
 if __name__ == '__main__':
     unittest.main()

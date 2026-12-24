@@ -31,6 +31,7 @@ follows the same convention as `askjamie/scripts/README.md`.
 | `csp-qa.mjs` | active | Route-wide browser CSP and runtime QA (`npm run test:csp`) |
 | `check-links.py` | active | Internal/external link check |
 | `check-locale-links.py` | active | Locale link check |
+| `check-duplicate-test-definitions.py` | active | Find duplicate Python test definitions and script class methods before discovery hides earlier definitions |
 | `check-mtb-version.py` | active | MTB version consistency (invoked by `post-merge.sh` and `validate-site.py`) |
 | `csp.py` | active | Canonical CSP policy generation module |
 | `generate-csp.py` | active | Apply CSP policies to every page |

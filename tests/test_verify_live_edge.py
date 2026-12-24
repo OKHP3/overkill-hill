@@ -55,6 +55,7 @@ class VerifyLiveEdgeTests(unittest.TestCase):
         manifest_commit: str = "a" * 40,
         manifest_body: bytes | None = None,
         manifest_content_type: str | None = "application/json",
+        hosting: str = "github-pages",
         hosting_headers: dict[str, str] | None = None,
         asset_fingerprint: str | None = None,
         asset_fingerprints: dict[str, str] | None = None,
@@ -76,12 +77,15 @@ class VerifyLiveEdgeTests(unittest.TestCase):
         javascript_response_overrides: dict[str, bytes] | None = None,
         javascript_missing_paths: set[str] | None = None,
         inline_module_source: str | None = None,
+        fixture_routes: tuple[str, ...] = ("/",),
+        html_overrides: dict[str, bytes] | None = None,
     ) -> tuple[int, dict[str, object]]:
         """Run the full verifier against deterministic synthetic edge responses."""
         javascript_modules = javascript_modules or {}
         javascript_module_content_types = javascript_module_content_types or {}
         javascript_response_overrides = javascript_response_overrides or {}
         javascript_missing_paths = javascript_missing_paths or set()
+        html_overrides = html_overrides or {}
         sitemap = verify_live_edge.canonical_text_bytes(verify_live_edge.SITEMAP)
         search_index = verify_live_edge.canonical_text_bytes(verify_live_edge.SEARCH_INDEX)
         feed = verify_live_edge.canonical_text_bytes(verify_live_edge.ATOM_FEED)
@@ -282,7 +286,13 @@ class VerifyLiveEdgeTests(unittest.TestCase):
             if manifest_content_type is not None
             else {}
         )
-        sitemap_headers = {"cache-control": "max-age=600"}
+        sitemap_headers = {
+            "cache-control": (
+                "max-age=300, must-revalidate"
+                if hosting == "strict"
+                else "max-age=600"
+            )
+        }
         if sitemap_content_type is not None:
             sitemap_headers["content-type"] = sitemap_content_type
         search_index_headers = {"cache-control": "max-age=300"}
@@ -335,6 +345,13 @@ class VerifyLiveEdgeTests(unittest.TestCase):
                 "body": html.replace("{robots}", "noindex").encode("utf-8"),
             },
         }
+        for route, body in html_overrides.items():
+            responses[route] = {
+                "ok": True,
+                "status": 200,
+                "headers": html_headers,
+                "body": body,
+            }
         for asset in all_assets:
             asset_headers = {"cache-control": "max-age=31536000, immutable"}
             if asset["details"]["content_type"] is not None:
@@ -373,6 +390,19 @@ class VerifyLiveEdgeTests(unittest.TestCase):
                 "status": 200,
                 "headers": {"content-type": "font/woff2", "cache-control": "max-age=600"},
                 "body": font.read_bytes(),
+            })
+
+        # The real shared runtime now imports this scoped companion. Serve its
+        # real bytes so the synthetic edge retains MIME, hash and import checks.
+        catalog_path = "/assets/js/brandguard-fonts.js"
+        if catalog_path not in javascript_missing_paths:
+            catalog_headers = {"cache-control": "max-age=600"}
+            catalog_type = javascript_module_content_types.get(catalog_path, "text/javascript")
+            if catalog_type is not None:
+                catalog_headers["content-type"] = catalog_type
+            responses.setdefault(catalog_path, {
+                "ok": True, "status": 200, "headers": catalog_headers,
+                "body": (ROOT / catalog_path.lstrip("/")).read_bytes(),
             })
 
         if "module" in all_kinds and not javascript_modules:
@@ -431,6 +461,19 @@ class VerifyLiveEdgeTests(unittest.TestCase):
                         "error": "HTTP Error 404: Not Found",
                     }
                 raise AssertionError(f"fixture did not define a response for {path}") from exc
+            if hosting == "strict":
+                response["headers"] = {
+                    **verify_live_edge.SECURITY_HEADERS,
+                    "content-security-policy": "default-src 'self'",
+                    **response["headers"],
+                }
+                if (
+                    response_key.startswith("/assets/")
+                    and response_key != "/assets/data/search-index.json"
+                ):
+                    response["headers"]["cache-control"] = (
+                        "max-age=31536000, immutable"
+                    )
             if max_bytes is not None:
                 body = response["body"]
                 response["truncated"] = len(body) > max_bytes
@@ -442,7 +485,7 @@ class VerifyLiveEdgeTests(unittest.TestCase):
             "--base",
             "https://fixture.example",
             "--hosting",
-            "github-pages",
+            hosting,
             "--accept-blocked",
         ]
         if expected_commit:
@@ -460,7 +503,11 @@ class VerifyLiveEdgeTests(unittest.TestCase):
             output = io.StringIO()
             with (
                 patch.object(verify_live_edge, "fetch", side_effect=fixture_fetch),
-                patch.object(verify_live_edge, "load_routes", return_value=(["/"], None)),
+                patch.object(
+                    verify_live_edge,
+                    "load_routes",
+                    return_value=(list(fixture_routes), None),
+                ),
                 patch.object(verify_live_edge, "ROOT", fixture_root),
                 patch.object(sys, "argv", argv),
                 redirect_stdout(output),
@@ -470,7 +517,7 @@ class VerifyLiveEdgeTests(unittest.TestCase):
             self.last_fixture_guarded_redirect_paths = guarded_redirect_paths
             return return_code, json.loads(report_path.read_text(encoding="utf-8"))
 
-    def test_literal_javascript_import_parser_ignores_non_code_and_computed_imports(self) -> None:
+    def test_literal_javascript_import_parser_reports_computed_imports_in_code_only(self) -> None:
         source = r'''
 // import "./comment.mjs";
 const text = 'import("./string.mjs")';
@@ -482,9 +529,11 @@ import(variable || import("./nested-dynamic.mjs"));
 import.meta.resolve("./meta.mjs");
 const expression = /import\(["']\.\/regex\.mjs["']\)/;
 '''
-        imports, exceeded = verify_live_edge.extract_javascript_imports(source)
+        imports, issue = verify_live_edge.extract_javascript_imports(source)
 
-        self.assertFalse(exceeded)
+        self.assertIn("computed dynamic import", issue or "")
+        self.assertIn("line 7, column 1", issue or "")
+        self.assertIn("dependency discovery incomplete", issue or "")
         self.assertEqual(
             imports,
             [
@@ -655,6 +704,134 @@ const expression = /import\(["']\.\/regex\.mjs["']\)/;
                 "/assets/js/missing-template.mjs",
                 "/assets/js/missing-options.mjs",
             }.issubset(guarded_paths)
+        )
+
+    def test_shared_bootstrap_resolves_only_the_modules_selected_by_live_bodies(self) -> None:
+        path = "/assets/js/app.js"
+        source = (ROOT / path[1:]).read_text(encoding="utf-8")
+        glee = "/assets/js/glee-site-enhancements.js?v="
+        ask = "/assets/js/askjamie-analytics.js"
+        # Named literally in the shared script, so checked for every brand.
+        fonts = "/assets/js/brandguard-fonts.js"
+        for classes, expected in (
+            ("forge", [fonts]),
+            ("forge askjamie-main", [fonts, ask]),
+            ("glee-main askjamie-main", [fonts, glee]),
+        ):
+            with self.subTest(classes=classes):
+                pages = {"/": f'<body class="{classes}">', "/other/": "<body>"}
+                imports, issue = verify_live_edge.extract_javascript_imports(
+                    source, foundation_pages=pages
+                )
+                self.assertIsNone(issue)
+                self.assertEqual([url.split("?")[0] for url in imports],
+                                 [url.split("?")[0] for url in expected])
+                if glee in expected:
+                    self.assertRegex(imports[-1], r"\?v=[0-9a-f]{8}$")
+
+    def test_shared_bootstrap_is_not_a_general_computed_import_exception(self) -> None:
+        source = (ROOT / "assets/js/app.js").read_text(encoding="utf-8")
+        for script, pages in (
+            (source, None),
+            (source, {}),
+            (source, {"/": "<body>", "/other/": "<!-- <body> -->"}),
+            (source.replace("glee-main", "new-brand"), {"/": "<body>"}),
+            (source.replace("import(moduleUrl)", "import(otherUrl)"), {"/": "<body>"}),
+            (source + "\nimport(moduleUrl);", {"/": "<body>"}),
+        ):
+            with self.subTest(pages=pages, size=len(script)):
+                _, issue = verify_live_edge.extract_javascript_imports(
+                    script, foundation_pages=pages
+                )
+                self.assertIn("computed dynamic import", issue or "")
+
+    def test_live_foundation_fetches_selected_modules_and_detects_missing_files(self) -> None:
+        path = "/assets/js/app.js"
+        ask = "/assets/js/askjamie-analytics.js"
+        fonts = "/assets/js/brandguard-fonts.js"
+        source = verify_live_edge.canonical_text_bytes(ROOT / path[1:])
+        font_source = verify_live_edge.canonical_text_bytes(ROOT / fonts[1:])
+        tag = f'<script src="{path}?v={hashlib.sha256(source).hexdigest()[:8]}"></script>'
+        for classes, expected_code in (("forge", 0), ("askjamie-main", 1)):
+            with self.subTest(classes=classes):
+                code, report = self.run_live_edge_fixture(
+                    asset_kind="module-graph",
+                    javascript_modules={path: source, fonts: font_source},
+                    javascript_missing_paths={ask},
+                    html_overrides={
+                        route: (f'<meta name="robots" content="{robots}">'
+                                f'<body class="{classes}">{tag}</body>').encode()
+                        for route, robots in (("/", "index, follow"), ("/404.html", "noindex"),
+                                              ("/found-ry/", "noindex"))
+                    },
+                )
+                self.assertEqual(code, expected_code, report["summary"])
+                self.assertEqual(self.last_fixture_requests.get(ask, 0), expected_code)
+
+    def test_computed_import_blocks_discovery_without_skipping_literal_dependencies(self) -> None:
+        fingerprinted_module = b"export const fingerprinted = true;\n"
+        fingerprint = hashlib.sha256(fingerprinted_module).hexdigest()[:8]
+        modules = {
+            "/assets/js/fixture-entry.mjs": (
+                b'import(variable || import("./nested-literal.mjs"));\n'
+                b'import(runtimeSpecifier);\n'
+                b'import("./after-literal.mjs");\n'
+                + f'import("./fingerprinted.mjs?v={fingerprint}");\n'.encode()
+            ),
+            "/assets/js/nested-literal.mjs": b"export const nested = true;\n",
+            "/assets/js/after-literal.mjs": b"export const after = true;\n",
+            "/assets/js/inline-literal.mjs": b"export const inline = true;\n",
+            "/assets/js/fingerprinted.mjs": fingerprinted_module,
+        }
+        return_code, report = self.run_live_edge_fixture(
+            asset_kind="module-graph",
+            javascript_modules=modules,
+            inline_module_source=(
+                'import(runtimeSpecifier);\n'
+                'import("/assets/js/inline-literal.mjs");\n'
+            ),
+        )
+
+        self.assertEqual(return_code, 1)
+        self.assertEqual(report["status"], "PARTIAL")
+        checks = {item["check"]: item for item in report["checks"]}
+        for source_check, source_path in (
+            ("JavaScript imports /assets/js/fixture-entry.mjs", "fixture-entry.mjs"),
+            ("JavaScript imports inline /", "inline /"),
+        ):
+            check = checks[source_check]
+            self.assertEqual(check["status"], "BLOCKED")
+            self.assertIn("computed dynamic import", check["evidence"])
+            self.assertIn("line 1, column 1", check["evidence"])
+            self.assertIn(source_path, check["check"])
+        for dependency in (
+            "/assets/js/nested-literal.mjs",
+            "/assets/js/after-literal.mjs",
+            "/assets/js/inline-literal.mjs",
+        ):
+            self.assertEqual(checks[f"asset {dependency}"]["status"], "PASS")
+            self.assertEqual(self.last_fixture_requests[dependency], 1)
+        self.assertEqual(
+            checks["asset /assets/js/fingerprinted.mjs"]["status"], "PASS"
+        )
+        self.assertIn(
+            "matches local fingerprint",
+            checks["asset /assets/js/fingerprinted.mjs"]["evidence"],
+        )
+        self.assertEqual(
+            checks["asset /assets/js/fingerprinted.mjs cache policy"]["status"],
+            "BLOCKED",
+        )
+        self.assertEqual(report["summary"]["failures"], 0)
+        self.assertEqual(
+            checks["asset /assets/js/fingerprinted.mjs content type"]["status"],
+            "PASS",
+        )
+        self.assertEqual(
+            self.last_fixture_requests[
+                f"/assets/js/fingerprinted.mjs?v={fingerprint}"
+            ],
+            1,
         )
 
     def test_query_free_imported_js_is_mime_and_sha_checked_without_entrypoint_rule(self) -> None:
@@ -851,9 +1028,17 @@ import(bareSpecifier);
             javascript_modules=modules,
         )
 
-        self.assertEqual(return_code, 0)
+        self.assertEqual(return_code, 1)
         self.assertEqual(report["summary"]["failures"], 0)
         checks = {item["check"]: item for item in report["checks"]}
+        self.assertEqual(
+            checks["JavaScript imports /assets/js/fixture-entry.mjs"]["status"],
+            "BLOCKED",
+        )
+        self.assertIn(
+            "computed dynamic import",
+            checks["JavaScript imports /assets/js/fixture-entry.mjs"]["evidence"],
+        )
         for path in (
             "/assets/js/nested/static.mjs",
             "/assets/js/shared/common.mjs",
@@ -886,6 +1071,45 @@ import(bareSpecifier);
         checks = [item["check"] for item in report["checks"]]
         self.assertEqual(checks.count("asset /assets/js/cycle/a.mjs"), 1)
         self.assertEqual(checks.count("asset /assets/js/cycle/b.mjs"), 1)
+
+    def test_shared_module_failure_retains_each_route_and_importer_once(self) -> None:
+        modules = {
+            "/assets/js/entry-a.mjs": b'import "./shared.mjs";\n',
+            "/assets/js/entry-b.mjs": b'import "./shared.mjs";\n',
+        }
+        entry_b_hash = hashlib.sha256(
+            modules["/assets/js/entry-b.mjs"]
+        ).hexdigest()[:8]
+        about_html = (
+            '<!doctype html><meta name="robots" content="index, follow">'
+            f'<script type="module" src="/assets/js/entry-b.mjs?v={entry_b_hash}"></script>'
+        ).encode("utf-8")
+        noindex_html = b'<!doctype html><meta name="robots" content="noindex">'
+
+        return_code, report = self.run_live_edge_fixture(
+            asset_kind="module-graph",
+            javascript_modules=modules,
+            javascript_missing_paths={"/assets/js/shared.mjs"},
+            fixture_routes=("/", "/about/"),
+            html_overrides={
+                "/about/": about_html,
+                "/404.html": noindex_html,
+                "/found-ry/": noindex_html,
+            },
+        )
+
+        self.assertEqual(return_code, 1)
+        checks = {item["check"]: item for item in report["checks"]}
+        shared_check = checks["asset /assets/js/shared.mjs"]
+        self.assertEqual(shared_check["status"], "FAIL")
+        for source in (
+            "route /",
+            "route /about/",
+            "module /assets/js/entry-a.mjs",
+            "module /assets/js/entry-b.mjs",
+        ):
+            self.assertIn(source, shared_check["evidence"])
+        self.assertEqual(self.last_fixture_requests["/assets/js/shared.mjs"], 1)
 
     def test_inline_module_import_resolves_from_the_page_route(self) -> None:
         modules = {
@@ -935,6 +1159,33 @@ import(bareSpecifier);
         self.assertEqual(stale_check["status"], "FAIL")
         self.assertIn("!= live", stale_check["evidence"])
 
+    def test_shared_runtime_font_catalog_is_verified_as_a_real_dependency(self) -> None:
+        # These fixture pages have no <body>, so the brand loader stays BLOCKED.
+        _, report = self.run_live_edge_fixture(asset_kind="js")
+        self.assertEqual(report["summary"]["failures"], 0)
+        checks = {item["check"]: item for item in report["checks"]}
+        self.assertEqual(checks["asset /assets/js/brandguard-fonts.js content type"]["status"], "PASS")
+        self.assertEqual(checks["asset /assets/js/brandguard-fonts.js"]["status"], "PASS")
+        self.assertEqual(self.last_fixture_requests["/assets/js/brandguard-fonts.js"], 1)
+
+    def test_stale_font_catalog_is_rejected(self) -> None:
+        return_code, report = self.run_live_edge_fixture(
+            asset_kind="js",
+            javascript_response_overrides={"/assets/js/brandguard-fonts.js": b"/* stale catalog */\n"},
+        )
+        self.assertEqual(return_code, 1)
+        checks = {item["check"]: item for item in report["checks"]}
+        self.assertEqual(checks["asset /assets/js/brandguard-fonts.js"]["status"], "FAIL")
+        self.assertIn("differs from local", checks["asset /assets/js/brandguard-fonts.js"]["evidence"])
+
+    def test_missing_font_catalog_is_rejected(self) -> None:
+        return_code, report = self.run_live_edge_fixture(
+            asset_kind="js", javascript_missing_paths={"/assets/js/brandguard-fonts.js"},
+        )
+        self.assertEqual(return_code, 1)
+        checks = {item["check"]: item for item in report["checks"]}
+        self.assertEqual(checks["asset /assets/js/brandguard-fonts.js"]["status"], "FAIL")
+
     def test_real_mermaid_vendor_dependency_bad_bytes_fail_while_pages_cache_is_blocked(self) -> None:
         vendor_path = "/assets/vendor/mermaid/mermaid.esm.min.mjs"
         vendor_bytes = verify_live_edge.canonical_text_bytes(
@@ -953,7 +1204,11 @@ import(bareSpecifier);
         vendor_check = checks[f"asset {vendor_path}"]
         self.assertEqual(vendor_check["status"], "FAIL")
         self.assertIn("differs from local", vendor_check["evidence"])
-        self.assertEqual(checks["asset /assets/js/mermaid-init.js"]["status"], "BLOCKED")
+        self.assertEqual(checks["asset /assets/js/mermaid-init.js"]["status"], "PASS")
+        self.assertEqual(
+            checks["asset /assets/js/mermaid-init.js cache policy"]["status"],
+            "BLOCKED",
+        )
         self.assertEqual(checks["route / cache policy"]["status"], "BLOCKED")
         self.assertEqual(self.last_fixture_requests[vendor_path], 1)
 
@@ -976,6 +1231,69 @@ import(bareSpecifier);
         self.assertEqual(mime_check["status"], "FAIL")
         self.assertIn("text/html", mime_check["evidence"])
         self.assertIn("text/javascript", mime_check["evidence"])
+        self.assertEqual(
+            checks["asset /assets/js/wrong-type.mjs"]["status"], "PASS"
+        )
+        self.assertEqual(
+            checks["asset /assets/js/wrong-type.mjs cache policy"]["status"],
+            "BLOCKED",
+        )
+
+    def test_wrong_mime_module_still_discovers_deeper_imports(self) -> None:
+        modules = {
+            "/assets/js/fixture-entry.mjs": b'import "./wrong-type.mjs";\n',
+            "/assets/js/wrong-type.mjs": b'import "./deeper.mjs";\n',
+            "/assets/js/deeper.mjs": b"export const deeper = true;\n",
+        }
+        return_code, report = self.run_live_edge_fixture(
+            asset_kind="module-graph",
+            javascript_modules=modules,
+            javascript_module_content_types={
+                "/assets/js/wrong-type.mjs": "text/html"
+            },
+        )
+
+        self.assertEqual(return_code, 1)
+        checks = {item["check"]: item for item in report["checks"]}
+        self.assertEqual(
+            checks["asset /assets/js/wrong-type.mjs content type"]["status"],
+            "FAIL",
+        )
+        self.assertEqual(checks["asset /assets/js/wrong-type.mjs"]["status"], "PASS")
+        self.assertEqual(
+            checks["asset /assets/js/deeper.mjs content type"]["status"],
+            "PASS",
+        )
+        self.assertEqual(checks["asset /assets/js/deeper.mjs"]["status"], "PASS")
+        self.assertEqual(self.last_fixture_requests["/assets/js/deeper.mjs"], 1)
+
+    def test_invalid_or_html_module_body_is_not_reported_as_scanned(self) -> None:
+        invalid_bodies = {
+            "invalid UTF-8": b'import "./hidden.mjs";\n// invalid: \xff',
+            "HTML response": b'<html><script>import "./hidden.mjs";</script></html>',
+        }
+        for label, body in invalid_bodies.items():
+            with self.subTest(body=label):
+                modules = {
+                    "/assets/js/fixture-entry.mjs": b'import "./bad-body.mjs";\n',
+                    "/assets/js/bad-body.mjs": body,
+                    "/assets/js/hidden.mjs": b"export const hidden = true;\n",
+                }
+                return_code, report = self.run_live_edge_fixture(
+                    asset_kind="module-graph",
+                    javascript_modules=modules,
+                    javascript_module_content_types={
+                        "/assets/js/bad-body.mjs": "application/javascript"
+                    },
+                )
+
+                self.assertEqual(return_code, 1)
+                checks = {item["check"]: item for item in report["checks"]}
+                scan_check = checks["JavaScript imports /assets/js/bad-body.mjs"]
+                self.assertEqual(scan_check["status"], "BLOCKED")
+                self.assertIn("module import scan incomplete", scan_check["evidence"])
+                self.assertNotIn("asset /assets/js/hidden.mjs", checks)
+                self.assertNotIn("/assets/js/hidden.mjs", self.last_fixture_requests)
 
     def test_imported_module_missing_content_type_is_named_and_separately_classified(self) -> None:
         modules = {
@@ -1009,10 +1327,81 @@ import(bareSpecifier);
             "PASS",
         )
         parent_check = checks["asset /assets/js/fixture-entry.mjs"]
-        self.assertEqual(parent_check["status"], "BLOCKED")
-        self.assertIn("GitHub Pages", parent_check["evidence"])
-        self.assertEqual(checks["asset /assets/js/missing-type.mjs"]["status"], "PASS")
+        self.assertEqual(parent_check["status"], "PASS")
+        self.assertIn("matches local fingerprint", parent_check["evidence"])
+        self.assertEqual(
+            checks["asset /assets/js/fixture-entry.mjs cache policy"]["status"],
+            "BLOCKED",
+        )
+        self.assertEqual(
+            checks["asset /assets/js/missing-type.mjs"]["status"], "PASS"
+        )
+        self.assertEqual(
+            checks["asset /assets/js/missing-type.mjs cache policy"]["status"],
+            "BLOCKED",
+        )
         self.assertEqual(checks["route / cache policy"]["status"], "BLOCKED")
+
+    def test_imported_mjs_accepts_both_javascript_content_types_with_charsets(self) -> None:
+        modules = {
+            "/assets/js/fixture-entry.mjs": b'import "./dependency.mjs";\n',
+            "/assets/js/dependency.mjs": b"export const value = true;\n",
+        }
+        content_types = (
+            "application/javascript",
+            "application/javascript; charset=utf-8",
+            "text/javascript",
+            "text/javascript; charset=utf-8",
+        )
+
+        for content_type in content_types:
+            with self.subTest(content_type=content_type):
+                return_code, report = self.run_live_edge_fixture(
+                    asset_kind="module-graph",
+                    javascript_modules=modules,
+                    javascript_module_content_types={
+                        "/assets/js/dependency.mjs": content_type
+                    },
+                )
+
+                self.assertEqual(return_code, 0)
+                self.assertEqual(report["status"], "PARTIAL")
+                checks = {item["check"]: item for item in report["checks"]}
+                dependency_mime_check = checks[
+                    "asset /assets/js/dependency.mjs content type"
+                ]
+                self.assertEqual(dependency_mime_check["status"], "PASS")
+                self.assertEqual(
+                    dependency_mime_check["content_type"], content_type
+                )
+                self.assertEqual(
+                    dependency_mime_check["accepted_content_types"],
+                    ["application/javascript", "text/javascript"],
+                )
+                self.assertEqual(
+                    checks[
+                        "asset /assets/js/fixture-entry.mjs content type"
+                    ]["status"],
+                    "PASS",
+                )
+                self.assertEqual(
+                    checks["asset /assets/js/fixture-entry.mjs"]["status"], "PASS"
+                )
+                self.assertIn(
+                    "matches local fingerprint",
+                    checks["asset /assets/js/fixture-entry.mjs"]["evidence"],
+                )
+                self.assertEqual(
+                    checks["asset /assets/js/fixture-entry.mjs cache policy"]["status"],
+                    "BLOCKED",
+                )
+                self.assertEqual(
+                    checks["asset /assets/js/dependency.mjs cache policy"]["status"],
+                    "BLOCKED",
+                )
+                self.assertEqual(
+                    checks["route / cache policy"]["status"], "BLOCKED"
+                )
 
     def test_mixed_asset_stale_body_requires_explicit_target(self) -> None:
         with self.assertRaisesRegex(
@@ -1044,6 +1433,41 @@ import(bareSpecifier);
                 asset_fingerprint="00000000",
             )
 
+    def test_per_kind_fingerprint_override_must_target_a_rendered_asset(self) -> None:
+        with self.assertRaisesRegex(
+            ValueError,
+            "fingerprint override is for an unselected asset kind",
+        ):
+            self.run_live_edge_fixture(
+                asset_kind="css",
+                asset_fingerprints={"image": "00000000"},
+            )
+
+    def test_shared_and_per_kind_fingerprint_overrides_cannot_be_combined(self) -> None:
+        with self.assertRaisesRegex(
+            ValueError,
+            "use either the shared asset_fingerprint or per-kind "
+            "asset_fingerprints, not both",
+        ):
+            self.run_live_edge_fixture(
+                asset_kind="css",
+                asset_fingerprint="00000000",
+                asset_fingerprints={"css": "00000000"},
+            )
+
+    def test_single_asset_shared_fingerprint_override_remains_supported(self) -> None:
+        css_bytes = verify_live_edge.canonical_text_bytes(ROOT / "assets/css/theme.css")
+        fingerprint = hashlib.sha256(css_bytes).hexdigest()[:8]
+
+        return_code, report = self.run_live_edge_fixture(asset_fingerprint=fingerprint)
+
+        self.assertEqual(return_code, 0)
+        self.assertEqual(report["summary"]["failures"], 0)
+        self.assertIn(
+            f"/assets/css/theme.css?v={fingerprint}",
+            self.last_fixture_requests,
+        )
+
     def test_mixed_asset_fingerprint_override_targets_only_selected_kind(self) -> None:
         local_css = verify_live_edge.canonical_text_bytes(ROOT / "assets/css/theme.css")
         local_css_fingerprint = hashlib.sha256(local_css).hexdigest()[:8]
@@ -1055,7 +1479,11 @@ import(bareSpecifier);
         self.assertEqual(return_code, 1)
         self.assertEqual(report["status"], "FAILED")
         checks = {item["check"]: item for item in report["checks"]}
-        self.assertEqual(checks["asset /assets/css/theme.css"]["status"], "BLOCKED")
+        self.assertEqual(checks["asset /assets/css/theme.css"]["status"], "PASS")
+        self.assertEqual(
+            checks["asset /assets/css/theme.css cache policy"]["status"],
+            "BLOCKED",
+        )
         self.assertEqual(checks["asset /assets/js/app.js"]["status"], "FAIL")
         self.assertIn("!= local", checks["asset /assets/js/app.js"]["evidence"])
         self.assertIn(
@@ -1063,6 +1491,48 @@ import(bareSpecifier);
             self.last_fixture_requests,
         )
         self.assertIn("/assets/js/app.js?v=00000000", self.last_fixture_requests)
+        self.assertEqual(checks["route / cache policy"]["status"], "BLOCKED")
+
+    def test_css_discovered_asset_fingerprint_override_targets_only_selected_kind(
+        self,
+    ) -> None:
+        image_path = ASSET_FORMAT_CASES["image"][0]
+        font_path = ASSET_FORMAT_CASES["font"][0]
+        font_bytes = b"live-edge fixture font"
+        font_fingerprint = hashlib.sha256(font_bytes).hexdigest()[:8]
+
+        return_code, report = self.run_live_edge_fixture(
+            asset_kind="css-fixture",
+            css_asset_kinds=("image", "font"),
+            asset_fingerprints={"image": "00000000"},
+        )
+
+        self.assertEqual(return_code, 1)
+        self.assertEqual(report["status"], "FAILED")
+        checks = {item["check"]: item for item in report["checks"]}
+        image_check = checks[f"asset {image_path}"]
+        self.assertEqual(image_check["status"], "FAIL")
+        self.assertIn("URL fingerprint 00000000 != local", image_check["evidence"])
+        self.assertIn(f"{image_path}?v=00000000", self.last_fixture_requests)
+        self.assertIn(f"{font_path}?v={font_fingerprint}", self.last_fixture_requests)
+        self.assertEqual(checks[f"asset {font_path}"]["status"], "PASS")
+        self.assertEqual(
+            checks[f"asset {font_path} cache policy"]["status"], "BLOCKED"
+        )
+        self.assertEqual(checks[f"asset {font_path} content type"]["status"], "PASS")
+        self.assertEqual(
+            checks[f"asset {image_path} content type"]["status"], "PASS"
+        )
+        self.assertEqual(
+            checks["asset /assets/css/live-edge-fixture.css"]["status"],
+            "PASS",
+        )
+        self.assertEqual(
+            checks["asset /assets/css/live-edge-fixture.css cache policy"][
+                "status"
+            ],
+            "BLOCKED",
+        )
         self.assertEqual(checks["route / cache policy"]["status"], "BLOCKED")
 
     def test_stale_asset_selection_must_match_a_rendered_asset(self) -> None:
@@ -1128,6 +1598,45 @@ import(bareSpecifier);
         self.assertFalse(any(name.startswith("release manifest /") for name in checks))
         self.assertEqual(checks["route / cache policy"]["status"], "BLOCKED")
 
+    def test_duplicate_release_manifest_keys_fail_before_artifact_comparison(self) -> None:
+        duplicate_manifests = {
+            "commit": (
+                b'{"commit":"' + b"a" * 40 + b'","commit":"' + b"a" * 40
+                + b'","artifacts":{}}'
+            ),
+            "artifacts": (
+                b'{"commit":"' + b"a" * 40
+                + b'","artifacts":{},"artifacts":{}}'
+            ),
+        }
+
+        for duplicate_key, manifest_body in duplicate_manifests.items():
+            with self.subTest(duplicate_key=duplicate_key):
+                return_code, report = self.run_live_edge_fixture(
+                    expected_commit="a" * 40,
+                    manifest_body=manifest_body,
+                    manifest_content_type="application/json",
+                )
+
+                self.assertEqual(return_code, 1)
+                self.assertEqual(report["status"], "FAILED")
+                checks = {item["check"]: item for item in report["checks"]}
+                self.assertEqual(
+                    checks["release manifest content type"]["status"], "PASS"
+                )
+                release_manifest = checks["release manifest"]
+                self.assertEqual(release_manifest["status"], "FAIL")
+                self.assertIn(
+                    f"duplicate JSON key '{duplicate_key}' in release manifest",
+                    release_manifest["evidence"],
+                )
+                self.assertNotIn("expected validated commit", release_manifest["evidence"])
+                self.assertNotIn("SHA-256", release_manifest["evidence"])
+                self.assertFalse(
+                    any(name.startswith("release manifest /") for name in checks)
+                )
+                self.assertEqual(checks["route / cache policy"]["status"], "BLOCKED")
+
     def test_non_object_release_manifest_json_fails_before_artifact_comparison(self) -> None:
         return_code, report = self.run_live_edge_fixture(
             expected_commit="b" * 40,
@@ -1146,6 +1655,44 @@ import(bareSpecifier);
         self.assertNotIn("SHA-256", release_manifest["evidence"])
         self.assertFalse(any(name.startswith("release manifest /") for name in checks))
         self.assertEqual(checks["route / cache policy"]["status"], "BLOCKED")
+
+    def test_invalid_release_manifest_artifacts_maps_fail_before_artifact_comparison(self) -> None:
+        valid_commit = "a" * 40
+        invalid_manifests = {
+            "missing": {"commit": valid_commit},
+            "null": {"commit": valid_commit, "artifacts": None},
+            "array": {"commit": valid_commit, "artifacts": []},
+            "string": {"commit": valid_commit, "artifacts": "invalid"},
+        }
+
+        for shape, manifest in invalid_manifests.items():
+            with self.subTest(shape=shape):
+                return_code, report = self.run_live_edge_fixture(
+                    expected_commit=valid_commit,
+                    manifest_body=json.dumps(manifest).encode("utf-8"),
+                    manifest_content_type="application/json",
+                )
+
+                self.assertEqual(return_code, 1)
+                self.assertEqual(report["status"], "FAILED")
+                checks = {item["check"]: item for item in report["checks"]}
+                self.assertEqual(
+                    checks["release manifest content type"]["status"], "PASS"
+                )
+                release_manifest = checks["release manifest"]
+                self.assertEqual(release_manifest["status"], "FAIL")
+                if shape == "missing":
+                    self.assertIn("artifacts map is missing", release_manifest["evidence"])
+                else:
+                    self.assertIn(
+                        "artifacts map must be a JSON object",
+                        release_manifest["evidence"],
+                    )
+                self.assertNotIn("SHA-256", release_manifest["evidence"])
+                self.assertFalse(
+                    any(name.startswith("release manifest /") for name in checks)
+                )
+                self.assertEqual(checks["route / cache policy"]["status"], "BLOCKED")
 
     def test_wrong_release_manifest_content_type_fails_before_json_parsing(self) -> None:
         for content_type in ("text/html; charset=utf-8", None):
@@ -1227,6 +1774,38 @@ import(bareSpecifier);
         self.assertIn("!= local", asset_check["evidence"])
         self.assertEqual(checks["route / cache policy"]["status"], "BLOCKED")
 
+    def test_duplicate_asset_fingerprint_parameters_fail_explicitly(self) -> None:
+        css_bytes = verify_live_edge.canonical_text_bytes(ROOT / "assets/css/theme.css")
+        fingerprint = hashlib.sha256(css_bytes).hexdigest()[:8]
+        conflicting_fingerprint = (
+            "00000000" if fingerprint != "00000000" else "00000001"
+        )
+        duplicate_cases = (
+            ("identical", f"v={fingerprint}"),
+            ("conflicting", f"v={conflicting_fingerprint}"),
+        )
+
+        for duplicate_kind, duplicate_parameter in duplicate_cases:
+            with self.subTest(duplicate_kind=duplicate_kind):
+                return_code, report = self.run_live_edge_fixture(
+                    asset_query_before_fingerprint=duplicate_parameter,
+                )
+
+                self.assertEqual(return_code, 1)
+                self.assertEqual(report["status"], "FAILED")
+                checks = {item["check"]: item for item in report["checks"]}
+                asset_check = checks["asset /assets/css/theme.css"]
+                self.assertEqual(asset_check["status"], "FAIL")
+                self.assertIn("duplicate v= fingerprint parameters", asset_check["evidence"])
+                self.assertEqual(checks["route / cache policy"]["status"], "BLOCKED")
+                self.assertFalse(
+                    any(
+                        path.startswith("/assets/css/theme.css?")
+                        for path in self.last_fixture_requests
+                    ),
+                    "ambiguous asset URLs should be rejected before fetching",
+                )
+
     def test_unrelated_query_options_before_and_after_asset_fingerprint(self) -> None:
         for query_position, fixture_options in (
             ("before", {"asset_query_before_fingerprint": "mode=dark"}),
@@ -1238,8 +1817,83 @@ import(bareSpecifier);
                 self.assertEqual(report["summary"]["failures"], 0)
                 checks = {item["check"]: item for item in report["checks"]}
                 asset_check = checks["asset /assets/css/theme.css"]
-                self.assertEqual(asset_check["status"], "BLOCKED")
-                self.assertIn("GitHub Pages", asset_check["evidence"])
+                self.assertEqual(asset_check["status"], "PASS")
+                self.assertIn("matches local fingerprint", asset_check["evidence"])
+                self.assertEqual(
+                    checks["asset /assets/css/theme.css cache policy"]["status"],
+                    "BLOCKED",
+                )
+                self.assertEqual(checks["route / cache policy"]["status"], "BLOCKED")
+
+    def test_javascript_entrypoint_fingerprint_with_unrelated_query_options(self) -> None:
+        js_bytes = verify_live_edge.canonical_text_bytes(ROOT / "assets/js/app.js")
+        query_orders = (
+            (
+                "before",
+                {"asset_query_before_fingerprint": "mode=dark"},
+            ),
+            (
+                "after",
+                {"asset_query_after_fingerprint": "theme=compact"},
+            ),
+        )
+
+        for query_position, query_options in query_orders:
+            fingerprint = hashlib.sha256(js_bytes).hexdigest()[:8]
+            query_option = next(iter(query_options.values()))
+            expected_url = (
+                f"/assets/js/app.js?{query_option}&v={fingerprint}"
+                if query_position == "before"
+                else f"/assets/js/app.js?v={fingerprint}&{query_option}"
+            )
+            with self.subTest(query_position=query_position, result="matching"):
+                return_code, report = self.run_live_edge_fixture(
+                    asset_kind="js",
+                    **query_options,
+                )
+
+                self.assertEqual(return_code, 1)
+                checks = {item["check"]: item for item in report["checks"]}
+                asset_check = checks["asset /assets/js/app.js"]
+                self.assertEqual(asset_check["status"], "PASS")
+                self.assertIn("matches local fingerprint", asset_check["evidence"])
+                self.assertEqual(
+                    checks["asset /assets/js/app.js cache policy"]["status"],
+                    "BLOCKED",
+                )
+                self.assertEqual(
+                    checks["JavaScript imports /assets/js/app.js"]["status"],
+                    "BLOCKED",
+                )
+                self.assertEqual(self.last_fixture_requests[expected_url], 1)
+                self.assertEqual(checks["route / cache policy"]["status"], "BLOCKED")
+
+            with self.subTest(query_position=query_position, result="local mismatch"):
+                return_code, report = self.run_live_edge_fixture(
+                    asset_kind="js",
+                    asset_fingerprint="00000000",
+                    **query_options,
+                )
+
+                self.assertEqual(return_code, 1)
+                checks = {item["check"]: item for item in report["checks"]}
+                asset_check = checks["asset /assets/js/app.js"]
+                self.assertEqual(asset_check["status"], "FAIL")
+                self.assertIn("!= local", asset_check["evidence"])
+                self.assertEqual(checks["route / cache policy"]["status"], "BLOCKED")
+
+            with self.subTest(query_position=query_position, result="live mismatch"):
+                return_code, report = self.run_live_edge_fixture(
+                    asset_kind="js",
+                    asset_body=js_bytes + b"\n// stale live entrypoint\n",
+                    **query_options,
+                )
+
+                self.assertEqual(return_code, 1)
+                checks = {item["check"]: item for item in report["checks"]}
+                asset_check = checks["asset /assets/js/app.js"]
+                self.assertEqual(asset_check["status"], "FAIL")
+                self.assertIn("!= live", asset_check["evidence"])
                 self.assertEqual(checks["route / cache policy"]["status"], "BLOCKED")
 
     def test_query_option_does_not_hide_local_or_live_fingerprint_mismatch(self) -> None:
@@ -1352,7 +2006,14 @@ import(bareSpecifier);
         checks = {item["check"]: item for item in report["checks"]}
         self.assertEqual(checks["asset /assets/css/theme.css"]["status"], "FAIL")
         self.assertIn("!= live", checks["asset /assets/css/theme.css"]["evidence"])
-        self.assertEqual(checks["asset /assets/js/app.js"]["status"], "BLOCKED")
+        self.assertEqual(
+            checks["asset /assets/css/theme.css cache policy"]["status"],
+            "BLOCKED",
+        )
+        self.assertEqual(checks["asset /assets/js/app.js"]["status"], "PASS")
+        self.assertEqual(
+            checks["asset /assets/js/app.js cache policy"]["status"], "BLOCKED"
+        )
         self.assertEqual(checks["route / cache policy"]["status"], "BLOCKED")
 
     def test_mixed_assets_report_stale_javascript_as_named_failure(self) -> None:
@@ -1366,9 +2027,17 @@ import(bareSpecifier);
         self.assertEqual(return_code, 1)
         self.assertEqual(report["status"], "FAILED")
         checks = {item["check"]: item for item in report["checks"]}
-        self.assertEqual(checks["asset /assets/css/theme.css"]["status"], "BLOCKED")
+        self.assertEqual(checks["asset /assets/css/theme.css"]["status"], "PASS")
+        self.assertEqual(
+            checks["asset /assets/css/theme.css cache policy"]["status"],
+            "BLOCKED",
+        )
         self.assertEqual(checks["asset /assets/js/app.js"]["status"], "FAIL")
         self.assertIn("!= live", checks["asset /assets/js/app.js"]["evidence"])
+        self.assertEqual(
+            checks["asset /assets/js/app.js cache policy"]["status"],
+            "BLOCKED",
+        )
         self.assertEqual(checks["route / cache policy"]["status"], "BLOCKED")
 
     def test_mixed_css_javascript_and_module_reports_stale_module(self) -> None:
@@ -1384,8 +2053,8 @@ import(bareSpecifier);
         self.assertEqual(return_code, 1)
         self.assertEqual(report["status"], "FAILED")
         checks = {item["check"]: item for item in report["checks"]}
-        self.assertEqual(checks["asset /assets/css/theme.css"]["status"], "BLOCKED")
-        self.assertEqual(checks["asset /assets/js/app.js"]["status"], "BLOCKED")
+        self.assertEqual(checks["asset /assets/css/theme.css"]["status"], "PASS")
+        self.assertEqual(checks["asset /assets/js/app.js"]["status"], "PASS")
         module_check = checks["asset /assets/js/mermaid-init.js"]
         self.assertEqual(module_check["status"], "FAIL")
         self.assertIn("!= live", module_check["evidence"])
@@ -1401,6 +2070,10 @@ import(bareSpecifier);
             checks["asset /assets/js/mermaid-init.js content type"]["status"],
             "PASS",
         )
+        self.assertEqual(
+            checks["asset /assets/js/mermaid-init.js cache policy"]["status"],
+            "BLOCKED",
+        )
         self.assertEqual(checks["route / cache policy"]["status"], "BLOCKED")
 
     def test_healthy_mixed_css_javascript_and_module_passes(self) -> None:
@@ -1413,17 +2086,35 @@ import(bareSpecifier);
             asset_kinds=("css", "js", "module"),
         )
 
-        self.assertEqual(return_code, 0)
+        self.assertEqual(return_code, 1)
         self.assertEqual(report["status"], "PARTIAL")
         self.assertEqual(report["summary"]["failures"], 0)
         checks = {item["check"]: item for item in report["checks"]}
+        self.assertEqual(
+            checks["JavaScript imports /assets/js/app.js"]["status"], "BLOCKED"
+        )
+        self.assertIn(
+            "computed dynamic import",
+            checks["JavaScript imports /assets/js/app.js"]["evidence"],
+        )
         for path in asset_paths:
             local_bytes = verify_live_edge.canonical_text_bytes(
                 ROOT / path.lstrip("/")
             )
             fingerprint = hashlib.sha256(local_bytes).hexdigest()[:8]
             self.assertIn(f"{path}?v={fingerprint}", self.last_fixture_requests)
-            self.assertEqual(checks[f"asset {path}"]["status"], "BLOCKED")
+            self.assertEqual(checks[f"asset {path}"]["status"], "PASS")
+            self.assertIn(
+                "matches local fingerprint",
+                checks[f"asset {path}"]["evidence"],
+            )
+            self.assertEqual(
+                checks[f"asset {path} content type"]["status"],
+                "PASS",
+            )
+            self.assertEqual(
+                checks[f"asset {path} cache policy"]["status"], "BLOCKED"
+            )
             self.assertEqual(
                 checks[f"asset {path} content type"]["status"], "PASS"
             )
@@ -1436,6 +2127,65 @@ import(bareSpecifier);
             ]
         )
         self.assertEqual(checks["route / cache policy"]["status"], "BLOCKED")
+
+    def test_strict_asset_cache_policy_follows_the_declared_rule_for_each_path(self) -> None:
+        favicon = "/assets/img/favicons/murderbird-v2-icon-browser-32.png"
+        year = "public, max-age=31536000, immutable"
+        week = "public, max-age=604800"
+        cases = (
+            (favicon, week, "PASS"),
+            (favicon, year, "FAIL"),
+            (favicon, "", "FAIL"),
+            ("/assets/img/example.webp", year, "PASS"),
+            ("/assets/img/example.webp", week, "FAIL"),
+            ("/assets/css/theme.css", year, "PASS"),
+            ("/assets/css/theme.css", "immutable", "FAIL"),
+            ("/assets/js/app.js", "", "FAIL"),
+        )
+        for path, cache, expected in cases:
+            with self.subTest(path=path, cache=cache):
+                report = []
+                verify_live_edge.check_asset_cache_policy(
+                    report, path, {"headers": {"cache-control": cache}}, "strict"
+                )
+                self.assertEqual([item["status"] for item in report], [expected])
+
+    def test_asset_without_a_declared_cache_rule_is_not_judged_in_strict_mode(self) -> None:
+        path = "/assets/fonts/example.woff2"
+        self.assertIsNone(verify_live_edge.declared_asset_cache_policy(path))
+        report = []
+        verify_live_edge.check_asset_cache_policy(
+            report, path, {"headers": {}}, "strict"
+        )
+        self.assertEqual(report, [])
+
+    def test_healthy_mixed_css_javascript_and_module_passes_strict_cache_policy(self) -> None:
+        asset_paths = (
+            "/assets/css/theme.css",
+            "/assets/js/app.js",
+            "/assets/js/mermaid-init.js",
+        )
+        return_code, report = self.run_live_edge_fixture(
+            hosting="strict",
+            hosting_headers={
+                "cache-control": "max-age=300, must-revalidate",
+            },
+            asset_kinds=("css", "js", "module"),
+        )
+
+        self.assertEqual(return_code, 1)
+        self.assertEqual(report["status"], "PARTIAL")
+        self.assertEqual(report["summary"]["failures"], 0)
+        checks = {item["check"]: item for item in report["checks"]}
+        for path in asset_paths:
+            self.assertEqual(checks[f"asset {path}"]["status"], "PASS")
+            self.assertEqual(
+                checks[f"asset {path} content type"]["status"], "PASS"
+            )
+            self.assertEqual(
+                checks[f"asset {path} cache policy"]["status"], "PASS"
+            )
+        self.assertEqual(checks["route / cache policy"]["status"], "PASS")
 
     def test_css_dependency_stale_body_only_changes_selected_asset(self) -> None:
         image_bytes = verify_live_edge.canonical_text_bytes(
@@ -1456,8 +2206,8 @@ import(bareSpecifier);
         ]
         self.assertEqual(image_check["status"], "FAIL")
         self.assertIn("!= live", image_check["evidence"])
-        self.assertEqual(checks["asset /assets/fonts/live-edge-fixture.woff2"]["status"], "BLOCKED")
-        self.assertEqual(checks["asset /assets/css/live-edge-fixture.css"]["status"], "BLOCKED")
+        self.assertEqual(checks["asset /assets/fonts/live-edge-fixture.woff2"]["status"], "PASS")
+        self.assertEqual(checks["asset /assets/css/live-edge-fixture.css"]["status"], "PASS")
         self.assertEqual(checks["route / cache policy"]["status"], "BLOCKED")
 
     def test_wrong_css_content_type_fails_with_explicit_mime_evidence(self) -> None:
@@ -1506,7 +2256,7 @@ import(bareSpecifier);
                 self.assertIn(content_type, content_type_check["evidence"])
                 self.assertIn("application/javascript", content_type_check["evidence"])
                 self.assertIn("text/javascript", content_type_check["evidence"])
-                self.assertEqual(checks["asset /assets/js/mermaid-init.js"]["status"], "BLOCKED")
+                self.assertEqual(checks["asset /assets/js/mermaid-init.js"]["status"], "PASS")
                 self.assertNotIn("asset /assets/js/app.js", checks)
                 self.assertEqual(checks["route / cache policy"]["status"], "BLOCKED")
 
@@ -1542,7 +2292,10 @@ import(bareSpecifier);
                         content_type_check["accepted_content_types"],
                         sorted(accepted_types[kind]),
                     )
-                    self.assertEqual(checks[f"asset {path}"]["status"], "BLOCKED")
+                    self.assertEqual(
+                        checks[f"asset {path}"]["status"],
+                        "FAIL" if kind == "css" else "PASS",
+                    )
 
                     for unaffected_kind, unaffected_path in asset_paths.items():
                         if unaffected_kind == kind:
@@ -1572,7 +2325,11 @@ import(bareSpecifier);
                     "asset /assets/js/mermaid-init.js content type"
                 ]
                 self.assertEqual(content_type_check["status"], "PASS")
-                self.assertEqual(checks["asset /assets/js/mermaid-init.js"]["status"], "BLOCKED")
+                self.assertEqual(checks["asset /assets/js/mermaid-init.js"]["status"], "PASS")
+                self.assertEqual(
+                    checks["asset /assets/js/mermaid-init.js cache policy"]["status"],
+                    "BLOCKED",
+                )
                 self.assertEqual(checks["route / cache policy"]["status"], "BLOCKED")
 
     def test_javascript_content_type_with_parameters_is_accepted(self) -> None:
@@ -1587,12 +2344,17 @@ import(bareSpecifier);
                     asset_content_type=content_type,
                 )
 
-                self.assertEqual(return_code, 0)
+                self.assertEqual(return_code, 1)
                 checks = {item["check"]: item for item in report["checks"]}
                 content_type_check = checks[
                     "asset /assets/js/app.js content type"
                 ]
                 self.assertEqual(content_type_check["status"], "PASS")
+                self.assertEqual(checks["asset /assets/js/app.js"]["status"], "PASS")
+                self.assertEqual(
+                    checks["JavaScript imports /assets/js/app.js"]["status"],
+                    "BLOCKED",
+                )
 
     def test_css_content_type_with_parameters_is_accepted(self) -> None:
         return_code, report = self.run_live_edge_fixture(
@@ -1909,13 +2671,16 @@ import(bareSpecifier);
 
     def test_data_feed_content_types_with_parameters_are_accepted(self) -> None:
         return_code, report = self.run_live_edge_fixture(
-            feed_content_type="application/atom+xml; charset=utf-8",
-            sitemap_content_type="application/xml; charset=utf-8",
-            search_index_content_type="application/json; charset=utf-8",
+            manifest_content_type="Application/JSON; Charset=UTF-8",
+            feed_content_type="Application/Atom+XML; Charset=UTF-8",
+            sitemap_content_type="Text/XML; Charset=UTF-8",
+            search_index_content_type="Application/JSON; Charset=UTF-8",
         )
 
         self.assertEqual(return_code, 0)
         checks = {item["check"]: item for item in report["checks"]}
+        self.assertEqual(checks["release manifest content type"]["status"], "PASS")
+        self.assertEqual(checks["release manifest"]["status"], "PASS")
         self.assertEqual(checks["generated sitemap content type"]["status"], "PASS")
         self.assertEqual(checks["generated search index content type"]["status"], "PASS")
         self.assertEqual(checks["generated Atom feed content type"]["status"], "PASS")
@@ -2014,7 +2779,7 @@ class PostMergeTests(unittest.TestCase):
             if temp_path.drive:
                 drive = temp_path.drive.rstrip(":").lower()
                 windows_path = str(temp_path).replace("\\", "/")
-                posix_temp = f"/mnt/{drive}{windows_path[2:]}"
+                posix_temp = f"/{drive}{windows_path[2:]}"
             else:
                 posix_temp = str(temp_path)
             command = (

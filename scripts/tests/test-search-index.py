@@ -200,6 +200,62 @@ class SearchIndexCheckTests(unittest.TestCase):
         self.assertIn("/about/", stderr)
         self.assertEqual(self.index_path.read_bytes(), original)
 
+    def test_invalid_index_structures_report_input_problem_without_routes_or_rewrite(self) -> None:
+        cases = (
+            ("non-object root", [], "expected a JSON object"),
+            ("missing entries", {"site": "https://example.test"}, "expected an 'entries' array"),
+            ("non-array entries", {"entries": {}}, "expected an 'entries' array"),
+            (
+                "entry without string URL",
+                {"entries": [{"url": 17}]},
+                "entry 1 must be an object with a string 'url'",
+            ),
+        )
+
+        for label, committed, expected_problem in cases:
+            with self.subTest(label=label):
+                original = (
+                    json.dumps(committed, ensure_ascii=False, indent=2) + "\n"
+                ).encode("utf-8")
+                self.index_path.write_bytes(original)
+
+                result, _, stderr, report = self.run_check()
+
+                self.assertEqual(result, 1)
+                self.assertIn("Search index is malformed", stderr)
+                self.assertIn(expected_problem, stderr)
+                self.assertEqual(report["status"], "error")
+                self.assertEqual(report["inputProblem"]["kind"], "invalid_structure")
+                self.assertIn(expected_problem, report["inputProblem"]["message"])
+                self.assertEqual(report["affectedRoutes"], [])
+                self.assertEqual(self.index_path.read_bytes(), original)
+
+    def test_unwritable_report_fails_without_claiming_success_or_rewriting_index(self) -> None:
+        original = (
+            json.dumps(self.payload, ensure_ascii=False, indent=2) + "\n"
+        ).encode("utf-8")
+        self.index_path.write_bytes(original)
+        blocked_parent = self.root / "not-a-directory"
+        blocked_parent.write_text("blocking report directory", encoding="utf-8")
+        report_path = blocked_parent / "freshness-report.json"
+        stdout = io.StringIO()
+        stderr = io.StringIO()
+
+        with (
+            patch.object(builder, "ROOT", self.root),
+            patch.object(builder, "build_payload", return_value=self.payload),
+            redirect_stdout(stdout),
+            redirect_stderr(stderr),
+        ):
+            result = builder.main(["--check", "--report", str(report_path)])
+
+        self.assertEqual(result, 1)
+        self.assertIn("Could not write search-index report", stderr.getvalue())
+        self.assertIn(str(report_path), stderr.getvalue())
+        self.assertEqual(stdout.getvalue(), "")
+        self.assertFalse(report_path.exists())
+        self.assertEqual(self.index_path.read_bytes(), original)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

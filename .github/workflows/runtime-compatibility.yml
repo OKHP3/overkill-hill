@@ -68,6 +68,7 @@ jobs:
           python3 tests/test-murderbird-still-release.py
           python3 tests/test-murderbird-png-fallback.py
           python3 tests/test-murderbird-site-lineage.py
+          python3 tests/test-duplicate-test-definitions.py
           python3 tests/test-review-closeout.py
           python3 scripts/test-check-banner.py
           python3 tests/test-project-status.py
