@@ -8636,6 +8636,12 @@ html[data-theme="light"] .askjamie-main .site-footer h4 { color: var(--color-fg)
     font-family: var(--font-accent);
   }
 
+  & .askjamie-breadcrumb .breadcrumb-label {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
   & .askjamie-hero-copy .hero-subtitle {
     font-size: 1.02rem;
     letter-spacing: 0.01em;
