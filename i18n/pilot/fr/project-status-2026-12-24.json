@@ -51,10 +51,10 @@
         },
         {
           "project": "mermaid-theme-builder",
-          "source_maturity": "Release v0.15.0, December 2026",
-          "target_brief": "Version v0.15.0, décembre 2026. Fonctionnement réel : non vérifié.",
-          "target_text": "Disponibilité : Projet publié. Maturité : Version v0.15.0, décembre 2026. Éléments probants : Description dans la source uniquement. Fonctionnement réel : non vérifié.",
-          "source_link_href": "https://github.com/OKHP3/mermaid-theme-builder/blob/4ff8bf85a212b6850d54fb581915cb7b27e61255/CHANGELOG.md",
+          "source_maturity": "Release v0.16.0, December 2026",
+          "target_brief": "Version v0.16.0, décembre 2026. Fonctionnement réel : non vérifié.",
+          "target_text": "Disponibilité : Projet publié. Maturité : Version v0.16.0, décembre 2026. Éléments probants : Description dans la source uniquement. Fonctionnement réel : non vérifié.",
+          "source_link_href": "https://github.com/OKHP3/mermaid-theme-builder/blob/73dc23f7b84dd5fe458205e25f4527d9f9e5b79a/CHANGELOG.md",
           "reviewed": "2026-12-24"
         },
         {

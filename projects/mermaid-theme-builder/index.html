@@ -196,7 +196,7 @@
 <a href="/projects/">projects</a><span>/</span>
 <span>mermaid-theme-builder</span>
 </nav>
-<h1 id="page-title">Mermaid Theme Builder</h1><p class="hero-sub">A visual workbench for designing, previewing, and exporting Mermaid diagram themes.</p><div data-project-status-disclosure="mermaid-theme-builder"><p data-project-status-brief="">Release v0.15.0, December 2026. Operation unverified.</p><details><summary>Status and source</summary><!-- AUTOGEN:PROJECT-STATUS --><p data-project-status="mermaid-theme-builder"><span data-project-status-text="">Availability: Published project. Maturity: Release v0.15.0, December 2026. Evidence: Source description only. Delivery: unknown.</span> <a href="https://github.com/OKHP3/mermaid-theme-builder/blob/4ff8bf85a212b6850d54fb581915cb7b27e61255/CHANGELOG.md">Source record</a> (reviewed 2026-12-24).</p><!-- /AUTOGEN:PROJECT-STATUS --><div class="tag-row" data-project-labels="">
+<h1 id="page-title">Mermaid Theme Builder</h1><p class="hero-sub">A visual workbench for designing, previewing, and exporting Mermaid diagram themes.</p><div data-project-status-disclosure="mermaid-theme-builder"><p data-project-status-brief="">Release v0.16.0, December 2026. Operation unverified.</p><details><summary>Status and source</summary><!-- AUTOGEN:PROJECT-STATUS --><p data-project-status="mermaid-theme-builder"><span data-project-status-text="">Availability: Published project. Maturity: Release v0.16.0, December 2026. Evidence: Source description only. Delivery: unknown.</span> <a href="https://github.com/OKHP3/mermaid-theme-builder/blob/73dc23f7b84dd5fe458205e25f4527d9f9e5b79a/CHANGELOG.md">Source record</a> (reviewed 2026-12-24).</p><!-- /AUTOGEN:PROJECT-STATUS --><div class="tag-row" data-project-labels="">
 <span class="tag">Community Tool</span>
 <span class="tag">Open Source</span>
 </div></details></div>
@@ -306,16 +306,16 @@
 </div>
 <!-- CURRENT RELEASE SNAPSHOT ───────────────────────── -->
 <div class="content-block card" data-search-index="" id="release">
-<div class="section-label">Current Release</div>
-<h2>v0.15.0: Shipped Dec 2026</h2>
+<div class="section-label">Deployed app</div>
+<h2>v0.16.0: Shipped Dec 2026</h2>
 <div class="meta-row" style="margin-bottom:0;">
 <div class="meta-item">
 <span class="meta-key">Version</span>
-<span class="meta-val"><span class="status-dot"></span>v0.15.0: shipped Dec 2026</span>
+<span class="meta-val"><span class="status-dot"></span>v0.16.0: shipped Dec 2026</span>
 </div>
 <div class="meta-item">
 <span class="meta-key">Active Sprint</span>
-<span class="meta-val">v0.15.x Mermaid 13 Themes</span>
+<span class="meta-val">v0.16.x Document Destinations</span>
 </div>
 <div class="meta-item">
 <span class="meta-key">License</span>
@@ -488,8 +488,8 @@
 </div>
 <!-- WHAT CHANGED SINCE v0.6 ─────────────────────── -->
 <div class="content-block" data-search-index="" id="since-v06">
-<div class="section-label">Since August 2026 (v0.6.1)</div>
-<h2>What shipped from v0.7 to v0.15</h2>
+<div class="section-label" id="since-v03">Since August 2026 (v0.6.1)</div>
+<h2>What shipped from v0.7 to v0.16</h2>
 <div class="feature-grid">
 <div class="feature-item">
 <div aria-hidden="true" class="feature-icon">▤</div>
@@ -873,7 +873,7 @@
 </ul>
 <p>Review the exported diagram in its destination before publishing.</p>
 <h3 style="margin-top:1rem;">Install in your AI coding assistant</h3>
-<p>For the current engine, see the <a href="https://github.com/OKHP3/mermaid-theme-builder/tree/4ff8bf85a212b6850d54fb581915cb7b27e61255/skills/okhp3-mermaid-theme-builder" rel="noopener noreferrer" target="_blank">v0.15.0 skill source</a>. It includes <code>check-drift.mjs</code> to find diagrams that lost the team theme. The installation examples below use the earlier, reviewed <code>v0.14.0</code> tag and verify commit <code>da276bd584b0fe1e99a8a9ed3e8af56696fa4ec4</code>. Each example starts from a project root, stages the package in a temporary directory, refuses to overwrite an existing destination, and copies the complete <code>okhp3-mermaid-theme-builder/</code> directory with its <code>SKILL.md</code>, <code>assets/</code>, <code>references/</code>, <code>scripts/</code>, and <code>tests/</code>.</p>
+<p>For the current engine, see the <a href="https://github.com/OKHP3/mermaid-theme-builder/tree/73dc23f7b84dd5fe458205e25f4527d9f9e5b79a/skills/okhp3-mermaid-theme-builder" rel="noopener noreferrer" target="_blank">v0.16.0 skill source</a>. It includes <code>check-drift.mjs</code> to find diagrams that lost the team theme. The installation examples below use the earlier, reviewed <code>v0.14.0</code> tag and verify commit <code>da276bd584b0fe1e99a8a9ed3e8af56696fa4ec4</code>. Each example starts from a project root, stages the package in a temporary directory, refuses to overwrite an existing destination, and copies the complete <code>okhp3-mermaid-theme-builder/</code> directory with its <code>SKILL.md</code>, <code>assets/</code>, <code>references/</code>, <code>scripts/</code>, and <code>tests/</code>.</p>
 <p><strong>Shell:</strong> Bash/POSIX shell. On Windows, run these examples in Git Bash or WSL, not PowerShell.</p>
 <p><strong>Claude Code</strong></p>
 <pre style="background:color-mix(in srgb, var(--color-bg) 30%, transparent);border:1px solid var(--color-border-subtle);border-radius:6px;padding:0.75rem 1rem;font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--color-muted);overflow-x:auto;margin:0.4rem 0 0.9rem;"># Run from a fresh project root. Re-running refuses to overwrite the destination.
@@ -1062,10 +1062,20 @@ cp -R "$package" .github/skills/okhp3-mermaid-theme-builder</pre>
 </div>
 </li>
 <li class="progress-phase">
+<span class="progress-marker progress-marker--done">✓</span>
+<div class="progress-phase-content">
+<div class="progress-phase-title">
+                      v0.16.0: Document Destinations
+                      <span class="phase-pill phase-pill--shipped">Shipped</span>
+</div>
+<p class="progress-phase-desc">Recheck a Markdown document for another destination and leave incompatible diagrams unchanged.</p>
+</div>
+</li>
+<li class="progress-phase">
 <span class="progress-marker progress-marker--active">▶</span>
 <div class="progress-phase-content">
 <div class="progress-phase-title">
-                      v0.15.x: Mermaid 13 Themes
+                      v0.16.x: Document Destinations
                       <span class="phase-pill phase-pill--active">Active</span>
 </div>
 <p class="progress-phase-desc">Check the output in the places where people publish, and learn whether authors need fewer correction prompts.</p>
@@ -1278,8 +1288,8 @@ cp -R "$package" .github/skills/okhp3-mermaid-theme-builder</pre>
 <div class="builder-note" style="border-color: color-mix(in srgb, var(--color-accent) 35%, transparent);">
 <div class="section-label">Development Update: Dec 2026</div>
 <blockquote>
-<p>With v0.15.0, try a diagram that already has a title and a layout. Choose a theme, select your publishing destination, and open the diff. Your settings should survive the change.</p>
-<p>For a Markdown file, preview each diagram and choose which changes to keep. For a whole site running Mermaid 13, export a page theme from Compose.</p>
+<p>With v0.16.0, try a diagram that already has a title and a layout. Choose a theme, select your publishing destination, and open the diff. Your settings should survive the change.</p>
+<p>For a Markdown file, pick the destination, preview each diagram and choose which changes to keep. For a whole site running Mermaid 13, export a page theme from Compose.</p>
 </blockquote>
 <p class="builder-sig">December 2026 · OverKill Hill P³</p>
 </div>
@@ -1291,11 +1301,11 @@ cp -R "$package" .github/skills/okhp3-mermaid-theme-builder</pre>
 <details class="project-record"><summary>Project details</summary><div class="meta-row">
 <div class="meta-item">
 <span class="meta-key">Status</span>
-<span class="meta-val"><span class="status-dot"></span>v0.15.0 Shipped</span>
+<span class="meta-val"><span class="status-dot"></span>v0.16.0 Shipped</span>
 </div>
 <div class="meta-item">
 <span class="meta-key">Build Phase</span>
-<span class="meta-val">v0.15.x Mermaid 13 Themes</span>
+<span class="meta-val">v0.16.x Document Destinations</span>
 </div>
 <div class="meta-item">
 <span class="meta-key">License</span>

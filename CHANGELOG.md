@@ -2,6 +2,11 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-24: Mermaid Theme Builder v0.16.0
+
+- Move the Theme Builder page, its status record and three regional status cards from v0.15.0 to v0.16.0, which checks a
+  Markdown document against the chosen destination. The installation examples still verify the published v0.14.0 tag.
+
 ## 2026-12-24: Project pages follow their repositories again
 
 - BPMN for Mermaid: why the project exists, where a process, an agent skill and a run meet, which of four repositories
