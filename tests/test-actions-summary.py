@@ -643,9 +643,15 @@ class SummaryTests(unittest.TestCase):
             {'current', 'legacy'},
             f'{path} must be explicitly classified as current or legacy',
         )
+        trusted_archive = (
+            set(report) == VERIFY.ARCHIVED_PRE_VERSION_EDGE_REPORT_FIELDS
+        )
         if classification == 'current':
             try:
-                VERIFY.validate_report_shape(report)
+                VERIFY.validate_report_shape(
+                    report,
+                    trusted_archive=trusted_archive,
+                )
             except ValueError as exc:
                 self.fail(
                     f'{path} is classified as current but no longer matches the '
@@ -719,7 +725,12 @@ class SummaryTests(unittest.TestCase):
         report['checks'][0]['evidence'] += ' with a valid-content mutation'
         changed_bytes = (json.dumps(report, indent=2) + '\n').encode('utf-8')
         self.assertEqual(json.loads(changed_bytes), report)
-        VERIFY.validate_report_shape(report)
+        VERIFY.validate_report_shape(
+            report,
+            trusted_archive=(
+                set(report) == VERIFY.ARCHIVED_PRE_VERSION_EDGE_REPORT_FIELDS
+            ),
+        )
 
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
