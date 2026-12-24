@@ -12,6 +12,60 @@ function askDiagramFixture(content) {
     <body class="askjamie-main"><main>${content}</main></body></html>`;
 }
 
+test('independent lazy diagrams do not overlap shared Mermaid renderer state', async () => {
+  const source = readFileSync(new URL('../assets/js/mermaid-init.js', import.meta.url), 'utf8');
+  const render = source.slice(source.indexOf('function addAccessibleAlternative('), source.indexOf('\nfunction scheduleRender('));
+  const browser = await chromium.launch();
+  const page = await browser.newPage();
+  try {
+    await page.setContent('<pre class="mermaid">graph TD; A["One"]</pre><pre class="mermaid">graph TD; B["Two"]</pre><pre class="mermaid">graph TD; C["Three"]</pre>');
+    await page.evaluate(render => {
+      window.renderActivity = { active: 0, maximum: 0, complete: 0 };
+      eval(`const diagrams = [...document.querySelectorAll('.mermaid')];
+        const usesClickableLinks = false; const resolveThemeColors = source => source;
+        const loadMermaid = () => Promise.resolve({run: async ({nodes}) => {
+          const activity = window.renderActivity;
+          activity.maximum = Math.max(activity.maximum, ++activity.active);
+          await new Promise(resolve => setTimeout(resolve, 0));
+          nodes[0].innerHTML = '<svg><g class="node"><text>Complete</text></g></svg>';
+          activity.active--; activity.complete++;
+        }});
+        ${render}\ndiagrams.forEach(renderOne);`);
+    }, render);
+    await page.waitForFunction(() => window.renderActivity.complete === 3);
+    assert.equal(await page.evaluate(() => window.renderActivity.maximum), 1);
+    assert.equal(await page.locator('.mermaid > svg').count(), 3);
+  } finally { await browser.close(); }
+});
+
+test('a failed lazy diagram does not block later queued diagrams', async () => {
+  const source = readFileSync(new URL('../assets/js/mermaid-init.js', import.meta.url), 'utf8');
+  const render = source.slice(source.indexOf('function addAccessibleAlternative('), source.indexOf('\nfunction scheduleRender('));
+  const browser = await chromium.launch();
+  const page = await browser.newPage();
+  try {
+    await page.setContent('<pre class="mermaid">graph TD; A["One"]</pre><pre class="mermaid">graph TD; B["Two"]</pre><pre class="mermaid">graph TD; C["Three"]</pre>');
+    await page.evaluate(render => {
+      window.renderActivity = { active: 0, maximum: 0, complete: 0 };
+      eval(`const diagrams = [...document.querySelectorAll('.mermaid')];
+        const usesClickableLinks = false; const resolveThemeColors = source => source;
+        const loadMermaid = () => Promise.resolve({run: async ({nodes}) => {
+          const activity = window.renderActivity;
+          activity.maximum = Math.max(activity.maximum, ++activity.active);
+          if (nodes[0].textContent.includes('One')) { activity.active--; activity.complete++; throw new Error('invalid first diagram'); }
+          await new Promise(resolve => setTimeout(resolve, 0));
+          nodes[0].innerHTML = '<svg><g class="node"><text>Complete</text></g></svg>';
+          activity.active--; activity.complete++;
+        }});
+        ${render}\ndiagrams.forEach(renderOne);`);
+    }, render);
+    await page.waitForFunction(() => window.renderActivity.complete === 3);
+    assert.equal(await page.evaluate(() => window.renderActivity.maximum), 1);
+    assert.equal(await page.locator('.mermaid > svg').count(), 2);
+    assert.match(await page.locator('.mermaid').first().getAttribute('aria-label'), /One/);
+  } finally { await browser.close(); }
+});
+
 test('interactive Mermaid SVG links remain in the keyboard order with group semantics', async () => {
   const source = readFileSync(new URL('../assets/js/mermaid-init.js', import.meta.url), 'utf8');
   const enhance = source.slice(source.indexOf('function enhanceMermaidLinks('), source.indexOf('\nfunction renderOne('));
