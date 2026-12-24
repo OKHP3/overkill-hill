@@ -49,7 +49,13 @@ const fixtureSummaryArg = process.argv.find((arg) => arg.startsWith("--fixture-s
 const summaryArg = process.argv.find((arg) => arg.startsWith("--summary="));
 const artifactUrlArg = process.argv.find((arg) => arg.startsWith("--artifact-url="));
 const CSP_FIXTURE_ARTIFACT_RETENTION_DAYS = 7;
-const externalBudgetArg = process.argv.find((arg) => arg.startsWith("--external-budget-ms="));
+const externalBudgetArguments = process.argv.filter(
+  (arg) => arg.startsWith("--external-budget-ms="),
+);
+if (externalBudgetArguments.length > 1) {
+  throw new Error("--external-budget-ms may be specified only once");
+}
+const externalBudgetArg = externalBudgetArguments[0];
 const externalHealthMode =
   process.argv.includes("--external-health") || process.argv.includes("--check-external");
 const browserArguments = process.argv.filter(
@@ -85,12 +91,22 @@ function loadPublicPaths() {
   if (pathsArg) {
     const paths = pathsArg.slice("--paths=".length)
       .split(",")
-      .map((path) => path.trim())
-      .filter(Boolean);
-    if (!paths.length) throw new Error("--paths must contain at least one route");
+      .map((path) => path.trim());
+    if (!paths.some(Boolean)) {
+      throw new Error("--paths must contain at least one route");
+    }
+    if (paths.some((path) => !path)) {
+      throw new Error("--paths must not contain empty route entries");
+    }
     return [...new Set(paths.map((path) => {
+      if (path.includes("?")) {
+        throw new Error(`Invalid --paths route: query strings are not allowed: ${path}`);
+      }
+      if (path.includes("#")) {
+        throw new Error(`Invalid --paths route: fragments are not allowed: ${path}`);
+      }
       const url = new URL(path, baseUrl);
-      if (url.origin !== baseOrigin || !path.startsWith("/") || url.search || url.hash) {
+      if (url.origin !== baseOrigin || !path.startsWith("/")) {
         throw new Error(`Invalid --paths route: ${path}`);
       }
       return url.pathname || "/";
@@ -112,7 +128,7 @@ const DEFAULT_EXTERNAL_HEALTH_BUDGET_MS = 120000;
 function parsePositiveIntegerArgument(argument, name, defaultValue) {
   if (!argument) return defaultValue;
   const value = Number(argument.slice(`--${name}=`.length));
-  if (!Number.isInteger(value) || value <= 0) {
+  if (!Number.isSafeInteger(value) || value <= 0) {
     throw new Error(`--${name} must be a positive integer number of milliseconds`);
   }
   return value;
@@ -207,6 +223,14 @@ function classifyExternalDependency(dependency) {
   return "no-response";
 }
 
+function isBrowserDisconnectedError(error, browser) {
+  if (typeof browser?.isConnected === "function") {
+    return !browser.isConnected();
+  }
+  return /browser (?:has been )?closed|browser.*disconnected|target closed/i
+    .test(error?.message || "");
+}
+
 function reportPathFromArgument(argument, name) {
   const path = argument?.slice(`--${name}=`.length);
   if (!path) throw new Error(`--${name} must contain a file path`);
@@ -243,6 +267,31 @@ function markdownLinkDestination(value) {
     if (character === ")") return "%29";
     return encodeURIComponent(character);
   });
+}
+
+function safeArtifactUrl(value) {
+  if (
+    typeof value !== "string" ||
+    !/^https:\/\/[^/?#\\\s]+/i.test(value) ||
+    value.trim() !== value ||
+    /[\u0000-\u001f\u007f\\]/.test(value)
+  ) {
+    return null;
+  }
+  try {
+    const url = new URL(value);
+    if (
+      url.protocol !== "https:" ||
+      !url.hostname ||
+      url.username ||
+      url.password
+    ) {
+      return null;
+    }
+    return url.href;
+  } catch {
+    return null;
+  }
 }
 
 const DIAGNOSTIC_CATEGORY = /^(CSP|PAGEERROR|CONSOLE|LOCAL REQUEST FAILED|LOCAL HTTP ERROR|MERMAID):/;
@@ -315,7 +364,26 @@ function writeFixtureSummary(reportPath) {
   ) {
     reportStatus = "malformed";
     reportError = "Focused CSP fixture report is malformed: expected an object with a fixtures array.";
-  } else if (reportStatus === "available" && report.fixtures.length === 0) {
+  } else if (reportStatus === "available") {
+    const unsupportedFields = [];
+    if (report.version !== 1) {
+      const foundVersion = report.version === undefined
+        ? "missing"
+        : JSON.stringify(report.version);
+      unsupportedFields.push(`version (expected 1; found ${foundVersion})`);
+    }
+    if (report.mode !== "csp-fixtures") {
+      const foundMode = report.mode === undefined
+        ? "missing"
+        : JSON.stringify(report.mode);
+      unsupportedFields.push(`mode (expected csp-fixtures; found ${foundMode})`);
+    }
+    if (unsupportedFields.length) {
+      reportStatus = "unsupported";
+      reportError = `Focused CSP fixture report uses unsupported ${unsupportedFields.join(" and ")}.`;
+    }
+  }
+  if (reportStatus === "available" && report.fixtures.length === 0) {
     reportStatus = "empty";
     reportError = "Focused CSP fixture report is empty: no fixture results were recorded.";
   }
@@ -384,7 +452,9 @@ function writeFixtureSummary(reportPath) {
     );
   }
   lines.push("");
-  const artifactUrl = artifactUrlArg?.slice("--artifact-url=".length);
+  const artifactUrl = safeArtifactUrl(
+    artifactUrlArg?.slice("--artifact-url=".length),
+  );
   if (artifactUrl) {
     lines.push(
       `Focused CSP evidence artifact: [csp-fixture-report.json](${markdownLinkDestination(artifactUrl)}) ` +
@@ -393,7 +463,9 @@ function writeFixtureSummary(reportPath) {
   } else {
     lines.push(reportStatus === "missing"
       ? "Focused CSP evidence artifact: unavailable; the report file was missing, so the warning-only upload had nothing to retain."
-      : "Focused CSP evidence artifact: unavailable; the warning-only upload returned no artifact URL. See the report diagnostic above.");
+      : artifactUrlArg === undefined
+        ? "Focused CSP evidence artifact: unavailable; the warning-only upload returned no artifact URL. See the report diagnostic above."
+        : "Focused CSP evidence artifact: unavailable; no valid absolute HTTPS artifact URL was supplied.");
   }
   lines.push("");
 
@@ -674,6 +746,50 @@ function groupFailureRecords(
   return [...grouped.values()];
 }
 
+function validateCspEvidenceRecords(
+  evidenceRecords,
+  publicRoutes,
+  { dependencyUrl = null, location = "cspEvidence", parentRoute } = {},
+) {
+  for (const [evidenceIndex, evidence] of evidenceRecords.entries()) {
+    const reportedUrl = typeof evidence?.blockedURI === "string"
+      ? evidence.blockedURI
+      : "";
+    const evidenceDependencyUrl = dependencyUrl || reportedUrl || "unknown dependency";
+    const parentRouteContext = parentRoute === undefined
+      ? ""
+      : `; route outcome route: ${String(parentRoute)}`;
+    const actualRouteContext = typeof evidence?.route === "string"
+      ? `; reported route: ${evidence.route}`
+      : "";
+    const context =
+      `dependency ${evidenceDependencyUrl} at ${location}[${evidenceIndex}]` +
+      `${parentRouteContext}${actualRouteContext}`;
+
+    if (!evidence || typeof evidence !== "object" || Array.isArray(evidence)) {
+      throw new Error(`${context}: CSP evidence record must be an object`);
+    }
+    if (typeof evidence.route !== "string" || !publicRoutes.has(evidence.route)) {
+      throw new Error(
+        `${context}: CSP evidence route must match a checked public route`,
+      );
+    }
+    if (typeof evidence.blockedURI !== "string" || !evidence.blockedURI.trim()) {
+      throw new Error(`${context}: CSP evidence blockedURI must be non-empty`);
+    }
+    if (dependencyUrl && evidence.blockedURI !== dependencyUrl) {
+      throw new Error(
+        `${context}: CSP evidence blockedURI must match its dependency URL`,
+      );
+    }
+    if (parentRoute !== undefined && evidence.route !== parentRoute) {
+      throw new Error(
+        `${context}: CSP evidence route must match its route outcome route`,
+      );
+    }
+  }
+}
+
 async function waitForExternalRequestsToSettle(page, pendingRequests, overallDeadline) {
   const settleDeadline = Date.now() + EXTERNAL_SETTLE_TIMEOUT_MS;
   let quietSince = null;
@@ -809,7 +925,8 @@ async function checkExternalRoute(browser, path, overallDeadline) {
       } else {
         try {
           await page.waitForLoadState("domcontentloaded", { timeout: loadStateTimeout });
-        } catch {
+        } catch (error) {
+          if (isBrowserDisconnectedError(error, browser)) throw error;
           if (Date.now() >= overallDeadline) {
             budgetExceeded = true;
           } else {
@@ -830,6 +947,7 @@ async function checkExternalRoute(browser, path, overallDeadline) {
       }
     }
   } catch (error) {
+    if (isBrowserDisconnectedError(error, browser)) throw error;
     if (Date.now() >= overallDeadline) {
       budgetExceeded = true;
     } else {
@@ -868,7 +986,10 @@ async function checkExternalRoute(browser, path, overallDeadline) {
     Array.isArray(window.__cspViolationEvidence)
       ? window.__cspViolationEvidence
       : []
-  )).catch(() => []);
+  )).catch((error) => {
+    if (isBrowserDisconnectedError(error, browser)) throw error;
+    return [];
+  });
   const externalCspEvidence = cspEvidence
     .map((evidence) => ({
       route: path,
@@ -1066,6 +1187,7 @@ async function runExternalHealth() {
       timeouts: [],
       localFailures: [],
       browserStartupFailure,
+      browserInterruption: null,
       timeBudget,
       summary: {
         routes: 0,
@@ -1097,16 +1219,40 @@ async function runExternalHealth() {
     process.exitCode = 1;
     return;
   }
+  const browserVersion = typeof browser.version === "function"
+    ? browser.version()
+    : null;
+  console.log(`Browser version: ${browserVersion || "unavailable"}`);
   const results = [];
   const routesCutShortByBudget = [];
   const routesSkippedByBudget = [];
+  let browserDisconnected = false;
+  let browserInterruption = null;
+  browser.on("disconnected", () => {
+    browserDisconnected = true;
+  });
   try {
     for (const [index, path] of PUBLIC_PATHS.entries()) {
       if (Date.now() >= overallDeadline) {
         routesSkippedByBudget.push(...PUBLIC_PATHS.slice(index));
         break;
       }
-      const result = await checkExternalRoute(browser, path, overallDeadline);
+      let result;
+      try {
+        result = await checkExternalRoute(browser, path, overallDeadline);
+      } catch (error) {
+        if (!browserDisconnected && !isBrowserDisconnectedError(error, browser)) {
+          throw error;
+        }
+        browserInterruption = {
+          phase: "route-check",
+          status: "BROWSER_DISCONNECTED",
+          route: path,
+          routesSkipped: PUBLIC_PATHS.slice(index + 1),
+          message: (error?.message || String(error)).split("\n")[0],
+        };
+        break;
+      }
       results.push(result);
       if (result.budgetExceeded) {
         routesCutShortByBudget.push(path);
@@ -1123,7 +1269,11 @@ async function runExternalHealth() {
       }
     }
   } finally {
-    await browser.close();
+    try {
+      await browser.close();
+    } catch (error) {
+      if (!browserDisconnected && !isBrowserDisconnectedError(error, browser)) throw error;
+    }
   }
 
   const timeBudget = {
@@ -1141,6 +1291,25 @@ async function runExternalHealth() {
     messages.map((message) => ({ path, message })),
   );
   const cspEvidence = results.flatMap(({ cspEvidence: evidence }) => evidence);
+  const checkedRoutes = new Set(results.map(({ path }) => path));
+  for (const [collection, entries] of Object.entries({ dependencies, externalOutages })) {
+    for (const [index, dependency] of entries.entries()) {
+      const location = `${collection}[${index}]`;
+      validateCspEvidenceRecords(dependency.cspEvidence, checkedRoutes, {
+        dependencyUrl: dependency.url,
+        location: `${location}.cspEvidence`,
+      });
+      for (const [outcomeIndex, outcome] of dependency.routeOutcomes.entries()) {
+        validateCspEvidenceRecords(outcome.cspEvidence, checkedRoutes, {
+          dependencyUrl: dependency.url,
+          location: `${location}.routeOutcomes[${outcomeIndex}].cspEvidence`,
+          parentRoute: outcome.route,
+        });
+      }
+    }
+  }
+  validateCspEvidenceRecords(cspEvidence, checkedRoutes);
+
   const nonNetworkCspBlocks = results.flatMap(
     ({ nonNetworkCspBlocks: evidence }) => evidence,
   );
@@ -1159,7 +1328,7 @@ async function runExternalHealth() {
     baseUrl,
     browser: {
       engine: browserName,
-      version: browser.version(),
+      version: browserVersion || null,
     },
     playwright: { version: PLAYWRIGHT_PACKAGE_VERSION },
     routes: PUBLIC_PATHS,
@@ -1170,6 +1339,7 @@ async function runExternalHealth() {
     nonNetworkCspBlocks,
     timeouts,
     localFailures,
+    browserInterruption,
     timeBudget,
     summary: {
       routes: results.length,
@@ -1185,15 +1355,17 @@ async function runExternalHealth() {
       routesCutShortByBudget: routesCutShortByBudget.length,
       routesSkippedByBudget: routesSkippedByBudget.length,
     },
-    status: externalOutages.length
-      ? "EXTERNAL_OUTAGE"
-      : cspDiagnostics.length || cspEvidence.length
-        ? "CSP_BLOCKED"
-        : localFailures.length
-          ? "LOCAL_FAILURE"
-          : timeBudget.exceeded
-            ? "TIME_BUDGET_EXCEEDED"
-            : "PASS",
+    status: browserInterruption
+      ? browserInterruption.status
+      : externalOutages.length
+        ? "EXTERNAL_OUTAGE"
+        : cspDiagnostics.length || cspEvidence.length
+          ? "CSP_BLOCKED"
+          : localFailures.length
+            ? "LOCAL_FAILURE"
+            : timeBudget.exceeded
+              ? "TIME_BUDGET_EXCEEDED"
+              : "PASS",
   };
 
   console.log(
@@ -1251,6 +1423,15 @@ async function runExternalHealth() {
       console.log(`  ROUTE SKIPPED BY OVERALL BUDGET: ${route}`);
     });
   }
+  if (browserInterruption) {
+    console.error(
+      `BROWSER DISCONNECTED while checking ${browserInterruption.route}: ` +
+      `${browserInterruption.message}`,
+    );
+    browserInterruption.routesSkipped.forEach((route) => {
+      console.error(`  ROUTE SKIPPED AFTER BROWSER DISCONNECT: ${route}`);
+    });
+  }
   if (cspDiagnostics.length || cspEvidence.length) {
     console.log("  CSP diagnostics were observed during the availability check.");
   }
@@ -1265,6 +1446,7 @@ async function runExternalHealth() {
     cspDiagnostics.length ||
     cspEvidence.length ||
     localFailures.length ||
+    browserInterruption ||
     timeBudget.exceeded
   ) {
     process.exitCode = 1;
