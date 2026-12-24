@@ -2,6 +2,13 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-24: Mermaid Theme Builder v0.16.1
+
+- Move the Theme Builder page, its status record and three regional status cards to v0.16.1, which fills the reference
+  files of the skill family.
+- Correct the Theme Builder page: what each color controls, which diagram types need a recent Mermaid, and which
+  versions the exported code works in.
+
 ## 2026-12-24: Mermaid Theme Builder v0.16.0
 
 - Move the Theme Builder page, its status record and three regional status cards from v0.15.0 to v0.16.0, which checks a

@@ -196,7 +196,7 @@
 <a href="/projects/">projects</a><span>/</span>
 <span>mermaid-theme-builder</span>
 </nav>
-<h1 id="page-title">Mermaid Theme Builder</h1><p class="hero-sub">A visual workbench for designing, previewing, and exporting Mermaid diagram themes.</p><div data-project-status-disclosure="mermaid-theme-builder"><p data-project-status-brief="">Release v0.16.0, December 2026. Operation unverified.</p><details><summary>Status and source</summary><!-- AUTOGEN:PROJECT-STATUS --><p data-project-status="mermaid-theme-builder"><span data-project-status-text="">Availability: Published project. Maturity: Release v0.16.0, December 2026. Evidence: Source description only. Delivery: unknown.</span> <a href="https://github.com/OKHP3/mermaid-theme-builder/blob/73dc23f7b84dd5fe458205e25f4527d9f9e5b79a/CHANGELOG.md">Source record</a> (reviewed 2026-12-24).</p><!-- /AUTOGEN:PROJECT-STATUS --><div class="tag-row" data-project-labels="">
+<h1 id="page-title">Mermaid Theme Builder</h1><p class="hero-sub">A visual workbench for designing, previewing, and exporting Mermaid diagram themes.</p><div data-project-status-disclosure="mermaid-theme-builder"><p data-project-status-brief="">Release v0.16.1, December 2026. Operation unverified.</p><details><summary>Status and source</summary><!-- AUTOGEN:PROJECT-STATUS --><p data-project-status="mermaid-theme-builder"><span data-project-status-text="">Availability: Published project. Maturity: Release v0.16.1, December 2026. Evidence: Source description only. Delivery: unknown.</span> <a href="https://github.com/OKHP3/mermaid-theme-builder/blob/8ed5a179aa0c874b305dfee2118fd0c96f466f3f/CHANGELOG.md">Source record</a> (reviewed 2026-12-24).</p><!-- /AUTOGEN:PROJECT-STATUS --><div class="tag-row" data-project-labels="">
 <span class="tag">Community Tool</span>
 <span class="tag">Open Source</span>
 </div></details></div>
@@ -307,11 +307,11 @@
 <!-- CURRENT RELEASE SNAPSHOT ───────────────────────── -->
 <div class="content-block card" data-search-index="" id="release">
 <div class="section-label">Deployed app</div>
-<h2>v0.16.0: Shipped Dec 2026</h2>
+<h2>v0.16.1: Shipped Dec 2026</h2>
 <div class="meta-row" style="margin-bottom:0;">
 <div class="meta-item">
 <span class="meta-key">Version</span>
-<span class="meta-val"><span class="status-dot"></span>v0.16.0: shipped Dec 2026</span>
+<span class="meta-val"><span class="status-dot"></span>v0.16.1: shipped Dec 2026</span>
 </div>
 <div class="meta-item">
 <span class="meta-key">Active Sprint</span>
@@ -335,7 +335,7 @@
 </div>
 <div class="meta-item">
 <span class="meta-key">Mermaid.js</span>
-<span class="meta-val">13.0.0 in the app; hosts such as GitHub and Notion run their own versions</span>
+<span class="meta-val">13.0.0 in the app; exported code works in 10 to 13</span>
 </div>
 </div>
 </div>
@@ -537,7 +537,7 @@
 <div aria-hidden="true" class="feature-icon">◑</div>
 <div>
 <h3>Mermaid 13</h3>
-<p>Previews and image downloads run on Mermaid 13.0.0, with its Classic, Neo, and Hand-Drawn looks. Exports for hosts on older versions keep their older settings.</p>
+<p>Previews and image downloads run on Mermaid 13.0.0, with its Classic, Neo, and Hand-Drawn looks. Exported code works in Mermaid 10 to 13.</p>
 </div>
 </div>
 <div class="feature-item">
@@ -850,7 +850,7 @@
 <li>GitHub, GitLab, and Obsidian apply theme variables. Notion, Confluence, and Microsoft Loop apply only some of them.</li>
 <li>Custom CSS overrides work in the browser but are ignored by GitHub, GitLab, Notion, and Confluence.</li>
 <li>Hosts pin their own Mermaid version. Most of them do not draw the Hand-Drawn look, and Neo only in part.</li>
-<li>Beta diagram families (sankey, kanban, block) exist in the library but are not supported by most hosted renderers yet.</li>
+<li>Newer diagram families need a newer Mermaid.js than some hosts run. MTB names the version that each type needs.</li>
 <li>Mermaid.js version pinning varies by host, so the same code behaves differently in GitHub vs. Obsidian vs. Confluence.</li>
 </ul>
 <p style="font-size:0.9rem;color:var(--color-muted);line-height:1.7;">Choose a destination to check its known Mermaid version and styling limits before copying.</p>
@@ -870,10 +870,11 @@
 <li>Mermaid <code>themeVariables</code> assembly for a target renderer</li>
 <li>Prompt scaffold generation with embedded palette and renderer constraints</li>
 <li>Diagram family classification and renderer-safe export rules</li>
+<li>Written references for BPMN, C4, architecture, and data diagrams, with every example tested against Mermaid 13</li>
 </ul>
 <p>Review the exported diagram in its destination before publishing.</p>
 <h3 style="margin-top:1rem;">Install in your AI coding assistant</h3>
-<p>For the current engine, see the <a href="https://github.com/OKHP3/mermaid-theme-builder/tree/73dc23f7b84dd5fe458205e25f4527d9f9e5b79a/skills/okhp3-mermaid-theme-builder" rel="noopener noreferrer" target="_blank">v0.16.0 skill source</a>. It includes <code>check-drift.mjs</code> to find diagrams that lost the team theme. The installation examples below use the earlier, reviewed <code>v0.14.0</code> tag and verify commit <code>da276bd584b0fe1e99a8a9ed3e8af56696fa4ec4</code>. Each example starts from a project root, stages the package in a temporary directory, refuses to overwrite an existing destination, and copies the complete <code>okhp3-mermaid-theme-builder/</code> directory with its <code>SKILL.md</code>, <code>assets/</code>, <code>references/</code>, <code>scripts/</code>, and <code>tests/</code>.</p>
+<p>For the current engine, see the <a href="https://github.com/OKHP3/mermaid-theme-builder/tree/8ed5a179aa0c874b305dfee2118fd0c96f466f3f/skills/okhp3-mermaid-theme-builder" rel="noopener noreferrer" target="_blank">v0.16.1 skill source</a>. It includes <code>check-drift.mjs</code> to find diagrams that lost the team theme. The installation examples below use the earlier, reviewed <code>v0.14.0</code> tag and verify commit <code>da276bd584b0fe1e99a8a9ed3e8af56696fa4ec4</code>. Each example starts from a project root, stages the package in a temporary directory, refuses to overwrite an existing destination, and copies the complete <code>okhp3-mermaid-theme-builder/</code> directory with its <code>SKILL.md</code>, <code>assets/</code>, <code>references/</code>, <code>scripts/</code>, and <code>tests/</code>.</p>
 <p><strong>Shell:</strong> Bash/POSIX shell. On Windows, run these examples in Git Bash or WSL, not PowerShell.</p>
 <p><strong>Claude Code</strong></p>
 <pre style="background:color-mix(in srgb, var(--color-bg) 30%, transparent);border:1px solid var(--color-border-subtle);border-radius:6px;padding:0.75rem 1rem;font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--color-muted);overflow-x:auto;margin:0.4rem 0 0.9rem;"># Run from a fresh project root. Re-running refuses to overwrite the destination.
@@ -1065,10 +1066,10 @@ cp -R "$package" .github/skills/okhp3-mermaid-theme-builder</pre>
 <span class="progress-marker progress-marker--done">✓</span>
 <div class="progress-phase-content">
 <div class="progress-phase-title">
-                      v0.16.0: Document Destinations
+                      v0.16.1: Document Destinations
                       <span class="phase-pill phase-pill--shipped">Shipped</span>
 </div>
-<p class="progress-phase-desc">Recheck a Markdown document for another destination and leave incompatible diagrams unchanged.</p>
+<p class="progress-phase-desc">Recheck a Markdown document for another destination and leave incompatible diagrams unchanged. The skill family gains its written references.</p>
 </div>
 </li>
 <li class="progress-phase">
@@ -1177,7 +1178,7 @@ cp -R "$package" .github/skills/okhp3-mermaid-theme-builder</pre>
 </summary>
 <div class="collapsible-body">
 <p style="font-size:0.875rem;color:var(--color-muted);margin-bottom:0.5rem;">
-                    All Mermaid themeVariables touched by the builder, and what they control.
+                    The settings that make up a theme. The builder derives the other Mermaid colors from them.
                   </p>
 <div style="overflow-x:auto;">
 <table class="palette-table">
@@ -1188,27 +1189,21 @@ cp -R "$package" .github/skills/okhp3-mermaid-theme-builder</pre>
 </tr>
 </thead>
 <tbody>
-<tr><td class="palette-var">primaryColor</td><td class="palette-desc">Main node fill color: the dominant hue in your diagram.</td></tr>
-<tr><td class="palette-var">primaryTextColor</td><td class="palette-desc">Text inside primary-colored nodes. Ensure contrast.</td></tr>
-<tr><td class="palette-var">primaryBorderColor</td><td class="palette-desc">Border/stroke of primary nodes.</td></tr>
-<tr><td class="palette-var">secondaryColor</td><td class="palette-desc">Secondary node fill: used for alternate node types.</td></tr>
-<tr><td class="palette-var">secondaryTextColor</td><td class="palette-desc">Text inside secondary nodes.</td></tr>
-<tr><td class="palette-var">secondaryBorderColor</td><td class="palette-desc">Border of secondary nodes.</td></tr>
-<tr><td class="palette-var">tertiaryColor</td><td class="palette-desc">Tertiary fill: subgraphs, clusters, grouping elements.</td></tr>
-<tr><td class="palette-var">tertiaryTextColor</td><td class="palette-desc">Text inside tertiary elements.</td></tr>
-<tr><td class="palette-var">tertiaryBorderColor</td><td class="palette-desc">Border of tertiary elements.</td></tr>
-<tr><td class="palette-var">background</td><td class="palette-desc">Canvas/diagram background. Usually the page's background color.</td></tr>
-<tr><td class="palette-var">mainBkg</td><td class="palette-desc">Default background for most node types.</td></tr>
-<tr><td class="palette-var">nodeBorder</td><td class="palette-desc">Default border for all node types.</td></tr>
-<tr><td class="palette-var">clusterBkg</td><td class="palette-desc">Subgraph/cluster fill color.</td></tr>
-<tr><td class="palette-var">clusterBorder</td><td class="palette-desc">Subgraph/cluster border.</td></tr>
-<tr><td class="palette-var">lineColor</td><td class="palette-desc">Arrow and edge line color.</td></tr>
-<tr><td class="palette-var">edgeLabelBackground</td><td class="palette-desc">Background of inline edge labels.</td></tr>
-<tr><td class="palette-var">fontFamily</td><td class="palette-desc">Font family applied to all diagram text.</td></tr>
-<tr><td class="palette-var">fontSize</td><td class="palette-desc">Base font size: default 16px.</td></tr>
-<tr><td class="palette-var">labelBackground</td><td class="palette-desc">Background of standalone labels.</td></tr>
-<tr><td class="palette-var">labelTextColor</td><td class="palette-desc">Color of standalone label text.</td></tr>
-<tr><td class="palette-var">titleColor</td><td class="palette-desc">Diagram title text color.</td></tr>
+<tr><td class="palette-var">primaryColor</td><td class="palette-desc">First accent: participants, states, tasks, and the first series in a chart.</td></tr>
+<tr><td class="palette-var">primaryTextColor</td><td class="palette-desc">Text in nodes and most other text.</td></tr>
+<tr><td class="palette-var">primaryBorderColor</td><td class="palette-desc">Border of participants, states, and tasks.</td></tr>
+<tr><td class="palette-var">secondaryColor</td><td class="palette-desc">Second accent, for charts, branches, and mindmaps.</td></tr>
+<tr><td class="palette-var">tertiaryColor</td><td class="palette-desc">Soft areas, such as alternate rows.</td></tr>
+<tr><td class="palette-var">tertiaryBorderColor</td><td class="palette-desc">Border of subgraphs and swimlanes.</td></tr>
+<tr><td class="palette-var">background</td><td class="palette-desc">The page behind the diagram.</td></tr>
+<tr><td class="palette-var">mainBkg</td><td class="palette-desc">Node fill in flowcharts, class diagrams, and ER diagrams.</td></tr>
+<tr><td class="palette-var">nodeBorder</td><td class="palette-desc">Node border in most diagram types.</td></tr>
+<tr><td class="palette-var">clusterBkg</td><td class="palette-desc">Fill of subgraphs, composite states, and swimlanes.</td></tr>
+<tr><td class="palette-var">lineColor</td><td class="palette-desc">Arrows, lines, and axes.</td></tr>
+<tr><td class="palette-var">edgeLabelBackground</td><td class="palette-desc">Background of the labels on arrows.</td></tr>
+<tr><td class="palette-var">titleColor</td><td class="palette-desc">Diagram titles.</td></tr>
+<tr><td class="palette-var">textColor</td><td class="palette-desc">Text outside shapes. Optional.</td></tr>
+<tr><td class="palette-var">fontFamily</td><td class="palette-desc">Font for all text in the diagram.</td></tr>
 </tbody>
 </table>
 </div>
@@ -1239,7 +1234,7 @@ cp -R "$package" .github/skills/okhp3-mermaid-theme-builder</pre>
 </div>
 <div class="faq-item">
 <p class="faq-q">Which Mermaid.js versions does it support?</p>
-<p class="faq-a">The app uses Mermaid 13.0.0. Hosts such as GitHub and Notion choose their own versions. Select your destination and test the result there.</p>
+<p class="faq-a">The app uses Mermaid 13.0.0. Exported code works in Mermaid 10 to 13, except code for Mermaid Live, which is for 13 only. Select your destination and test the result there.</p>
 </div>
 <div class="faq-item">
 <p class="faq-q">Can I use the exported theme with Docusaurus, VitePress, or GitHub?</p>
@@ -1288,7 +1283,7 @@ cp -R "$package" .github/skills/okhp3-mermaid-theme-builder</pre>
 <div class="builder-note" style="border-color: color-mix(in srgb, var(--color-accent) 35%, transparent);">
 <div class="section-label">Development Update: Dec 2026</div>
 <blockquote>
-<p>With v0.16.0, try a diagram that already has a title and a layout. Choose a theme, select your publishing destination, and open the diff. Your settings should survive the change.</p>
+<p>With v0.16.1, try a diagram that already has a title and a layout. Choose a theme, select your publishing destination, and open the diff. Your settings should survive the change.</p>
 <p>For a Markdown file, pick the destination, preview each diagram and choose which changes to keep. For a whole site running Mermaid 13, export a page theme from Compose.</p>
 </blockquote>
 <p class="builder-sig">December 2026 · OverKill Hill P³</p>
@@ -1301,7 +1296,7 @@ cp -R "$package" .github/skills/okhp3-mermaid-theme-builder</pre>
 <details class="project-record"><summary>Project details</summary><div class="meta-row">
 <div class="meta-item">
 <span class="meta-key">Status</span>
-<span class="meta-val"><span class="status-dot"></span>v0.16.0 Shipped</span>
+<span class="meta-val"><span class="status-dot"></span>v0.16.1 Shipped</span>
 </div>
 <div class="meta-item">
 <span class="meta-key">Build Phase</span>

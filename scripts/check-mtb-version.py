@@ -32,7 +32,7 @@ from pathlib import Path
 
 VERSION_CONFIG = {
     # The deployed app version. Verify Git tags separately for installation examples.
-    "current_version": "v0.16.0",
+    "current_version": "v0.16.1",
 
     # Month + year the version shipped, e.g. "August 2026"
     "shipped_date": "Dec 2026",
