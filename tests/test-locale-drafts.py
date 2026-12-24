@@ -170,8 +170,21 @@ class LocaleDraftBuilderTests(unittest.TestCase):
             footer_record = {"previous_record": MODULE._provenance.NAVIGATION_UPDATE,
                              "previous_normalized_routes": revised_routes, "normalized_routes": final_routes}
             footer.write_text(json.dumps(footer_record), encoding="utf-8")
+            status = root / MODULE._provenance.PROJECT_STATUS_UPDATE
+            status_routes = {"/": "f" * 64, "/about/": "2" * 64}
+            status_record = {"previous_record": MODULE._provenance.FOOTER_UPDATE,
+                             "previous_normalized_routes": final_routes, "normalized_routes": status_routes}
+            status.write_text(json.dumps(status_record), encoding="utf-8")
             shell = MODULE._provenance.load_release_shell(root)
-            self.assertEqual(shell["normalized_routes"], final_routes)
+            self.assertEqual(shell["normalized_routes"], status_routes)
+            for invalid in ({"previous_record": MODULE._provenance.NAVIGATION_UPDATE},
+                            {"previous_normalized_routes": revised_routes},
+                            {"normalized_routes": {"/": "f" * 64}}):
+                with self.subTest(invalid_status=invalid):
+                    status.write_text(json.dumps(status_record | invalid), encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "invalid regional project status source provenance"):
+                        MODULE._provenance.load_release_shell(root)
+            status.write_text(json.dumps(status_record), encoding="utf-8")
             for invalid in ({"previous_record": MODULE._provenance.HOMEPAGE_UPDATE},
                             {"previous_normalized_routes": final_routes},
                             {"normalized_routes": {"/": "f" * 64}},

@@ -1,0 +1,37 @@
+{
+  "previous_record": "i18n/pilot/regional-footer-reflow.json",
+  "previous_revision": "git:f64b7bdc1abe8bd6daf711fdafb89555aa0c5d20",
+  "scope": "Three project status records on the English projects shelf changed: BPMN for Mermaid, Mermaid Theme Builder and Skillz Shield each have a new maturity line, source record link and review date. No other route changed. The en-GB and es-MX project drafts and the es-MX reviewed artifact were updated in those three cards only. The es-MX maturity lines are new translations listed below. Links and dates are copied from the English page. The drafts were not regenerated, so their shared shell is unchanged.",
+  "previous_normalized_routes": {
+    "/": "510e0a51d403488dbee7cee389a8d263758626ff0704f2b22a4376a8fab36eff",
+    "/about/": "496ef054a86a062f502c408faef9b17b929a060d7482bafac96e3fa561716253",
+    "/projects/": "c67068abd7eb03ace76c5b81ea6e96f9d902557a3d31338e50a5f43053531987",
+    "/contact/": "83e25a7c1909e40aca5d5ea504bd2723487c99879a3041909f9e0c0bddc75627"
+  },
+  "normalized_routes": {
+    "/": "510e0a51d403488dbee7cee389a8d263758626ff0704f2b22a4376a8fab36eff",
+    "/about/": "496ef054a86a062f502c408faef9b17b929a060d7482bafac96e3fa561716253",
+    "/projects/": "7e28c2b4ca2a061194983c670e561759478dfe5849a46f6bf744c2b976c92ea2",
+    "/contact/": "83e25a7c1909e40aca5d5ea504bd2723487c99879a3041909f9e0c0bddc75627"
+  },
+  "translated_units": [
+    {
+      "project": "bpmn-for-mermaid",
+      "source": "npm 0.1.1 for Mermaid 12.4.1; Mermaid 13 adapter from source; not a production plugin",
+      "es-MX": "npm 0.1.1 para Mermaid 12.4.1; adaptador para Mermaid 13 desde el código fuente; no es un plugin para producción"
+    },
+    {
+      "project": "mermaid-theme-builder",
+      "source": "Reported release v0.14.0",
+      "es-MX": "Versión v0.14.0 según la fuente"
+    },
+    {
+      "project": "skillz-shield",
+      "source": "Released v1.1.0; static security screening",
+      "es-MX": "Versión v1.1.0 publicada; revisión estática de seguridad"
+    }
+  ],
+  "review_status": "source-change-reviewed",
+  "human_native_approved": false,
+  "release_accepted": false
+}

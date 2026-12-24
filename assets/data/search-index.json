@@ -1,7 +1,7 @@
 {
   "site": "https://overkillhill.com",
   "generated": "static",
-  "count": 194,
+  "count": 195,
   "entries": [
     {
       "url": "/",
@@ -839,7 +839,7 @@
       "url": "/projects/bpmn-for-mermaid/",
       "title": "BPMN for Mermaid | OverKill Hill P³™",
       "category": "Project",
-      "description": "BPMN for Mermaid is a prototype and diagram-type contribution proposal. Explore the bpmn-beta DSL, Playground and current rendering limits.",
+      "description": "BPMN for Mermaid is an independent Mermaid plugin and Agent Skill suite. Explore the bpmn-beta DSL, workbench, user guide, and current limits.",
       "headings": [
         "About the project",
         "What bpmn-beta looks like",
@@ -850,6 +850,10 @@
         "What the project does",
         "What this is, and what it isn't",
         "Where the project is",
+        "Try the Playground ↗",
+        "GitHub Repo ↗",
+        "Agent Skills Browser ↗",
+        "User Guide ↗",
         "What it is",
         "Why bpmn-beta is the visual output layer, not the whole product",
         "The 15 skills -- grouped by layer",
@@ -863,13 +867,13 @@
         "AI-Generatable Syntax",
         "No bpmn-js Dependency",
         "Mermaid Theme Integration",
-        "Playground & DSL Reference",
+        "Workbench, Guide & Reference",
         "Open Source, MIT License",
         "15 Agent Skills -- BP-SKILL Suite",
         "Process Narrative Specification",
         "Need process architecture built to spec?"
       ],
-      "body": "Availability: Published project. Maturity: Prototype; not a production Mermaid plugin. Evidence: Source description only. Delivery: unknown. overkillhill.com / projects / bpmn-for-mermaid BPMN for Mermaid Text-first BPMN diagramming and a companion suite of Business Process Agent Skills. Prototype; not a production Mermaid plugin. Operation unverified. Status and source Availability: Published project. Maturity: Prototype; not a production Mermaid plugin. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-09-07). Open Source bpmn-beta DSL BP-SKILL Agent Suite Try the Playground → Explore the Agent Skills → View on GitHub About the project Text-first."
+      "body": "Availability: Published project. Maturity: npm 0.1.1 for Mermaid 12.4.1; Mermaid 13 adapter from source; not a production plugin. Evidence: Source description only. Delivery: unknown. overkillhill.com / projects / bpmn-for-mermaid BPMN for Mermaid Text-first BPMN diagramming and a companion suite of Business Process Agent Skills. npm 0.1.1 for Mermaid 12.4.1; Mermaid 13 adapter from source; not a production plugin. Operation unverified. Status and source Availability: Published project. Maturity: npm 0.1.1 for Mermaid 12.4.1; Mermaid 13 adapter from source; not a production plugin. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-12-24)."
     },
     {
       "url": "/projects/bpmn-for-mermaid/#bp-skill",
@@ -884,9 +888,9 @@
       "url": "/projects/bpmn-for-mermaid/#build-progress",
       "title": "Where the project is — BPMN for Mermaid | OverKill Hill P³™",
       "category": "Project",
-      "description": "Build Progress Where the project is The prototype validates the core thesis. The next phase closes the gap to a complete External Diagram plugin that can be proposed upstream.",
+      "description": "Build Progress Where the project is The plugin runs on Mermaid 13 from source. The next phase publishes that build and widens the element set.",
       "headings": [],
-      "body": "Build Progress Where the project is The prototype validates the core thesis. The next phase closes the gap to a complete External Diagram plugin that can be proposed upstream. ✓ Prototype Shipped Hand-written line parser, heuristic topological layout, hand-written SVG renderer (no bpmn-js), five canonical example diagrams (linear process, gateway decision, pool/lane collaboration, multi-event order, parallel split), six-page React app (Home, Playground, DSL Reference, Architecture, Roadmap, About). Validates the core thesis: a Mermaid-native readable BPMN DSL can render BPMN-correct shapes without bpmn-js.",
+      "body": "Build Progress Where the project is The plugin runs on Mermaid 13 from source. The next phase publishes that build and widens the element set. ✓ Prototype Shipped Hand-written line parser, heuristic topological layout, hand-written SVG renderer (no bpmn-js), five canonical example diagrams (linear process, gateway decision, pool/lane collaboration, multi-event order, parallel split), six-page React app (Home, Playground, DSL Reference, Architecture, Roadmap, About). Validates the core thesis: a Mermaid-native readable BPMN DSL can render BPMN-correct shapes without bpmn-js. ✓ Plugin on npm for Mermaid 12 Shipped @okhp3/mermaid-diagram-bpmn 0.1.1 is on npm. It pairs with Mermaid 12.4.1 through the earlier plugin API and does not render on Mermaid 13.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
@@ -904,34 +908,34 @@
       "category": "Project",
       "description": "Features What the project does 🔷 Mermaid-Native DSL Starts with bpmn-beta : the diagram type keyword. Reads like every other Mermaid diagram. No boilerplate, no XML, no schema to import.",
       "headings": [],
-      "body": "Features What the project does 🔷 Mermaid-Native DSL Starts with bpmn-beta : the diagram type keyword. Reads like every other Mermaid diagram. No boilerplate, no XML, no schema to import. ⊞ Pools & Lanes experimental Pool and lane containment syntax is defined in the DSL spec. Rendering is experimental in the current prototype; verify output in the playground before relying on it. ◆ BPMN 2.0 Correct Shapes Start/end events, user/service/script/receive/send tasks, and XOR/AND/OR gateways are rendered with correct BPMN visual notation, not flowchart approximations. Intermediate events and timer/message/error markers are on the roadmap. 🤖 AI-Generatable Syntax Designed to make bpmn-beta easier for LLMs and non-experts to write.",
+      "body": "Features What the project does 🔷 Mermaid-Native DSL Starts with bpmn-beta : the diagram type keyword. Reads like every other Mermaid diagram. No boilerplate, no XML, no schema to import. ⊞ Pools & Lanes experimental Pools and lanes share one set of columns, so a handoff reads left to right. Message flows connect pools. The repository still labels this support experimental; check the output in the workbench before relying on it. ◆ BPMN 2.0 Correct Shapes Start/end events, user/service/script/receive/send tasks, and XOR/AND/OR gateways are rendered with BPMN visual notation, not flowchart approximations. Plain intermediate events, collapsed sub-processes, and text notes are drawn too. Timer, message, and error markers are on the roadmap.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
       "url": "/projects/bpmn-for-mermaid/#honest-scope",
       "title": "What this is, and what it isn't — BPMN for Mermaid | OverKill Hill P³™",
       "category": "Project",
-      "description": "Honest Scope What this is, and what it isn't This is a Mermaid-native BPMN descriptive subset proposal. ✓ A readable DSL for the BPMN 2.0 Descriptive Conformance subset: start/end events, tasks, gateways, flows, pools,…",
+      "description": "Honest Scope What this is, and what it isn't This is an external Mermaid plugin for a descriptive subset of BPMN. ✓ A readable DSL aimed at the descriptive elements of BPMN 2.0: events, tasks, gateways, flows, pools,…",
       "headings": [],
-      "body": "Honest Scope What this is, and what it isn't This is a Mermaid-native BPMN descriptive subset proposal. ✓ A readable DSL for the BPMN 2.0 Descriptive Conformance subset: start/end events, tasks, gateways, flows, pools, and lanes. ✓ Text-first, Git-native, works inside a Markdown code fence. ✓ AI-generatable: designed for LLM authoring, with output validation still required. ✓ The visual output layer of the business process documentation methodology described by BP-SKILL. ✓ A domain extension to the Agent Skills open standard (agentskills.io). ✓ Compatible with Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, Cursor, VS Code, and all other Agent Skills-conformant platforms. ✗ Not executable BPMN: no process engine, no token simulation, no runtime semantics.",
+      "body": "Honest Scope What this is, and what it isn't This is an external Mermaid plugin for a descriptive subset of BPMN. ✓ A readable DSL aimed at the descriptive elements of BPMN 2.0: events, tasks, gateways, flows, pools, and lanes. ✓ Text-first, Git-native, works inside a Markdown code fence. ✓ AI-generatable: designed for LLM authoring, with output validation still required. ✓ The visual output layer of the business process documentation methodology described by BP-SKILL. ✓ A domain extension to the Agent Skills open standard (agentskills.io). ✓ Compatible with Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, Cursor, VS Code, and all other Agent Skills-conformant platforms. ✗ Not executable BPMN: no process engine, no token simulation, no runtime semantics.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
       "url": "/projects/bpmn-for-mermaid/#project-surfaces",
       "title": "Where to find the project — BPMN for Mermaid | OverKill Hill P³™",
       "category": "Project",
-      "description": "Project Surfaces Where to find the project ▶ Try the Playground Live in-browser parser and SVG renderer. Paste bpmn-beta, see output. ◻ GitHub Repo Full source, DSL spec, architecture notes, and decision log.",
+      "description": "Project Surfaces Where to find the project ▶ Try the Playground ↗ Live in-browser workbench. Paste bpmn-beta, review it in Diagram, Source, or Split view, and export SVG.",
       "headings": [],
-      "body": "Project Surfaces Where to find the project ▶ Try the Playground Live in-browser parser and SVG renderer. Paste bpmn-beta, see output. ◻ GitHub Repo Full source, DSL spec, architecture notes, and decision log. ⬡ Agent Skills Browser Browse, explore, and download all 15 BP-SKILL agent skills. Individual SKILL.md downloads and variable layer templates; clone the repository for the full suite.",
+      "body": "Project Surfaces Where to find the project ▶ Try the Playground ↗ Live in-browser workbench. Paste bpmn-beta, review it in Diagram, Source, or Split view, and export SVG. ◻ GitHub Repo ↗ Full source, user guide, DSL spec, architecture notes, and decision log. ⬡ Agent Skills Browser ↗ Browse, explore, and download all 15 BP-SKILL agent skills. Take one skill, or the whole suite as a single zip. ☰ User Guide ↗ A first diagram in five minutes, every construct with a picture, embedding, process capture, and troubleshooting. Agents get a one-page reference and an llms.txt index.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
       "url": "/projects/bpmn-for-mermaid/#prototype-status",
       "title": "What's working, what's not — BPMN for Mermaid | OverKill Hill P³™",
       "category": "Project",
-      "description": "Current Prototype Status What's working, what's not ✓ Supports core BPMN primitives in the playground: start/end events, tasks, gateways, sequence flows.",
+      "description": "Current Status What's working, what's not ✓ Parses and draws start, intermediate, and end events, six task types, collapsed sub-processes, exclusive, parallel, and inclusive gateways, text notes, and sequence, default,…",
       "headings": [],
-      "body": "Current Prototype Status What's working, what's not ✓ Supports core BPMN primitives in the playground: start/end events, tasks, gateways, sequence flows. ✓ Uses a hand-written prototype parser (line-by-line, not Langium). ✓ Renders SVG directly, with no bpmn-js dependency. ⚠ Pool/lane/message-flow support is experimental; verify output in the playground before relying on it. ○ Langium grammar, Mermaid External Diagram API packaging, parser validation, and getStyles integration are roadmap items, not yet implemented. ✓ BP-SKILL v0.3 agent skill suite -- 15 SKILL.md files, 9 variable layer templates, Process Narrative Specification schema, eval suite. Compatible with all Agent Skills-conformant platforms.",
+      "body": "Current Status What's working, what's not ✓ Parses and draws start, intermediate, and end events, six task types, collapsed sub-processes, exclusive, parallel, and inclusive gateways, text notes, and sequence, default, message, and association flows. ✓ Lays diagrams out on its own: lanes and pools share one set of columns, flows run on horizontal and vertical lines around the shapes, and long labels wrap. ✓ Renders SVG directly, with no bpmn-js dependency, and draws the same diagram as plain text for terminals and code reviews. ✓ Published on npm as @okhp3/mermaid-diagram-bpmn 0.1.1 for Mermaid 12.4.1. ⚠ The Mermaid 13 adapter (0.2.0) is a source build, browser-tested against Mermaid 13.0.0. It is not on npm yet, and 0.1.1 does not render on Mermaid 13.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
@@ -1634,11 +1638,12 @@
       "headings": [
         "About the project",
         "The Missing Layer",
-        "v0.6.1: Shipped Aug 2026",
+        "v0.14.0: Shipped Dec 2026",
         "A governance workbench, not a diagram editor",
         "What you get here that you don't get from prompting an LLM",
         "Who uses Mermaid Theme Builder",
         "Six community pain points MTB addresses",
+        "What shipped from v0.7 to v0.14",
         "What shipped in v0.4 and v0.5",
         "Hypothesis Validated",
         "What it's built on",
@@ -1666,21 +1671,28 @@
         "Export fidelity",
         "Diagram-family limits",
         "AI-generated Mermaid drift",
+        "Document Themes",
+        "Legibility Check",
+        "Color Vision Simulation",
+        "Mermaid 13",
+        "Saved Theme Library",
+        "Cross-Diagram Preview",
+        "Visual Guide & Agent Quickstart",
         "Renderer Intelligence",
         "Look API Support",
         "Reference Capability Registry",
         "Agent Skill Family (SKILL.md)",
         "Multi-Diagram Splitting",
         "Shareable URL State",
-        "Vitest 4 Test Suite",
+        "Vitest Test Suite",
         "98 sources analyzed",
         "Pain is real and documented",
         "No existing tool fills the gap",
         "Genuine ecosystem gap confirmed",
         "React 19 + Vite 8",
         "Tailwind CSS v4",
-        "Mermaid.js 11.16.0",
-        "TypeScript 7.0 (strict)",
+        "Mermaid.js 13.0.0",
+        "TypeScript 7.1 (strict)",
         "Playwright e2e Tests",
         "PWA-Ready",
         "Live Diagram Preview",
@@ -1695,9 +1707,9 @@
         "SKILL.md Package",
         "Open Source, MIT License",
         "Look API: Classic, Neo, Hand-Drawn",
-        "Reference Tab: 31 Family Registry",
+        "Reference Tab: 35 Family Registry",
         "Multi-Diagram Splitting",
-        "Vitest 4 Test Suite",
+        "Vitest 5 Test Suite",
         "Mermaid.js",
         "Mermaid.ai",
         "BPMN for Mermaid",
@@ -1708,7 +1720,7 @@
         "Useful subset, honestly scoped",
         "Need a Mermaid governance layer for your stack?"
       ],
-      "body": "Availability: Published project. Maturity: Reported release v0.6.1. Evidence: Source description only. Delivery: unknown. overkillhill.com / projects / mermaid-theme-builder Mermaid Theme Builder A visual workbench for designing, previewing, and exporting Mermaid diagram themes. Reported release v0.6.1. Operation unverified. Status and source Availability: Published project. Maturity: Reported release v0.6.1. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-09-07). Community Tool Open Source ⤢ Launch Theme Builder Read Research Report View Source on GitHub About the project Visual governance for AI-generated Mermaid diagrams."
+      "body": "Availability: Published project. Maturity: Reported release v0.14.0. Evidence: Source description only. Delivery: unknown. overkillhill.com / projects / mermaid-theme-builder Mermaid Theme Builder A visual workbench for designing, previewing, and exporting Mermaid diagram themes. Reported release v0.14.0. Operation unverified. Status and source Availability: Published project. Maturity: Reported release v0.14.0. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-12-24). Community Tool Open Source ⤢ Launch Theme Builder Read Research Report View Source on GitHub About the project Visual governance for AI-generated Mermaid diagrams."
     },
     {
       "url": "/projects/mermaid-theme-builder/#features",
@@ -1748,11 +1760,11 @@
     },
     {
       "url": "/projects/mermaid-theme-builder/#release",
-      "title": "v0.6.1: Shipped Aug 2026 — Mermaid Theme Builder | OverKill Hill P³™",
+      "title": "v0.14.0: Shipped Dec 2026 — Mermaid Theme Builder | OverKill Hill P³™",
       "category": "Project",
-      "description": "Current Release v0.6.1: Shipped Aug 2026 Version v0.6.1: shipped Aug 2026 Active Sprint v0.6.x Export & Workflow Polish License MIT: free always Runtime Browser-only · no server · no account Live Tool…",
+      "description": "Current Release v0.14.0: Shipped Dec 2026 Version v0.14.0: shipped Dec 2026 Active Sprint v0.14.x Document Themes License MIT: free always Runtime Browser-only · no server · no account Live Tool…",
       "headings": [],
-      "body": "Current Release v0.6.1: Shipped Aug 2026 Version v0.6.1: shipped Aug 2026 Active Sprint v0.6.x Export & Workflow Polish License MIT: free always Runtime Browser-only · no server · no account Live Tool okhp3.github.io/mermaid-theme-builder ↗ Source github.com/OKHP3/mermaid-theme-builder ↗ Mermaid.js v11.16.0; rendering portability varies by host renderer (v10/v11)",
+      "body": "Current Release v0.14.0: Shipped Dec 2026 Version v0.14.0: shipped Dec 2026 Active Sprint v0.14.x Document Themes License MIT: free always Runtime Browser-only · no server · no account Live Tool okhp3.github.io/mermaid-theme-builder ↗ Source github.com/OKHP3/mermaid-theme-builder ↗ Mermaid.js v13.0.0; rendering portability varies by host renderer",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -1770,7 +1782,7 @@
       "category": "Project",
       "description": "Roadmap Where the build is going ✓ V0.1: Foundation Shipped Paste, detect, palette, preview, export. Four utility palettes. Prompt scaffold modal. GitHub Pages deploy.",
       "headings": [],
-      "body": "Roadmap Where the build is going ✓ V0.1: Foundation Shipped Paste, detect, palette, preview, export. Four utility palettes. Prompt scaffold modal. GitHub Pages deploy. ✓ V0.2: Brand System Shipped OverKill Hill P³, Glee-fully, and AskJamie brand palettes. Family-specific theming overlays. Extract mode. ✓ V0.3: Architecture Hardening Shipped React 19 + Vite + TypeScript monorepo. Compose tab. 5-tier typography hierarchy. ✓ V0.4: Renderer Intelligence Shipped 7 renderer profiles with parity matrix. Look API (Classic, Neo, Hand-Drawn). Dark/light/system preview. 26+ example files. Diff view. ✓ v0.6.1: Export & Workflow Polish Shipped The 10-skill family, Extract workflow, export preview pane, renderer-profiled exports, and the 31-family Reference registry.",
+      "body": "Roadmap Where the build is going ✓ V0.1: Foundation Shipped Paste, detect, palette, preview, export. Four utility palettes. Prompt scaffold modal. GitHub Pages deploy. ✓ V0.2: Brand System Shipped OverKill Hill P³, Glee-fully, and AskJamie brand palettes. Family-specific theming overlays. Extract mode. ✓ V0.3: Architecture Hardening Shipped React 19 + Vite + TypeScript monorepo. Compose tab. 5-tier typography hierarchy. ✓ V0.4: Renderer Intelligence Shipped 7 renderer profiles with parity matrix. Look API (Classic, Neo, Hand-Drawn). Dark/light/system preview. 26+ example files. Diff view. ✓ v0.5.x: SKILL.md Hardening Shipped Extract governance logic into a portable SKILL.md agent skill for Claude Code, Cursor, and GitHub Copilot. Vitest test suite hardening.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -1779,7 +1791,16 @@
       "category": "Project",
       "description": "Since Architecture Hardening (V0.3) What shipped in v0.4 and v0.5 ⚐ Renderer Intelligence Moved from capability notes to active renderer profiles.",
       "headings": [],
-      "body": "Since Architecture Hardening (V0.3) What shipped in v0.4 and v0.5 ⚐ Renderer Intelligence Moved from capability notes to active renderer profiles. The workbench now selects export rules based on your target renderer, not just flags what might fail. ◑ Look API Support Mermaid v11.16.0 look API: Classic, Neo, and Hand-Drawn modes, with per-renderer warnings where support is inconsistent. Shipped in v0.4; hardened in v0.5. ◫ Reference Capability Registry 31 diagram-family capability matrix covering renderer × family × version combinations. Was implicit in v0.3; now a dedicated Reference tab.",
+      "body": "Since Architecture Hardening (V0.3) What shipped in v0.4 and v0.5 ⚐ Renderer Intelligence Moved from capability notes to active renderer profiles. The workbench now selects export rules based on your target renderer, not just flags what might fail. ◑ Look API Support The Mermaid look API: Classic, Neo, and Hand-Drawn modes, with per-renderer warnings where support is inconsistent. Shipped in v0.4; hardened in v0.5. ◫ Reference Capability Registry A diagram-family capability matrix covering renderer × family × version combinations, 31 families at the time and 35 today. Was implicit in v0.3; now a dedicated Reference tab.",
+      "parent": "/projects/mermaid-theme-builder/"
+    },
+    {
+      "url": "/projects/mermaid-theme-builder/#since-v06",
+      "title": "What shipped from v0.7 to v0.14 — Mermaid Theme Builder | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Since Export & Workflow Polish (v0.6) What shipped from v0.7 to v0.14 ▤ Document Themes Paste a Markdown document, apply one theme to every eligible Mermaid block, compare label contrast before and after, and keep only…",
+      "headings": [],
+      "body": "Since Export & Workflow Polish (v0.6) What shipped from v0.7 to v0.14 ▤ Document Themes Paste a Markdown document, apply one theme to every eligible Mermaid block, compare label contrast before and after, and keep only the changes you choose. Save a style brief for the next document. Shipped in v0.14.0. ◉ Legibility Check Every preview measures label contrast against WCAG AA and lists each color pairing with its ratio. Compose shows a contrast grid with one-step fixes. Derived label colors are held at AA; colors you declare are never rewritten. Shipped in v0.13.0. ◐ Color Vision Simulation Preview any diagram as protanopia, deuteranopia, tritanopia, or without color. The simulation is approximate and is never applied to exports. Shipped in v0.13.0.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -1788,7 +1809,7 @@
       "category": "Project",
       "description": "Technical Stack What it's built on ⚛ React 19 + Vite 8 Modern component architecture with fast dev iteration. No framework lock-in; the governance logic is extractable independent of the React layer.",
       "headings": [],
-      "body": "Technical Stack What it's built on ⚛ React 19 + Vite 8 Modern component architecture with fast dev iteration. No framework lock-in; the governance logic is extractable independent of the React layer. ◑ Tailwind CSS v4 Utility-first styling with OKH Forge UI System v0.1.0 design tokens. Consistent visual language across the workbench's controls, previews, and export panels. ◫ Mermaid.js 11.16.0 Pinned to a specific version for reproducible rendering. The Look API, 31 diagram families, and full themeVariables coverage, all at a known, tested baseline. ◻ TypeScript 7.0 (strict) Strict mode throughout. Renderer profile types, diagram family unions, and export format contracts are all type-safe, not inferred at runtime.",
+      "body": "Technical Stack What it's built on ⚛ React 19 + Vite 8 Modern component architecture with fast dev iteration. No framework lock-in; the governance logic is extractable independent of the React layer. ◑ Tailwind CSS v4 Utility-first styling with OKH Forge UI System v0.1.0 design tokens. Consistent visual language across the workbench's controls, previews, and export panels. ◫ Mermaid.js 13.0.0 Pinned to a specific version for reproducible rendering. Three looks, 35 detected diagram families, and themeVariables coverage, all at a known, tested baseline. ◻ TypeScript 7.1 (strict) Strict mode throughout. Renderer profile types, diagram family unions, and export format contracts are all type-safe, not inferred at runtime.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -1815,7 +1836,7 @@
       "category": "Project",
       "description": "Why This Exists What you get here that you don't get from prompting an LLM ✗ Prompting an LLM Generates CSS variable blobs you paste and re-prompt until something looks right.",
       "headings": [],
-      "body": "Why This Exists What you get here that you don't get from prompting an LLM ✗ Prompting an LLM Generates CSS variable blobs you paste and re-prompt until something looks right. No live preview, no iteration feedback, result varies by model. No renderer awareness; you find out what breaks when you paste it. ✓ Mermaid Theme Builder Pick a color, see every diagram type update instantly. Export as a themeVariables block, a Markdown style bootstrap, or a renderer-aware prompt scaffold. The scaffold gives AI tools brand guidance before generation; check the result in your target renderer. This is a visual governance layer for the Mermaid.js ecosystem, not a commercial product, not a SaaS, not a competitor to Mermaid.ai. It runs entirely in your browser. No account. No data collected.",
+      "body": "Why This Exists What you get here that you don't get from prompting an LLM ✗ Prompting an LLM Generates CSS variable blobs you paste and re-prompt until something looks right. No live preview, no iteration feedback, result varies by model. No renderer awareness; you find out what breaks when you paste it. ✓ Mermaid Theme Builder Pick a color, see every diagram type update instantly. Export as a themeVariables block, a Markdown style bootstrap, or a renderer-aware prompt scaffold. The scaffold gives AI tools brand guidance before generation; check the result in your target renderer. This is a visual governance layer for the Mermaid.js ecosystem, not a commercial product, not a SaaS, not a competitor to Mermaid.ai. It runs entirely in your browser. No account.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -2292,7 +2313,7 @@
         "Review required",
         "Incomplete"
       ],
-      "body": "Availability: Published project. Maturity: Active development; static security screening. Evidence: Documented package screening with Cisco Skill Scanner and NVIDIA SkillSpector; scan results are not safety certification. Delivery: unknown. overkillhill.com / skillz-forge / skillz-shield Skillz Shield Security screening for Agent Skill packages, with findings and coverage from two scanning engines. Active development; static security screening. Operation unverified. Status and source Availability: Published project. Maturity: Active development; static security screening."
+      "body": "Availability: Published project. Maturity: Released v1.1.0; static security screening. Evidence: Documented package screening with Cisco Skill Scanner and NVIDIA SkillSpector; scan results are not safety certification. Delivery: unknown. overkillhill.com / skillz-forge / skillz-shield Skillz Shield Security screening for Agent Skill packages, with findings and coverage from two scanning engines. Released v1.1.0; static security screening. Operation unverified. Status and source Availability: Published project. Maturity: Released v1.1.0; static security screening."
     },
     {
       "url": "/skillz-forge/skillz-shield/#boundaries",
@@ -2307,9 +2328,9 @@
       "url": "/skillz-forge/skillz-shield/#get-started",
       "title": "Add inspection to your skill repository — Skillz Shield | OverKill Hill P³™",
       "category": "Project",
-      "description": "Get Started Add inspection to your skill repository The reusable GitHub Action works independently of the websites. Follow the integration guide to pin a reviewed Shield commit, use a disposable GitHub-hosted runner…",
+      "description": "Get Started Add inspection to your skill repository The reusable GitHub Action works independently of the websites and is listed on GitHub Marketplace. The current release is v1.1.0.",
       "headings": [],
-      "body": "Get Started Add inspection to your skill repository The reusable GitHub Action works independently of the websites. Follow the integration guide to pin a reviewed Shield commit, use a disposable GitHub-hosted runner with read-only permissions, and keep scan state outside the source checkout. The integration guide and repository README maintain the installation steps and update behavior. Review the evidence and coverage for your own packages before relying on a result. Read the integration guide ↗ View the Action example ↗",
+      "body": "Get Started Add inspection to your skill repository The reusable GitHub Action works independently of the websites and is listed on GitHub Marketplace. The current release is v1.1.0. Follow the integration guide to pin the release to its full commit, use a disposable GitHub-hosted runner with read-only permissions, and keep scan state outside the source checkout. The integration guide and repository README maintain the installation steps and update behavior. New scanner releases are checked against the real engines every six hours, and each scan resolves the newest stable releases to verified, immutable artifacts. Review the evidence and coverage for your own packages before relying on a result. Read the integration guide ↗ View the Action example ↗ Open on GitHub Marketplace ↗",
       "parent": "/skillz-forge/skillz-shield/"
     },
     {

@@ -10,6 +10,7 @@ BASE_RECORD = "i18n/pilot/source-hashes-murderbird-stills-2026-09-06.json"
 HOMEPAGE_UPDATE = "i18n/pilot/regional-homepage-modal-removal.json"
 NAVIGATION_UPDATE = "i18n/pilot/regional-header-navigation.json"
 FOOTER_UPDATE = "i18n/pilot/regional-footer-reflow.json"
+PROJECT_STATUS_UPDATE = "i18n/pilot/regional-project-status-2026-12-24.json"
 
 
 def load_release_shell(root: Path) -> dict:
@@ -24,7 +25,8 @@ def load_release_shell(root: Path) -> dict:
         raise ValueError("invalid regional homepage source provenance")
     routes["/"] = update["normalized_sha256"]
     previous = HOMEPAGE_UPDATE
-    for name, path in (("navigation", NAVIGATION_UPDATE), ("footer", FOOTER_UPDATE)):
+    for name, path in (("navigation", NAVIGATION_UPDATE), ("footer", FOOTER_UPDATE),
+                       ("project status", PROJECT_STATUS_UPDATE)):
         record = json.loads((root / path).read_text(encoding="utf-8"))
         revised = record.get("normalized_routes")
         if (record.get("previous_record") != previous
