@@ -711,10 +711,12 @@ const expression = /import\(["']\.\/regex\.mjs["']\)/;
         source = (ROOT / path[1:]).read_text(encoding="utf-8")
         glee = "/assets/js/glee-site-enhancements.js?v="
         ask = "/assets/js/askjamie-analytics.js"
+        # Named literally in the shared script, so checked for every brand.
+        fonts = "/assets/js/brandguard-fonts.js"
         for classes, expected in (
-            ("forge", []),
-            ("forge askjamie-main", [ask]),
-            ("glee-main askjamie-main", [glee]),
+            ("forge", [fonts]),
+            ("forge askjamie-main", [fonts, ask]),
+            ("glee-main askjamie-main", [fonts, glee]),
         ):
             with self.subTest(classes=classes):
                 pages = {"/": f'<body class="{classes}">', "/other/": "<body>"}
@@ -725,7 +727,7 @@ const expression = /import\(["']\.\/regex\.mjs["']\)/;
                 self.assertEqual([url.split("?")[0] for url in imports],
                                  [url.split("?")[0] for url in expected])
                 if glee in expected:
-                    self.assertRegex(imports[0], r"\?v=[0-9a-f]{8}$")
+                    self.assertRegex(imports[-1], r"\?v=[0-9a-f]{8}$")
 
     def test_shared_bootstrap_is_not_a_general_computed_import_exception(self) -> None:
         source = (ROOT / "assets/js/app.js").read_text(encoding="utf-8")
@@ -746,13 +748,15 @@ const expression = /import\(["']\.\/regex\.mjs["']\)/;
     def test_live_foundation_fetches_selected_modules_and_detects_missing_files(self) -> None:
         path = "/assets/js/app.js"
         ask = "/assets/js/askjamie-analytics.js"
+        fonts = "/assets/js/brandguard-fonts.js"
         source = verify_live_edge.canonical_text_bytes(ROOT / path[1:])
+        font_source = verify_live_edge.canonical_text_bytes(ROOT / fonts[1:])
         tag = f'<script src="{path}?v={hashlib.sha256(source).hexdigest()[:8]}"></script>'
         for classes, expected_code in (("forge", 0), ("askjamie-main", 1)):
             with self.subTest(classes=classes):
                 code, report = self.run_live_edge_fixture(
                     asset_kind="module-graph",
-                    javascript_modules={path: source},
+                    javascript_modules={path: source, fonts: font_source},
                     javascript_missing_paths={ask},
                     html_overrides={
                         route: (f'<meta name="robots" content="{robots}">'
@@ -1156,8 +1160,9 @@ import(bareSpecifier);
         self.assertIn("!= live", stale_check["evidence"])
 
     def test_shared_runtime_font_catalog_is_verified_as_a_real_dependency(self) -> None:
-        return_code, report = self.run_live_edge_fixture(asset_kind="js")
-        self.assertEqual(return_code, 0)
+        # These fixture pages have no <body>, so the brand loader stays BLOCKED.
+        _, report = self.run_live_edge_fixture(asset_kind="js")
+        self.assertEqual(report["summary"]["failures"], 0)
         checks = {item["check"]: item for item in report["checks"]}
         self.assertEqual(checks["asset /assets/js/brandguard-fonts.js content type"]["status"], "PASS")
         self.assertEqual(checks["asset /assets/js/brandguard-fonts.js"]["status"], "PASS")
