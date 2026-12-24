@@ -693,6 +693,64 @@ const expression = /import\(["']\.\/regex\.mjs["']\)/;
             }.issubset(guarded_paths)
         )
 
+    def test_shared_bootstrap_resolves_only_the_modules_selected_by_live_bodies(self) -> None:
+        path = "/assets/js/app.js"
+        source = (ROOT / path[1:]).read_text(encoding="utf-8")
+        glee = "/assets/js/glee-site-enhancements.js?v="
+        ask = "/assets/js/askjamie-analytics.js"
+        for classes, expected in (
+            ("forge", []),
+            ("forge askjamie-main", [ask]),
+            ("glee-main askjamie-main", [glee]),
+        ):
+            with self.subTest(classes=classes):
+                pages = {"/": f'<body class="{classes}">', "/other/": "<body>"}
+                imports, issue = verify_live_edge.extract_javascript_imports(
+                    source, foundation_pages=pages
+                )
+                self.assertIsNone(issue)
+                self.assertEqual([url.split("?")[0] for url in imports],
+                                 [url.split("?")[0] for url in expected])
+                if glee in expected:
+                    self.assertRegex(imports[0], r"\?v=[0-9a-f]{8}$")
+
+    def test_shared_bootstrap_is_not_a_general_computed_import_exception(self) -> None:
+        source = (ROOT / "assets/js/app.js").read_text(encoding="utf-8")
+        for script, pages in (
+            (source, None),
+            (source, {}),
+            (source, {"/": "<body>", "/other/": "<!-- <body> -->"}),
+            (source.replace("glee-main", "new-brand"), {"/": "<body>"}),
+            (source.replace("import(moduleUrl)", "import(otherUrl)"), {"/": "<body>"}),
+            (source + "\nimport(moduleUrl);", {"/": "<body>"}),
+        ):
+            with self.subTest(pages=pages, size=len(script)):
+                _, issue = verify_live_edge.extract_javascript_imports(
+                    script, foundation_pages=pages
+                )
+                self.assertIn("computed dynamic import", issue or "")
+
+    def test_live_foundation_fetches_selected_modules_and_detects_missing_files(self) -> None:
+        path = "/assets/js/app.js"
+        ask = "/assets/js/askjamie-analytics.js"
+        source = verify_live_edge.canonical_text_bytes(ROOT / path[1:])
+        tag = f'<script src="{path}?v={hashlib.sha256(source).hexdigest()[:8]}"></script>'
+        for classes, expected_code in (("forge", 0), ("askjamie-main", 1)):
+            with self.subTest(classes=classes):
+                code, report = self.run_live_edge_fixture(
+                    asset_kind="module-graph",
+                    javascript_modules={path: source},
+                    javascript_missing_paths={ask},
+                    html_overrides={
+                        route: (f'<meta name="robots" content="{robots}">'
+                                f'<body class="{classes}">{tag}</body>').encode()
+                        for route, robots in (("/", "index, follow"), ("/404.html", "noindex"),
+                                              ("/found-ry/", "noindex"))
+                    },
+                )
+                self.assertEqual(code, expected_code, report["summary"])
+                self.assertEqual(self.last_fixture_requests.get(ask, 0), expected_code)
+
     def test_computed_import_blocks_discovery_without_skipping_literal_dependencies(self) -> None:
         fingerprinted_module = b"export const fingerprinted = true;\n"
         fingerprint = hashlib.sha256(fingerprinted_module).hexdigest()[:8]
