@@ -98,6 +98,14 @@ class PublicPageBoundaryTests(unittest.TestCase):
             ):
                 continue
             source = path.read_text(encoding="utf-8", errors="replace")
+            if path.name == "check-duplicate-test-definitions.py":
+                # This Python-only os.walk is a test inventory, not an HTML scanner.
+                self.assertIn('filename.endswith(".py")', source)
+                self.assertNotRegex(
+                    source,
+                    r"\.html|iter_public_html_files|is_public_page_path",
+                )
+                continue
             if discovery.search(source):
                 candidates.add(path.name)
         self.assertEqual(

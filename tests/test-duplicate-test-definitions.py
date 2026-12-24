@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Regression tests for the repository-wide Python test-name check."""
 
+import importlib.util
 import sys
 import unittest
 from pathlib import Path
@@ -8,12 +9,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from scripts.check_duplicate_test_definitions import (
-    duplicate_class_methods,
-    duplicate_test_definitions,
-    find_script_modules,
-    find_test_modules,
+checker_path = ROOT / "scripts" / "check-duplicate-test-definitions.py"
+spec = importlib.util.spec_from_file_location(
+    "check_duplicate_test_definitions",
+    checker_path,
 )
+if spec is None or spec.loader is None:
+    raise RuntimeError(f"could not load {checker_path}")
+checker = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(checker)
+
+duplicate_class_methods = checker.duplicate_class_methods
+duplicate_test_definitions = checker.duplicate_test_definitions
+find_script_modules = checker.find_script_modules
+find_test_modules = checker.find_test_modules
 
 
 class DuplicateTestDefinitionTests(unittest.TestCase):
@@ -147,7 +156,14 @@ class ExampleTests:
 
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            expected = root / ".agents" / "skills" / "example" / "tests" / "test_nested.py"
+            expected = (
+                root
+                / ".agents"
+                / "skills"
+                / "example"
+                / "tests"
+                / "test_nested.py"
+            )
             expected.parent.mkdir(parents=True)
             expected.write_text("def test_ok(): pass\n", encoding="utf-8")
             script_test = root / "scripts" / "test_script.py"

@@ -234,7 +234,7 @@ jobs:
       - name: Check Python test and method names before discovery
         run: |
           python3 tests/test-duplicate-test-definitions.py
-          python3 scripts/check_duplicate_test_definitions.py
+          python3 scripts/check-duplicate-test-definitions.py
 
       - name: Run committed SEO regression fixtures
         run: |
