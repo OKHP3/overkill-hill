@@ -392,6 +392,19 @@ class VerifyLiveEdgeTests(unittest.TestCase):
                 "body": font.read_bytes(),
             })
 
+        # The real shared runtime now imports this scoped companion. Serve its
+        # real bytes so the synthetic edge retains MIME, hash and import checks.
+        catalog_path = "/assets/js/brandguard-fonts.js"
+        if catalog_path not in javascript_missing_paths:
+            catalog_headers = {"cache-control": "max-age=600"}
+            catalog_type = javascript_module_content_types.get(catalog_path, "text/javascript")
+            if catalog_type is not None:
+                catalog_headers["content-type"] = catalog_type
+            responses.setdefault(catalog_path, {
+                "ok": True, "status": 200, "headers": catalog_headers,
+                "body": (ROOT / catalog_path.lstrip("/")).read_bytes(),
+            })
+
         if "module" in all_kinds and not javascript_modules:
             for module_file in (ROOT / "assets/vendor/mermaid").rglob("*.mjs"):
                 responses.setdefault(
@@ -692,6 +705,68 @@ const expression = /import\(["']\.\/regex\.mjs["']\)/;
                 "/assets/js/missing-options.mjs",
             }.issubset(guarded_paths)
         )
+
+    def test_shared_bootstrap_resolves_only_the_modules_selected_by_live_bodies(self) -> None:
+        path = "/assets/js/app.js"
+        source = (ROOT / path[1:]).read_text(encoding="utf-8")
+        glee = "/assets/js/glee-site-enhancements.js?v="
+        ask = "/assets/js/askjamie-analytics.js"
+        # Named literally in the shared script, so checked for every brand.
+        fonts = "/assets/js/brandguard-fonts.js"
+        for classes, expected in (
+            ("forge", [fonts]),
+            ("forge askjamie-main", [fonts, ask]),
+            ("glee-main askjamie-main", [fonts, glee]),
+        ):
+            with self.subTest(classes=classes):
+                pages = {"/": f'<body class="{classes}">', "/other/": "<body>"}
+                imports, issue = verify_live_edge.extract_javascript_imports(
+                    source, foundation_pages=pages
+                )
+                self.assertIsNone(issue)
+                self.assertEqual([url.split("?")[0] for url in imports],
+                                 [url.split("?")[0] for url in expected])
+                if glee in expected:
+                    self.assertRegex(imports[-1], r"\?v=[0-9a-f]{8}$")
+
+    def test_shared_bootstrap_is_not_a_general_computed_import_exception(self) -> None:
+        source = (ROOT / "assets/js/app.js").read_text(encoding="utf-8")
+        for script, pages in (
+            (source, None),
+            (source, {}),
+            (source, {"/": "<body>", "/other/": "<!-- <body> -->"}),
+            (source.replace("glee-main", "new-brand"), {"/": "<body>"}),
+            (source.replace("import(moduleUrl)", "import(otherUrl)"), {"/": "<body>"}),
+            (source + "\nimport(moduleUrl);", {"/": "<body>"}),
+        ):
+            with self.subTest(pages=pages, size=len(script)):
+                _, issue = verify_live_edge.extract_javascript_imports(
+                    script, foundation_pages=pages
+                )
+                self.assertIn("computed dynamic import", issue or "")
+
+    def test_live_foundation_fetches_selected_modules_and_detects_missing_files(self) -> None:
+        path = "/assets/js/app.js"
+        ask = "/assets/js/askjamie-analytics.js"
+        fonts = "/assets/js/brandguard-fonts.js"
+        source = verify_live_edge.canonical_text_bytes(ROOT / path[1:])
+        font_source = verify_live_edge.canonical_text_bytes(ROOT / fonts[1:])
+        tag = f'<script src="{path}?v={hashlib.sha256(source).hexdigest()[:8]}"></script>'
+        for classes, expected_code in (("forge", 0), ("askjamie-main", 1)):
+            with self.subTest(classes=classes):
+                code, report = self.run_live_edge_fixture(
+                    asset_kind="module-graph",
+                    javascript_modules={path: source, fonts: font_source},
+                    javascript_missing_paths={ask},
+                    html_overrides={
+                        route: (f'<meta name="robots" content="{robots}">'
+                                f'<body class="{classes}">{tag}</body>').encode()
+                        for route, robots in (("/", "index, follow"), ("/404.html", "noindex"),
+                                              ("/found-ry/", "noindex"))
+                    },
+                )
+                self.assertEqual(code, expected_code, report["summary"])
+                self.assertEqual(self.last_fixture_requests.get(ask, 0), expected_code)
 
     def test_computed_import_blocks_discovery_without_skipping_literal_dependencies(self) -> None:
         fingerprinted_module = b"export const fingerprinted = true;\n"
@@ -1083,6 +1158,33 @@ import(bareSpecifier);
         stale_check = checks["asset /assets/js/stale.mjs"]
         self.assertEqual(stale_check["status"], "FAIL")
         self.assertIn("!= live", stale_check["evidence"])
+
+    def test_shared_runtime_font_catalog_is_verified_as_a_real_dependency(self) -> None:
+        # These fixture pages have no <body>, so the brand loader stays BLOCKED.
+        _, report = self.run_live_edge_fixture(asset_kind="js")
+        self.assertEqual(report["summary"]["failures"], 0)
+        checks = {item["check"]: item for item in report["checks"]}
+        self.assertEqual(checks["asset /assets/js/brandguard-fonts.js content type"]["status"], "PASS")
+        self.assertEqual(checks["asset /assets/js/brandguard-fonts.js"]["status"], "PASS")
+        self.assertEqual(self.last_fixture_requests["/assets/js/brandguard-fonts.js"], 1)
+
+    def test_stale_font_catalog_is_rejected(self) -> None:
+        return_code, report = self.run_live_edge_fixture(
+            asset_kind="js",
+            javascript_response_overrides={"/assets/js/brandguard-fonts.js": b"/* stale catalog */\n"},
+        )
+        self.assertEqual(return_code, 1)
+        checks = {item["check"]: item for item in report["checks"]}
+        self.assertEqual(checks["asset /assets/js/brandguard-fonts.js"]["status"], "FAIL")
+        self.assertIn("differs from local", checks["asset /assets/js/brandguard-fonts.js"]["evidence"])
+
+    def test_missing_font_catalog_is_rejected(self) -> None:
+        return_code, report = self.run_live_edge_fixture(
+            asset_kind="js", javascript_missing_paths={"/assets/js/brandguard-fonts.js"},
+        )
+        self.assertEqual(return_code, 1)
+        checks = {item["check"]: item for item in report["checks"]}
+        self.assertEqual(checks["asset /assets/js/brandguard-fonts.js"]["status"], "FAIL")
 
     def test_real_mermaid_vendor_dependency_bad_bytes_fail_while_pages_cache_is_blocked(self) -> None:
         vendor_path = "/assets/vendor/mermaid/mermaid.esm.min.mjs"

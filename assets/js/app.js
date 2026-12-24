@@ -1,3 +1,13 @@
+(function () {
+  function loadBrandGuardFonts() {
+    if (document.body?.matches('.askjamie-main:is(.askjamie-brandguard-page, .brandguard-bfs-page, .brandguard-lvmh-page, :has(.brandguard-demo-notice))')) {
+      import('/assets/js/brandguard-fonts.js').catch(() => {});
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadBrandGuardFonts, { once: true });
+  else loadBrandGuardFonts();
+})();
+
 // French interaction drafts and source provenance: i18n/pilot/fr/interactions/.
 // The versioned announcement is dismissed for this tab's session only.
 (function () {

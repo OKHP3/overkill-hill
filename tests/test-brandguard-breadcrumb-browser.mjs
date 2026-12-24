@@ -95,17 +95,21 @@ try {
         assert.deepEqual(await state(page), normal, 'Hub marker and case notice must not activate Ask rules alone');
         continue;
       }
-      const mobile = kind !== 'ordinary' && width <= 899;
+      const brandguard = kind !== 'ordinary';
+      const mobile = brandguard && width <= 899;
       const hub = kind === 'hub' && mobile;
       assert.equal(normal.root, '16px');
       assert.equal(normal.logo, hub ? '120px' : '192px');
       assert.equal(normal.margin, hub ? '0px' : '16px');
       assert.equal(normal.text, longLabel);
       assert.ok(normal.lines.length && normal.box.width > 0 && normal.link.width * normal.link.height > 0);
-      assert.equal(normal.wrap, mobile ? 'normal' : 'nowrap');
+      assert.equal(normal.wrap, brandguard ? 'normal' : 'nowrap');
       assert.equal(normal.separator === 'none', mobile && width <= 401);
-      if (mobile) {
+      if (brandguard) {
         assert.equal(normal.overflowWrap, 'anywhere');
+        assertLabelFits(normal, width);
+      }
+      if (mobile) {
         if (width <= 401) {
           assert.equal(normal.minWidth, '0px');
           assert.equal(normal.flex, '1 1 100%');
@@ -119,10 +123,9 @@ try {
           });
           assert.ok(shortWidth >= 244, 'Keep the hub label reservation when space permits');
         }
-        assertLabelFits(normal, width);
       }
       await checkHomeLink(page);
-      if (mobile) {
+      if (brandguard) {
         // A larger rem can clip text while the document still reports no overflow.
         await page.goto(base + '?enlarged');
         await page.locator('picture img').evaluate(img => img.decode());
