@@ -4,8 +4,6 @@
 from __future__ import annotations
 
 import ast
-import os
-from collections import defaultdict
 from pathlib import Path
 
 
@@ -125,37 +123,58 @@ def is_test_module(path: Path) -> bool:
     )
 
 
+def iter_python_files(root: Path):
+    """Walk Python sources without following links or entering skipped folders."""
+    pending = [root]
+    visited_directories: set[Path] = set()
+    while pending:
+        directory = pending.pop()
+        try:
+            resolved_directory = directory.resolve()
+        except (OSError, RuntimeError):
+            continue
+        if resolved_directory in visited_directories:
+            continue
+        visited_directories.add(resolved_directory)
+        try:
+            entries = sorted(directory.iterdir(), key=lambda path: path.name)
+        except OSError:
+            # Match os.walk's default behavior by skipping unreadable folders.
+            continue
+
+        for path in entries:
+            try:
+                junction_check = getattr(path, "is_junction", None)
+                if callable(junction_check) and junction_check():
+                    continue
+                if path.is_symlink():
+                    # Preserve file-link inspection while never following linked directories.
+                    if path.suffix == ".py" and not path.is_dir():
+                        yield path
+                    continue
+                if path.is_dir():
+                    if path.name not in SKIPPED_DIRECTORIES:
+                        pending.append(path)
+                elif path.suffix == ".py":
+                    yield path
+            except OSError:
+                # Files removed or replaced during traversal are not inspectable.
+                continue
+
+
 def find_test_modules(root: Path) -> list[Path]:
-    modules: list[Path] = []
-    for directory, child_directories, filenames in os.walk(root):
-        child_directories[:] = sorted(
-            name for name in child_directories if name not in SKIPPED_DIRECTORIES
-        )
-        directory_path = Path(directory)
-        for filename in filenames:
-            if filename.endswith(".py"):
-                path = directory_path / filename
-                if is_test_module(path.relative_to(root)):
-                    modules.append(path)
-    return sorted(modules)
+    return sorted(
+        path
+        for path in iter_python_files(root)
+        if is_test_module(path.relative_to(root))
+    )
 
 
 def find_script_modules(root: Path = ROOT) -> list[Path]:
     scripts_root = root / "scripts"
     if not scripts_root.is_dir():
         return []
-    modules: list[Path] = []
-    for directory, child_directories, filenames in os.walk(scripts_root):
-        child_directories[:] = sorted(
-            name for name in child_directories if name not in SKIPPED_DIRECTORIES
-        )
-        directory_path = Path(directory)
-        modules.extend(
-            directory_path / filename
-            for filename in filenames
-            if filename.endswith(".py")
-        )
-    return sorted(modules)
+    return sorted(iter_python_files(scripts_root))
 
 
 def check_repository(root: Path = ROOT) -> list[str]:

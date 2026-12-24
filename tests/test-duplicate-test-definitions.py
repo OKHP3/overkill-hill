@@ -194,6 +194,63 @@ class ExampleTests:
             },
         )
 
+    def test_discovery_does_not_follow_symlinked_directories(self):
+        import tempfile
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = root / "target" / "tests"
+            target.mkdir(parents=True)
+            (target / "test_linked.py").write_text(
+                "def test_unavailable(): pass\n",
+                encoding="utf-8",
+            )
+            alias = root / "linked"
+            try:
+                alias.symlink_to(target.parent, target_is_directory=True)
+            except OSError:
+                # Windows may restrict symlink creation; model its detection.
+                alias.mkdir()
+                original_is_symlink = Path.is_symlink
+
+                def is_link(path):
+                    return path == alias or original_is_symlink(path)
+
+                with patch.object(Path, "is_symlink", is_link):
+                    discovered = find_test_modules(root)
+            else:
+                discovered = find_test_modules(root)
+
+        self.assertNotIn(alias / "tests" / "test_linked.py", discovered)
+
+    def test_discovery_skips_directories_that_become_unreadable(self):
+        import tempfile
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            blocked = root / "blocked"
+            blocked.mkdir()
+            (blocked / "test_hidden.py").write_text(
+                "def test_hidden(): pass\n",
+                encoding="utf-8",
+            )
+            visible = root / "tests" / "test_visible.py"
+            visible.parent.mkdir()
+            visible.write_text("def test_visible(): pass\n", encoding="utf-8")
+            original_iterdir = Path.iterdir
+
+            def iter_directory(path):
+                if path == blocked:
+                    raise PermissionError("directory became unreadable")
+                return original_iterdir(path)
+
+            with patch.object(Path, "iterdir", iter_directory):
+                discovered = find_test_modules(root)
+
+        self.assertEqual(discovered, [visible])
+
 
 if __name__ == "__main__":
     unittest.main()
