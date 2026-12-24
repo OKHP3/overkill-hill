@@ -472,20 +472,20 @@
 <div class="content-block" data-search-index="" id="stack">
 <div class="section-label">Technical Stack</div>
 <h2>How Skillz Forge is built</h2>
-<p style="font-size:0.875rem;color:var(--color-muted);margin-bottom:1rem;line-height:1.7;">The Skillz Forge application is a static, client-side React SPA. There is no server, no database, and no authenticated runtime. The catalog is generated from repository content at build time.</p>
+<p style="font-size:0.875rem;color:var(--color-muted);margin-bottom:1rem;line-height:1.7;">The public catalog runs in your browser. Each build turns the skill packages in GitHub into a searchable catalog. You can compare skills and inspect their instructions without signing in.</p>
 <div class="feature-grid" style="margin-top:0.75rem;">
 <div class="feature-item">
 <div aria-hidden="true" class="feature-icon">&lt;/&gt;</div>
 <div>
 <h3>React + TypeScript</h3>
-<p>Component architecture with full type safety. No framework dependencies beyond React and Vite.</p>
+<p>React components display each package’s instructions, supporting resources and maturity. TypeScript describes the catalog records they read.</p>
 </div>
 </div>
 <div class="feature-item">
 <div aria-hidden="true" class="feature-icon">⚡</div>
 <div>
 <h3>Vite</h3>
-<p>Fast build toolchain. Static output deployed to GitHub Pages without a server or CDN dependency.</p>
+<p>Vite builds the catalog interface and its static assets for GitHub Pages.</p>
 </div>
 </div>
 <div class="feature-item">
@@ -499,7 +499,7 @@
 <div aria-hidden="true" class="feature-icon">◫</div>
 <div>
 <h3>Static generated catalog</h3>
-<p>Repository skill content is parsed at build time and emitted as a static JSON catalog. The application reads this catalog; it does not poll the GitHub API at runtime.</p>
+<p>Search uses a generated index. Opening a skill loads its details from the published catalog. New repository changes appear after the next successful deployment.</p>
 </div>
 </div>
 <div class="feature-item">
@@ -518,7 +518,7 @@
 </div>
 </div>
 <div class="skill-note" style="margin-top:1.25rem;">
-                The application does not claim server-side APIs, live GitHub polling, or authenticated collaboration. Those are planned capabilities listed in the roadmap below.
+                Reviewing a submission? The repository also contains a <a href="https://github.com/OKHP3/skillz/tree/main/artifacts/forge-review-desk" target="_blank" rel="noopener noreferrer">Review Desk</a> for examining proposed skills and a <a href="https://github.com/OKHP3/skillz/tree/main/artifacts/api-server" target="_blank" rel="noopener noreferrer">shared API server</a>. The public catalog on GitHub Pages runs independently of both. Use <a href="/skillz-forge/skillz-shield/">Skillz Shield</a> to inspect scan results for a specific revision.
               </div>
 </div>
 <!-- ROADMAP ──────────────────────────────────────────── -->

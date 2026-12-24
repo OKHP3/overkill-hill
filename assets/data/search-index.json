@@ -2285,9 +2285,9 @@
       "url": "/skillz-forge/#stack",
       "title": "How Skillz Forge is built — Skillz Forge | OverKill Hill P³™",
       "category": "Project",
-      "description": "Technical Stack How Skillz Forge is built The Skillz Forge application is a static, client-side React SPA. There is no server, no database, and no authenticated runtime.",
+      "description": "Technical Stack How Skillz Forge is built The public catalog runs in your browser. Each build turns the skill packages in GitHub into a searchable catalog.",
       "headings": [],
-      "body": "Technical Stack How Skillz Forge is built The Skillz Forge application is a static, client-side React SPA. There is no server, no database, and no authenticated runtime. The catalog is generated from repository content at build time. </> React + TypeScript Component architecture with full type safety. No framework dependencies beyond React and Vite. ⚡ Vite Fast build toolchain. Static output deployed to GitHub Pages without a server or CDN dependency. 🔍 Fuse.js phrase search Client-side fuzzy search across the generated catalog. No search backend, no query API. All search runs in the browser. ◫ Static generated catalog Repository skill content is parsed at build time and emitted as a static JSON catalog. The application reads this catalog; it does not poll the GitHub API at runtime.",
+      "body": "Technical Stack How Skillz Forge is built The public catalog runs in your browser. Each build turns the skill packages in GitHub into a searchable catalog. You can compare skills and inspect their instructions without signing in. </> React + TypeScript React components display each package’s instructions, supporting resources and maturity. TypeScript describes the catalog records they read. ⚡ Vite Vite builds the catalog interface and its static assets for GitHub Pages. 🔍 Fuse.js phrase search Client-side fuzzy search across the generated catalog. No search backend, no query API. All search runs in the browser. ◫ Static generated catalog Search uses a generated index. Opening a skill loads its details from the published catalog.",
       "parent": "/skillz-forge/"
     },
     {
