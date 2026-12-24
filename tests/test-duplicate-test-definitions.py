@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""Regression tests for the repository-wide Python test-name check."""
+
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from scripts.check_duplicate_test_definitions import (
+    duplicate_class_methods,
+    duplicate_test_definitions,
+    find_script_modules,
+    find_test_modules,
+)
+
+
+class DuplicateTestDefinitionTests(unittest.TestCase):
+    def test_duplicate_regular_and_async_class_methods_are_reported(self):
+        source = """
+class Example:
+    def run(self):
+        pass
+
+    async def run(self):
+        pass
+"""
+        duplicates = duplicate_class_methods(source, Path("example.py"))
+        self.assertEqual(len(duplicates), 1)
+        self.assertIn("Example.run", duplicates[0])
+        self.assertIn("first defined at line 3", duplicates[0])
+
+    def test_duplicate_non_test_helper_methods_are_reported(self):
+        source = """
+class Example:
+    def helper(self):
+        pass
+
+    def helper(self):
+        pass
+"""
+        self.assertEqual(
+            len(duplicate_class_methods(source, Path("example.py"))),
+            1,
+        )
+
+    def test_same_method_name_in_separate_and_nested_classes_is_allowed(self):
+        source = """
+class First:
+    def run(self):
+        pass
+
+    class Inner:
+        def run(self):
+            pass
+
+class Second:
+    def run(self):
+        pass
+"""
+        self.assertEqual(duplicate_class_methods(source, Path("example.py")), [])
+
+    def test_duplicate_methods_in_class_control_flow_are_reported(self):
+        source = """
+class Example:
+    def run(self):
+        pass
+
+    if True:
+        async def run(self):
+            pass
+"""
+        self.assertEqual(
+            len(duplicate_class_methods(source, Path("example.py"))),
+            1,
+        )
+
+    def test_duplicate_unittest_methods_are_reported(self):
+        source = """
+class ExampleTests:
+    def test_same(self):
+        pass
+
+    def test_same(self):
+        pass
+"""
+        duplicates = duplicate_test_definitions(source, Path("example.py"))
+        self.assertEqual(len(duplicates), 1)
+        self.assertIn("ExampleTests.test_same", duplicates[0])
+        self.assertIn("first defined at line 3", duplicates[0])
+
+    def test_duplicate_module_test_functions_are_reported(self):
+        source = """
+def test_same():
+    pass
+
+async def test_same():
+    pass
+"""
+        duplicates = duplicate_test_definitions(source, Path("example.py"))
+        self.assertEqual(len(duplicates), 1)
+        self.assertIn("module.test_same", duplicates[0])
+
+    def test_unittest_test_method_without_underscore_is_reported(self):
+        source = """
+class ExampleTests:
+    def testSame(self):
+        pass
+
+    def testSame(self):
+        pass
+"""
+        duplicates = duplicate_test_definitions(source, Path("example.py"))
+        self.assertEqual(len(duplicates), 1)
+
+    def test_same_test_name_in_separate_classes_is_allowed(self):
+        source = """
+class FirstTests:
+    def test_shared_behavior(self):
+        pass
+
+class SecondTests:
+    def test_shared_behavior(self):
+        pass
+"""
+        self.assertEqual(
+            duplicate_test_definitions(source, Path("example.py")),
+            [],
+        )
+
+    def test_duplicate_definitions_inside_class_control_flow_are_reported(self):
+        source = """
+class ExampleTests:
+    def test_same(self):
+        pass
+
+    if True:
+        def test_same(self):
+            pass
+"""
+        duplicates = duplicate_test_definitions(source, Path("example.py"))
+        self.assertEqual(len(duplicates), 1)
+
+    def test_discovery_includes_nested_suites_and_excludes_snapshots(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            expected = root / ".agents" / "skills" / "example" / "tests" / "test_nested.py"
+            expected.parent.mkdir(parents=True)
+            expected.write_text("def test_ok(): pass\n", encoding="utf-8")
+            script_test = root / "scripts" / "test_script.py"
+            script_test.parent.mkdir()
+            script_test.write_text("def test_ok(): pass\n", encoding="utf-8")
+            production_script = root / "scripts" / "nested" / "utility.py"
+            production_script.parent.mkdir()
+            production_script.write_text("class Utility: pass\n", encoding="utf-8")
+            ignored = root / ".local" / "snapshot" / "tests" / "test_old.py"
+            ignored.parent.mkdir(parents=True)
+            ignored.write_text("def test_old(): pass\n", encoding="utf-8")
+
+            modules = find_test_modules(root)
+            script_modules = find_script_modules(root)
+
+        self.assertEqual(
+            {path.relative_to(root) for path in modules},
+            {
+                Path(".agents/skills/example/tests/test_nested.py"),
+                Path("scripts/test_script.py"),
+            },
+        )
+        self.assertEqual(
+            {path.relative_to(root) for path in script_modules},
+            {
+                Path("scripts/test_script.py"),
+                Path("scripts/nested/utility.py"),
+            },
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
