@@ -373,6 +373,9 @@ async function checkNavCollapse(page) {
     assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
     assert.equal(await nav.getAttribute('aria-hidden'), 'true');
     assert.ok(await nav.evaluate(el => el.inert));
+    // An inert panel can still paint over the toggle and pass a hit test.
+    assert.ok(await nav.evaluate(el => el.getBoundingClientRect().bottom <= 0),
+      'The closed menu must clear the entire header at enlarged text sizes');
     assert.ok(await toggle.evaluate(el => {
       const rect = el.getBoundingClientRect();
       return el.matches(':focus-visible') && rect.top >= 5 && rect.bottom <= innerHeight - 5 &&

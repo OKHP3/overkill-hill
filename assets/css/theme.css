@@ -3703,6 +3703,11 @@ html[data-theme="light"] .pf-boundary-label--private    { color: #475569; }
     transition: transform 0.2s ease;
   }
 
+  /* Clear the full panel and its top inset even in short viewports. */
+  body:not(.glee-main, .askjamie-main) .site-header:has(.site-specials--okh):not(.nav-open) .primary-nav {
+    transform: translateY(calc(-100% - 3.75rem));
+  }
+
   /* Brand-specific mobile menu backgrounds */
   body.askjamie-main .primary-nav,
   body.glee-main .primary-nav {
