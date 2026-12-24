@@ -2646,7 +2646,7 @@ class PostMergeTests(unittest.TestCase):
             if temp_path.drive:
                 drive = temp_path.drive.rstrip(":").lower()
                 windows_path = str(temp_path).replace("\\", "/")
-                posix_temp = f"/mnt/{drive}{windows_path[2:]}"
+                posix_temp = f"/{drive}{windows_path[2:]}"
             else:
                 posix_temp = str(temp_path)
             command = (
