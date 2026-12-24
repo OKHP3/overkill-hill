@@ -341,23 +341,61 @@ def check_asset_content_type(
     return True
 
 
+def declared_asset_cache_policy(path: str) -> str | None:
+    """Return the Cache-Control that _headers declares for an asset path.
+
+    The repository places a more specific rule after the general one, so the
+    last matching rule wins. None means that no rule covers the path.
+    """
+    declared = None
+    pattern = None
+    for line in (ROOT / "_headers").read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if not line[0].isspace():
+            pattern = re.compile(
+                ".*".join(re.escape(part) for part in line.strip().split("*"))
+            )
+            continue
+        name, _, value = line.strip().partition(":")
+        if name.lower() == "cache-control" and pattern and pattern.fullmatch(path):
+            declared = value.strip()
+    return declared
+
+
+def cache_max_age(value: str) -> int | None:
+    match = re.search(r"max-age=([0-9]+)\b", value, re.I)
+    return int(match.group(1)) if match else None
+
+
 def check_asset_cache_policy(
     report: list[dict[str, Any]],
     path: str,
     response: dict[str, Any],
     hosting: str,
 ) -> None:
-    """Report asset cache policy separately from asset integrity."""
-    cache = response["headers"].get("cache-control", "")
-    passed = bool(IMMUTABLE_RE.search(cache)) and bool(
-        re.search(r"max-age=(?:[0-9]{8,}|31536000)\b", cache, re.I)
-    )
-    status = "PASS" if passed else "FAIL"
-    evidence = cache or "Cache-Control absent"
+    """Report the declared asset cache policy separately from asset integrity."""
+    label = f"asset {path} cache policy"
     if hosting == "github-pages":
-        status = "BLOCKED"
-        evidence = GITHUB_PAGES_POLICY_NOTE
-    report.append(result(f"asset {path} cache policy", status, evidence))
+        report.append(result(label, "BLOCKED", GITHUB_PAGES_POLICY_NOTE))
+        return
+    declared = declared_asset_cache_policy(path)
+    if declared is None:
+        # No repository rule covers this path, so there is no policy to verify.
+        return
+    cache = response["headers"].get("cache-control", "")
+    if IMMUTABLE_RE.search(declared):
+        passed = bool(IMMUTABLE_RE.search(cache)) and (
+            (cache_max_age(cache) or 0) >= (cache_max_age(declared) or 0)
+        )
+    else:
+        passed = not IMMUTABLE_RE.search(cache) and (
+            cache_max_age(cache) == cache_max_age(declared)
+        )
+    evidence = cache or "Cache-Control absent"
+    if not passed:
+        evidence = f"{evidence}; _headers declares {declared}"
+    report.append(result(label, "PASS" if passed else "FAIL", evidence))
 
 
 def check_first_party_content_type(

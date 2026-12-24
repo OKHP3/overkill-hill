@@ -2026,6 +2026,37 @@ import(bareSpecifier);
         )
         self.assertEqual(checks["route / cache policy"]["status"], "BLOCKED")
 
+    def test_strict_asset_cache_policy_follows_the_declared_rule_for_each_path(self) -> None:
+        favicon = "/assets/img/favicons/murderbird-v2-icon-browser-32.png"
+        year = "public, max-age=31536000, immutable"
+        week = "public, max-age=604800"
+        cases = (
+            (favicon, week, "PASS"),
+            (favicon, year, "FAIL"),
+            (favicon, "", "FAIL"),
+            ("/assets/img/example.webp", year, "PASS"),
+            ("/assets/img/example.webp", week, "FAIL"),
+            ("/assets/css/theme.css", year, "PASS"),
+            ("/assets/css/theme.css", "immutable", "FAIL"),
+            ("/assets/js/app.js", "", "FAIL"),
+        )
+        for path, cache, expected in cases:
+            with self.subTest(path=path, cache=cache):
+                report = []
+                verify_live_edge.check_asset_cache_policy(
+                    report, path, {"headers": {"cache-control": cache}}, "strict"
+                )
+                self.assertEqual([item["status"] for item in report], [expected])
+
+    def test_asset_without_a_declared_cache_rule_is_not_judged_in_strict_mode(self) -> None:
+        path = "/assets/fonts/example.woff2"
+        self.assertIsNone(verify_live_edge.declared_asset_cache_policy(path))
+        report = []
+        verify_live_edge.check_asset_cache_policy(
+            report, path, {"headers": {}}, "strict"
+        )
+        self.assertEqual(report, [])
+
     def test_healthy_mixed_css_javascript_and_module_passes_strict_cache_policy(self) -> None:
         asset_paths = (
             "/assets/css/theme.css",
