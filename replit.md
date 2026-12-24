@@ -182,7 +182,7 @@ python3 scripts/build-search-index.py --check
 
 Path: `/projects/mermaid-theme-builder/`
 
-**Current version:** v0.14.0 — shipped Dec 2026. Active sprint: v0.14.x Document Themes.
+**Current version:** v0.14.0 — shipped Aug 2026. Active sprint: v0.14.x Documents & Native Theming
 
 **Live tool:** `okhp3.github.io/mermaid-theme-builder/` — browser-only, no login, MIT licensed.
 

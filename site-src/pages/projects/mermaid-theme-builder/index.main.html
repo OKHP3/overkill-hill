@@ -131,7 +131,7 @@
 </div>
 <div class="meta-item">
 <span class="meta-key">Active Sprint</span>
-<span class="meta-val">v0.14.x Document Themes</span>
+<span class="meta-val">v0.14.x Documents &amp; Native Theming</span>
 </div>
 <div class="meta-item">
 <span class="meta-key">License</span>
@@ -168,6 +168,7 @@
 <li><span class="bullet">◆</span>A brand palette enforcer: presets for OverKill Hill P³, Glee-fully, and AskJamie, plus four utility palettes (Ocean Depth, Forest Sage, Slate Ember, Violet Mist)</li>
 <li><span class="bullet">◆</span>A prompt scaffold generator: designed to give AI tools brand guidance before generation</li>
 <li><span class="bullet">◆</span>A SKILL.md-packaged agent skill for headless diagram-governance workflows</li>
+<li><span class="bullet">◆</span>A legibility check on every preview, and one theme across every diagram in a Markdown file</li>
 <li><span class="bullet">◆</span>An open-source community contribution to the Mermaid.js ecosystem. MIT licensed. Free always.</li>
 </ul>
 </div>
@@ -181,7 +182,7 @@
 <li><span class="bullet">•</span>Not affiliated with Mermaid.ai, Mermaid Chart, or any commercial Mermaid product</li>
 <li><span class="bullet">•</span>Not a replacement for Mermaid.js; a governance layer on top of it</li>
 <li><span class="bullet">•</span>Not a SaaS, not a subscription, not a freemium gate</li>
-<li><span class="bullet">•</span>No diagram or palette data leaves your browser: 100% client-side, no server. Plausible analytics records one aggregate pageview, with no cookies and no diagram or palette data. UI fonts load from Google Fonts (fonts.googleapis.com).</li>
+<li><span class="bullet">•</span>No diagram or palette data leaves your browser: 100% client-side, no server, no login. Privacy-respecting Plausible analytics records one aggregate pageview, with no cookies and no diagram or palette data. UI fonts load from Google Fonts (fonts.googleapis.com).</li>
 </ul>
 </div>
 </div>
@@ -302,62 +303,6 @@
 </div>
 </div>
 </div>
-<!-- WHAT CHANGED SINCE v0.6 ─────────────────────── -->
-<div class="content-block" data-search-index="" id="since-v06">
-<div class="section-label">Since Export &amp; Workflow Polish (v0.6)</div>
-<h2>What shipped from v0.7 to v0.14</h2>
-<div class="feature-grid">
-<div class="feature-item">
-<div aria-hidden="true" class="feature-icon">▤</div>
-<div>
-<h3>Document Themes</h3>
-<p>Paste a Markdown document, apply one theme to every eligible Mermaid block, compare label contrast before and after, and keep only the changes you choose. Save a style brief for the next document. Shipped in v0.14.0.</p>
-</div>
-</div>
-<div class="feature-item">
-<div aria-hidden="true" class="feature-icon">◉</div>
-<div>
-<h3>Legibility Check</h3>
-<p>Every preview measures label contrast against WCAG AA and lists each color pairing with its ratio. Compose shows a contrast grid with one-step fixes. Derived label colors are held at AA; colors you declare are never rewritten. Shipped in v0.13.0.</p>
-</div>
-</div>
-<div class="feature-item">
-<div aria-hidden="true" class="feature-icon">◐</div>
-<div>
-<h3>Color Vision Simulation</h3>
-<p>Preview any diagram as protanopia, deuteranopia, tritanopia, or without color. The simulation is approximate and is never applied to exports. Shipped in v0.13.0.</p>
-</div>
-</div>
-<div class="feature-item">
-<div aria-hidden="true" class="feature-icon">◑</div>
-<div>
-<h3>Mermaid 13</h3>
-<p>Compose, Apply, Extract, and image downloads run on Mermaid 13.0.0 through one strict renderer, with warnings for settings Mermaid ignores. Saved themes and older destination formats are kept. Shipped in v0.12.0.</p>
-</div>
-</div>
-<div class="feature-item">
-<div aria-hidden="true" class="feature-icon">◻</div>
-<div>
-<h3>Saved Theme Library</h3>
-<p>Complete themes carry typography, destination, and output preferences. Drafts are recoverable, the library is searchable, and backup and restore are explicit. The three-theme limit is gone. Shipped in v0.9.0.</p>
-</div>
-</div>
-<div class="feature-item">
-<div aria-hidden="true" class="feature-icon">⊞</div>
-<div>
-<h3>Cross-Diagram Preview</h3>
-<p>Compare one theme across Flowchart, Sequence, and ER samples on demand, with family and destination guidance. Shipped in v0.10.0.</p>
-</div>
-</div>
-<div class="feature-item">
-<div aria-hidden="true" class="feature-icon">☰</div>
-<div>
-<h3>Visual Guide &amp; Agent Quickstart</h3>
-<p>The repository carries a visual guide built from themed diagrams, an agent quickstart, and an llms.txt index served by the live tool, so an agent can route a styling request without a long prompt. Shipped in v0.14.0.</p>
-</div>
-</div>
-</div>
-</div>
 <!-- WHAT CHANGED SINCE v0.3 ─────────────────────── -->
 <div class="content-block" data-search-index="" id="since-v03">
 <div class="section-label">Since Architecture Hardening (V0.3)</div>
@@ -374,14 +319,14 @@
 <div aria-hidden="true" class="feature-icon">◑</div>
 <div>
 <h3>Look API Support</h3>
-<p>The Mermaid look API: Classic, Neo, and Hand-Drawn modes, with per-renderer warnings where support is inconsistent. Shipped in v0.4; hardened in v0.5.</p>
+<p>Classic, Neo, and Hand-Drawn looks, with per-renderer warnings where support is inconsistent. Shipped in v0.4, hardened in v0.5, and moved to Mermaid 13.0.0 in v0.12.</p>
 </div>
 </div>
 <div class="feature-item">
 <div aria-hidden="true" class="feature-icon">◫</div>
 <div>
 <h3>Reference Capability Registry</h3>
-<p>A diagram-family capability matrix covering renderer × family × version combinations, 31 families at the time and 35 today. Was implicit in v0.3; now a dedicated Reference tab.</p>
+<p>A capability matrix covering renderer × family × version combinations. It began with 31 families and now tracks 35: 19 native, 16 partial, and 10 documented gaps. Was implicit in v0.3; now a dedicated Reference tab.</p>
 </div>
 </div>
 <div class="feature-item">
@@ -475,8 +420,8 @@
 <div class="feature-item">
 <div aria-hidden="true" class="feature-icon">◫</div>
 <div>
-<h3>Mermaid.js 13.0.0</h3>
-<p>Pinned to a specific version for reproducible rendering. Three looks, 35 detected diagram families, and themeVariables coverage, all at a known, tested baseline.</p>
+<h3>Mermaid 13.0.0</h3>
+<p>Pinned to a specific version for reproducible rendering. The three looks, 35 detected diagram families, and themeVariables coverage, all at a known, tested baseline.</p>
 </div>
 </div>
 <div class="feature-item">
@@ -595,7 +540,7 @@
 <div aria-hidden="true" class="feature-icon">◫</div>
 <div>
 <h3>Reference Tab: 35 Family Registry</h3>
-<p>A built-in capability registry covering 35 diagram families, 19 native and 16 partial. Documents which features are supported per renderer, per family, per Mermaid version; the reference stays open alongside your workspace.</p>
+<p>A built-in capability registry covering 35 diagram families. Documents which features are supported per renderer, per family, per Mermaid version; the reference stays open alongside your workspace.</p>
 </div>
 </div>
 <div class="feature-item">
@@ -734,15 +679,15 @@
 </ul>
 <p>Intended for: AI coding assistants, local agent workflows, CI/CD diagram validation pipelines, and headless diagram-governance scripts that need to apply consistent brand and renderer rules without human review at each step.</p>
 <h3 style="margin-top:1rem;">Install in your AI coding assistant</h3>
-<p>The skill family is published and installable today. The current release is <code>v0.14.0</code>. The examples below still use the reviewed <code>v0.6.1</code> tag and verify commit <code>968df040b4bd5d8708551e7a54b3713fc864ee80</code>. Each example starts from a project root, stages the package in a temporary directory, refuses to overwrite an existing destination, and copies the complete <code>okhp3-mermaid-theme-builder/</code> directory with its <code>SKILL.md</code>, <code>assets/</code>, <code>references/</code>, <code>scripts/</code>, and <code>tests/</code>.</p>
+<p>The skill family is published and installable today. The examples below use the <code>v0.14.0</code> tag and verify commit <code>da276bd584b0fe1e99a8a9ed3e8af56696fa4ec4</code>. Each example starts from a project root, stages the package in a temporary directory, refuses to overwrite an existing destination, and copies the complete <code>okhp3-mermaid-theme-builder/</code> directory with its <code>SKILL.md</code>, <code>assets/</code>, <code>references/</code>, <code>scripts/</code>, and <code>tests/</code>.</p>
 <p><strong>Shell:</strong> Bash/POSIX shell. On Windows, run these examples in Git Bash or WSL, not PowerShell.</p>
 <p><strong>Claude Code</strong></p>
 <pre style="background:color-mix(in srgb, var(--color-bg) 30%, transparent);border:1px solid var(--color-border-subtle);border-radius:6px;padding:0.75rem 1rem;font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--color-muted);overflow-x:auto;margin:0.4rem 0 0.9rem;"># Run from a fresh project root. Re-running refuses to overwrite the destination.
 set -eu
 stage="$(mktemp -d "./.okh-mtb.XXXXXX")"
 trap 'rm -rf "$stage"' EXIT
-git clone --depth 1 --branch v0.6.1 https://github.com/OKHP3/mermaid-theme-builder.git "$stage/mermaid-theme-builder"
-test "$(git -C "$stage/mermaid-theme-builder" rev-parse HEAD)" = "968df040b4bd5d8708551e7a54b3713fc864ee80"
+git clone --depth 1 --branch v0.14.0 https://github.com/OKHP3/mermaid-theme-builder.git "$stage/mermaid-theme-builder"
+test "$(git -C "$stage/mermaid-theme-builder" rev-parse HEAD)" = "da276bd584b0fe1e99a8a9ed3e8af56696fa4ec4"
 package="$stage/mermaid-theme-builder/skills/okhp3-mermaid-theme-builder"
 test -f "$package/SKILL.md"
 mkdir -p .claude/skills
@@ -753,8 +698,8 @@ cp -R "$package" .claude/skills/okhp3-mermaid-theme-builder</pre>
 set -eu
 stage="$(mktemp -d "./.okh-mtb.XXXXXX")"
 trap 'rm -rf "$stage"' EXIT
-git clone --depth 1 --branch v0.6.1 https://github.com/OKHP3/mermaid-theme-builder.git "$stage/mermaid-theme-builder"
-test "$(git -C "$stage/mermaid-theme-builder" rev-parse HEAD)" = "968df040b4bd5d8708551e7a54b3713fc864ee80"
+git clone --depth 1 --branch v0.14.0 https://github.com/OKHP3/mermaid-theme-builder.git "$stage/mermaid-theme-builder"
+test "$(git -C "$stage/mermaid-theme-builder" rev-parse HEAD)" = "da276bd584b0fe1e99a8a9ed3e8af56696fa4ec4"
 package="$stage/mermaid-theme-builder/skills/okhp3-mermaid-theme-builder"
 test -f "$package/SKILL.md"
 mkdir -p .cursor/skills
@@ -765,8 +710,8 @@ cp -R "$package" .cursor/skills/okhp3-mermaid-theme-builder</pre>
 set -eu
 stage="$(mktemp -d "./.okh-mtb.XXXXXX")"
 trap 'rm -rf "$stage"' EXIT
-git clone --depth 1 --branch v0.6.1 https://github.com/OKHP3/mermaid-theme-builder.git "$stage/mermaid-theme-builder"
-test "$(git -C "$stage/mermaid-theme-builder" rev-parse HEAD)" = "968df040b4bd5d8708551e7a54b3713fc864ee80"
+git clone --depth 1 --branch v0.14.0 https://github.com/OKHP3/mermaid-theme-builder.git "$stage/mermaid-theme-builder"
+test "$(git -C "$stage/mermaid-theme-builder" rev-parse HEAD)" = "da276bd584b0fe1e99a8a9ed3e8af56696fa4ec4"
 package="$stage/mermaid-theme-builder/skills/okhp3-mermaid-theme-builder"
 test -f "$package/SKILL.md"
 mkdir -p .github/skills
@@ -803,7 +748,7 @@ cp -R "$package" .github/skills/okhp3-mermaid-theme-builder</pre>
 <li>Light diagram preview at smaller scale</li>
 <li>Review renderer compatibility notes</li>
 </ul>
-<p style="font-size:0.78rem;color:var(--color-muted);margin-top:0.6rem;">Since v0.8.0 the mobile layout shows Theme, Preview, or Code one at a time. Heavy code editing and dense diagram inspection remain desktop-first.</p>
+<p style="font-size:0.78rem;color:var(--color-muted);margin-top:0.6rem;">Heavy code editing and dense diagram inspection remain desktop-first. Focused Theme, Preview, and Code views for small screens shipped in v0.8.</p>
 </div>
 </div>
 </div>
@@ -859,7 +804,7 @@ cp -R "$package" .github/skills/okhp3-mermaid-theme-builder</pre>
                       v0.5.x: SKILL.md Hardening
                       <span class="phase-pill phase-pill--shipped">Shipped</span>
 </div>
-<p class="progress-phase-desc">Extract governance logic into a portable SKILL.md agent skill for Claude Code, Cursor, and GitHub Copilot. Vitest test suite hardening. Renderer profile verification fixtures.</p>
+<p class="progress-phase-desc">Extract governance logic into a portable SKILL.md agent skill for Claude Code, Cursor, and GitHub Copilot. Test suite hardening. Renderer profile verification fixtures.</p>
 </div>
 </li>
 <li class="progress-phase">
@@ -869,57 +814,57 @@ cp -R "$package" .github/skills/okhp3-mermaid-theme-builder</pre>
                       v0.6.x: Export &amp; Workflow Polish
                       <span class="phase-pill phase-pill--shipped">Shipped</span>
 </div>
-<p class="progress-phase-desc">The 10-skill family, Extract workflow, export preview pane, renderer-profiled exports, directive-length advisory, and documentation-truth CI gates.</p>
+<p class="progress-phase-desc">The 10-skill family, Extract workflow, export preview pane, renderer-profiled exports, and the Reference registry.</p>
 </div>
 </li>
 <li class="progress-phase">
 <span class="progress-marker progress-marker--done">✓</span>
 <div class="progress-phase-content">
 <div class="progress-phase-title">
-                      v0.7 to v0.11: Theme-First Workspace
+                      v0.7.x to v0.8.x: Pinned Foundations, Theme-First Workspace
                       <span class="phase-pill phase-pill--shipped">Shipped</span>
 </div>
-<p class="progress-phase-desc">Theme-first workspace with named themes (v0.8.0). Complete saved themes, recoverable drafts, and a searchable local library with backup and restore (v0.9.0). One theme compared across Flowchart, Sequence, and ER samples (v0.10.0). Offline-cache repair (v0.10.1), Mermaid 12.3 (v0.11.0), and keyboard safety for theme management (v0.11.1).</p>
+<p class="progress-phase-desc">Mermaid 12 with exact pins and a review gate before renderer upgrades. Named-theme actions, focused mobile views, and destination-aware guidance.</p>
 </div>
 </li>
 <li class="progress-phase">
 <span class="progress-marker progress-marker--done">✓</span>
 <div class="progress-phase-content">
 <div class="progress-phase-title">
-                      v0.12 and v0.13: Mermaid 13 &amp; Legibility
+                      v0.9.x to v0.11.x: Complete Themes, Offline Use
                       <span class="phase-pill phase-pill--shipped">Shipped</span>
 </div>
-<p class="progress-phase-desc">Mermaid 13 in Compose, Apply, Extract, and image downloads, with renderer warnings (v0.12.0). A measured WCAG AA legibility check, a guard that keeps derived label colors readable, and color vision simulation (v0.13.0).</p>
+<p class="progress-phase-desc">Saved themes with drafts, search, share links, and backup. One theme compared across diagram families. Verified offline reload and safer keyboard handling.</p>
 </div>
 </li>
 <li class="progress-phase">
 <span class="progress-marker progress-marker--done">✓</span>
 <div class="progress-phase-content">
 <div class="progress-phase-title">
-                      v0.14.0: Document Themes
+                      v0.12.x to v0.13.x: Mermaid 13 and Legibility
                       <span class="phase-pill phase-pill--shipped">Shipped</span>
 </div>
-<p class="progress-phase-desc">Apply one theme to every eligible Mermaid block in a Markdown document, compare label contrast, choose which changes to keep, and save a style brief for the next document. All 35 registered families have a source example tested with Mermaid 13. A visual guide, an agent quickstart, and an llms.txt index shipped with it.</p>
+<p class="progress-phase-desc">Previews on Mermaid 13.0.0 with eight renderer profiles. Measured label contrast, one-step fixes, a guard on derived colors, and color vision simulation.</p>
+</div>
+</li>
+<li class="progress-phase">
+<span class="progress-marker progress-marker--done">✓</span>
+<div class="progress-phase-content">
+<div class="progress-phase-title">
+                      v0.14.0: Documents &amp; Native Theming
+                      <span class="phase-pill phase-pill--shipped">Shipped</span>
+</div>
+<p class="progress-phase-desc">Theme every Mermaid diagram in a Markdown document, compare measured contrast before and after, and save a reusable style brief.</p>
 </div>
 </li>
 <li class="progress-phase">
 <span class="progress-marker progress-marker--active">▶</span>
 <div class="progress-phase-content">
 <div class="progress-phase-title">
-                      v0.14.x: Document Themes
+                      v0.14.x: Documents &amp; Native Theming
                       <span class="phase-pill phase-pill--active">Active</span>
 </div>
-<p class="progress-phase-desc">Verify representative outputs in destination hosts, and observe whether authors need fewer correction prompts.</p>
-</div>
-</li>
-<li class="progress-phase">
-<span class="progress-marker progress-marker--planned">○</span>
-<div class="progress-phase-content">
-<div class="progress-phase-title">
-                      Governance Profiles Expansion
-                      <span class="phase-pill phase-pill--planned">Planned</span>
-</div>
-<p class="progress-phase-desc">Named governance profile export: palette, look, typography, renderer target, and class overlays bundled as one shareable artifact. Version unassigned.</p>
+<p class="progress-phase-desc">In review: Mermaid 13 native theming, exports that keep an author's own settings, and a style drift checker.</p>
 </div>
 </li>
 <li class="progress-phase">
@@ -929,7 +874,7 @@ cp -R "$package" .github/skills/okhp3-mermaid-theme-builder</pre>
                       v1.0: Production Release
                       <span class="phase-pill phase-pill--planned">Planned</span>
 </div>
-<p class="progress-phase-desc">Stable API surface, production-grade test coverage, full documentation, and formal governance contract for downstream consumers (BPMN for Mermaid, SKILL.md, Ko-fi artifacts). The repository makes no v1.0 readiness claim yet.</p>
+<p class="progress-phase-desc">Stable API surface, production-grade test coverage, full documentation, and formal governance contract for downstream consumers (BPMN for Mermaid, SKILL.md, Ko-fi artifacts).</p>
 </div>
 </li>
 </ul>
@@ -1066,7 +1011,7 @@ cp -R "$package" .github/skills/okhp3-mermaid-theme-builder</pre>
 </div>
 <div class="faq-item">
 <p class="faq-q">Does it send my diagrams anywhere?</p>
-<p class="faq-a">No. All transforms run locally in the browser, and your theme and diagrams stay there. The live tool sends one aggregate pageview to Plausible analytics, with no cookies and no diagram or palette data.</p>
+<p class="faq-a">No. All transforms run locally in the browser, and your theme and diagrams stay there. The page records one aggregate, cookieless pageview through Plausible and loads UI fonts from Google Fonts. Neither receives diagram or palette data.</p>
 </div>
 <div class="faq-item">
 <p class="faq-q">Which Mermaid.js versions does it support?</p>
@@ -1082,11 +1027,11 @@ cp -R "$package" .github/skills/okhp3-mermaid-theme-builder</pre>
 </div>
 <div class="faq-item">
 <p class="faq-q">Can I save and share my theme?</p>
-<p class="faq-a">Yes. Since v0.9.0 you can save complete themes to a searchable library in your browser and back it up as a file. Theme state is also encoded in the URL, so you can bookmark or share your current configuration directly. For permanent storage, export your themeVariables JSON and commit it to your project.</p>
+<p class="faq-a">Yes. Theme state is encoded in the URL, so you can bookmark or share your current configuration directly. For permanent storage, export your themeVariables JSON and commit it to your project.</p>
 </div>
 <div class="faq-item">
 <p class="faq-q">Does it work on mobile?</p>
-<p class="faq-a">Companion mode only. On mobile you can browse palette presets and examples, copy prompt scaffolds, check renderer-safe export output, and review compatibility notes. The full workbench is desktop-first. Since v0.8.0 the mobile layout shows Theme, Preview, or Code one at a time.</p>
+<p class="faq-a">Companion mode only. On mobile you can browse palette presets and examples, copy prompt scaffolds, check renderer-safe export output, and review compatibility notes. The full workbench is desktop-first. Focused Theme, Preview, and Code views for small screens shipped in v0.8.</p>
 </div>
 <div class="faq-item">
 <p class="faq-q">What is SKILL.md and can I use it without the visual app?</p>
@@ -1119,8 +1064,8 @@ cp -R "$package" .github/skills/okhp3-mermaid-theme-builder</pre>
 <div class="builder-note" style="border-color: color-mix(in srgb, var(--color-accent) 35%, transparent);">
 <div class="section-label">Development Update: Dec 2026</div>
 <blockquote>
-<p>v0.14.0 is the current release. The workbench now runs on Mermaid 13.0.0, measures label contrast in every preview, and themes every Mermaid block in a Markdown document in one pass. The Reference tab carries 35 diagram family entries.</p>
-<p>Since v0.6.1 the tool gained a theme-first workspace, a saved theme library with recovery, cross-diagram preview, and color vision simulation. Next is checking representative outputs in the hosts people paste into.</p>
+<p>v0.14.0 is the current live state, running on Mermaid 13.0.0. v0.13 added a measured legibility check with a guard that keeps derived label colors at WCAG AA. v0.14 themes every diagram in a Markdown document at once.</p>
+<p>In review now: Mermaid 13 native theming, exports that keep an author's own settings, and a style drift checker. Guides for people and for AI agents are in the repository.</p>
 </blockquote>
 <p class="builder-sig">December 2026 · OverKill Hill P³</p>
 </div>
@@ -1136,7 +1081,7 @@ cp -R "$package" .github/skills/okhp3-mermaid-theme-builder</pre>
 </div>
 <div class="meta-item">
 <span class="meta-key">Build Phase</span>
-<span class="meta-val">v0.14.x Document Themes</span>
+<span class="meta-val">v0.14.x Documents &amp; Native Theming</span>
 </div>
 <div class="meta-item">
 <span class="meta-key">License</span>

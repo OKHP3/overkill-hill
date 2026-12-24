@@ -1,7 +1,7 @@
 {
   "site": "https://overkillhill.com",
   "generated": "static",
-  "count": 195,
+  "count": 194,
   "entries": [
     {
       "url": "/",
@@ -850,10 +850,6 @@
         "What the project does",
         "What this is, and what it isn't",
         "Where the project is",
-        "Try the Playground ↗",
-        "GitHub Repo ↗",
-        "Agent Skills Browser ↗",
-        "User Guide ↗",
         "What it is",
         "Why bpmn-beta is the visual output layer, not the whole product",
         "The 15 skills -- grouped by layer",
@@ -862,7 +858,7 @@
         "The current options",
         "bpmn-beta",
         "Mermaid-Native DSL",
-        "Pools & Lanes experimental",
+        "Pools & Lanes",
         "BPMN 2.0 Correct Shapes",
         "AI-Generatable Syntax",
         "No bpmn-js Dependency",
@@ -888,9 +884,9 @@
       "url": "/projects/bpmn-for-mermaid/#build-progress",
       "title": "Where the project is — BPMN for Mermaid | OverKill Hill P³™",
       "category": "Project",
-      "description": "Build Progress Where the project is The plugin runs on Mermaid 13 from source. The next phase publishes that build and widens the element set.",
+      "description": "Build Progress Where the project is The 0.2.0 source runs on Mermaid 13. The next step publishes it. ✓ Prototype Shipped Hand-written line parser, heuristic topological layout, hand-written SVG renderer (no bpmn-js),…",
       "headings": [],
-      "body": "Build Progress Where the project is The plugin runs on Mermaid 13 from source. The next phase publishes that build and widens the element set. ✓ Prototype Shipped Hand-written line parser, heuristic topological layout, hand-written SVG renderer (no bpmn-js), five canonical example diagrams (linear process, gateway decision, pool/lane collaboration, multi-event order, parallel split), six-page React app (Home, Playground, DSL Reference, Architecture, Roadmap, About). Validates the core thesis: a Mermaid-native readable BPMN DSL can render BPMN-correct shapes without bpmn-js. ✓ Plugin on npm for Mermaid 12 Shipped @okhp3/mermaid-diagram-bpmn 0.1.1 is on npm. It pairs with Mermaid 12.4.1 through the earlier plugin API and does not render on Mermaid 13.",
+      "body": "Build Progress Where the project is The 0.2.0 source runs on Mermaid 13. The next step publishes it. ✓ Prototype Shipped Hand-written line parser, heuristic topological layout, hand-written SVG renderer (no bpmn-js), five canonical example diagrams (linear process, gateway decision, pool/lane collaboration, multi-event order, parallel split), six-page React app (Home, Playground, DSL Reference, Architecture, Roadmap, About). Validates the core thesis: a Mermaid-native readable BPMN DSL can render BPMN-correct shapes without bpmn-js. ✓ v0.1: Pools, Lanes & Plugin API Shipped Pools, lanes, and message flows (all experimental) and a Mermaid External Diagram adapter. Published to npm as @okhp3/mermaid-diagram-bpmn 0.1.1, which pairs with Mermaid 12.4.1 and uses the legacy plugin API.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
@@ -908,7 +904,7 @@
       "category": "Project",
       "description": "Features What the project does 🔷 Mermaid-Native DSL Starts with bpmn-beta : the diagram type keyword. Reads like every other Mermaid diagram. No boilerplate, no XML, no schema to import.",
       "headings": [],
-      "body": "Features What the project does 🔷 Mermaid-Native DSL Starts with bpmn-beta : the diagram type keyword. Reads like every other Mermaid diagram. No boilerplate, no XML, no schema to import. ⊞ Pools & Lanes experimental Pools and lanes share one set of columns, so a handoff reads left to right. Message flows connect pools. The repository still labels this support experimental; check the output in the workbench before relying on it. ◆ BPMN 2.0 Correct Shapes Start/end events, user/service/script/receive/send tasks, and XOR/AND/OR gateways are rendered with BPMN visual notation, not flowchart approximations. Plain intermediate events, collapsed sub-processes, and text notes are drawn too. Timer, message, and error markers are on the roadmap.",
+      "body": "Features What the project does 🔷 Mermaid-Native DSL Starts with bpmn-beta : the diagram type keyword. Reads like every other Mermaid diagram. No boilerplate, no XML, no schema to import. ⊞ Pools & Lanes Pools and lanes share one column grid, so a handoff reads left to right. Message flows connect pools, and a pool can be drawn without contents. Lanes are one level deep. ◆ BPMN 2.0 Correct Shapes Start/end events, user/service/script/receive/send tasks, and XOR/AND/OR gateways are rendered with BPMN visual notation, not flowchart approximations. So are events with their triggers, boundary events, sub-processes and call activities, and data objects and stores. 🤖 AI-Generatable Syntax Designed to make bpmn-beta easier for LLMs and non-experts to write.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
@@ -924,18 +920,18 @@
       "url": "/projects/bpmn-for-mermaid/#project-surfaces",
       "title": "Where to find the project — BPMN for Mermaid | OverKill Hill P³™",
       "category": "Project",
-      "description": "Project Surfaces Where to find the project ▶ Try the Playground ↗ Live in-browser workbench. Paste bpmn-beta, review it in Diagram, Source, or Split view, and export SVG.",
+      "description": "Project Surfaces Where to find the project ▶ Try the Playground Live in-browser workbench. Paste bpmn-beta, review it in Diagram, Source, or Split view, and export SVG.",
       "headings": [],
-      "body": "Project Surfaces Where to find the project ▶ Try the Playground ↗ Live in-browser workbench. Paste bpmn-beta, review it in Diagram, Source, or Split view, and export SVG. ◻ GitHub Repo ↗ Full source, user guide, DSL spec, architecture notes, and decision log. ⬡ Agent Skills Browser ↗ Browse, explore, and download all 15 BP-SKILL agent skills. Take one skill, or the whole suite as a single zip. ☰ User Guide ↗ A first diagram in five minutes, every construct with a picture, embedding, process capture, and troubleshooting. Agents get a one-page reference and an llms.txt index.",
+      "body": "Project Surfaces Where to find the project ▶ Try the Playground Live in-browser workbench. Paste bpmn-beta, review it in Diagram, Source, or Split view, and export SVG. ◻ GitHub Repo Full source, user guide, DSL spec, architecture notes, and decision log. ⬡ Agent Skills Browser Browse, explore, and download all 15 BP-SKILL agent skills. Take one skill, or the whole suite as a single zip. ☰ User Guide A first diagram in five minutes, every construct with a picture, embedding, process capture, and troubleshooting. Agents get a one-page reference and an llms.txt index.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
       "url": "/projects/bpmn-for-mermaid/#prototype-status",
       "title": "What's working, what's not — BPMN for Mermaid | OverKill Hill P³™",
       "category": "Project",
-      "description": "Current Status What's working, what's not ✓ Parses and draws start, intermediate, and end events, six task types, collapsed sub-processes, exclusive, parallel, and inclusive gateways, text notes, and sequence, default,…",
+      "description": "Current Status What's working, what's not ✓ Draws a descriptive BPMN set: events with their triggers (start, intermediate, throwing, boundary, end), plain and typed tasks, sub-processes and call activities, five gateway…",
       "headings": [],
-      "body": "Current Status What's working, what's not ✓ Parses and draws start, intermediate, and end events, six task types, collapsed sub-processes, exclusive, parallel, and inclusive gateways, text notes, and sequence, default, message, and association flows. ✓ Lays diagrams out on its own: lanes and pools share one set of columns, flows run on horizontal and vertical lines around the shapes, and long labels wrap. ✓ Renders SVG directly, with no bpmn-js dependency, and draws the same diagram as plain text for terminals and code reviews. ✓ Published on npm as @okhp3/mermaid-diagram-bpmn 0.1.1 for Mermaid 12.4.1. ⚠ The Mermaid 13 adapter (0.2.0) is a source build, browser-tested against Mermaid 13.0.0. It is not on npm yet, and 0.1.1 does not render on Mermaid 13.",
+      "body": "Current Status What's working, what's not ✓ Draws a descriptive BPMN set: events with their triggers (start, intermediate, throwing, boundary, end), plain and typed tasks, sub-processes and call activities, five gateway types, data objects and stores, notes and groups, pools and lanes. ✓ Reads every line or reports it, with line and column. Nothing is dropped without a message. ✓ Lays diagrams out on its own: one column grid across pools and lanes, connectors routed around the shapes, and labels that wrap. ✓ Renders SVG in the host theme, with no bpmn-js dependency, and draws the same process in text characters for terminals and code reviews. ✓ Published on npm as @okhp3/mermaid-diagram-bpmn 0.1.1 for Mermaid 12.4.1.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
@@ -1643,7 +1639,6 @@
         "What you get here that you don't get from prompting an LLM",
         "Who uses Mermaid Theme Builder",
         "Six community pain points MTB addresses",
-        "What shipped from v0.7 to v0.14",
         "What shipped in v0.4 and v0.5",
         "Hypothesis Validated",
         "What it's built on",
@@ -1671,13 +1666,6 @@
         "Export fidelity",
         "Diagram-family limits",
         "AI-generated Mermaid drift",
-        "Document Themes",
-        "Legibility Check",
-        "Color Vision Simulation",
-        "Mermaid 13",
-        "Saved Theme Library",
-        "Cross-Diagram Preview",
-        "Visual Guide & Agent Quickstart",
         "Renderer Intelligence",
         "Look API Support",
         "Reference Capability Registry",
@@ -1691,7 +1679,7 @@
         "Genuine ecosystem gap confirmed",
         "React 19 + Vite 8",
         "Tailwind CSS v4",
-        "Mermaid.js 13.0.0",
+        "Mermaid 13.0.0",
         "TypeScript 7.1 (strict)",
         "Playwright e2e Tests",
         "PWA-Ready",
@@ -1762,9 +1750,9 @@
       "url": "/projects/mermaid-theme-builder/#release",
       "title": "v0.14.0: Shipped Dec 2026 — Mermaid Theme Builder | OverKill Hill P³™",
       "category": "Project",
-      "description": "Current Release v0.14.0: Shipped Dec 2026 Version v0.14.0: shipped Dec 2026 Active Sprint v0.14.x Document Themes License MIT: free always Runtime Browser-only · no server · no account Live Tool…",
+      "description": "Current Release v0.14.0: Shipped Dec 2026 Version v0.14.0: shipped Dec 2026 Active Sprint v0.14.x Documents & Native Theming License MIT: free always Runtime Browser-only · no server · no account Live Tool…",
       "headings": [],
-      "body": "Current Release v0.14.0: Shipped Dec 2026 Version v0.14.0: shipped Dec 2026 Active Sprint v0.14.x Document Themes License MIT: free always Runtime Browser-only · no server · no account Live Tool okhp3.github.io/mermaid-theme-builder ↗ Source github.com/OKHP3/mermaid-theme-builder ↗ Mermaid.js v13.0.0; rendering portability varies by host renderer",
+      "body": "Current Release v0.14.0: Shipped Dec 2026 Version v0.14.0: shipped Dec 2026 Active Sprint v0.14.x Documents & Native Theming License MIT: free always Runtime Browser-only · no server · no account Live Tool okhp3.github.io/mermaid-theme-builder ↗ Source github.com/OKHP3/mermaid-theme-builder ↗ Mermaid.js v13.0.0; rendering portability varies by host renderer",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -1782,7 +1770,7 @@
       "category": "Project",
       "description": "Roadmap Where the build is going ✓ V0.1: Foundation Shipped Paste, detect, palette, preview, export. Four utility palettes. Prompt scaffold modal. GitHub Pages deploy.",
       "headings": [],
-      "body": "Roadmap Where the build is going ✓ V0.1: Foundation Shipped Paste, detect, palette, preview, export. Four utility palettes. Prompt scaffold modal. GitHub Pages deploy. ✓ V0.2: Brand System Shipped OverKill Hill P³, Glee-fully, and AskJamie brand palettes. Family-specific theming overlays. Extract mode. ✓ V0.3: Architecture Hardening Shipped React 19 + Vite + TypeScript monorepo. Compose tab. 5-tier typography hierarchy. ✓ V0.4: Renderer Intelligence Shipped 7 renderer profiles with parity matrix. Look API (Classic, Neo, Hand-Drawn). Dark/light/system preview. 26+ example files. Diff view. ✓ v0.5.x: SKILL.md Hardening Shipped Extract governance logic into a portable SKILL.md agent skill for Claude Code, Cursor, and GitHub Copilot. Vitest test suite hardening.",
+      "body": "Roadmap Where the build is going ✓ V0.1: Foundation Shipped Paste, detect, palette, preview, export. Four utility palettes. Prompt scaffold modal. GitHub Pages deploy. ✓ V0.2: Brand System Shipped OverKill Hill P³, Glee-fully, and AskJamie brand palettes. Family-specific theming overlays. Extract mode. ✓ V0.3: Architecture Hardening Shipped React 19 + Vite + TypeScript monorepo. Compose tab. 5-tier typography hierarchy. ✓ V0.4: Renderer Intelligence Shipped 7 renderer profiles with parity matrix. Look API (Classic, Neo, Hand-Drawn). Dark/light/system preview. 26+ example files. Diff view. ✓ v0.5.x: SKILL.md Hardening Shipped Extract governance logic into a portable SKILL.md agent skill for Claude Code, Cursor, and GitHub Copilot. Test suite hardening.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -1791,16 +1779,7 @@
       "category": "Project",
       "description": "Since Architecture Hardening (V0.3) What shipped in v0.4 and v0.5 ⚐ Renderer Intelligence Moved from capability notes to active renderer profiles.",
       "headings": [],
-      "body": "Since Architecture Hardening (V0.3) What shipped in v0.4 and v0.5 ⚐ Renderer Intelligence Moved from capability notes to active renderer profiles. The workbench now selects export rules based on your target renderer, not just flags what might fail. ◑ Look API Support The Mermaid look API: Classic, Neo, and Hand-Drawn modes, with per-renderer warnings where support is inconsistent. Shipped in v0.4; hardened in v0.5. ◫ Reference Capability Registry A diagram-family capability matrix covering renderer × family × version combinations, 31 families at the time and 35 today. Was implicit in v0.3; now a dedicated Reference tab.",
-      "parent": "/projects/mermaid-theme-builder/"
-    },
-    {
-      "url": "/projects/mermaid-theme-builder/#since-v06",
-      "title": "What shipped from v0.7 to v0.14 — Mermaid Theme Builder | OverKill Hill P³™",
-      "category": "Project",
-      "description": "Since Export & Workflow Polish (v0.6) What shipped from v0.7 to v0.14 ▤ Document Themes Paste a Markdown document, apply one theme to every eligible Mermaid block, compare label contrast before and after, and keep only…",
-      "headings": [],
-      "body": "Since Export & Workflow Polish (v0.6) What shipped from v0.7 to v0.14 ▤ Document Themes Paste a Markdown document, apply one theme to every eligible Mermaid block, compare label contrast before and after, and keep only the changes you choose. Save a style brief for the next document. Shipped in v0.14.0. ◉ Legibility Check Every preview measures label contrast against WCAG AA and lists each color pairing with its ratio. Compose shows a contrast grid with one-step fixes. Derived label colors are held at AA; colors you declare are never rewritten. Shipped in v0.13.0. ◐ Color Vision Simulation Preview any diagram as protanopia, deuteranopia, tritanopia, or without color. The simulation is approximate and is never applied to exports. Shipped in v0.13.0.",
+      "body": "Since Architecture Hardening (V0.3) What shipped in v0.4 and v0.5 ⚐ Renderer Intelligence Moved from capability notes to active renderer profiles. The workbench now selects export rules based on your target renderer, not just flags what might fail. ◑ Look API Support Classic, Neo, and Hand-Drawn looks, with per-renderer warnings where support is inconsistent. Shipped in v0.4, hardened in v0.5, and moved to Mermaid 13.0.0 in v0.12. ◫ Reference Capability Registry A capability matrix covering renderer × family × version combinations. It began with 31 families and now tracks 35: 19 native, 16 partial, and 10 documented gaps. Was implicit in v0.3; now a dedicated Reference tab.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -1809,7 +1788,7 @@
       "category": "Project",
       "description": "Technical Stack What it's built on ⚛ React 19 + Vite 8 Modern component architecture with fast dev iteration. No framework lock-in; the governance logic is extractable independent of the React layer.",
       "headings": [],
-      "body": "Technical Stack What it's built on ⚛ React 19 + Vite 8 Modern component architecture with fast dev iteration. No framework lock-in; the governance logic is extractable independent of the React layer. ◑ Tailwind CSS v4 Utility-first styling with OKH Forge UI System v0.1.0 design tokens. Consistent visual language across the workbench's controls, previews, and export panels. ◫ Mermaid.js 13.0.0 Pinned to a specific version for reproducible rendering. Three looks, 35 detected diagram families, and themeVariables coverage, all at a known, tested baseline. ◻ TypeScript 7.1 (strict) Strict mode throughout. Renderer profile types, diagram family unions, and export format contracts are all type-safe, not inferred at runtime.",
+      "body": "Technical Stack What it's built on ⚛ React 19 + Vite 8 Modern component architecture with fast dev iteration. No framework lock-in; the governance logic is extractable independent of the React layer. ◑ Tailwind CSS v4 Utility-first styling with OKH Forge UI System v0.1.0 design tokens. Consistent visual language across the workbench's controls, previews, and export panels. ◫ Mermaid 13.0.0 Pinned to a specific version for reproducible rendering. The three looks, 35 detected diagram families, and themeVariables coverage, all at a known, tested baseline. ◻ TypeScript 7.1 (strict) Strict mode throughout. Renderer profile types, diagram family unions, and export format contracts are all type-safe, not inferred at runtime.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -1818,7 +1797,7 @@
       "category": "Project",
       "description": "What This Is A governance workbench, not a diagram editor What It Is ◆ A visual workbench for defining and enforcing Mermaid diagram themes ◆ A renderer-aware export tool: flags what breaks in GitHub, GitLab, Obsidian,…",
       "headings": [],
-      "body": "What This Is A governance workbench, not a diagram editor What It Is ◆ A visual workbench for defining and enforcing Mermaid diagram themes ◆ A renderer-aware export tool: flags what breaks in GitHub, GitLab, Obsidian, Notion, Confluence ◆ A brand palette enforcer: presets for OverKill Hill P³, Glee-fully, and AskJamie, plus four utility palettes (Ocean Depth, Forest Sage, Slate Ember, Violet Mist) ◆ A prompt scaffold generator: designed to give AI tools brand guidance before generation ◆ A SKILL.md-packaged agent skill for headless diagram-governance workflows ◆ An open-source community contribution to the Mermaid.js ecosystem. MIT licensed. Free always.",
+      "body": "What This Is A governance workbench, not a diagram editor What It Is ◆ A visual workbench for defining and enforcing Mermaid diagram themes ◆ A renderer-aware export tool: flags what breaks in GitHub, GitLab, Obsidian, Notion, Confluence ◆ A brand palette enforcer: presets for OverKill Hill P³, Glee-fully, and AskJamie, plus four utility palettes (Ocean Depth, Forest Sage, Slate Ember, Violet Mist) ◆ A prompt scaffold generator: designed to give AI tools brand guidance before generation ◆ A SKILL.md-packaged agent skill for headless diagram-governance workflows ◆ A legibility check on every preview, and one theme across every diagram in a Markdown file ◆ An open-source community contribution to the Mermaid.js ecosystem. MIT licensed. Free always.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {

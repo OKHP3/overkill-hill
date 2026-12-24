@@ -1,6 +1,6 @@
 {
   "previous_record": "i18n/pilot/regional-footer-reflow.json",
-  "previous_revision": "git:f64b7bdc1abe8bd6daf711fdafb89555aa0c5d20",
+  "previous_revision": "git:5cd48a7d79361a0358bfc7dd628f96ee4f6550d9",
   "scope": "Three project status records on the English projects shelf changed: BPMN for Mermaid, Mermaid Theme Builder and Skillz Shield each have a new maturity line, source record link and review date. No other route changed. The en-GB and es-MX project drafts and the es-MX reviewed artifact were updated in those three cards only. The es-MX maturity lines are new translations listed below. Links and dates are copied from the English page. The drafts were not regenerated, so their shared shell is unchanged.",
   "previous_normalized_routes": {
     "/": "510e0a51d403488dbee7cee389a8d263758626ff0704f2b22a4376a8fab36eff",
@@ -11,7 +11,7 @@
   "normalized_routes": {
     "/": "510e0a51d403488dbee7cee389a8d263758626ff0704f2b22a4376a8fab36eff",
     "/about/": "496ef054a86a062f502c408faef9b17b929a060d7482bafac96e3fa561716253",
-    "/projects/": "7e28c2b4ca2a061194983c670e561759478dfe5849a46f6bf744c2b976c92ea2",
+    "/projects/": "3801f32ffc0e9ca0a955df4e32ef3f8ded72194eb3f942f06f2bc392b5f7f1d3",
     "/contact/": "83e25a7c1909e40aca5d5ea504bd2723487c99879a3041909f9e0c0bddc75627"
   },
   "translated_units": [

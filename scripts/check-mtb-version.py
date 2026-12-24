@@ -41,7 +41,7 @@ VERSION_CONFIG = {
     "active_sprint": "v0.14.x",
 
     # The active sprint short name (no series prefix), e.g. "Ko-fi Artifacts"
-    "active_sprint_name": "Document Themes",
+    "active_sprint_name": "Documents & Native Theming",
 
     # The sprint being closed out (the one moving from Active → Shipped).
     # Set this to the old active_sprint label (e.g. "v0.5.x") when cutting a

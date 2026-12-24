@@ -127,35 +127,35 @@
 <div class="content-block" data-search-index="" id="project-surfaces" style="scroll-margin-top:8rem;">
 <div class="section-label">Project Surfaces</div>
 <h2>Where to find the project</h2>
-<div class="feature-grid">
-<div class="feature-item">
-<div aria-hidden="true" class="feature-icon">▶</div>
-<div>
-<h3><a href="https://okhp3.github.io/mermaid-diagram-bpmn/" rel="noopener noreferrer" target="_blank">Try the Playground ↗</a></h3>
-<p>Live in-browser workbench. Paste bpmn-beta, review it in Diagram, Source, or Split view, and export SVG.</p>
-</div>
-</div>
-<div class="feature-item">
-<div aria-hidden="true" class="feature-icon">◻</div>
-<div>
-<h3><a href="https://github.com/OKHP3/mermaid-diagram-bpmn" rel="noopener noreferrer" target="_blank">GitHub Repo ↗</a></h3>
-<p>Full source, user guide, DSL spec, architecture notes, and decision log.</p>
-</div>
-</div>
-<div class="feature-item">
-<div aria-hidden="true" class="feature-icon">⬡</div>
-<div>
-<h3><a href="https://okhp3.github.io/mermaid-diagram-bpmn/skills" rel="noopener noreferrer" target="_blank">Agent Skills Browser ↗</a></h3>
-<p>Browse, explore, and download all 15 BP-SKILL agent skills. Take one skill, or the whole suite as a single zip.</p>
-</div>
-</div>
-<div class="feature-item">
-<div aria-hidden="true" class="feature-icon">☰</div>
-<div>
-<h3><a href="https://github.com/OKHP3/mermaid-diagram-bpmn/blob/main/docs/guide/README.md" rel="noopener noreferrer" target="_blank">User Guide ↗</a></h3>
-<p>A first diagram in five minutes, every construct with a picture, embedding, process capture, and troubleshooting. Agents get a one-page reference and an llms.txt index.</p>
-</div>
-</div>
+<div class="surfaces-grid">
+<a class="surface-card" href="https://okhp3.github.io/mermaid-diagram-bpmn/" rel="noopener noreferrer" target="_blank">
+<span aria-hidden="true" class="surface-icon">▶</span>
+<span>
+<span class="surface-card-label">Try the Playground</span>
+<span class="surface-card-desc">Live in-browser workbench. Paste bpmn-beta, review it in Diagram, Source, or Split view, and export SVG.</span>
+</span>
+</a>
+<a class="surface-card" href="https://github.com/OKHP3/mermaid-diagram-bpmn" rel="noopener noreferrer" target="_blank">
+<span aria-hidden="true" class="surface-icon">◻</span>
+<span>
+<span class="surface-card-label">GitHub Repo</span>
+<span class="surface-card-desc">Full source, user guide, DSL spec, architecture notes, and decision log.</span>
+</span>
+</a>
+<a class="surface-card" href="https://okhp3.github.io/mermaid-diagram-bpmn/skills" rel="noopener noreferrer" target="_blank">
+<span aria-hidden="true" class="surface-icon">⬡</span>
+<span>
+<span class="surface-card-label">Agent Skills Browser</span>
+<span class="surface-card-desc">Browse, explore, and download all 15 BP-SKILL agent skills. Take one skill, or the whole suite as a single zip.</span>
+</span>
+</a>
+<a class="surface-card" href="https://github.com/OKHP3/mermaid-diagram-bpmn/blob/main/docs/guide/README.md" rel="noopener noreferrer" target="_blank">
+<span aria-hidden="true" class="surface-icon">☰</span>
+<span>
+<span class="surface-card-label">User Guide</span>
+<span class="surface-card-desc">A first diagram in five minutes, every construct with a picture, embedding, process capture, and troubleshooting. Agents get a one-page reference and an llms.txt index.</span>
+</span>
+</a>
 </div>
 </div>
 <!-- BP-SKILL AGENT SKILL SUITE ───────────────────── -->
@@ -289,14 +289,14 @@
 <h2>What's working, what's not</h2>
 <div class="status-callout">
 <ul>
-<li><span class="s-ok">✓</span> Parses and draws start, intermediate, and end events, six task types, collapsed sub-processes, exclusive, parallel, and inclusive gateways, text notes, and sequence, default, message, and association flows.</li>
-<li><span class="s-ok">✓</span> Lays diagrams out on its own: lanes and pools share one set of columns, flows run on horizontal and vertical lines around the shapes, and long labels wrap.</li>
-<li><span class="s-ok">✓</span> Renders SVG directly, with no bpmn-js dependency, and draws the same diagram as plain text for terminals and code reviews.</li>
+<li><span class="s-ok">✓</span> Draws a descriptive BPMN set: events with their triggers (start, intermediate, throwing, boundary, end), plain and typed tasks, sub-processes and call activities, five gateway types, data objects and stores, notes and groups, pools and lanes.</li>
+<li><span class="s-ok">✓</span> Reads every line or reports it, with line and column. Nothing is dropped without a message.</li>
+<li><span class="s-ok">✓</span> Lays diagrams out on its own: one column grid across pools and lanes, connectors routed around the shapes, and labels that wrap.</li>
+<li><span class="s-ok">✓</span> Renders SVG in the host theme, with no bpmn-js dependency, and draws the same process in text characters for terminals and code reviews.</li>
 <li><span class="s-ok">✓</span> Published on npm as <code style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--okh-orange);">@okhp3/mermaid-diagram-bpmn</code> 0.1.1 for Mermaid 12.4.1.</li>
-<li><span class="s-warn">⚠</span> The Mermaid 13 adapter (0.2.0) is a source build, browser-tested against Mermaid 13.0.0. It is not on npm yet, and 0.1.1 does not render on Mermaid 13.</li>
-<li><span class="s-warn">⚠</span> Pool, lane, and message-flow support is still labeled experimental in the repository. Check the output in the workbench before relying on it.</li>
-<li><span class="s-warn">⚠</span> The hand-written parser skips lines it cannot read without a message, including chained flows such as <code style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--okh-orange);">a --&gt; b --&gt; c</code>. Write one flow per line.</li>
-<li><span class="s-road">○</span> A Langium grammar, timer, message, and boundary events, and data objects are roadmap items, not yet implemented.</li>
+<li><span class="s-warn">⚠</span> The 0.2.0 source targets Mermaid 13.0.0 and is browser-tested against it. It is not on npm yet, and 0.1.1 does not work on Mermaid 13.</li>
+<li><span class="s-warn">⚠</span> Not drawn: event sub-processes, transactions, nested lanes, vertical layout, and choreography and conversation diagrams.</li>
+<li><span class="s-warn">⚠</span> The language is unstable before 1.0.</li>
 <li><span class="s-ok">✓</span> BP-SKILL v0.3 agent skill suite: 15 SKILL.md files, 9 variable layer templates, Process Narrative Specification schema, eval suite. Compatible with all Agent Skills-conformant platforms.</li>
 <li><span class="s-ok">✓</span> Agent Skills browser: browse each skill and download one skill or the full suite from the app at /skills.</li>
 <li><span class="s-ok">✓</span> User guide in the repository, with a one-page agent reference and an <code style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--okh-orange);">llms.txt</code> index served by the app.</li>
@@ -324,7 +324,7 @@
 </div>
 </div>
 <div class="why-note">
-                This is an <strong>independent, external Mermaid plugin</strong>, not a commercial product and not part of Mermaid. Mermaid's maintainers plan their own first-party BPMN package after version 13, specified under the same <code>bpmn-beta</code> keyword. Mermaid gives first-party diagram types priority, so this plugin will move to a different keyword before that package ships. The change will be documented in the repository.
+                This is an <strong>independent, external Mermaid plugin</strong>, not a commercial product and not part of Mermaid. Mermaid's maintainers have proposed a BPMN diagram of their own under the same <code>bpmn-beta</code> keyword and have not decided on it. Before Mermaid ships one, this plugin will move to a keyword of its own. The change will be documented in the repository.
               </div>
 </div>
 <!-- FEATURES ─────────────────────────────────────── -->
@@ -342,15 +342,15 @@
 <div class="feature-item">
 <div aria-hidden="true" class="feature-icon">⊞</div>
 <div>
-<h3>Pools &amp; Lanes <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--color-amber-text);border:1px solid color-mix(in srgb, var(--okh-amber) 30%, transparent);background:color-mix(in srgb, var(--okh-amber) 8%, transparent);border-radius:3px;padding:0.1rem 0.4rem;vertical-align:middle;">experimental</span></h3>
-<p>Pools and lanes share one set of columns, so a handoff reads left to right. Message flows connect pools. The repository still labels this support experimental; check the output in the workbench before relying on it.</p>
+<h3>Pools &amp; Lanes</h3>
+<p>Pools and lanes share one column grid, so a handoff reads left to right. Message flows connect pools, and a pool can be drawn without contents. Lanes are one level deep.</p>
 </div>
 </div>
 <div class="feature-item">
 <div aria-hidden="true" class="feature-icon">◆</div>
 <div>
 <h3>BPMN 2.0 Correct Shapes</h3>
-<p>Start/end events, user/service/script/receive/send tasks, and XOR/AND/OR gateways are rendered with BPMN visual notation, not flowchart approximations. Plain intermediate events, collapsed sub-processes, and text notes are drawn too. Timer, message, and error markers are on the roadmap.</p>
+<p>Start/end events, user/service/script/receive/send tasks, and XOR/AND/OR gateways are rendered with BPMN visual notation, not flowchart approximations. So are events with their triggers, boundary events, sub-processes and call activities, and data objects and stores.</p>
 </div>
 </div>
 <div class="feature-item">
@@ -371,7 +371,7 @@
 <div aria-hidden="true" class="feature-icon">🎨</div>
 <div>
 <h3>Mermaid Theme Integration</h3>
-<p>The Mermaid 13 adapter reads the host's live theme variables, and host tests cover it. The npm release for Mermaid 12 predates that work.</p>
+<p>The published 0.1.1 plugin uses theme-aware SVG styling. The Mermaid 13 adapter, available as a source build, reads live Mermaid theme variables, so a Theme Builder palette applies to a <code>bpmn-beta</code> diagram the same way it applies to a flowchart.</p>
 </div>
 </div>
 <div class="feature-item">
@@ -419,9 +419,9 @@
 <li><span class="scope-yes">✓</span> Compatible with Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, Cursor, VS Code, and all other Agent Skills-conformant platforms.</li>
 <li><span class="scope-no">✗</span> Not executable BPMN: no process engine, no token simulation, no runtime semantics.</li>
 <li><span class="scope-no">✗</span> Not BPMN XML round-tripping: no import or export of BPMN 2.0 XML files.</li>
-<li><span class="scope-no">✗</span> Not full BPMN 2.0 conformance: choreography, conversation, boundary events, transactions, and data objects are out of scope for v1.</li>
+<li><span class="scope-no">✗</span> Not full BPMN 2.0 conformance: event sub-processes, transactions, nested lanes, vertical layout, and choreography and conversation diagrams are not drawn.</li>
 <li><span class="scope-no">✗</span> Not a production Mermaid plugin yet: npm carries 0.1.1 for Mermaid 12.4.1, and the Mermaid 13 build is installed from source.</li>
-<li><span class="scope-no">✗</span> Not the upstream Mermaid BPMN implementation: Mermaid's maintainers plan their own first-party package.</li>
+<li><span class="scope-no">✗</span> Not the upstream Mermaid BPMN implementation: Mermaid's maintainers have proposed a diagram of their own and have not decided on it.</li>
 <li><span class="scope-no">✗</span> A replacement for BABOK, BPM CBOK, APQC, or any other body of knowledge -- it references these standards but does not reproduce them.</li>
 </ul>
 </div>
@@ -431,7 +431,7 @@
 <div class="section-label">Build Progress</div>
 <h2>Where the project is</h2>
 <p style="font-size:0.875rem;color:var(--color-muted);margin-bottom:0.5rem;">
-                The plugin runs on Mermaid 13 from source. The next phase publishes that build and widens the element set.
+                The 0.2.0 source runs on Mermaid 13. The next step publishes it.
               </p>
 <ul class="progress-track">
 <li class="progress-phase">
@@ -444,36 +444,29 @@
 <li class="progress-phase">
 <span class="progress-marker progress-marker--done">✓</span>
 <div class="progress-phase-content">
-<p class="progress-phase-title">Plugin on npm for Mermaid 12 <span class="phase-pill phase-pill--shipped">Shipped</span></p>
-<p class="progress-phase-desc"><code>@okhp3/mermaid-diagram-bpmn</code> 0.1.1 is on npm. It pairs with Mermaid 12.4.1 through the earlier plugin API and does not render on Mermaid 13.</p>
+<p class="progress-phase-title">v0.1: Pools, Lanes &amp; Plugin API <span class="phase-pill phase-pill--shipped">Shipped</span></p>
+<p class="progress-phase-desc">Pools, lanes, and message flows (all experimental) and a Mermaid External Diagram adapter. Published to npm as <code>@okhp3/mermaid-diagram-bpmn</code> 0.1.1, which pairs with Mermaid 12.4.1 and uses the legacy plugin API.</p>
 </div>
 </li>
 <li class="progress-phase">
 <span class="progress-marker progress-marker--active">→</span>
 <div class="progress-phase-content">
-<p class="progress-phase-title">Mermaid 13 adapter &amp; lane-aware layout <span class="phase-pill phase-pill--active">In Source</span></p>
-<p class="progress-phase-desc">The 0.2.0 candidate on the main branch runs on the Mermaid 13 plugin contract. It adds shared columns across lanes and pools, flows routed on horizontal and vertical lines, wrapped labels, live theme variables, and plain-text output. The test suite checks routing on twenty fixed diagrams and 400 seeded random ones. Not on npm yet.</p>
-</div>
-</li>
-<li class="progress-phase">
-<span class="progress-marker progress-marker--done">✓</span>
-<div class="progress-phase-content">
-<p class="progress-phase-title">User guide &amp; agent reference <span class="phase-pill phase-pill--shipped">Shipped</span></p>
-<p class="progress-phase-desc">A seven-page guide with rendered figures, example files that the test suite parses, a one-page reference for agents, and an llms.txt index served by the app.</p>
+<p class="progress-phase-title">v0.2: Mermaid 13 Adapter <span class="phase-pill phase-pill--active">In Progress</span></p>
+<p class="progress-phase-desc">The 0.2.0 source rebuilds the engine for Mermaid 13 and is browser-tested against <code>mermaid@13.0.0</code>. Every line is read or reported, layout uses one column grid with routed connectors and wrapped labels, and the element set covers triggers, boundary events, call activities, data, and groups. Its tests include the 22 reference models of the BPMN Model Interchange Working Group. Not yet published to npm. A <a href="https://github.com/OKHP3/mermaid-diagram-bpmn/blob/main/docs/guide/README.md" rel="noopener noreferrer" target="_blank">user guide</a> and a one-page agent reference are in the repository.</p>
 </div>
 </li>
 <li class="progress-phase">
 <span class="progress-marker progress-marker--planned">○</span>
 <div class="progress-phase-content">
 <p class="progress-phase-title">v1.0: Full Plugin <span class="phase-pill phase-pill--planned">Planned</span></p>
-<p class="progress-phase-desc">Langium grammar (replaces the hand-written parser), messages for lines the parser cannot read, timer, message, and boundary events, data objects, and a stable 1.0 syntax.</p>
+<p class="progress-phase-desc">Publish the Mermaid 13 build to npm, settle a stable 1.0 syntax, and move the plugin to a keyword of its own.</p>
 </div>
 </li>
 <li class="progress-phase">
 <span class="progress-marker progress-marker--planned">○</span>
 <div class="progress-phase-content">
-<p class="progress-phase-title">Upstream Mermaid BPMN <span class="phase-pill phase-pill--planned">Upstream Plan</span></p>
-<p class="progress-phase-desc">Mermaid's maintainers plan a first-party BPMN plugin after version 13; the specification is in issue <a href="https://github.com/mermaid-js/mermaid/issues/9252" rel="noopener noreferrer" target="_blank">#9252</a>. This project stays an independent plugin, shares examples and test findings on that thread, and will change its keyword before the first-party package ships.</p>
+<p class="progress-phase-title">Upstream Mermaid BPMN <span class="phase-pill phase-pill--planned">Not Decided</span></p>
+<p class="progress-phase-desc">Mermaid's maintainers have proposed a BPMN diagram of their own in issue <a href="https://github.com/mermaid-js/mermaid/issues/9252" rel="noopener noreferrer" target="_blank">#9252</a> and have not decided on it. This project stays an independent plugin, shares examples and test findings on that thread, and will move to a keyword of its own before Mermaid ships one.</p>
 </div>
 </li>
 <li class="progress-phase">
@@ -520,7 +513,7 @@
 </summary>
 <div class="collapsible-body">
 <p style="font-size:0.875rem;color:var(--color-muted);margin-bottom:0.75rem;">
-                    The bpmn-beta element vocabulary, flow operators, and pool/lane rules that the parser on the main branch reads today.
+                    A core subset of the bpmn-beta vocabulary, flow operators, and pool/lane rules. The DSL specification in the repository has the full syntax, including triggers, boundary events, data, and markers.
                   </p>
 <div class="section-label" style="margin-top:0.5rem;">Event Keywords</div>
 <div style="overflow-x:auto;">
@@ -588,7 +581,6 @@
 <li>Lanes are one level deep. Nested lanes are explicitly deferred to a later version.</li>
 <li>IDs follow the pattern <code style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--okh-orange);">[A-Za-z_][A-Za-z0-9_]*</code>; short IDs like <code style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--okh-orange);">s1</code>, <code style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--okh-orange);">t1</code>, <code style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--okh-orange);">g1</code> are recommended.</li>
 <li>Comments: <code style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--okh-orange);">%%</code>, following Mermaid convention.</li>
-<li>One flow per line. Chained flows such as <code style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--okh-orange);">a --&gt; b --&gt; c</code> are not read.</li>
 </ul>
 <div class="section-label" style="margin-top:1rem;">What's Deferred (Not in v1)</div>
 <p style="font-size:0.875rem;color:var(--color-muted);line-height:1.7;margin-top:0.5rem;">
@@ -606,7 +598,7 @@
 <div class="faq-list">
 <div class="faq-item">
 <p class="faq-q">Is this an official Mermaid diagram type?</p>
-<p class="faq-a">No. It is an independent, open-source external plugin. Mermaid's maintainers plan their own first-party BPMN package after version 13, and that package is specified under the same <code>bpmn-beta</code> keyword. This plugin will move to a different keyword before it ships.</p>
+<p class="faq-a">No. It is an independent, open-source external plugin. Mermaid's maintainers have proposed a BPMN diagram of their own under the same <code>bpmn-beta</code> keyword and have not decided on it. Before Mermaid ships one, this plugin will move to a keyword of its own.</p>
 </div>
 <div class="faq-item">
 <p class="faq-q">Will this implement the full BPMN 2.0 spec?</p>
@@ -658,7 +650,7 @@
 <details class="project-record"><summary>Project details</summary><div class="meta-row">
 <div class="meta-item">
 <span class="meta-key">Status</span>
-<span class="meta-val"><span class="status-dot"></span>npm 0.1.1 for Mermaid 12; Mermaid 13 adapter in source</span>
+<span class="meta-val"><span class="status-dot"></span>npm 0.1.1 for Mermaid 12; 0.2.0 source for Mermaid 13</span>
 </div>
 <div class="meta-item">
 <span class="meta-key">Build Phase</span>

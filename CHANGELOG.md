@@ -2,12 +2,12 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
-## 2026-12-24: Bring three project pages current
+## 2026-12-24: Finish the project page refresh
 
-- `/projects/bpmn-for-mermaid/` now describes the plugin as it stands on its main branch: npm 0.1.1 for Mermaid 12.4.1, a Mermaid 13 adapter built from source, lane-aware layout, plain-text output, the wider keyword set, the user guide and agent reference, and the suite zip download. It states that the project is an independent plugin, that Mermaid plans a first-party BPMN package, and that this plugin will change its keyword before that package ships. The project links block uses the shared feature cards, because its former classes had no styles.
-- `/projects/mermaid-theme-builder/` moves from v0.6.1 to v0.14.0: Mermaid 13.0.0, 35 diagram families, document themes, the legibility check, color vision simulation, saved themes, and a roadmap that matches the repository. The privacy statements now mention the single aggregate Plausible pageview. The skill install examples keep their reviewed v0.6.1 pin.
+- `/projects/bpmn-for-mermaid/` now describes the plugin after its engine rebuild: the wider element set, every line read or reported, the column-grid layout, text output, the user guide and agent reference, and the suite zip download. It states that the project is an independent plugin, that a BPMN diagram of Mermaid's own has been proposed and is undecided, and that this plugin will move to a keyword of its own first. The project links block uses the shared feature cards, because its former classes had no styles.
+- `/projects/mermaid-theme-builder/` loses the remaining Mermaid 11.16.0, Vitest 4 and TypeScript 7.0 references.
 - `/skillz-forge/skillz-shield/` names release v1.1.0, the GitHub Marketplace listing and the six-hour scanner check.
-- Update the three project status records, `scripts/check-mtb-version.py`, and `replit.md`. Refresh generated HTML, search and universe data, the CSP policy file, and the two regional draft project-card summaries, with a provenance record for the changed English shelf.
+- Update the three project status records. Refresh generated HTML, search and universe data, the CSP policy file, and the two regional draft project-card summaries, with a provenance record for the changed English shelf.
 
 
 ## 2026-11-25: Mac Studio workbench upgrade skill
