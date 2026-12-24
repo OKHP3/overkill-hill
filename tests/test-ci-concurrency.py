@@ -266,6 +266,7 @@ class ConcurrencyTests(unittest.TestCase):
             'Upload local QA reports': 'local-qa-',
             'Upload failed CSP fixture report': 'csp-fixture-regressions-',
             'Upload theme-control revision evidence': 'theme-control-revisions-',
+            'Preserve BrandGuard font regression evidence': 'brandguard-font-regressions-',
             'Upload contrast audit report for fork pull requests': 'contrast-audit-',
             'Upload the validated Pages release artifact': 'validated-site-',
             'Upload third-party runtime inventory': 'third-party-runtime-',
@@ -1333,6 +1334,7 @@ esac
             'Upload the validated Pages release artifact': ['site-release'],
             'Upload third-party runtime inventory': ['third-party-runtime-report.json'],
             'Upload live-edge monitoring report': ['assets/audit/live-edge-report.json'],
+            'Preserve BrandGuard font regression evidence': ['brandguard-font-report.json'],
         }
         uploads = artifact_upload_steps(VALIDATE)
         self.assertEqual(
