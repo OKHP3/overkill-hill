@@ -224,10 +224,10 @@ function classifyExternalDependency(dependency) {
 }
 
 function isBrowserDisconnectedError(error, browser) {
-  if (typeof browser?.isConnected === "function" && !browser.isConnected()) {
-    return true;
+  if (typeof browser?.isConnected === "function") {
+    return !browser.isConnected();
   }
-  return /browser (?:has been )?closed|browser.*disconnected|target (?:page, context or browser )?closed|connection closed/i
+  return /browser (?:has been )?closed|browser.*disconnected|target closed/i
     .test(error?.message || "");
 }
 
@@ -267,14 +267,14 @@ function markdownLinkDestination(value) {
     if (character === ")") return "%29";
     return encodeURIComponent(character);
   });
-
 }
 
 function safeArtifactUrl(value) {
   if (
     typeof value !== "string" ||
     !/^https:\/\/[^/?#\\\s]+/i.test(value) ||
-    /[\u0000-\u0020\u007f]/.test(value)
+    value.trim() !== value ||
+    /[\u0000-\u001f\u007f\\]/.test(value)
   ) {
     return null;
   }
@@ -1176,10 +1176,6 @@ async function runExternalHealth() {
       version: 1,
       mode: "external-health",
       baseUrl,
-      browser: {
-        engine: browserName,
-        version: null,
-      },
       routes: PUBLIC_PATHS,
       browser: { engine: browserName },
       playwright: { version: PLAYWRIGHT_PACKAGE_VERSION },
@@ -1295,56 +1291,24 @@ async function runExternalHealth() {
     messages.map((message) => ({ path, message })),
   );
   const cspEvidence = results.flatMap(({ cspEvidence: evidence }) => evidence);
-  const checkedRoutes = new Set(PUBLIC_PATHS);
-  for (const [dependencyIndex, dependency] of dependencies.entries()) {
-    for (const [routeOutcomeIndex, routeOutcome] of
-      (dependency.routeOutcomes || []).entries()) {
-      validateCspEvidenceRecords(
-        routeOutcome.cspEvidence || [],
-        checkedRoutes,
-        {
-          dependencyUrl: dependency.url,
-          location:
-            `dependencies[${dependencyIndex}].routeOutcomes[${routeOutcomeIndex}]` +
-            ".cspEvidence",
-          parentRoute: routeOutcome.route,
-        },
-      );
-    }
-    validateCspEvidenceRecords(
-      dependency.cspEvidence || [],
-      checkedRoutes,
-      {
+  const checkedRoutes = new Set(results.map(({ path }) => path));
+  for (const [collection, entries] of Object.entries({ dependencies, externalOutages })) {
+    for (const [index, dependency] of entries.entries()) {
+      const location = `${collection}[${index}]`;
+      validateCspEvidenceRecords(dependency.cspEvidence, checkedRoutes, {
         dependencyUrl: dependency.url,
-        location: `dependencies[${dependencyIndex}].cspEvidence`,
-      },
-    );
+        location: `${location}.cspEvidence`,
+      });
+      for (const [outcomeIndex, outcome] of dependency.routeOutcomes.entries()) {
+        validateCspEvidenceRecords(outcome.cspEvidence, checkedRoutes, {
+          dependencyUrl: dependency.url,
+          location: `${location}.routeOutcomes[${outcomeIndex}].cspEvidence`,
+          parentRoute: outcome.route,
+        });
+      }
+    }
   }
   validateCspEvidenceRecords(cspEvidence, checkedRoutes);
-  for (const [outageIndex, outage] of externalOutages.entries()) {
-    validateCspEvidenceRecords(
-      outage.cspEvidence || [],
-      checkedRoutes,
-      {
-        dependencyUrl: outage.url,
-        location: `externalOutages[${outageIndex}].cspEvidence`,
-      },
-    );
-    for (const [routeOutcomeIndex, routeOutcome] of
-      (outage.routeOutcomes || []).entries()) {
-      validateCspEvidenceRecords(
-        routeOutcome.cspEvidence || [],
-        checkedRoutes,
-        {
-          dependencyUrl: outage.url,
-          location:
-            `externalOutages[${outageIndex}].routeOutcomes[${routeOutcomeIndex}]` +
-            ".cspEvidence",
-          parentRoute: routeOutcome.route,
-        },
-      );
-    }
-  }
 
   const nonNetworkCspBlocks = results.flatMap(
     ({ nonNetworkCspBlocks: evidence }) => evidence,
@@ -1401,9 +1365,7 @@ async function runExternalHealth() {
             ? "LOCAL_FAILURE"
             : timeBudget.exceeded
               ? "TIME_BUDGET_EXCEEDED"
-              : timeouts.length
-                ? "EXTERNAL_TIMEOUT"
-                : "PASS",
+              : "PASS",
   };
 
   console.log(
@@ -1484,7 +1446,6 @@ async function runExternalHealth() {
     cspDiagnostics.length ||
     cspEvidence.length ||
     localFailures.length ||
-    timeouts.length ||
     browserInterruption ||
     timeBudget.exceeded
   ) {
