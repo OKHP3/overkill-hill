@@ -10,6 +10,8 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   example pinned to the new tag, and a corrected privacy answer: the app counts page views with Plausible.
 - Skillz Forge and Skillz Shield: the process capture pathway as it works today, and Shield v1.1.0 on the GitHub Marketplace.
 - Status records for these four, with the matching units on the en-GB, es-MX and French pages.
+- BPMN for Mermaid, SHOAL and the Mac Studio workbench: the project links are cards again. Their old classes had no
+  style rules, so the links ran together as one paragraph.
 
 ## 2026-11-25: Mac Studio workbench upgrade skill
 

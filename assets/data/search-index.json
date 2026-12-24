@@ -851,6 +851,10 @@
         "What the project does",
         "What this is, and what it isn't",
         "Where the project is",
+        "Try the Playground ↗",
+        "GitHub Repo ↗",
+        "Agent Skills Browser ↗",
+        "User Guide ↗",
         "What it is",
         "Why bpmn-beta is the visual output layer, not the whole product",
         "The 15 core skills -- grouped by layer",
@@ -922,9 +926,9 @@
       "url": "/projects/bpmn-for-mermaid/#project-surfaces",
       "title": "Where to find the project — BPMN for Mermaid | OverKill Hill P³™",
       "category": "Project",
-      "description": "Project Surfaces Where to find the project ▶ Try the Playground In-browser parser and SVG renderer. Paste bpmn-beta, see output. ◻ GitHub Repo Full source, DSL spec, architecture notes, and decision log.",
+      "description": "Project Surfaces Where to find the project ▶ Try the Playground ↗ In-browser parser and SVG renderer. Paste bpmn-beta, see output. ◻ GitHub Repo ↗ Full source, DSL spec, architecture notes, and decision log.",
       "headings": [],
-      "body": "Project Surfaces Where to find the project ▶ Try the Playground In-browser parser and SVG renderer. Paste bpmn-beta, see output. ◻ GitHub Repo Full source, DSL spec, architecture notes, and decision log. ⬡ Agent Skills Browser Browse and download the 15 core BP-SKILL agent skills, one at a time or as a suite ZIP, with variable layer templates.",
+      "body": "Project Surfaces Where to find the project ▶ Try the Playground ↗ In-browser parser and SVG renderer. Paste bpmn-beta, see output. ◻ GitHub Repo ↗ Full source, DSL spec, architecture notes, and decision log. ⬡ Agent Skills Browser ↗ Browse and download the 15 core BP-SKILL agent skills, one at a time or as a suite ZIP, with variable layer templates. ☰ User Guide ↗ A first diagram, every construct with a picture, embedding, and troubleshooting. One page is written for AI agents.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
@@ -1551,6 +1555,10 @@
         "AI Runtimes",
         "Storage Architecture",
         "Key Decisions",
+        "Skillz Forge ↗",
+        "Download the Skill ↗",
+        "Install Guide ↗",
+        "Source on GitHub ↗",
         "Hardware planning and research",
         "Hardware unboxed, OS baseline",
         "Development foundation",
@@ -1570,6 +1578,13 @@
         "Token Routing: How Requests Flow",
         "Capability Map: What the Workbench Can Do",
         "Physical Architecture: Where Everything Lives",
+        "GitHub Repository ↗",
+        "Stack Upgrade Skill ↗",
+        "Apple Mac Studio ↗",
+        "Ollama ↗",
+        "Open WebUI ↗",
+        "OpenClaw ↗",
+        "LM Studio ↗",
         "Need a local AI workbench designed for your workflow?"
       ],
       "body": "Availability: Published build journal. Maturity: Dated build record; current readiness unverified. Evidence: May 30 benchmark recorded; August 2 report leaves end-to-end RAG unverified. Delivery: unknown. OverKill Hill P³™ › Projects › Mac Studio Local AI Workbench May 2026 build journal Mac Studio Local AI Workbench A documented local AI build on Apple Silicon, from first boot to a restorable baseline. Dated build record; current readiness unverified. May 30 benchmark recorded; August 2 report leaves end-to-end RAG unverified. Status and source Availability: Published build journal. Maturity: Dated build record; current readiness unverified."
@@ -1596,9 +1611,9 @@
       "url": "/projects/mac-studio-local-ai-workbench/#links",
       "title": "Build Your Own — Mac Studio Local AI Workbench | OverKill Hill P³™",
       "category": "Project",
-      "description": "Build Your Own Build Your Own Everything you need to replicate this stack. 🐙 GitHub Repository Docs, scripts, manifests, and BYOLAI guide 🧰 Stack Upgrade Skill Keep the stack current with backups and rollback 🖥️ Apple…",
+      "description": "Build Your Own Build Your Own Everything you need to replicate this stack. 🐙 GitHub Repository ↗ Docs, scripts, manifests, and BYOLAI guide 🧰 Stack Upgrade Skill ↗ Keep the stack current with backups and rollback 🖥️…",
       "headings": [],
-      "body": "Build Your Own Build Your Own Everything you need to replicate this stack. 🐙 GitHub Repository Docs, scripts, manifests, and BYOLAI guide 🧰 Stack Upgrade Skill Keep the stack current with backups and rollback 🖥️ Apple Mac Studio Compare models: the hardware foundation 🦙 Ollama Local model inference server: start here 💬 Open WebUI Browser-based chat interface over Ollama 🦞 OpenClaw Autonomous local AI agent runtime 🎛️ LM Studio Desktop model workspace and GUI",
+      "body": "Build Your Own Build Your Own Everything you need to replicate this stack. 🐙 GitHub Repository ↗ Docs, scripts, manifests, and BYOLAI guide 🧰 Stack Upgrade Skill ↗ Keep the stack current with backups and rollback 🖥️ Apple Mac Studio ↗ Compare models: the hardware foundation 🦙 Ollama ↗ Local model inference server: start here 💬 Open WebUI ↗ Browser-based chat interface over Ollama 🦞 OpenClaw ↗ Autonomous local AI agent runtime 🎛️ LM Studio ↗ Desktop model workspace and GUI",
       "parent": "/projects/mac-studio-local-ai-workbench/"
     },
     {
@@ -1946,6 +1961,14 @@
         "Build Your Own",
         "Key Decisions",
         "One Reef, Every Screen",
+        "GitHub Repository ↗",
+        "Build Your Reef ↗",
+        "Connect Your Fish ↗",
+        "Users and Roles ↗",
+        "Remote Access ↗",
+        "Ollama ↗",
+        "Open WebUI ↗",
+        "Tailscale ↗",
         "Want a shoal for your home or office?"
       ],
       "body": "Availability: Published field guide. Maturity: Reference documentation; no hosted service. Evidence: Repository ships guides, reference builds and June 2026 research; the household reef is described from the owner's December 2026 account. Delivery: unknown. OverKill Hill P³™ › Projects › SHOAL Field guide · December 2026 SHOAL Shared Home/Office AI, Locally. One machine runs the models, and every screen in the house reaches it. Reference documentation; no hosted service. Delivery unverified. Status and source Availability: Published field guide. Maturity: Reference documentation; no hosted service."
@@ -1981,9 +2004,9 @@
       "url": "/projects/safety-of-the-ai-shoal/#links",
       "title": "Build Your Own — SHOAL: Shared Home/Office AI, Locally | OverKill Hill P³™",
       "category": "Project",
-      "description": "Build Your Own Build Your Own Everything you need to stand up a shoal of your own. 🐙 GitHub Repository Guides, reference builds and research 🪸 Build Your Reef The Ollama and Open WebUI install path 🐟 Connect Your Fish…",
+      "description": "Build Your Own Build Your Own Everything you need to stand up a shoal of your own. 🐙 GitHub Repository ↗ Guides, reference builds and research 🪸 Build Your Reef ↗ The Ollama and Open WebUI install path 🐟 Connect Your…",
       "headings": [],
-      "body": "Build Your Own Build Your Own Everything you need to stand up a shoal of your own. 🐙 GitHub Repository Guides, reference builds and research 🪸 Build Your Reef The Ollama and Open WebUI install path 🐟 Connect Your Fish Browser access from every kind of device 👪 Users and Roles Accounts, groups and kid-safe models 🧭 Remote Access The optional Tailscale route back home 🦙 Ollama Local model inference server 💬 Open WebUI The shared browser workspace 🔐 Tailscale Private access to the reef from anywhere",
+      "body": "Build Your Own Build Your Own Everything you need to stand up a shoal of your own. 🐙 GitHub Repository ↗ Guides, reference builds and research 🪸 Build Your Reef ↗ The Ollama and Open WebUI install path 🐟 Connect Your Fish ↗ Browser access from every kind of device 👪 Users and Roles ↗ Accounts, groups and kid-safe models 🧭 Remote Access ↗ The optional Tailscale route back home 🦙 Ollama ↗ Local model inference server 💬 Open WebUI ↗ The shared browser workspace 🔐 Tailscale ↗ Private access to the reef from anywhere",
       "parent": "/projects/safety-of-the-ai-shoal/"
     },
     {
