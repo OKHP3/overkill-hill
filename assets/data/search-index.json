@@ -892,7 +892,7 @@
       "category": "Project",
       "description": "Build Progress Where the project is The prototype became a published plugin. Version 0.2.0 rebuilds it for Mermaid 13. ✓ Prototype Shipped Hand-written line parser, automatic layout, and SVG renderer with no bpmn-js.",
       "headings": [],
-      "body": "Build Progress Where the project is The prototype became a published plugin. Version 0.2.0 rebuilds it for Mermaid 13. ✓ Prototype Shipped Hand-written line parser, automatic layout, and SVG renderer with no bpmn-js. Showed that a readable text language can draw BPMN shapes inside Mermaid. ✓ v0.1: npm Plugin Shipped Published to npm in August 2026. Use the tested pairing with Mermaid 12.4.1. ✓ v0.2: Mermaid 13 Built Rebuilt engine, the rest of the descriptive element set, position-aware errors, editor support, accessibility titles, theme colors, and tests. ○ v1.0: Stable Syntax Planned Lock the syntax after community feedback.",
+      "body": "Build Progress Where the project is The prototype became a published plugin. Version 0.2.0 rebuilds it for Mermaid 13. ✓ Prototype Shipped Hand-written line parser, automatic layout, and SVG renderer with no bpmn-js. Showed that a readable text language can draw BPMN shapes inside Mermaid. ✓ v0.1: npm Plugin Shipped Published to npm in August 2026. Use the tested pairing with Mermaid 12.4.1. ✓ v0.2: Mermaid 13 Shipped Rebuilt engine, the rest of the descriptive element set, position-aware errors, editor support, accessibility titles, theme colors, and tests. ○ v1.0: Stable Syntax Planned Lock the syntax after community feedback.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
@@ -935,9 +935,9 @@
       "url": "/projects/bpmn-for-mermaid/#prototype-status",
       "title": "What's working, what's not — BPMN for Mermaid | OverKill Hill P³™",
       "category": "Project",
-      "description": "Current Prototype Status What's working, what's not Use the playground or build the 0.2.0 source candidate for Mermaid 13.0.0. On December 24, 2026, npm still distributes @okhp3/mermaid-diagram-bpmn 0.1.1.",
+      "description": "Current Prototype Status What's working, what's not Version 0.2.0 of @okhp3/mermaid-diagram-bpmn is on npm and needs Mermaid 13 . The older 0.1.1 is for Mermaid 12.4.1. It cannot run on Mermaid 13.",
       "headings": [],
-      "body": "Current Prototype Status What's working, what's not Use the playground or build the 0.2.0 source candidate for Mermaid 13.0.0. On December 24, 2026, npm still distributes @okhp3/mermaid-diagram-bpmn 0.1.1. Pair that legacy package with Mermaid 12.4.1. It cannot run on Mermaid 13. ✓ Version 0.2.0 is a Mermaid 13 diagram plugin. It runs in the browser, in Node, and on Mermaid's command line. ✓ Draws events, activities, five gateways, data, notes, groups, pools, lanes, and flows, with markers for loops, repeated work, and compensation. ✓ The project tests text adaptations of 22 BPMN Model Interchange Working Group examples. The coverage page lists the features the language cannot express in those examples.",
+      "body": "Current Prototype Status What's working, what's not Version 0.2.0 of @okhp3/mermaid-diagram-bpmn is on npm and needs Mermaid 13 . The older 0.1.1 is for Mermaid 12.4.1. It cannot run on Mermaid 13. ✓ Version 0.2.0 is a Mermaid 13 diagram plugin. It runs in the browser, in Node, and on Mermaid's command line. ✓ Draws events, activities, five gateways, data, notes, groups, pools, lanes, and flows, with markers for loops, repeated work, and compensation. ✓ The project tests text adaptations of 22 BPMN Model Interchange Working Group examples. The coverage page lists the features the language cannot express in those examples. ✓ Also draws the process in text characters, for terminals, code comments, and pull requests. ✓ Every line of a file is understood or reported with its position.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
