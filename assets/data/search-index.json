@@ -1660,12 +1660,12 @@
       "headings": [
         "About the project",
         "The Missing Layer",
-        "v0.15.0: Shipped Dec 2026",
+        "v0.16.0: Shipped Dec 2026",
         "A governance workbench, not a diagram editor",
         "What you get here that you don't get from prompting an LLM",
         "Who uses Mermaid Theme Builder",
         "Six community pain points MTB addresses",
-        "What shipped from v0.7 to v0.15",
+        "What shipped from v0.7 to v0.16",
         "Hypothesis Validated",
         "What it's built on",
         "What the builder does",
@@ -1736,7 +1736,7 @@
         "Useful subset, honestly scoped",
         "Need a Mermaid governance layer for your stack?"
       ],
-      "body": "Availability: Published project. Maturity: Release v0.15.0, December 2026. Evidence: Source description only. Delivery: unknown. overkillhill.com / projects / mermaid-theme-builder Mermaid Theme Builder A visual workbench for designing, previewing, and exporting Mermaid diagram themes. Release v0.15.0, December 2026. Operation unverified. Status and source Availability: Published project. Maturity: Release v0.15.0, December 2026. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-12-24). Community Tool Open Source ⤢ Launch Theme Builder Read Research Report View Source on GitHub About the project Visual governance for AI-generated Mermaid diagrams."
+      "body": "Availability: Published project. Maturity: Release v0.16.0, December 2026. Evidence: Source description only. Delivery: unknown. overkillhill.com / projects / mermaid-theme-builder Mermaid Theme Builder A visual workbench for designing, previewing, and exporting Mermaid diagram themes. Release v0.16.0, December 2026. Operation unverified. Status and source Availability: Published project. Maturity: Release v0.16.0, December 2026. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-12-24). Community Tool Open Source ⤢ Launch Theme Builder Read Research Report View Source on GitHub About the project Visual governance for AI-generated Mermaid diagrams."
     },
     {
       "url": "/projects/mermaid-theme-builder/#features",
@@ -1776,11 +1776,11 @@
     },
     {
       "url": "/projects/mermaid-theme-builder/#release",
-      "title": "v0.15.0: Shipped Dec 2026 — Mermaid Theme Builder | OverKill Hill P³™",
+      "title": "v0.16.0: Shipped Dec 2026 — Mermaid Theme Builder | OverKill Hill P³™",
       "category": "Project",
-      "description": "Current Release v0.15.0: Shipped Dec 2026 Version v0.15.0: shipped Dec 2026 Active Sprint v0.15.x Mermaid 13 Themes License MIT: free always Runtime Browser-only · no server · no account Live Tool…",
+      "description": "Current Release v0.16.0: Shipped Dec 2026 Version v0.16.0: shipped Dec 2026 Active Sprint v0.16.x Document Destinations License MIT: free always Runtime Browser-only · no server · no account Live Tool…",
       "headings": [],
-      "body": "Current Release v0.15.0: Shipped Dec 2026 Version v0.15.0: shipped Dec 2026 Active Sprint v0.15.x Mermaid 13 Themes License MIT: free always Runtime Browser-only · no server · no account Live Tool okhp3.github.io/mermaid-theme-builder ↗ Source github.com/OKHP3/mermaid-theme-builder ↗ Mermaid.js 13.0.0 in the app; hosts such as GitHub and Notion run their own versions",
+      "body": "Current Release v0.16.0: Shipped Dec 2026 Version v0.16.0: shipped Dec 2026 Active Sprint v0.16.x Document Destinations License MIT: free always Runtime Browser-only · no server · no account Live Tool okhp3.github.io/mermaid-theme-builder ↗ Source github.com/OKHP3/mermaid-theme-builder ↗ Mermaid.js 13.0.0 in the app; hosts such as GitHub and Notion run their own versions",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -1803,11 +1803,11 @@
     },
     {
       "url": "/projects/mermaid-theme-builder/#since-v06",
-      "title": "What shipped from v0.7 to v0.15 — Mermaid Theme Builder | OverKill Hill P³™",
+      "title": "What shipped from v0.7 to v0.16 — Mermaid Theme Builder | OverKill Hill P³™",
       "category": "Project",
-      "description": "Since August 2026 (v0.6.1) What shipped from v0.7 to v0.15 ▤ Mermaid 13 themes Compare 34 themeable diagram types in Compose. Apply keeps the title, layout and curve settings you wrote.",
+      "description": "Since August 2026 (v0.6.1) What shipped from v0.7 to v0.16 ▤ Mermaid 13 themes Compare 34 themeable diagram types in Compose. Apply keeps the title, layout and curve settings you wrote.",
       "headings": [],
-      "body": "Since August 2026 (v0.6.1) What shipped from v0.7 to v0.15 ▤ Mermaid 13 themes Compare 34 themeable diagram types in Compose. Apply keeps the title, layout and curve settings you wrote. Choose a destination to see its export in the preview and diff. The default export targets Mermaid 10 through 13. ◐ One stylesheet for a site Export a page theme as CSS for Mermaid 13. Set a dark theme for readers who prefer it, or use the switch already on your site. For a single figure, download SVG or PNG with the theme background and font. ▤ Document Themes Paste a whole Markdown document. The builder finds every Mermaid block, previews each one before and after, and saves the document with the changes you choose. Prose, existing settings, and skipped diagrams stay as they were.",
+      "body": "Since August 2026 (v0.6.1) What shipped from v0.7 to v0.16 ▤ Mermaid 13 themes Compare 34 themeable diagram types in Compose. Apply keeps the title, layout and curve settings you wrote. Choose a destination to see its export in the preview and diff. The default export targets Mermaid 10 through 13. ◐ One stylesheet for a site Export a page theme as CSS for Mermaid 13. Set a dark theme for readers who prefer it, or use the switch already on your site. For a single figure, download SVG or PNG with the theme background and font. ▤ Document Themes Paste a whole Markdown document. The builder finds every Mermaid block, previews each one before and after, and saves the document with the changes you choose. Prose, existing settings, and skipped diagrams stay as they were.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
