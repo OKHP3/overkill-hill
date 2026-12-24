@@ -1,7 +1,7 @@
 {
   "site": "https://overkillhill.com",
   "generated": "static",
-  "count": 194,
+  "count": 195,
   "entries": [
     {
       "url": "/",
@@ -847,6 +847,7 @@
         "BP-SKILL",
         "What's working, what's not",
         "The gap Mermaid has always had",
+        "Where Mermaid, BPMN, and agent skills meet",
         "What the project does",
         "What this is, and what it isn't",
         "Where the project is",
@@ -857,6 +858,7 @@
         "Install the suite",
         "The current options",
         "bpmn-beta",
+        "Four repositories, one owner for each thing",
         "Mermaid-Native DSL",
         "Pools & Lanes",
         "BPMN Shapes",
@@ -929,9 +931,9 @@
       "url": "/projects/bpmn-for-mermaid/#prototype-status",
       "title": "What's working, what's not — BPMN for Mermaid | OverKill Hill P³™",
       "category": "Project",
-      "description": "Current Prototype Status What's working, what's not As of December 23, 2026, npm has @okhp3/mermaid-diagram-bpmn 0.1.1, which needs Mermaid 12.4.1 or earlier and does not work on Mermaid 13.",
+      "description": "Current Prototype Status What's working, what's not The playground and the source on GitHub are version 0.2.0, for Mermaid 13. It is not on npm yet.",
       "headings": [],
-      "body": "Current Prototype Status What's working, what's not As of December 23, 2026, npm has @okhp3/mermaid-diagram-bpmn 0.1.1, which needs Mermaid 12.4.1 or earlier and does not work on Mermaid 13. Version 0.2.0, for Mermaid 13, is built and tested but not yet published. ✓ Version 0.2.0 is a Mermaid 13 diagram plugin. It runs in the browser, in Node, and on Mermaid's command line. ✓ Draws events, activities, five gateways, data, notes, groups, pools, lanes, and flows. ✓ Also draws the process in text characters, for terminals, code comments, and pull requests. ✓ Every line of a file is understood or reported with its position. ✓ Editor support through Mermaid's language server: errors while typing, hover, rename, completion, and outline. ⚠ Pre-1.0. The syntax can still change.",
+      "body": "Current Prototype Status What's working, what's not The playground and the source on GitHub are version 0.2.0, for Mermaid 13. It is not on npm yet. As of December 23, 2026, npm has @okhp3/mermaid-diagram-bpmn 0.1.1, which needs Mermaid 12.4.1 or earlier and does not work on Mermaid 13. ✓ Version 0.2.0 is a Mermaid 13 diagram plugin. It runs in the browser, in Node, and on Mermaid's command line. ✓ Draws events, activities, five gateways, data, notes, groups, pools, lanes, and flows, with markers for loops, repeated work, and compensation. ✓ Reads and draws the 22 reference models of the BPMN Model Interchange Working Group in the project's own tests. The coverage page lists what five of them need that the language cannot write.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
@@ -941,6 +943,15 @@
       "description": "Related Mermaid Theme Builder ↗ Mermaid.js Theming Docs ↗ BPMN.org ↗ OMG BPMN 2.0 Spec ↗ Mermaid GitHub ↗ All OverKill Hill Projects",
       "headings": [],
       "body": "Related Mermaid Theme Builder ↗ Mermaid.js Theming Docs ↗ BPMN.org ↗ OMG BPMN 2.0 Spec ↗ Mermaid GitHub ↗ All OverKill Hill Projects",
+      "parent": "/projects/bpmn-for-mermaid/"
+    },
+    {
+      "url": "/projects/bpmn-for-mermaid/#where-it-fits",
+      "title": "Where Mermaid, BPMN, and agent skills meet — BPMN for Mermaid | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Where It Fits Where Mermaid, BPMN, and agent skills meet A written procedure for an AI agent and a business process have the same parts: steps, an order, decisions, exceptions, and somebody who acts.",
+      "headings": [],
+      "body": "Where It Fits Where Mermaid, BPMN, and agent skills meet A written procedure for an AI agent and a business process have the same parts: steps, an order, decisions, exceptions, and somebody who acts. Three layers describe them, and each has its own job. Layer What it says Written as Process Who acts, when, what waits for a person, and what happens when it goes wrong bpmn-beta Skill How one step is done SKILL.md and its files Run What a machine does right now An engine, a script, or Mermaid's agentflow BPMN has a sign for the seam between the first two. The plus on an activity means \"the steps are somewhere else\", and a skill's reference file is that somewhere else.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
