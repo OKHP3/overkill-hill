@@ -31,6 +31,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
+from functools import cache
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, NamedTuple
@@ -61,9 +62,6 @@ GITHUB_PAGES_ACCEPTED_LIMITATIONS = {
     "cache-control": "GitHub Pages controls HTML caching at the edge, so this verifier records the observed header but does not treat the published value as enforceable here",
     "content-security-policy": "GitHub Pages cannot apply repository _headers; absence is recorded as a hosting limitation, and the CSP policy contents are not validated by this live-edge check",
 }
-HTML_CACHE_RE = re.compile(r"max-age=300\b", re.I)
-REVALIDATE_RE = re.compile(r"\bmust-revalidate\b", re.I)
-IMMUTABLE_RE = re.compile(r"\bimmutable\b", re.I)
 FINGERPRINT_VALUE_RE = re.compile(r"([0-9a-f]{8})", re.I)
 COMMIT_RE = re.compile(r"[0-9a-f]{40}", re.I)
 ASSET_CONTENT_TYPES = {
@@ -295,7 +293,8 @@ def is_accepted_hosting_block(check: dict[str, Any], hosting: str) -> bool:
         return False
     name = check.get("check", "")
     return (
-        name in {"sitemap cache policy", "search index cache policy"}
+        name in {"sitemap cache policy", "search index cache policy",
+                 "generated Atom feed cache policy", "release manifest cache policy"}
         or (name.startswith("route ") and name.endswith(" cache policy"))
         or name.startswith("asset /")
     )
@@ -342,58 +341,59 @@ def check_asset_content_type(
     return True
 
 
-def declared_asset_cache_policy(path: str) -> str | None:
-    """Return the Cache-Control that _headers declares for an asset path.
-
-    The repository places a more specific rule after the general one, so the
-    last matching rule wins. None means that no rule covers the path.
-    """
-    declared = None
-    pattern = None
+@cache
+def declared_header(name: str) -> str:
+    """Require a single global declaration, with no ambiguous overrides."""
+    selector = None
+    values = []
     for line in (ROOT / "_headers").read_text(encoding="utf-8").splitlines():
         if not line.strip() or line.lstrip().startswith("#"):
             continue
         if not line[0].isspace():
-            pattern = re.compile(
-                ".*".join(re.escape(part) for part in line.strip().split("*"))
-            )
+            selector = line.strip()
             continue
-        name, _, value = line.strip().partition(":")
-        if name.lower() == "cache-control" and pattern and pattern.fullmatch(path):
-            declared = value.strip()
-    return declared
+        field, _, value = line.strip().partition(":")
+        if field.lower() == name:
+            values.append((selector, value.strip()))
+    if len(values) != 1 or values[0][0] != "/*" or not values[0][1]:
+        raise ValueError(f"_headers must declare exactly one global {name} value")
+    return values[0][1]
 
 
-def cache_max_age(value: str) -> int | None:
-    match = re.search(r"max-age=([0-9]+)\b", value, re.I)
-    return int(match.group(1)) if match else None
+def response_headers(message: Any) -> dict[str, str]:
+    """Retain repeated fields so conflicting policies cannot hide in a dict."""
+    headers: dict[str, str] = {}
+    for key, value in message.items():
+        name = key.lower()
+        if name in headers and (name in SECURITY_HEADERS or name in {
+            "cache-control", "content-security-policy", "content-security-policy-report-only"
+        }):
+            headers[name] += ", " + value.strip()
+        else:
+            headers[name] = value.strip()
+    return headers
 
 
-def check_asset_cache_policy(
+def check_cache_policy(
     report: list[dict[str, Any]],
-    path: str,
+    label: str,
     response: dict[str, Any],
     hosting: str,
 ) -> None:
-    """Report the declared asset cache policy separately from asset integrity."""
-    label = f"asset {path} cache policy"
+    """Compare the complete directive list, retaining duplicates as evidence."""
+    label = f"{label} cache policy"
+    observed = response["headers"].get("cache-control", "")
+    declared = declared_header("cache-control")
     if hosting == "github-pages":
-        report.append(result(label, "BLOCKED", GITHUB_PAGES_POLICY_NOTE))
+        report.append(result(label, "BLOCKED", GITHUB_PAGES_POLICY_NOTE,
+                             observed_cache_control=observed, expected_cache_control=declared))
         return
-    declared = declared_asset_cache_policy(path)
-    if declared is None:
-        # No repository rule covers this path, so there is no policy to verify.
-        return
-    cache = response["headers"].get("cache-control", "")
-    if IMMUTABLE_RE.search(declared):
-        passed = bool(IMMUTABLE_RE.search(cache)) and (
-            (cache_max_age(cache) or 0) >= (cache_max_age(declared) or 0)
-        )
-    else:
-        passed = not IMMUTABLE_RE.search(cache) and (
-            cache_max_age(cache) == cache_max_age(declared)
-        )
-    evidence = cache or "Cache-Control absent"
+
+    def directives(value: str) -> list[str]:
+        return sorted(part.strip().lower() for part in value.split(","))
+
+    passed = directives(observed) == directives(declared)
+    evidence = observed or "Cache-Control absent"
     if not passed:
         evidence = f"{evidence}; _headers declares {declared}"
     report.append(result(label, "PASS" if passed else "FAIL", evidence))
@@ -443,7 +443,7 @@ def fetch(
             response_context = urllib.request.urlopen(request, timeout=timeout)
         with response_context as response:
             body, truncated = read_body(response)
-            headers = {k.lower(): v.strip() for k, v in response.headers.items()}
+            headers = response_headers(response.headers)
             return {
                 "ok": True,
                 "url": response.geturl(),
@@ -459,7 +459,7 @@ def fetch(
         status = getattr(exc, "code", None)
         truncated = False
         if isinstance(exc, urllib.error.HTTPError):
-            headers = {k.lower(): v.strip() for k, v in exc.headers.items()}
+            headers = response_headers(exc.headers)
             try:
                 body, truncated = read_body(exc)
             except OSError:
@@ -1230,7 +1230,14 @@ def check_headers(
 
     enforcing_csp = headers.get("content-security-policy")
     report_only_csp = headers.get("content-security-policy-report-only")
-    if enforcing_csp:
+    if enforcing_csp and hosting == "strict":
+        matches = enforcing_csp == declared_header("content-security-policy")
+        report.append(result(
+            f"{label} enforcing content-security-policy",
+            "PASS" if matches else "FAIL",
+            "matches generated _headers policy" if matches else "differs from generated _headers policy",
+        ))
+    elif enforcing_csp:
         report.append(
             result(
                 f"{label} observed enforcing content-security-policy",
@@ -1311,13 +1318,7 @@ def check_page(
     else:
         wanted = "indexable" if expected_indexable else "noindex"
         report.append(result(f"{label} robots boundary", "PASS", f"{wanted}; {robots or 'no robots meta'}"))
-    cache = response["headers"].get("cache-control", "")
-    cache_passed = bool(HTML_CACHE_RE.search(cache)) and bool(REVALIDATE_RE.search(cache))
-    cache_status = "PASS" if cache_passed else "FAIL"
-    if hosting == "github-pages":
-        cache_status = "BLOCKED"
-    report.append(result(f"{label} cache policy", cache_status,
-                         GITHUB_PAGES_POLICY_NOTE if hosting == "github-pages" else (cache or "Cache-Control absent")))
+    check_cache_policy(report, label, response, hosting)
     check_headers(report, label, response, hosting)
     return response, body
 
@@ -1386,6 +1387,7 @@ def check_release_manifest(
     base: str,
     expected_commit: str | None,
     timeout: float,
+    hosting: str,
 ) -> None:
     """Validate the manifest against the checkout or the live artifacts."""
     response = fetch(base, RELEASE_MANIFEST, timeout)
@@ -1400,6 +1402,8 @@ def check_release_manifest(
         )
         return
 
+    check_cache_policy(report, label, response, hosting)
+    check_headers(report, label, response, hosting)
     if not check_first_party_content_type(report, RELEASE_MANIFEST, response):
         return
 
@@ -1567,7 +1571,7 @@ def main() -> int:
         parser.error("--timeout must be greater than zero")
 
     report: list[dict[str, Any]] = []
-    check_release_manifest(report, args.base, args.expected_commit, args.timeout)
+    check_release_manifest(report, args.base, args.expected_commit, args.timeout, args.hosting)
     routes, sitemap_error = load_routes()
     if sitemap_error:
         report.append(result("local sitemap inventory", "FAIL", sitemap_error))
@@ -1655,18 +1659,8 @@ def main() -> int:
                     report.append(result("search index shape", "PASS", f"{count} indexed pages"))
             except (ValueError, UnicodeDecodeError) as exc:
                 report.append(result("search index shape", "FAIL", f"invalid JSON: {exc}"))
-        cache = response["headers"].get("cache-control", "")
-        if kind == "search index":
-            passed = bool(cache) and not IMMUTABLE_RE.search(cache) and bool(re.search(r"max-age=(?:[0-9]|[1-2][0-9]{1,2}|300)\b", cache, re.I))
-            cache_status = "PASS" if passed else "FAIL"
-            if args.hosting == "github-pages":
-                cache_status = "BLOCKED"
-            report.append(result("search index cache policy", cache_status, GITHUB_PAGES_POLICY_NOTE if args.hosting == "github-pages" else (cache or "Cache-Control absent")))
-        elif kind == "sitemap":
-            cache_status = "PASS" if HTML_CACHE_RE.search(cache) and REVALIDATE_RE.search(cache) else "FAIL"
-            if args.hosting == "github-pages":
-                cache_status = "BLOCKED"
-            report.append(result("sitemap cache policy", cache_status, GITHUB_PAGES_POLICY_NOTE if args.hosting == "github-pages" else (cache or "Cache-Control absent")))
+        cache_label = "generated Atom feed" if kind == "Atom feed" else kind
+        check_cache_policy(report, cache_label, response, args.hosting)
         check_headers(report, f"generated {kind}", response, args.hosting)
 
     # Check first-party assets and walk literal same-origin JavaScript imports.
@@ -1856,7 +1850,7 @@ def main() -> int:
                 js_source_bytes += len(response.get("body", b""))
             mime_ok = True
             if response.get("ok") and response.get("status") == 200:
-                check_asset_cache_policy(report, path, response, args.hosting)
+                check_cache_policy(report, f"asset {path}", response, args.hosting)
                 mime_ok = check_asset_content_type(report, path, response)
                 if suffix == ".css":
                     css_body = response["body"].decode("utf-8", errors="replace")
