@@ -3548,6 +3548,10 @@ html[data-theme="light"] .pf-boundary-label--private    { color: #475569; }
     column-gap: 10px;
   }
 
+  body:not(.glee-main, .askjamie-main) .site-header:has(.site-specials--okh) .primary-nav .has-submenu > .submenu {
+    scroll-padding-block: 1rem;
+  }
+
   @container forge-header (width < 40rem) {
     .logo { flex-shrink: 0; }
     .primary-nav > ul { gap: 12px; }
