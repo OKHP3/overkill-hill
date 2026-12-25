@@ -57,7 +57,6 @@ function okhLocaleText(english, french) {
   return /^fr(?:-|$)/i.test(document.documentElement.lang || "") ? french : english;
 }
 
-// ════════════════════════════════════════════════════════════════════════════
 //  app.js — Shared client-side script (OverKill Hill P³)
 //
 //  Sections (in load order):
@@ -68,7 +67,6 @@ function okhLocaleText(english, french) {
 //   4. GLOBAL   · Sticky TOC scroll-follow + scrollspy (article pages, ≥1024px)
 //   5. GLOBAL   · Search — overlay + dedicated /search/ page
 //                 (search.js consolidated here 2026-05-03)
-// ════════════════════════════════════════════════════════════════════════════
 
 // BEGIN GENERATED BRAND THEME CONFIG. Do not edit this block.
 const BRAND_THEME_CONFIG = Object.freeze({
@@ -91,7 +89,7 @@ const BRAND_THEME_CONFIG = Object.freeze({
 });
 // END GENERATED BRAND THEME CONFIG.
 
-// ── 1. Reading progress bar ─────────────────────────────────────────────────
+// 1. Reading progress bar
 (function () {
   const bar = document.getElementById("reading-progress");
   if (!bar) return;
@@ -111,7 +109,7 @@ const BRAND_THEME_CONFIG = Object.freeze({
   );
 })();
 
-// ── 1b. Mermaid text alternatives ───────────────────────────────────────────
+// 1b. Mermaid text alternatives
 // This runs before deferred Mermaid modules on pages that use inline Mermaid
 // setup, and also covers pages using the shared mermaid-init module.
 (function () {
@@ -198,7 +196,7 @@ function setupProjectsDropdown(nav, mobileLayout) {
   return restoreNativeMenu;
 }
 
-// ── 2. Page interactions: nav, year, theme toggle, scroll reveal ───────────
+// 2. Page interactions: nav, year, theme toggle, scroll reveal
 document.addEventListener("DOMContentLoaded", () => {
   const header = document.querySelector(".site-header");
   const navToggle = document.querySelector(".nav-toggle");
@@ -326,6 +324,30 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     updateHeader();
     window.addEventListener("resize", updateHeader);
+    // Use the panel's actual height loss. Window and menu resizes can arrive separately.
+    if (typeof ResizeObserver === "function") {
+      for (const menu of header.querySelectorAll(".primary-nav .submenu")) {
+        let previousHeight = 0;
+        new ResizeObserver(() => {
+          const height = menu.clientHeight;
+          const lost = previousHeight - height;
+          const desktop = window.innerWidth > 768;
+          previousHeight = desktop ? height : 0;
+          if (!desktop || lost <= 0) return;
+          const item = menu.querySelector("a:focus-visible");
+          if (!item) return;
+          const top = menu.getBoundingClientRect().top + menu.clientTop;
+          const bottom = Math.min(window.innerHeight, top + height);
+          const box = item.getBoundingClientRect();
+          const ring = 5; // 2px outline and 3px offset
+          const overflow = box.bottom + ring - bottom;
+          // Respect intentional scrolling and never move the page.
+          if (overflow > 0 && overflow <= lost && box.height + 2 * ring <= bottom - Math.max(0, top)) {
+            menu.scrollTop += Math.ceil(overflow);
+          }
+        }).observe(menu);
+      }
+    }
     document.addEventListener("focusin", ({ target }) => {
       if (!header.classList.contains("nav-open") || !target.closest(".site-specials--okh, main")) return;
       dismissMenu?.();
@@ -417,7 +439,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (el) el.textContent = year;
   });
 
-  // ── Header controls wrapper (holds search + theme toggle) ───────────────────
+  // Header controls wrapper (holds search + theme toggle)
   // Created on all pages so injectTrigger() always has a consistent target.
   let headerControls = null;
   if (header) {
@@ -719,7 +741,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // ── 3. GLEE · Under-construction overlay gate ────────────────────────────
+  // 3. GLEE · Under-construction overlay gate
   // Used on glee-fully.tools toolbox pages that are live-but-not-finished.
   // No-op on pages without `.construction-overlay`.
   const constructionOverlay = document.querySelector(".construction-overlay");
@@ -890,7 +912,7 @@ document.addEventListener("DOMContentLoaded", () => {
   schedule();
 }());
 
-// ── 4b. TOC scrollspy — active-link tracking for #toc-widget ───────────
+// 4b. TOC active-link tracking for #toc-widget
 // Works on any page that has id="toc-widget" with .toc-list anchor links.
 // Pairs with Section 4's lerp scroll-follow. No-op when widget is absent.
 (function () {
@@ -917,7 +939,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setTimeout(setActive, 100);
 }());
 
-// ── 5. OKH Search — overlay + dedicated /search/ page ──────────────────────
+// 5. OKH Search overlay and dedicated /search/ page
 // Consolidated from search.js (2026-05-03). All 26 production pages load this.
 // Index: /assets/data/search-index.json  Styles: inlined into theme.css (2026-05-04)
 // Keyboard: Ctrl/Cmd+K or "/" to open · Esc to close · ↑/↓ navigate · ↵ follow
@@ -1145,7 +1167,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   }
 
-  // ── Overlay (every page) ────────────────────────────────────────────────
+  // Overlay (every page)
   function buildOverlay() {
     if (document.querySelector(".okh-search-overlay")) return null;
     const wrap = document.createElement("div");
@@ -1505,7 +1527,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.appendChild(btn);
   }
 
-  // ── Dedicated /search/ page ─────────────────────────────────────────────
+  // Dedicated /search/ page
   function initSearchPage() {
     const input = document.getElementById("search-page-input") || document.querySelector("[data-glee-search-inline-input]");
     const list  = document.getElementById("search-results") || document.querySelector("[data-glee-search-inline-results]");
@@ -1690,7 +1712,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (form) form.addEventListener("submit", (event) => { event.preventDefault(); render(); });
   }
 
-  // ── Bootstrap ────────────────────────────────────────────────────────────
+  // Bootstrap
   function loadBrandModule() {
     const body = document.body;
     const moduleUrl = body.classList.contains("glee-main")
