@@ -341,6 +341,38 @@ async function checkMenuPress(page) {
   assert.ok(await page.locator('#forge').isVisible());
 }
 
+async function checkDropdownFocus(page, parent) {
+  const panel = parent.locator('+ .submenu');
+  const links = await panel.locator('a[href]').all();
+  assert.ok(links.length > 1 && await panel.evaluate(el => el.scrollHeight > el.clientHeight),
+    'Exercise a scrolling Projects dropdown');
+  const y = await page.evaluate(() => scrollY);
+  // Reverse before leaving the last link. Leaving the menu closes it.
+  for (const [key, stops] of [['Tab', links], ['Shift+Tab', links.slice(0, -1).reverse()]]) {
+    for (const link of stops) {
+      await page.keyboard.press(key);
+      await settleLayout(page);
+      assert.ok(await link.evaluate(el => {
+        const menu = el.closest('.submenu');
+        const rect = menu.getBoundingClientRect();
+        const top = rect.top + menu.clientTop;
+        const left = rect.left + menu.clientLeft;
+        const box = el.getBoundingClientRect();
+        const style = getComputedStyle(el);
+        const gap = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+        return el.matches(':focus-visible') && style.outlineStyle !== 'none' &&
+          parseFloat(style.outlineWidth) > 0 && gap > 0 &&
+          box.top >= Math.max(0, top) + gap && box.bottom <= Math.min(innerHeight, top + menu.clientHeight) - gap &&
+          box.left >= Math.max(0, left) + gap && box.right <= Math.min(innerWidth, left + menu.clientWidth) - gap &&
+          el.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+      }), `${key} must reveal the focus outline for ${await link.getAttribute('href')}`);
+    }
+  }
+  await page.keyboard.press('Shift+Tab');
+  assert.ok(await parent.evaluate(el => el.matches(':focus-visible')));
+  assert.equal(await page.evaluate(() => scrollY), y, 'Only the dropdown should scroll');
+}
+
 async function checkNavCollapse(page) {
   // The other header checks deliberately exercise fallback fonts.
   const logo = await readFile(new URL('../assets/img/murderbird-v2-icon-nav-96.png', import.meta.url));
@@ -419,6 +451,7 @@ async function checkNavCollapse(page) {
         const box = link.nextElementSibling.getBoundingClientRect();
         return box.width > 0 && box.left >= 0 && box.right <= innerWidth;
       }), `Keep the ${href} dropdown inside the viewport`);
+      if (size === 32 && href === '/projects/') await checkDropdownFocus(page, parent);
     }
     await first.focus();
     await page.evaluate(() => window.scrollTo({ top: 520, behavior: 'instant' }));
