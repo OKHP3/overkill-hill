@@ -344,28 +344,79 @@ async function checkMenuPress(page) {
 async function checkDropdownFocus(page, parent) {
   const panel = parent.locator('+ .submenu');
   const links = await panel.locator('a[href]').all();
-  assert.ok(links.length > 1 && await panel.evaluate(el => el.scrollHeight > el.clientHeight),
+  assert.ok(links.length >= 5 && await panel.evaluate(el => el.scrollHeight > el.clientHeight),
     'Exercise a scrolling Projects dropdown');
   const y = await page.evaluate(() => scrollY);
+  const checkLink = async (link, step) => {
+    assert.ok(await link.evaluate(el => {
+      const menu = el.closest('.submenu');
+      const rect = menu.getBoundingClientRect();
+      const top = rect.top + menu.clientTop;
+      const left = rect.left + menu.clientLeft;
+      const box = el.getBoundingClientRect();
+      const style = getComputedStyle(el);
+      const gap = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+      return el.matches(':focus-visible') && style.outlineStyle !== 'none' &&
+        parseFloat(style.outlineWidth) > 0 && gap > 0 &&
+        box.top >= Math.max(0, top) + gap && box.bottom <= Math.min(innerHeight, top + menu.clientHeight) - gap &&
+        box.left >= Math.max(0, left) + gap && box.right <= Math.min(innerWidth, left + menu.clientWidth) - gap &&
+        el.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+    }), `${step} must reveal the focus outline for ${await link.getAttribute('href')}`);
+  };
   // Reverse before leaving the last link. Leaving the menu closes it.
   for (const [key, stops] of [['Tab', links], ['Shift+Tab', links.slice(0, -1).reverse()]]) {
     for (const link of stops) {
       await page.keyboard.press(key);
       await settleLayout(page);
-      assert.ok(await link.evaluate(el => {
-        const menu = el.closest('.submenu');
-        const rect = menu.getBoundingClientRect();
-        const top = rect.top + menu.clientTop;
-        const left = rect.left + menu.clientLeft;
-        const box = el.getBoundingClientRect();
-        const style = getComputedStyle(el);
-        const gap = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
-        return el.matches(':focus-visible') && style.outlineStyle !== 'none' &&
-          parseFloat(style.outlineWidth) > 0 && gap > 0 &&
-          box.top >= Math.max(0, top) + gap && box.bottom <= Math.min(innerHeight, top + menu.clientHeight) - gap &&
-          box.left >= Math.max(0, left) + gap && box.right <= Math.min(innerWidth, left + menu.clientWidth) - gap &&
-          el.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
-      }), `${key} must reveal the focus outline for ${await link.getAttribute('href')}`);
+      await checkLink(link, key);
+      if (key === 'Tab' && link === links[3]) {
+        const resize = async height => {
+          await page.setViewportSize({ width: 769, height });
+          await settleLayout(page);
+          assert.equal(await page.evaluate(() => scrollY), y);
+        };
+        await resize(320);
+        await checkLink(link, 'Shrinking the window');
+        await resize(375);
+        await checkLink(link, 'Restoring the window');
+
+        // The menu can still be visible when the top of the header has scrolled away.
+        const position = async clearance => link.evaluate((a, gap) => {
+          const menu = a.closest('.submenu');
+          const bottom = menu.getBoundingClientRect().top + menu.clientTop + menu.clientHeight;
+          menu.scrollTop += Math.round(a.getBoundingClientRect().bottom - bottom + gap);
+          return menu.scrollTop;
+        }, clearance);
+        // A width change can leave the panel size unchanged before the next shrink.
+        await page.setViewportSize({ width: 784, height: 375 });
+        await settleLayout(page);
+        await position(16);
+        await page.evaluate(() => window.scrollTo({ top: 130, behavior: 'instant' }));
+        await settleLayout(page);
+        await checkLink(link, 'Before a rapid resize');
+        await page.setViewportSize({ width: 784, height: 345 });
+        await page.setViewportSize({ width: 784, height: 320 });
+        await settleLayout(page);
+        await checkLink(link, 'Shrinking on a scrolled page');
+        assert.equal(await page.evaluate(() => scrollY), 130);
+        await page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), y);
+        await resize(375);
+
+        // A link already clipped by deliberate scrolling must stay put.
+        const offset = await position(-10);
+        assert.ok(await link.evaluate(a => {
+          const menu = a.closest('.submenu');
+          const bottom = menu.getBoundingClientRect().top + menu.clientTop + menu.clientHeight;
+          const box = a.getBoundingClientRect();
+          return box.top < bottom && box.bottom > bottom;
+        }));
+        await resize(320);
+        assert.equal(await panel.evaluate(el => el.scrollTop), offset);
+        assert.ok(await link.evaluate(el => el.matches(':focus-visible')));
+        await resize(375);
+        await position(16);
+        await checkLink(link, 'Resuming keyboard navigation');
+      }
     }
   }
   await page.keyboard.press('Shift+Tab');
