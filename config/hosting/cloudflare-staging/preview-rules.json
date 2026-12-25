@@ -1,0 +1,27 @@
+{
+  "http_request_cache_settings": {
+    "description": "OverKill Hill preview only. Bypass the additional CDN cache.",
+    "enabled": false,
+    "expression": "(http.host eq \"headers-preview.invalid\" and ssl)",
+    "action": "set_cache_settings",
+    "action_parameters": { "cache": false }
+  },
+  "http_response_headers_transform": {
+    "description": "OverKill Hill preview only. Set browser policy and keep preview out of search.",
+    "enabled": false,
+    "expression": "(http.host eq \"headers-preview.invalid\" and ssl)",
+    "action": "rewrite",
+    "action_parameters": {
+      "headers": {
+        "content-security-policy": { "operation": "set", "value": "frame-ancestors 'self'" },
+        "x-frame-options": { "operation": "set", "value": "SAMEORIGIN" },
+        "x-content-type-options": { "operation": "set", "value": "nosniff" },
+        "referrer-policy": { "operation": "set", "value": "strict-origin-when-cross-origin" },
+        "permissions-policy": { "operation": "set", "value": "camera=(), microphone=(), geolocation=()" },
+        "strict-transport-security": { "operation": "set", "value": "max-age=300" },
+        "cache-control": { "operation": "set", "value": "public, max-age=0, must-revalidate" },
+        "x-robots-tag": { "operation": "set", "value": "noindex" }
+      }
+    }
+  }
+}

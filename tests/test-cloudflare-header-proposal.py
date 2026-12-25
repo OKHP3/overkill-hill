@@ -1,4 +1,5 @@
 """Offline A19 contract tests. These do not emulate Cloudflare's edge."""
+import json
 from pathlib import Path
 import unittest
 
@@ -71,6 +72,22 @@ class HeaderProposalTests(unittest.TestCase):
         self.assertNotIn("report-uri", self.text)
         self.assertEqual(self.headers["permissions-policy"],
                          "camera=(), microphone=(), geolocation=()")
+
+    def test_proxy_preview_is_disabled_and_cannot_match_production(self):
+        preview = json.loads(ADAPTER.with_name("preview-rules.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(preview), {"http_request_cache_settings", "http_response_headers_transform"})
+        for rule in preview.values():
+            self.assertIs(rule["enabled"], False)
+            self.assertEqual(rule["expression"], '(http.host eq "headers-preview.invalid" and ssl)')
+        bypass = preview["http_request_cache_settings"]
+        self.assertEqual(bypass["action"], "set_cache_settings")
+        self.assertEqual(bypass["action_parameters"], {"cache": False})
+        transform = preview["http_response_headers_transform"]
+        self.assertEqual(transform["action"], "rewrite")
+        self.assertEqual(transform["action_parameters"], {
+            "headers": {name: {"operation": "set", "value": value}
+                        for name, value in self.headers.items()}
+        })
 
 
 if __name__ == "__main__":
