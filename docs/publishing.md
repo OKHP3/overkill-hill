@@ -94,21 +94,63 @@ URL.
 
 ### Policy layers and evidence
 
-The repository's desired edge policy is [`_headers`](../_headers), generated
-from the canonical policy data in
-[`config/csp-policies.json`](../config/csp-policies.json). The page-level
-`Content-Security-Policy` meta tags are generated from the same policy source
-and are checked locally by `scripts/check-csp.py`; browser CSP QA then observes
-runtime violations and page errors. These checks establish the intended policy
-and page behavior, not response-header delivery by GitHub Pages.
+The browser applies the generated per-page CSP and referrer meta tags even
+on direct Pages. Run `python3 scripts/check-csp.py` to check the local CSPs.
+The [framing directive](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors)
+requires a response header. HTTPS redirection alone cannot establish HSTS.
 
-The live-edge verifier requests the public response headers separately. A
-present enforcing `Content-Security-Policy` is recorded as observed, while its
-contents are explicitly not validated against the local policy artifact by
-that verifier. A report-only CSP is recorded separately as `WARN` because it
-does not enforce protection. When direct GitHub Pages omits a desired header,
-the verifier records the absence as `WARN`; this documents the accepted
-hosting limitation without describing the missing control as active.
+[`_headers`](../_headers) defines the desired full response policy. The CSP
+generator maintains its script hashes. In direct Pages mode, the verifier
+records missing headers as warnings and stores both `observed_cache_control`
+and `expected_cache_control` on blocked cache checks. It records any enforcing
+CSP as observed. A report-only policy cannot satisfy an enforcing check.
+
+In strict mode the verifier requires the generated CSP value on the sampled
+HTML and structured responses. Cache checks require all three directives
+in `public, max-age=300, must-revalidate`, in any order, once each. This
+includes the release manifest, feed, sitemap, search data and discovered
+assets. A conditional GET returning 304 proves validator support. It does
+not prove the browser will revalidate before its freshness lifetime ends.
+Stable paths can serve new bytes on a later release, even for an old
+`?v=` query. Reserve [immutable caching](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control)
+for URLs with guaranteed byte retention.
+
+### Rehearsing response headers without moving production
+
+The [hosting decision](../assets/docs/a19-response-header-hosting-decision-2026-09-07.md)
+describes a proxy in front of Pages. The [disabled preview rules](../config/hosting/cloudflare-staging/preview-rules.json)
+model that option. Neither rule is deployed by this repository. Run
+`python3 tests/test-cloudflare-header-proposal.py` for offline checks.
+
+1. Confirm the approved preview hostname, origin routing, TLS certificate,
+   provider limits and rollback access. Use an isolated preview of the
+   validated public artifact. Verify the release manifest and status codes
+   before enabling rules. GitHub Pages may reject an alternate Host header.
+2. The JSON keys name two separate Cloudflare phases. Each value is one
+   disabled rule for a reserved invalid host. On the approved preview only,
+   replace that host with the exact preview name. Add each rule individually
+   and retain its ID. Never replace a zone ruleset. The [cache rule](https://developers.cloudflare.com/cache/how-to/cache-rules/create-api/)
+   bypasses the extra CDN cache. The [response transform](https://developers.cloudflare.com/rules/transform/response-header-modification/)
+   sets browser headers. It cannot change GitHub's upstream cache.
+3. Enable only on the preview. Check GET, HEAD and conditional GET for
+   pages, assets with and without queries, redirects, a missing route,
+   the release manifest and search data. Compare body hashes and status
+   codes before and after. Verify one value per field against the
+   [preview contract](../config/hosting/cloudflare-staging/_headers).
+   Test same-origin and unrelated parent frames, child embeds, search,
+   theme switching and popups. Disable the two rules and repeat to
+   demonstrate rollback.
+4. Keep production unchanged until a separate traffic decision. The preview
+   deliberately uses `noindex`, immediate revalidation, a five-minute HSTS
+   lifetime and only a framing CSP. **Never apply the preview rules to the
+   public hostname.** The full target requires release-bound CSP handling,
+   a decision on reporting and a subdomain review before any broad HSTS
+   commitment. The generated CSP exceeds the [Pages static header line limit](https://developers.cloudflare.com/pages/configuration/headers/).
+   A passing preview cannot satisfy the full strict policy.
+5. Before any approved cutover, coordinate the Pages and scheduled monitor
+   hosting profiles with the chosen policy. The direct-Pages check rejects
+   a proxied response. Preserve the Pages custom domain and HTTPS fallback.
+   Revert on TLS, first-party integrity, framing, caching or indexing drift.
 
 ### Historical canonical-domain result (September 3, 2026)
 

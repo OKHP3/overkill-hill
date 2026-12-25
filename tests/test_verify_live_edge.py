@@ -12,6 +12,7 @@ import sys
 import subprocess
 import tempfile
 import unittest
+from email.message import Message
 from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
@@ -464,16 +465,11 @@ class VerifyLiveEdgeTests(unittest.TestCase):
             if hosting == "strict":
                 response["headers"] = {
                     **verify_live_edge.SECURITY_HEADERS,
-                    "content-security-policy": "default-src 'self'",
+                    "content-security-policy": verify_live_edge.declared_header("content-security-policy"),
                     **response["headers"],
                 }
-                if (
-                    response_key.startswith("/assets/")
-                    and response_key != "/assets/data/search-index.json"
-                ):
-                    response["headers"]["cache-control"] = (
-                        "max-age=31536000, immutable"
-                    )
+                if not response_key.endswith((".html", "/")):
+                    response["headers"]["cache-control"] = "public, max-age=300, must-revalidate"
             if max_bytes is not None:
                 body = response["body"]
                 response["truncated"] = len(body) > max_bytes
@@ -2128,36 +2124,65 @@ import(bareSpecifier);
         )
         self.assertEqual(checks["route / cache policy"]["status"], "BLOCKED")
 
-    def test_strict_asset_cache_policy_follows_the_declared_rule_for_each_path(self) -> None:
-        favicon = "/assets/img/favicons/murderbird-v2-icon-browser-32.png"
-        year = "public, max-age=31536000, immutable"
-        week = "public, max-age=604800"
-        cases = (
-            (favicon, week, "PASS"),
-            (favicon, year, "FAIL"),
-            (favicon, "", "FAIL"),
-            ("/assets/img/example.webp", year, "PASS"),
-            ("/assets/img/example.webp", week, "FAIL"),
-            ("/assets/css/theme.css", year, "PASS"),
-            ("/assets/css/theme.css", "immutable", "FAIL"),
-            ("/assets/js/app.js", "", "FAIL"),
-        )
-        for path, cache, expected in cases:
-            with self.subTest(path=path, cache=cache):
-                report = []
-                verify_live_edge.check_asset_cache_policy(
-                    report, path, {"headers": {"cache-control": cache}}, "strict"
-                )
-                self.assertEqual([item["status"] for item in report], [expected])
+    def test_mutable_urls_share_one_revalidating_cache_rule(self) -> None:
+        source = (ROOT / "_headers").read_text(encoding="utf-8")
+        cache_rules = [line.strip() for line in source.splitlines()
+                       if line.strip().lower().startswith("cache-control:")]
+        self.assertEqual(cache_rules, ["Cache-Control: public, max-age=300, must-revalidate"])
+        self.assertIn(cache_rules[0], source.split("/*\n", 1)[1].split("\n/", 1)[0])
 
-    def test_asset_without_a_declared_cache_rule_is_not_judged_in_strict_mode(self) -> None:
-        path = "/assets/fonts/example.woff2"
-        self.assertIsNone(verify_live_edge.declared_asset_cache_policy(path))
+    def test_strict_cache_requires_the_complete_unambiguous_policy(self) -> None:
+        good = "public, max-age=300, must-revalidate"
+        for value, expected in (
+            (good, "PASS"), ("MUST-REVALIDATE, public, MAX-AGE=300", "PASS"),
+            ("", "FAIL"), ("public, max-age=300", "FAIL"),
+            ("public, s-maxage=300, must-revalidate", "FAIL"),
+            ("public, not-max-age=300, must-revalidate", "FAIL"),
+            ("public, max-age=31536000, immutable", "FAIL"),
+            (good + ", max-age=600", "FAIL"), (good + ", max-age=300", "FAIL"),
+            (good + ", immutable", "FAIL"), (good + ", private", "FAIL"),
+        ):
+            with self.subTest(value=value):
+                report = []
+                verify_live_edge.check_cache_policy(
+                    report, "route /", {"headers": {"cache-control": value}}, "strict"
+                )
+                self.assertEqual(report[0]["status"], expected)
+
+    def test_pages_records_cache_evidence_without_waiving_the_policy(self) -> None:
         report = []
-        verify_live_edge.check_asset_cache_policy(
-            report, path, {"headers": {}}, "strict"
+        verify_live_edge.check_cache_policy(
+            report, "asset /assets/css/theme.css", {"headers": {"cache-control": "max-age=600"}},
+            "github-pages",
         )
-        self.assertEqual(report, [])
+        self.assertEqual(report[0]["status"], "BLOCKED")
+        self.assertEqual(report[0]["observed_cache_control"], "max-age=600")
+        self.assertTrue(verify_live_edge.is_accepted_hosting_block(report[0], "github-pages"))
+
+    def test_repeated_headers_cannot_hide_bad_values(self) -> None:
+        fields = Message()
+        fields["Cache-Control"] = "max-age=600"
+        fields["cache-control"] = "public, max-age=300, must-revalidate"
+        fields["X-Frame-Options"] = "DENY"
+        fields["X-Frame-Options"] = "SAMEORIGIN"
+        response = {"ok": True, "headers": verify_live_edge.response_headers(fields)}
+        report = []
+        verify_live_edge.check_cache_policy(report, "route /", response, "strict")
+        verify_live_edge.check_headers(report, "route /", response, "strict")
+        checks = {row["check"]: row["status"] for row in report}
+        self.assertEqual(checks["route / cache policy"], "FAIL")
+        self.assertEqual(checks["route / security header x-frame-options"], "FAIL")
+
+    def test_strict_csp_rejects_a_present_but_incomplete_policy(self) -> None:
+        for value in ("default-src 'self'", "frame-ancestors 'self'", "default-src *"):
+            with self.subTest(value=value):
+                report = []
+                verify_live_edge.check_headers(
+                    report, "route /", {"ok": True, "headers": {"content-security-policy": value}},
+                    "strict",
+                )
+                csp = next(row for row in report if "enforcing content-security-policy" in row["check"])
+                self.assertEqual(csp["status"], "FAIL")
 
     def test_healthy_mixed_css_javascript_and_module_passes_strict_cache_policy(self) -> None:
         asset_paths = (
@@ -2168,7 +2193,7 @@ import(bareSpecifier);
         return_code, report = self.run_live_edge_fixture(
             hosting="strict",
             hosting_headers={
-                "cache-control": "max-age=300, must-revalidate",
+                "cache-control": "public, max-age=300, must-revalidate",
             },
             asset_kinds=("css", "js", "module"),
         )
@@ -2186,6 +2211,8 @@ import(bareSpecifier);
                 checks[f"asset {path} cache policy"]["status"], "PASS"
             )
         self.assertEqual(checks["route / cache policy"]["status"], "PASS")
+        for label in ("release manifest", "generated Atom feed", "search index", "sitemap"):
+            self.assertEqual(checks[f"{label} cache policy"]["status"], "PASS")
 
     def test_css_dependency_stale_body_only_changes_selected_asset(self) -> None:
         image_bytes = verify_live_edge.canonical_text_bytes(
