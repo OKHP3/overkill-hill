@@ -93,9 +93,6 @@ validation workflow changes.
   from intentional noindex exclusions across localized draft pages, draft
   project routes, and utility or redirect boundaries. Use its current report
   rather than a hardcoded exclusion count.
-- Open risk: `.github/workflows/sedMiHLjD` is tracked without a YAML extension
-  and contains stale underscored script paths. GitHub Actions does not treat it
-  as an active workflow. Do not delete or repair it without owner direction.
 - Confirmed: `scripts/post-merge.sh` is an active rebuild and validation hook;
   its line-ending contract is recorded in `.gitattributes`.
 
@@ -660,30 +657,30 @@ description and CDN guidance in Section 2.2 for Mermaid. The shared
 `assets/js/universe-map.js` initializes the universe diagrams. Follow the
 README's Mermaid runtime trust decision when updating the pin and bundle.
 
-Current state of shared directories as surveyed 2026-07-13. Use this as the
+Current state of shared directories as surveyed 2026-12-26. Use this as the
 baseline -- update it here when the inventory changes materially.
 
 | Directory | Current state | Notes |
 |---|---|---|
-| `assets/audit/` | `.gitkeep` plus `screenshots/canvas/` with two retained visual-QA captures | Populate by running `scripts/validate-site.py`, `check-links.py`, `viewport-qa.py`; retained screenshots are visual-QA evidence |
-| `assets/css/` | `theme.css` (136 KB) | Single canonical stylesheet |
+| `assets/audit/` | Not present in a fresh checkout | Gitignored output location for QA scripts; CI uploads its reports as workflow artifacts |
+| `assets/css/` | `theme.css` (about 270 KB) | Single canonical stylesheet |
 | `assets/fonts/` | Twenty-eight self-hosted WOFF2 subsets, six upstream OFL license texts, provenance metadata | Canonical OKH: Alfa Slab One, DM Sans and JetBrains Mono. Seventeen additional subsets serve BrandGuard-only Baloo 2, Open Sans and Kalam aliases. Release includes font and license files; see `assets/fonts/font-provenance.md`. |
 | `assets/data/` | Generated search and runtime data | Rebuild with the owning script and verify with its `--check` mode |
 | `assets/downloads/` | `okh-prompt-protocol-template.md` | User-facing prompt protocol download |
-| `assets/docs/` | `.gitkeep` only | Add audit and evaluation reports here |
-| `assets/img/` | 14 direct image files plus subdirectories | Includes Sentinel, BirdPatrol, and cross-site reference assets |
-| `assets/img/favicons/` | 8 files | PNG set plus root and vector favicon references |
-| `assets/img/library/` | 99 files (49 PNG + 49 WebP + README) | Full brand library with WebP pairs |
-| `assets/img/webp/` | `.gitkeep` only | Run `scripts/convert-hero-webp.py` to populate |
-| `assets/js/` | `app.js`, `mermaid-init.js` | |
+| `assets/docs/` | About 100 audit, acceptance, and closeout records | Mostly dated evidence; check the date before treating a record as current |
+| `assets/img/` | 24 direct image files plus subdirectories | Includes Sentinel, BirdPatrol, MurderBird, and blueprint assets |
+| `assets/img/favicons/` | 17 PNG, one ICO, provenance metadata, and subdirectories | Default set plus the MurderBird v2 icon set |
+| `assets/img/library/` | 76 PNG, 49 WebP, and a README | Not every PNG has a WebP pair |
+| `assets/img/webp/` | 29 WebP files | The conversion scripts are archived; see `scripts/README.md` before reusing one |
+| `assets/js/` | `app.js`, `mermaid-init.js`, `universe-map.js`, `brandguard-fonts.js` | |
 | `assets/templates/` | 10 HTML templates plus `index.md` | Article, hub, project-detail, form, and utility types |
 | `dist/` | Not present in this checkout | Reserved, ignored cross-site sync staging area when the sync workflow is run |
-| `docs/` | 4 cross-site planning docs | `cross-site-sync-plan.md`, `cross-site-search-dispatch.md`, `cross-site-search-prompt.md`, `project-page-mermaid-theme-builder-salvage.md` |
-| `docs/archive/` | 6 archived sprint and audit docs | Sprint plans from 2026 |
+| `docs/` | Publishing, policy, boundary, audit, and cross-site planning docs plus subdirectories | Start with `site-maintenance-map.md` and `publishing.md` |
+| `docs/archive/` | 11 archived sprint, audit, and proposal docs | Historical records from 2026 |
 | `scripts/` | Active tools plus archived historical tools | See `scripts/README.md` for the current classification |
 
 **OKH-specific sub-folders under `assets/img/`:**
-- `assets/img/library/` -- fully populated; 49 PNG + 49 WebP project/article images
+- `assets/img/library/` -- 76 PNG and 49 WebP project/article images
 - `assets/img/AskJamie/` -- cross-site asset folder (AskJamie brand images stored here
   for cross-site reference); evaluate moving to `assets/img/library/` for clarity
 

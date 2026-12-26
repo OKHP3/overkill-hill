@@ -348,8 +348,8 @@ VoiceOver+Safari) session on the home, article, project, and utility pages.
   **PARTIAL** result. Route and artifact checks passed, but host-controlled
   security and cache headers remained blocked; the check observed
   `Cache-Control: max-age=600` and no Cloudflare edge marker. The August 22
-  report remains as earlier historical evidence in
-  `assets/audit/live-edge-report-2026-08-22.json`. See `docs/publishing.md`;
+  report is earlier historical evidence and is not in this checkout, because
+  `assets/audit/` is gitignored. See `docs/publishing.md`;
   do not treat `_headers` as active on direct GitHub Pages.
 - Search index (`assets/data/search-index.json`) is committed. Refresh it after
   searchable content changes, then use `build-search-index.py --check` to
