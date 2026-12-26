@@ -87,7 +87,8 @@ MAX_JS_SOURCE_BYTES = 2 * 1024 * 1024
 MAX_JS_GRAPH_SOURCE_BYTES = 8 * 1024 * 1024
 MAX_JS_MODULES = 256
 MAX_JS_IMPORTS_PER_MODULE = 256
-MAX_JS_IMPORT_CLAUSE_TOKENS = 512
+# Minified vendor chunks import several hundred bindings in one clause.
+MAX_JS_IMPORT_CLAUSE_TOKENS = 4096
 FIRST_PARTY_CONTENT_TYPES = {
     RELEASE_MANIFEST: frozenset({"application/json"}),
     "/feed.xml": frozenset({"application/atom+xml", "application/xml", "text/xml"}),
@@ -942,11 +943,37 @@ def resolve_brand_loader(
     return loader.start("call"), sorted(selected)
 
 
+# Mermaid 13 loads its chunks as import(helper("chunks/name.mjs")), where the
+# helper resolves against the vendored directory. Honor that shape there only.
+MERMAID_VENDOR_ROOT = "/assets/vendor/mermaid/"
+MERMAID_CHUNK_SPECIFIER = re.compile(r"chunks/[A-Za-z0-9._-]+(?:/[A-Za-z0-9_-][A-Za-z0-9._-]*)*\.mjs")
+
+
+def mermaid_chunk_argument(tokens: "_JavaScriptTokenStream") -> str | None:
+    """Return the literal chunk in a following (helper("chunks/x.mjs")) call."""
+    shape = [tokens.peek(offset) for offset in range(6)]
+    if any(token is None for token in shape):
+        return None
+    outer, helper, inner, chunk, close, after = shape
+    if (
+        outer[1] != "("
+        or helper[0] != "identifier"
+        or inner[1] != "("
+        or chunk[0] != "string"
+        or not MERMAID_CHUNK_SPECIFIER.fullmatch(chunk[1] or "")
+        or close[1] != ")"
+        or after[1] not in {")", ","}
+    ):
+        return None
+    return MERMAID_VENDOR_ROOT + chunk[1]
+
+
 def extract_javascript_imports(
     source: str,
     max_imports: int = MAX_JS_IMPORTS_PER_MODULE,
     *,
     foundation_pages: dict[str, str] | None = None,
+    mermaid_vendor: bool = False,
 ) -> tuple[list[str], str | None]:
     """Find literal imports and the shared site's brand selection without running JS."""
     brand = resolve_brand_loader(source, foundation_pages) if foundation_pages else None
@@ -1012,6 +1039,13 @@ def extract_javascript_imports(
                     if brand is not None and token.start == brand[0]:
                         for specifier in brand[1]:
                             record(specifier)
+                        if stop_scanning:
+                            break
+                        previous = token
+                        continue
+                    chunk = mermaid_chunk_argument(tokens) if mermaid_vendor else None
+                    if chunk is not None:
+                        record(chunk)
                         if stop_scanning:
                             break
                         previous = token
@@ -1876,6 +1910,7 @@ def main() -> int:
                         imports, scan_issue = extract_javascript_imports(
                             module_source,
                             foundation_pages=bodies if path == "/assets/js/app.js" else None,
+                            mermaid_vendor=path.startswith(MERMAID_VENDOR_ROOT),
                         )
                         if scan_issue:
                             report.append(

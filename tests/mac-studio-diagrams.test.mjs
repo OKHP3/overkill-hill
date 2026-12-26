@@ -51,7 +51,7 @@ async function checkRouting(reducedMotion) {
       const node = document.querySelector('#how-its-built .mermaid');
       const svg = node.querySelector(':scope > svg');
       return node.querySelector('.error-text') ||
-        (svg?.querySelectorAll('g.node').length === 7 && svg.querySelectorAll('path.flowchart-link').length === 9);
+        (svg?.querySelectorAll('g.node').length === 7 && svg.querySelectorAll('g.flowchart-link').length === 9);
     });
     const errors = await diagram.locator('.error-text').allTextContents();
     assert.deepEqual(errors, [], JSON.stringify(warnings));
@@ -64,14 +64,15 @@ async function checkRouting(reducedMotion) {
     assert.equal(await svg.locator('g.node').count(), Object.keys(nodes).length);
     for (const [id, label] of Object.entries(nodes)) {
       // The renderer prefixes node IDs with a per-render diagram ID.
-      const labels = await svg.locator(`g.node[id*="-flowchart-${id}-"] .nodeLabel`).allTextContents();
+      const labels = await svg.locator(`g.node[data-id="${id}"] .nodeLabel`).allTextContents();
       assert.ok(labels.length === 1 && labels[0].includes(label), `expected node ${id} to identify ${label}`);
     }
-    const edges = await svg.locator('path.flowchart-link').evaluateAll(paths =>
-      paths.map(edge => ({
+    const edges = await svg.locator('g.flowchart-link').evaluateAll(groups =>
+      groups.map(edge => ({
         id: edge.getAttribute('data-id'),
-        directed: edge.getAttribute('marker-end')?.includes('pointEnd') ?? false,
-        length: edge.getTotalLength(),
+        // Mermaid 13 draws each arrowhead as its own path, not an SVG marker.
+        directed: !!edge.querySelector(':scope > path.marker'),
+        length: edge.querySelector(':scope > path:not(.marker)').getTotalLength(),
       })));
     for (const edge of edges) {
       assert.ok(edge.directed && edge.length > 0, `expected a directed path for ${edge.id}`);
@@ -80,7 +81,7 @@ async function checkRouting(reducedMotion) {
       'L_A_B_0', 'L_B_C_0', 'L_B_D_0', 'L_B_E_0', 'L_B_F_0',
       'L_C_G_0', 'L_D_G_0', 'L_E_G_0', 'L_F_G_0',
     ], 'Every model must route to Output');
-    const tiers = await svg.locator('.edgeLabel [data-id]').evaluateAll(labels =>
+    const tiers = await svg.locator('.edgeLabel[data-id]').evaluateAll(labels =>
       labels.map(label => [label.getAttribute('data-id'), label.textContent.trim()])
         .filter(([, text]) => text).sort());
     assert.deepEqual(tiers, [

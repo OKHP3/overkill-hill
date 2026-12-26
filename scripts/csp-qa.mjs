@@ -480,7 +480,7 @@ function writeFixtureSummary(reportPath) {
 // Run in the page. Mermaid measures a nested SVG before installing the
 // drawing directly in its container. An empty SVG can already have a width.
 function inspectDiagrams({ originals, wait }) {
-  const diagrams = new Set([...originals, ...document.querySelectorAll(".mermaid")]);
+  const diagrams = new Set([...originals, ...document.querySelectorAll(".mermaid:not(svg)")]);
   const unrendered = [];
   let index = 0;
   for (const diagram of diagrams) {
@@ -556,7 +556,7 @@ async function checkRoute(browser, path) {
     errors.push(`navigation failed: ${error.message.split("\n")[0]}`);
   }
 
-  const originals = errors.length ? [] : await page.$$(".mermaid");
+  const originals = errors.length ? [] : await page.$$(".mermaid:not(svg)");
   if (!errors.length) {
     for (const diagram of originals) {
       try {

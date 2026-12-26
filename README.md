@@ -43,24 +43,26 @@ evidence and retained website compatibility copies.
 | Markup | Plain HTML 5 |
 | Styling | Hand-authored CSS in `assets/css/theme.css` (token-driven) |
 | Scripting | Vanilla JS (`assets/js/app.js`, `mermaid-init.js`) |
-| Diagrams | [Mermaid](https://mermaid.js.org/) v12.2.0, self-hosted under `assets/vendor/mermaid/` |
+| Diagrams | [Mermaid](https://mermaid.js.org/) v13.0.0, self-hosted under `assets/vendor/mermaid/` |
 | Search | Client-side index in `assets/data/search-index.json` |
 
 ### Mermaid runtime trust decision
 
-Mermaid 12.2.0 candidate is vendored under `assets/vendor/mermaid/`, including the
-relative ESM chunks it imports. Production pages therefore do not fetch the
-diagram runtime from a third-party CDN. Update the complete vendor directory
-only when intentionally reviewing a new pinned Mermaid release; the pinned
-version is the single line in `assets/vendor/mermaid/VERSION`, and it must
-always match the version string actually inside `mermaid.esm.min.mjs`
-(`scripts/validate-site.py` checks this on every run).
+Mermaid 13.0.0 is vendored under `assets/vendor/mermaid/`: the publisher
+`@mermaid-js/mermaid-max` build (core plus the ELK layout and HTML label plugins
+that version 13 moved out of core) and the chunks it loads. Production pages
+therefore do not fetch the diagram runtime from a third-party CDN.
+`mermaid.esm.min.mjs` is a small site entry that stops the bundle from rendering
+on its own. Update the complete vendor directory only when intentionally
+reviewing a new pinned Mermaid release; the pinned version is the single line in
+`assets/vendor/mermaid/VERSION`, and it must always match the version string
+inside `mermaid-max.esm.min.mjs` (`scripts/validate-site.py` checks this on
+every run).
 
-Mermaid 12 requires ES2024-capable browsers (including Safari 17.4 or newer).
-Flowcharts retain the earlier `dagre`/`classic` defaults where inherited;
-authored layout/look choices, brand themes, and interaction settings remain intact.
-See [the original migration record](assets/docs/mermaid-12-review-2026-09-20.md)
-and [the 12.1 package and compatibility review](assets/docs/mermaid-12-1-review.md).
+Mermaid needs a current browser. Authored layout choices, brand themes and
+interaction settings are kept. See [the 13.0 upgrade review](assets/docs/mermaid-13-review.md);
+earlier records cover [12.0](assets/docs/mermaid-12-review-2026-09-20.md) and
+[12.1](assets/docs/mermaid-12-1-review.md).
 
 The scheduled **Mermaid Version Watch** workflow
 (`.github/workflows/mermaid-version-watch.yml`) checks `mermaid@latest` on
