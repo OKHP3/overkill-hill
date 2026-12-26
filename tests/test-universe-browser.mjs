@@ -84,8 +84,8 @@ async function focusedNodeGeometry(page) {
       top: rect.top - inset,
       bottom: rect.bottom + inset,
     };
-    const labelText = anchor.querySelector('.nodeLabel')?.textContent?.trim() || '';
-    const fontSizes = [...anchor.querySelectorAll('.nodeLabel, .nodeLabel p')]
+    const labelText = anchor.querySelector('text')?.textContent?.trim() || '';
+    const fontSizes = [...anchor.querySelectorAll('text')]
       .map((label) => parseFloat(getComputedStyle(label).fontSize))
       .filter(Number.isFinite);
 

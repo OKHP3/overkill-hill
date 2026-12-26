@@ -99,6 +99,7 @@ THEME_COLOR_MEDIA = {
 }
 MERMAID_VENDOR_ROOT = ROOT / "assets/vendor/mermaid"
 MERMAID_VENDOR_ENTRY = MERMAID_VENDOR_ROOT / "mermaid.esm.min.mjs"
+MERMAID_VENDOR_BUNDLE = MERMAID_VENDOR_ROOT / "mermaid-max.esm.min.mjs"
 MERMAID_VERSION_FILE = MERMAID_VENDOR_ROOT / "VERSION"
 INLINE_CSP_SOURCE_ROUTES = {"projects/telling-forward/index.html"}
 MERMAID_LOOSE_ROUTES = {
@@ -2412,6 +2413,14 @@ def validate_mermaid_runtime(pages: list[Path]) -> list[Finding]:
                             "ERROR", module.relative_to(ROOT).as_posix(),
                             f"missing local Mermaid import: {specifier}",
                         ))
+            # The publisher bundle also loads chunks by name, relative to
+            # the entry folder.
+            for chunk in re.findall(r"""["'](chunks/[\w./-]+\.mjs)["']""", text):
+                if not (MERMAID_VENDOR_ROOT / chunk).is_file():
+                    findings.append(Finding(
+                        "ERROR", module.relative_to(ROOT).as_posix(),
+                        f"missing local Mermaid chunk: {chunk}",
+                    ))
 
     # Inspect checked-in HTML/JS sources as well as generated production pages.
     source_files = [
@@ -2491,16 +2500,23 @@ def validate_mermaid_version_pin(pages: list[Path]) -> list[Finding]:
         ))
         return findings
 
+    if not MERMAID_VENDOR_BUNDLE.is_file():
+        findings.append(Finding(
+            "ERROR", MERMAID_VENDOR_BUNDLE.relative_to(ROOT).as_posix(),
+            "vendored Mermaid publisher bundle is missing",
+        ))
+        return findings
+
     if not MERMAID_VENDOR_ENTRY.is_file():
         # Already reported by validate_mermaid_runtime(); avoid duplicating.
         return findings
 
-    bundle_text = MERMAID_VENDOR_ENTRY.read_text(encoding="utf-8", errors="replace")
+    bundle_text = MERMAID_VENDOR_BUNDLE.read_text(encoding="utf-8", errors="replace")
     if pinned not in bundle_text:
         findings.append(Finding(
             "ERROR", rel_version_file,
             f"Mermaid VERSION pin ({pinned}) was not found inside "
-            f"{MERMAID_VENDOR_ENTRY.relative_to(ROOT).as_posix()}; the pin file "
+            f"{MERMAID_VENDOR_BUNDLE.relative_to(ROOT).as_posix()}; the pin file "
             "and the vendored runtime have drifted out of sync",
         ))
 

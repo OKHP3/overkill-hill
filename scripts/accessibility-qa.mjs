@@ -122,7 +122,7 @@ async function inspectAriaAndDiagrams(page, path) {
     });
 
     const diagrams = [...document.querySelectorAll(
-      ".mermaid, svg[role='img'][aria-label^='Diagram ']",
+      ".mermaid:not(svg), svg[role='img'][aria-label^='Diagram ']",
     )];
     if (diagrams.length !== expected) {
       failures.push(`expected ${expected} Mermaid instances, found ${diagrams.length}`);
