@@ -1412,7 +1412,7 @@ OverKill Hill industrial stripes.
 /* ===================================================================== */
 
 /* Base container; used everywhere unless a subsite override applies */
-.mermaid {
+.mermaid:where(:not(svg)) {
   max-width: 100%;
   display: block;
   overflow: hidden;
@@ -1420,15 +1420,23 @@ OverKill Hill industrial stripes.
 
 /* Hide raw Mermaid code while the library processes it — prevents
    long un-wrapped text lines from blowing out page width on load */
-.mermaid:not([data-processed="true"]) {
+.mermaid:where(:not(svg)):not([data-processed="true"]) {
   visibility: hidden;
   min-height: 6rem;
 }
 
 /* Once processed, SVG is safe to show */
-.mermaid[data-processed="true"] {
+.mermaid:where(:not(svg))[data-processed="true"] {
   visibility: visible;
   overflow: visible;
+}
+
+/* Mermaid 13 output carries no author stylesheet, so reduced motion for
+   diagram internals lives here. */
+@media (prefers-reduced-motion: reduce) {
+  svg.mermaid * {
+    transition-duration: 0s !important;
+  }
 }
 
 /* Clickable affordance – applies to all brands */
@@ -2659,7 +2667,7 @@ html[data-theme="light"] body:has(#murderbird-genesis) .footer-built-with a {
   max-width: 960px;
 }
 
-.okh-mermaid-shell .mermaid {
+.okh-mermaid-shell .mermaid:where(:not(svg)) {
   width: 100%;
   min-height: 22rem;
   padding: 1.25rem 1.5rem;
@@ -3873,7 +3881,7 @@ html[data-theme="light"] .pf-boundary-label--private    { color: #475569; }
 @media (max-width: 600px) { .p3-meaning-box { grid-template-columns: 1fr; } }
 
 @media (max-width: 640px) {
-  .okh-mermaid-shell .mermaid {
+  .okh-mermaid-shell .mermaid:where(:not(svg)) {
     min-height: 18rem;
     padding: 1rem;
   }
@@ -4037,8 +4045,8 @@ body:not(.askjamie-main):not(.glee-main) .mermaid svg {
 }
 
 /* Nodes — use stable mermaid tokens so fills stay dark in both page themes */
-body:not(.askjamie-main):not(.glee-main) .mermaid .node rect,
-body:not(.askjamie-main):not(.glee-main) .mermaid .node circle {
+body:not(.askjamie-main):not(.glee-main) .mermaid .node rect:not([fill]),
+body:not(.askjamie-main):not(.glee-main) .mermaid .node circle:not([fill]) {
   rx: 6px;
   ry: 6px;
   fill: var(--mermaid-primary-color);
@@ -4060,7 +4068,7 @@ body:not(.askjamie-main):not(.glee-main) .mermaid .edgePath path {
 }
 
 /* Clusters / grouped sections */
-body:not(.askjamie-main):not(.glee-main) .mermaid .cluster rect {
+body:not(.askjamie-main):not(.glee-main) .mermaid .cluster rect:not([fill]) {
   fill: #020617;
   stroke: rgba(148, 163, 184, 0.75);
 }
@@ -5077,7 +5085,7 @@ sentinel artwork used on this error page, we override two rules:
   border: 1px solid var(--color-border-subtle);
 }
 
-.diagram-embed-wrap .mermaid {
+.diagram-embed-wrap .mermaid:where(:not(svg)) {
   min-width: 480px;
 }
 
@@ -6159,7 +6167,7 @@ html[data-theme="light"] .glee-main {
   max-width: 100%;
 }
 
-.glee-mermaid-shell .mermaid {
+.glee-mermaid-shell .mermaid:where(:not(svg)) {
   width: 100%;
   max-width: 100%;
   min-width: 0;
@@ -6174,7 +6182,7 @@ html[data-theme="light"] .glee-main {
   word-break: break-word;
 } 
 
-.glee-mermaid-shell--mini .mermaid {
+.glee-mermaid-shell--mini .mermaid:where(:not(svg)) {
   width: 100%;
   max-width: 100%;
   min-width: 0;
@@ -6190,7 +6198,7 @@ html[data-theme="light"] .glee-main {
 }
 
 /* Text + base styles for ANY Mermaid diagram on Glee-Fully pages */
-.glee-main .mermaid {
+.glee-main .mermaid:where(:not(svg)) {
   font-family: var(--font-body);
   color: var(--color-fg);
 }
@@ -6216,14 +6224,14 @@ html[data-theme="light"] .glee-main {
   max-width: 100%;
   overflow-x: auto;
 }
-.glee-main .universe-map .mermaid {
+.glee-main .universe-map .mermaid:where(:not(svg)) {
   min-width: 620px;
 }
 .glee-main .universe-map li {
   margin-block: 0.75rem;
 }
-.glee-main #universe-generated-map .mermaid svg .node rect,
-.glee-main #universe-generated-map .mermaid svg .node polygon {
+.glee-main #universe-generated-map .mermaid svg .node rect:not([fill]),
+.glee-main #universe-generated-map .mermaid svg .node polygon:not([fill]) {
   fill: var(--color-surface);
   stroke: var(--color-accent);
 }
@@ -6239,8 +6247,8 @@ html[data-theme="light"] .glee-main {
   stroke: var(--color-fg);
 }
 /* Nodes – rounded joyful shapes with coral borders */
-.glee-main .mermaid .node rect,
-.glee-main .mermaid .node circle {
+.glee-main .mermaid .node rect:not([fill]),
+.glee-main .mermaid .node circle:not([fill]) {
   rx: 14px;
   ry: 14px;
   fill: var(--color-surface);          /* #fffdfa */
@@ -6259,7 +6267,7 @@ html[data-theme="light"] .glee-main {
   stroke-width: 1.5px;
 } 
 /* Clusters / groups – pale joyful panels */
-.glee-main .mermaid .cluster rect {
+.glee-main .mermaid .cluster rect:not([fill]) {
   fill: #fff7f1;
   stroke: #f3a6b0;
 }   
@@ -7231,19 +7239,19 @@ html[data-color-scheme="dark"] .arcade-eyebrow {
 
 /* Make mini diagrams more flexible on narrow screens */
 @media (max-width: 768px) {
-  .glee-mermaid-shell--mini .mermaid {
+  .glee-mermaid-shell--mini .mermaid:where(:not(svg)) {
     min-height: 8rem;
     overflow-x: auto;
   }
 }
 
 @media (max-width: 640px) {
-  .glee-mermaid-shell .mermaid {
+  .glee-mermaid-shell .mermaid:where(:not(svg)) {
     min-height: 18rem;
     padding: 1rem;
   }
 
-  .glee-mermaid-shell--mini .mermaid {
+  .glee-mermaid-shell--mini .mermaid:where(:not(svg)) {
     min-height: 10rem;
     padding: 0.6rem 0.75rem;
   }
@@ -7536,7 +7544,7 @@ html[data-color-scheme="dark"] .arcade-eyebrow {
   }
 }
 @media (prefers-color-scheme: dark) {
-  html:not([data-color-scheme="light"]) .glee-main .mermaid .cluster rect {
+  html:not([data-color-scheme="light"]) .glee-main .mermaid .cluster rect:not([fill]) {
     fill: var(--color-surface-soft);
     stroke: rgba(243, 166, 176, 0.35);
   }
@@ -8082,7 +8090,7 @@ html body.askjamie-main {
 }
 
 /* The block Mermaid replaces with an SVG in the hero */
-.askjamie-mermaid-shell .mermaid {
+.askjamie-mermaid-shell .mermaid:where(:not(svg)) {
   width: 100%;
   min-height: 22rem;
   padding: 1.25rem 1.5rem;
@@ -8092,7 +8100,7 @@ html body.askjamie-main {
 }
 
 /* Text + base styles for ANY Mermaid diagram on AskJamie pages */
-.askjamie-main .mermaid {
+.askjamie-main .mermaid:where(:not(svg)) {
   font-family: var(--font-body);
   color: var(--color-fg);
 }
@@ -8105,8 +8113,8 @@ html body.askjamie-main {
 }
 
 /* Nodes – rounded paper cards with teal borders */
-.askjamie-main .mermaid .node rect,
-.askjamie-main .mermaid .node circle {
+.askjamie-main .mermaid .node rect:not([fill]),
+.askjamie-main .mermaid .node circle:not([fill]) {
   rx: 14px;
   ry: 14px;
   fill: var(--color-surface);          /* #fdfbf7 */
@@ -8128,7 +8136,7 @@ html body.askjamie-main {
 }
 
 /* Clusters / groups – pale paper panels */
-.askjamie-main .mermaid .cluster rect {
+.askjamie-main .mermaid .cluster rect:not([fill]) {
   fill: #f5ead9;
   stroke: #d5ba9a;
 }
@@ -8272,7 +8280,7 @@ html[data-color-scheme="dark"] .askjamie-main .footer-bottom {
 html[data-color-scheme="dark"] .askjamie-main .site-footer a:hover {
   color: #76b2ba; /* lifted teal — 7.22:1 on dark footer #1e1b18 */
 }
-html[data-color-scheme="dark"] .askjamie-main .mermaid .cluster rect {
+html[data-color-scheme="dark"] .askjamie-main .mermaid .cluster rect:not([fill]) {
   fill: #1e2e2a;
   stroke: rgba(213, 186, 154, 0.35);
 }
@@ -8319,7 +8327,7 @@ html[data-color-scheme="dark"] .askjamie-main .mermaid .edgePath path {
 }
 
 @media (max-width: 640px) {
-  .askjamie-mermaid-shell .mermaid {
+  .askjamie-mermaid-shell .mermaid:where(:not(svg)) {
     min-height: 18rem;
     padding: 1rem;
   }
@@ -8393,7 +8401,7 @@ html[data-color-scheme="dark"] .askjamie-main .mermaid .edgePath path {
   html:not([data-color-scheme="light"]) .askjamie-main .site-footer a:hover {
     color: #76b2ba;
   }
-  html:not([data-color-scheme="light"]) .askjamie-main .mermaid .cluster rect {
+  html:not([data-color-scheme="light"]) .askjamie-main .mermaid .cluster rect:not([fill]) {
     fill: #1e2e2a;
     stroke: rgba(213, 186, 154, 0.35);
   }
@@ -8403,7 +8411,7 @@ html[data-color-scheme="dark"] .askjamie-main .mermaid .edgePath path {
 }
 
 @media (max-width: 640px) {
-  .askjamie-mermaid-shell .mermaid {
+  .askjamie-mermaid-shell .mermaid:where(:not(svg)) {
     padding: 1rem;
   }
 }
@@ -8434,7 +8442,7 @@ html[data-color-scheme="dark"] .glee-search-page__form, html[data-color-scheme="
 /* Generated AskJamie navigation uses the existing paper and teal palette. */
 .askjamie-main .universe-map-group { margin-block: 1rem; }
 .askjamie-main .universe-map-group > summary { cursor: pointer; font-weight: 700; }
-.askjamie-main .universe-map-group .mermaid { min-height: 0; }
+.askjamie-main .universe-map-group .mermaid:where(:not(svg)) { min-height: 0; }
 .askjamie-main .universe-map-group li { margin-block: 0.65rem; overflow-wrap: anywhere; }
 .askjamie-main .universe-map-generated figure { margin-inline: 0; }
 
@@ -8482,7 +8490,7 @@ html[data-color-scheme="dark"] .glee-search-page__form, html[data-color-scheme="
 }
 
 /* Keep source syntax out of the visitor view before rendering or without JS. */
-.askjamie-main .askjamie-mermaid-shell .mermaid:not([data-universe-ready="1"]) {
+.askjamie-main .askjamie-mermaid-shell .mermaid:where(:not(svg)):not([data-universe-ready="1"]) {
   visibility: hidden;
   font-size: 0;
   min-height: 2rem;

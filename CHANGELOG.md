@@ -2,6 +2,12 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-26: Mermaid 13
+
+- Move the self-hosted diagram runtime from Mermaid 12.2.0 to 13.0.0.
+- Keep site styles from hiding or recoloring version 13 output, keep the universe map links working, and keep dark
+  diagrams on the `classic-dark` theme.
+
 ## 2026-12-24: Mermaid Theme Builder v0.16.1
 
 - Move the Theme Builder page, its status record and three regional status cards to v0.16.1, which fills the reference

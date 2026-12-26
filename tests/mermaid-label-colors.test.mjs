@@ -21,8 +21,10 @@ const diagram = `flowchart LR
 
 function contrast(foreground, background) {
   const luminance = color => {
+    // Chromium reports Mermaid 13's derived colors as color(srgb 0-1 ...).
+    const scale = color.startsWith('color(srgb ') ? 1 : 255;
     const channels = color.match(/[\d.]+/g).slice(0, 3).map(Number).map(value => {
-      const channel = value / 255;
+      const channel = value / scale;
       return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
     });
     return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
@@ -62,23 +64,23 @@ test('Mermaid HTML labels retain their assigned colors across page palettes', as
       for (const shell of [false, true]) {
         const page = await browser.newPage();
         await page.goto(`${base}/label-fixture.html?theme=${theme}${shell ? '&shell=1' : ''}`);
-        await page.locator('.mermaid svg').waitFor();
-        await page.locator('.mermaid g.node').first().waitFor();
-        const labels = await page.locator('.mermaid foreignObject p').evaluateAll(elements => elements.map(p => {
+        await page.locator('pre.mermaid > svg').waitFor();
+        await page.locator('pre.mermaid g.node, div.mermaid g.node').first().waitFor();
+        const labels = await page.locator('.mermaid foreignObject .html-label').evaluateAll(elements => elements.map(p => {
           const carrier = p.closest('.nodeLabel, .edgeLabel');
-          const node = p.closest('g.node, g.cluster');
+          const node = p.closest('g.node, g.cluster, g.edgeLabel, g.mindmap-node');
           const shape = node?.querySelector('rect, polygon, circle, path');
           return { text: p.textContent, foreground: getComputedStyle(p).color, assigned: carrier && getComputedStyle(carrier).color, fill: shape ? getComputedStyle(shape).fill : getComputedStyle(p).backgroundColor, emphasis: [...p.querySelectorAll('strong, em, span:not([style])')].map(e => getComputedStyle(e).color), explicit: [...p.querySelectorAll('span[style]')].map(e => ({color: getComputedStyle(e).color, inline: e.getAttribute('style')})) };
         }));
         assert.ok(labels.length >= 3, `${theme}/${shell}: node and edge paragraphs rendered: ${JSON.stringify(labels)}`);
-        const clusters = await page.locator('.cluster-label').evaluateAll(elements => elements.map(e => ({text: e.textContent, color: getComputedStyle(e.querySelector('p, span') || e).color, fill: getComputedStyle(e.closest('.cluster').querySelector('rect')).fill})));
+        const clusters = await page.locator('.cluster-label').evaluateAll(elements => elements.map(e => ({text: e.textContent, color: getComputedStyle(e.querySelector('.html-label, span') || e).color, fill: getComputedStyle(e.closest('.cluster').querySelector('rect')).fill})));
         assert.equal(clusters.length, 1, 'cluster label rendered');
         for (const cluster of clusters) assert.ok(contrast(cluster.color, cluster.fill) >= 4.5, 'cluster label contrast');
         for (const label of labels) {
           assert.equal(label.foreground, label.assigned, `${theme}/${shell}: ${label.text} paragraph preserves assigned color`);
           for (const color of label.emphasis) assert.equal(color, label.assigned, 'emphasis preserves label color');
           for (const color of label.explicit) assert.equal(color.color, 'rgb(240, 194, 106)', `explicit inline color preserved: ${JSON.stringify(color)}`);
-          if (label.fill) assert.ok(contrast(label.foreground, label.fill) >= 4.5, `${label.text}: visible text contrast`);
+          if (label.fill) assert.ok(contrast(label.foreground, label.fill) >= 4.5, `${label.text}: visible text contrast ${theme} ${shell}`);
         }
         const nodes = labels.filter(label => label.fill);
         assert.ok(nodes.some(label => label.explicit.length > 0), 'inline preservation check is nonempty');
@@ -93,18 +95,16 @@ test('Mermaid HTML labels retain their assigned colors across page palettes', as
       await page.addInitScript(theme => localStorage.setItem('okh-theme', theme), theme);
       await page.goto(`${base}/projects/mac-studio-local-ai-workbench/#how-its-built`);
       assert.equal(await page.locator('html').getAttribute('data-theme'), theme, 'requested theme is active');
-      const diagrams = page.locator('.mermaid');
+      const diagrams = page.locator('.mermaid:not(svg)');
       assert.equal(await diagrams.count(), 3, 'all three architecture families present');
       for (let index = 0; index < 3; index++) {
         await diagrams.nth(index).scrollIntoViewIfNeeded();
         await diagrams.nth(index).locator(':scope > svg').waitFor();
       }
       const architectureSvg = diagrams.nth(2).locator(':scope > svg');
-      await architectureSvg.locator('svg').first().waitFor();
-      assert.ok(await architectureSvg.locator('svg').count() > 0, 'nested architecture icon SVGs exercise the outer-diagram selector');
-      await architectureSvg.locator('text').first().waitFor();
-      const labels = await diagrams.locator('.nodeLabel p, .edgeLabel p').evaluateAll(elements => elements.map(p => {
-        const shape = p.closest('g.node, g.cluster')?.querySelector('rect, polygon, circle, path');
+      await architectureSvg.locator('.html-label').first().waitFor();
+      const labels = await diagrams.locator('.html-label.nodeLabel, .html-label.edgeLabel').evaluateAll(elements => elements.map(p => {
+        const shape = p.closest('g.node, g.cluster, g.edgeLabel, g.mindmap-node')?.querySelector('rect, polygon, circle, path');
         return { text: p.textContent, foreground: getComputedStyle(p).color, assigned: getComputedStyle(p.closest('.nodeLabel, .edgeLabel')).color, fill: shape ? getComputedStyle(shape).fill : getComputedStyle(p).backgroundColor };
       }));
       assert.ok(labels.length > 20, 'actual nested project labels are checked');
@@ -112,14 +112,14 @@ test('Mermaid HTML labels retain their assigned colors across page palettes', as
         assert.equal(label.foreground, label.assigned, `${theme}: ${label.text} follows its label carrier`);
         if (label.fill) assert.ok(contrast(label.foreground, label.fill) >= 4.5, `${theme}: ${label.text} has readable text/background contrast`);
       }
-      const architecture = await architectureSvg.locator('text').evaluateAll(elements => elements.map(e => ({text: e.textContent, fill: getComputedStyle(e).fill})));
-      assert.ok(architecture.length >= 30, 'architecture SVG text path rendered');
+      const architecture = await architectureSvg.locator('.html-label').evaluateAll(elements => elements.map(e => ({text: e.textContent, fill: getComputedStyle(e).color})));
+      assert.ok(architecture.length >= 30, 'architecture labels rendered');
       assert.ok(architecture.every(label => label.fill !== 'rgb(0, 0, 0)'), 'architecture text retains its assigned foreground');
       await page.locator('.theme-toggle').click();
       const switched = await page.locator('html').getAttribute('data-theme');
       assert.equal(switched, theme === 'light' ? 'dark' : 'light', 'theme switch works after rendering');
-      const switchedPairs = await diagrams.locator('.nodeLabel p, .edgeLabel p').evaluateAll(elements => elements.map(p => {
-        const shape = p.closest('g.node, g.cluster')?.querySelector('rect, polygon, circle, path');
+      const switchedPairs = await diagrams.locator('.html-label.nodeLabel, .html-label.edgeLabel').evaluateAll(elements => elements.map(p => {
+        const shape = p.closest('g.node, g.cluster, g.edgeLabel, g.mindmap-node')?.querySelector('rect, polygon, circle, path');
         return { foreground: getComputedStyle(p).color, fill: shape ? getComputedStyle(shape).fill : getComputedStyle(p).backgroundColor };
       }));
       assert.deepEqual(switchedPairs, labels.map(({foreground, fill}) => ({foreground, fill})), 'rendered text/background pairs stay intact after theme switch');
@@ -134,11 +134,11 @@ test('Mermaid HTML labels retain their assigned colors across page palettes', as
       const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
       await page.addInitScript(theme => localStorage.setItem('okh-theme', theme), theme);
       await page.goto(`${base}/projects/found-ry/`);
-      await page.locator('.mermaid g.node').first().waitFor();
+      await page.locator('pre.mermaid g.node, div.mermaid g.node').first().waitFor();
       assert.equal(await page.locator('html').getAttribute('data-theme'), theme);
-      const pairs = await page.locator('.mermaid .nodeLabel p, .mermaid .edgeLabel p').evaluateAll(elements => elements.map(p => {
-        const shape = p.closest('g.node')?.querySelector('rect, polygon, circle, path');
-        return {text: p.textContent, foreground: getComputedStyle(p).color, fill: shape ? getComputedStyle(shape).fill : getComputedStyle(p).backgroundColor};
+      const pairs = await page.locator('.mermaid g.node text, .mermaid g.edgeLabel text').evaluateAll(elements => elements.map(p => {
+        const shape = p.closest('g.node, g.edgeLabel')?.querySelector('rect, polygon, circle, path');
+        return {text: p.textContent, foreground: getComputedStyle(p).fill, fill: getComputedStyle(shape).fill};
       }));
       assert.equal(pairs.length, 9, 'all FoundRy node and edge labels rendered');
       for (const label of pairs) assert.ok(contrast(label.foreground, label.fill) >= 4.5, `${theme}: FoundRy ${label.text} contrast`);
@@ -146,9 +146,9 @@ test('Mermaid HTML labels retain their assigned colors across page palettes', as
       assert.equal(await page.locator('details').filter({has: page.locator('summary').filter({hasText: 'Status and source'})}).getAttribute('open'), '', 'status disclosure opens');
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'FoundRy phone document has no overflow');
       await page.locator('.theme-toggle').click();
-      const switchedPairs = await page.locator('.mermaid .nodeLabel p, .mermaid .edgeLabel p').evaluateAll(elements => elements.map(p => {
-        const shape = p.closest('g.node')?.querySelector('rect, polygon, circle, path');
-        return {text: p.textContent, foreground: getComputedStyle(p).color, fill: shape ? getComputedStyle(shape).fill : getComputedStyle(p).backgroundColor};
+      const switchedPairs = await page.locator('.mermaid g.node text, .mermaid g.edgeLabel text').evaluateAll(elements => elements.map(p => {
+        const shape = p.closest('g.node, g.edgeLabel')?.querySelector('rect, polygon, circle, path');
+        return {text: p.textContent, foreground: getComputedStyle(p).fill, fill: getComputedStyle(shape).fill};
       }));
       assert.equal(await page.locator('html').getAttribute('data-theme'), theme === 'light' ? 'dark' : 'light', 'FoundRy theme switch is active');
       assert.deepEqual(switchedPairs, pairs, 'FoundRy text/backing pairs survive theme switch');
