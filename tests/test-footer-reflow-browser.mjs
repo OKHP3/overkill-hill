@@ -416,6 +416,26 @@ async function checkDropdownFocus(page, parent) {
         await resize(375);
         await position(16);
         await checkLink(link, 'Resuming keyboard navigation');
+
+        // Writings has no language switcher. A second line on the Projects
+        // label used to shift the page when the window narrowed by 15px.
+        await page.setViewportSize({ width: 784, height: 375 });
+        await settleLayout(page);
+        await page.evaluate(() => window.scrollTo({ top: 50, behavior: 'instant' }));
+        await settleLayout(page);
+        await checkLink(link, 'Before narrowing the navigation');
+        const lines = () => parent.evaluate(a => a.getClientRects().length);
+        const initialLines = await lines();
+        assert.equal(await page.evaluate(() => scrollY), 50);
+        for (const width of [769, 784]) {
+          await page.setViewportSize({ width, height: 320 });
+          await settleLayout(page);
+          assert.equal(await page.evaluate(() => scrollY), 50, 'Resizing the navigation must not scroll the page');
+          assert.equal(await lines(), initialLines, 'Keep the Projects label on the same number of lines');
+          await checkLink(link, `After resizing to ${width}px`);
+        }
+        await page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), y);
+        await resize(375);
       }
     }
   }
@@ -515,18 +535,33 @@ async function checkNavCollapse(page) {
     // The enlarged header has scrolled out of view. The ordinary one stays pinned.
     assert.equal(await toggle.evaluate(el => el.matches(':focus')), size === 16);
   }
+
+  await resize(769);
+  await page.goto('https://footer.test/writings/');
+  await page.evaluate(async () => {
+    document.documentElement.style.fontSize = '32px';
+    void document.body.offsetHeight;
+    await document.fonts.ready;
+  });
+  await settleLayout(page);
+  assert.ok(await page.evaluate(() => [...document.fonts].some(font => font.status === 'loaded')));
+  const projects = nav.locator(':scope > ul > li > a[href="/projects/"]');
+  await projects.focus();
+  await checkDropdownFocus(page, projects);
 }
 
 async function checkPageHeader() {
   const page = await browser.newPage({ viewport: { width: 360, height: 720 }, reducedMotion: 'reduce' });
   try {
     const html = await read('projects/index.html');
+    const writings = await read('writings/index.html');
     const home = await read('index.html');
     const app = await read('assets/js/app.js');
     await page.route('**/*', route => {
       switch (new URL(route.request().url()).pathname) {
         case '/': return route.fulfill({ contentType: 'text/html', body: home });
         case '/projects/': return route.fulfill({ contentType: 'text/html', body: html });
+        case '/writings/': return route.fulfill({ contentType: 'text/html', body: writings });
         case '/assets/css/theme.css': return route.fulfill({ contentType: 'text/css', body: css });
         case '/assets/js/app.js': return route.fulfill({ contentType: 'application/javascript', body: app });
         default: return route.abort();
