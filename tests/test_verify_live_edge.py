@@ -2335,6 +2335,30 @@ import(bareSpecifier);
                     # The fixture runs with --accept-blocked for Pages policies.
                     self.assertEqual(checks["route / cache policy"]["status"], "BLOCKED")
 
+    def test_mermaid_vendor_chunk_loader_is_followed_only_in_vendor_files(self) -> None:
+        source = 'const a=()=>import(p("chunks/diagram.mjs")).then(m=>m);'
+        self.assertEqual(
+            verify_live_edge.extract_javascript_imports(source, mermaid_vendor=True),
+            (["/assets/vendor/mermaid/chunks/diagram.mjs"], None),
+        )
+        imports, issue = verify_live_edge.extract_javascript_imports(source)
+        self.assertEqual(imports, [])
+        self.assertIn("computed dynamic import", issue or "")
+
+    def test_mermaid_vendor_rejects_other_computed_imports(self) -> None:
+        for source in (
+            "import(p(name))",
+            'import(p("../escape.mjs"))',
+            'import(p("chunks/../../escape.mjs"))',
+            'import(p("chunks/a.mjs"+suffix))',
+        ):
+            with self.subTest(source=source):
+                imports, issue = verify_live_edge.extract_javascript_imports(
+                    source, mermaid_vendor=True
+                )
+                self.assertEqual(imports, [])
+                self.assertIn("computed dynamic import", issue or "")
+
     def test_module_accepts_explicit_javascript_media_types(self) -> None:
         for content_type in (
             "application/javascript; charset=utf-8",

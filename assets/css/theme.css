@@ -25,7 +25,7 @@
    Shared layout + motion for OverKill Hill, Ask Jamie (subsite), and sibling sites.
 */
 
-/* ===== ROOT TOKENS ======================================================= */
+/* ===== ROOT TOKENS ======================================== */
 
 :root {
   /* Core palette – OverKill Hill P³ industrial stripe family */
@@ -384,7 +384,7 @@ html[data-theme="light"] .okh-search-footer kbd {
 }
 
 
-/* ===== RESET & BASE ====================================================== */
+/* ===== RESET & BASE ======================================== */
 
 *,
 *::before,
@@ -459,7 +459,7 @@ button {
   font-family: inherit;
 }
 
-/* ===== UTILS & LAYOUT ==================================================== */
+/* ===== UTILS & LAYOUT ======================================== */
 
 .container {
   max-width: var(--max-width);
@@ -479,7 +479,7 @@ button {
   border-top: 1px solid var(--color-border-subtle);
 }
 
-/* ===== UTILS & LAYOUT ==================================================== */
+/* ===== UTILS & LAYOUT ======================================== */
 
 .grid {
   display: grid;
@@ -607,7 +607,7 @@ button {
    "max-width: …" patterns and keep the three sibling sites in sync.
    Both naming conventions (.mt-* and .u-mt-*) are supported so existing
    markup in any of the three repos keeps working without churn.
-================================================================================ */
+======================================== */
 
 /* Margin-top scale — short form (Glee convention) */
 .mt-075 { margin-top: 0.75rem; }
@@ -630,7 +630,7 @@ button {
 .img-fluid       { max-width: 100%; height: auto; }
 .img-constrained { max-width: 320px; width: 100%; height: auto; }
 
-/* ===== HEADER & NAV ====================================================== */
+/* ===== HEADER & NAV ======================================== */
 
 .site-header {
   position: sticky;
@@ -954,7 +954,7 @@ html:not(.forge-tall-header):has(body:not(.glee-main, .askjamie-main) .site-spec
   color: #f4f7fa;
 }
 
-/* ===== BRAND HEADER VARIANTS ============================================ */
+/* ===== BRAND HEADER VARIANTS ======================================== */
 
 /* Ask Jamie + Glee share the light, paper header instead of OKH blueprint */
 
@@ -1046,7 +1046,7 @@ html:not(.forge-tall-header):has(body:not(.glee-main, .askjamie-main) .site-spec
   flex: 0 0 auto;
 }
 
-/* ===== HERO – BLUEPRINT FORGE =========================================== */
+/* ===== HERO – BLUEPRINT FORGE ======================================== */
 
 .hero {
   position: relative;
@@ -1141,9 +1141,9 @@ html[data-theme="light"] body:not(.glee-main):not(.askjamie-main) .hero-subline 
   box-shadow: var(--shadow-soft);
 }
 
-/* ===================================================================== */
+/* ======================================== */
 /* BRAND SIGNATURE STRIPES – HORIZONTAL DRIFT                            */
-/* ===================================================================== */
+/* ======================================== */
 
 .brand-stripes {
   position: absolute;
@@ -1177,7 +1177,7 @@ html[data-theme="light"] body:not(.glee-main):not(.askjamie-main) .hero-subline 
   outline-offset: 2px;
 }
 
-/* ===== SECTION STYLES ==================================================== */
+/* ===== SECTION STYLES ======================================== */
 
 .section-header {
   margin-bottom: 2.5rem;
@@ -1258,7 +1258,7 @@ html[data-theme="light"] body:not(.glee-main):not(.askjamie-main) .hero-subline 
   margin: 0 auto 1.5rem;
 }
 
-/* ===== FOOTER ============================================================ */
+/* ===== FOOTER ======================================== */
 
 .site-footer {
   border-top: 1px solid rgba(148, 163, 184, 0.25);
@@ -1334,7 +1334,7 @@ html[data-theme="light"] body:not(.glee-main):not(.askjamie-main) .hero-subline 
   text-align: center;
 }
 
-/* ===== SCROLL REVEAL ===================================================== */
+/* ===== SCROLL REVEAL ======================================== */
 
 .reveal-on-scroll {
   opacity: 1;
@@ -1407,9 +1407,9 @@ OverKill Hill industrial stripes.
   justify-content: center;
 }
 
-/* ===================================================================== */
+/* ======================================== */
 /* GLOBAL MERMAID – DEFAULT OVERKILL HILL P³                             */
-/* ===================================================================== */
+/* ======================================== */
 
 /* Base container; used everywhere unless a subsite override applies */
 .mermaid:where(:not(svg)) {
@@ -1444,7 +1444,7 @@ OverKill Hill industrial stripes.
   cursor: pointer;
 }
 
-/* ===================================================================== */
+/* ======================================== */
 /* Shared secondary button variant + Glee-specific accent styling        */
 
 
@@ -1465,7 +1465,7 @@ OverKill Hill industrial stripes.
   border-radius: 20px;
 }
 
-/* ===================================================================== */
+/* ======================================== */
 
 /* Secondary button – quiet, low-contrast CTA aligned with .btn-quiet */
 .btn-secondary {
@@ -1501,9 +1501,9 @@ OverKill Hill industrial stripes.
   font-style: italic;
 }
 
-/* ============================================================
+/* ========================================
    v0.3 Visual Edition — Schedule Table
-   ============================================================ */
+   ======================================== */
 
 .schedule-table {
   width: 100%;
@@ -1527,10 +1527,10 @@ OverKill Hill industrial stripes.
   background: rgba(196, 106, 44, 0.05);
 }
 
-/* ============================================================
+/* ========================================
    Glee-fully under-construction overlay
    - Used on toolbox pages that are live-but-not-finished
-   ============================================================ */
+   ======================================== */
 
 .construction-overlay {
   position: fixed;
@@ -1601,7 +1601,7 @@ body.construction-dismissed .construction-overlay,
   pointer-events: none; /* make sure the image doesn't capture clicks either */
 }
 
-/* ===== Ko‑fi support section ========================================= */
+/* ===== Ko‑fi support section ======================================== */
 
 .ko-fi-section {
   background: #fffdfa;
@@ -3971,7 +3971,7 @@ html[data-theme="light"] body:not(.glee-main):not(.askjamie-main) .site-status {
   color: #f9fafb;
 }
 
-/* ===== HEADINGS VARIANTS ================================================= */
+/* ===== HEADINGS VARIANTS ======================================== */
 
 /* Global OKH headings: adjust weight and letter-spacing */
 body:not(.glee-main):not(.askjamie-main) h1,
@@ -4257,7 +4257,7 @@ sentinel artwork used on this error page, we override two rules:
   height: auto;
 }
 
-/* ===== ARTICLE-SPECIFIC STYLES ========================================== */
+/* ===== ARTICLE-SPECIFIC STYLES ======================================== */
 /* "The First Diagram Is Usually a Liar" article layout and components */
 
 /* ── Article reading layout ──────────────────────────────────────────── */
@@ -4948,9 +4948,9 @@ sentinel artwork used on this error page, we override two rules:
   color: #0f172a;
 }
 
-/* ============================================================
+/* ========================================
    v0.3 Visual Edition — Scoring Lanes
-   ============================================================ */
+   ======================================== */
 
 .scoring-lanes {
   display: grid;
@@ -4984,9 +4984,9 @@ sentinel artwork used on this error page, we override two rules:
   color: var(--color-muted);
 }
 
-/* ============================================================
+/* ========================================
    v0.3 Visual Edition — Diagram Gallery
-   ============================================================ */
+   ======================================== */
 
 .diagram-gallery {
   margin: 2.5rem 0;
@@ -5112,9 +5112,9 @@ sentinel artwork used on this error page, we override two rules:
   font-size: 0.85rem;
 }
 
-/* ============================================================
+/* ========================================
    v0.3 Visual Edition — Deck Download Options
-   ============================================================ */
+   ======================================== */
 
 .download-options {
   display: grid;
@@ -5156,9 +5156,9 @@ sentinel artwork used on this error page, we override two rules:
   text-decoration: underline;
 }
 
-/* ============================================================
+/* ========================================
    v0.3 Visual Edition — Heat Guide Grid (field guide cards)
-   ============================================================ */
+   ======================================== */
 
 .heat-guide-grid {
   display: grid;
@@ -5193,9 +5193,9 @@ sentinel artwork used on this error page, we override two rules:
   text-decoration: underline;
 }
 
-/* ============================================================
+/* ========================================
    v0.3 Heat Guide Pages — standalone page layout helpers
-   ============================================================ */
+   ======================================== */
 
 .heat-guide-hero {
   padding: 2.5rem 0 1.5rem;
@@ -5232,9 +5232,9 @@ sentinel artwork used on this error page, we override two rules:
   margin: 0 0 0.5rem;
 }
 
-/* ============================================================
+/* ========================================
    v0.3 Visual Edition — Inline Article Changelog
-   ============================================================ */
+   ======================================== */
 
 .article-changelog {
   margin-top: 3rem;
@@ -5269,11 +5269,11 @@ sentinel artwork used on this error page, we override two rules:
   margin-bottom: 0.25rem;
 }
 
-/* =========================================================
+/* ========================================
    GPT Hero Card (reusable pattern)
    - Base: .gpt-hero + .gpt-hero__card + slots
    - Brand theme via modifier, e.g. .gpt-hero--bfs
-   ========================================================= */
+   ======================================== */
 
 .gpt-hero {
   padding: clamp(2.75rem, 5vw, 3.75rem) 0 2.5rem;
@@ -6152,9 +6152,9 @@ html[data-theme="light"] .glee-main {
   color: #d35b2d; /* Glee rust */
 }
 
-/* ===================================================================== */
+/* ======================================== */
 /* GLEE-FULLY PERSONALIZABLE TOOLS – RETRO JOYFUL MERMAID                */
-/* ===================================================================== */ 
+/* ======================================== */ 
 .glee-mermaid-shell {
   margin: 0;
   width: 100%;
@@ -6285,9 +6285,9 @@ html[data-theme="light"] .glee-main {
   border: 1px solid #a63749;
 }
 
-/* ===================================================================== */
+/* ======================================== */
 /* 🌈 GLEE-FULLY PERSONALIZABLE TOOLS – RETRO JOYFUL OVERLAY             */
-/* ===================================================================== */
+/* ======================================== */
 
 .glee-main {
   --color-bg: #f6f2ee;        /* Cream */
@@ -7681,9 +7681,9 @@ html[data-theme="light"] .askjamie-main {
   color: #2d6f7e; /* AskJamie teal */
 }
 
-/* ===================================================================== */
+/* ======================================== */
 /* ASK JAMIE SUBSITE – MID-CENTURY PAPER + TEAL                          */
-/* ===================================================================== */
+/* ======================================== */
 
 .askjamie-main {
   /* Palette + tokens */
@@ -8078,7 +8078,7 @@ html body.askjamie-main {
   }
 }
 
-/* ===================================================================== */
+/* ======================================== */
 /* AskJamie – Mermaid layout + mid‑century teal skin                     */
 /* ===================================================================== */
 

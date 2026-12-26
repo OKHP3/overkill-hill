@@ -23,6 +23,10 @@ core into plugins that need a bundler. This site has no build step.
 | Node IDs and SVG role changed | Universe map lost its links | Match on `data-id`; set `graphics-document` |
 | `themeCSS` removed | Reduced-motion override ignored | Moved to `theme.css` |
 | Arrowheads, edge groups and labels use new markup | Browser tests failed | Tests updated |
+| Chunks load through `import(helper("chunks/…"))` | Live-edge dependency walk reported BLOCKED, which fails the post-deploy check | `verify-live-edge.py` follows that shape in vendored files only |
+
+The new style selectors also pushed one page 662 bytes over its asset budget.
+Decorative comment rules in `theme.css` were shortened; the budget is unchanged.
 
 Reference: [upstream migration guide](https://mermaid.js.org/config/migration.html).
 
