@@ -546,6 +546,46 @@ async function checkNavCollapse(page) {
     assert.equal(await toggle.evaluate(el => el.matches(':focus')), size === 16);
   }
 
+  // The translated navigation and language switch share the row with Search and Theme.
+  for (const locale of ['de', 'es']) {
+    const url = `https://footer.test/${locale}/projects/`;
+    const body = await read(`${locale}/projects/index.html`);
+    await page.route(url, route => route.fulfill({ contentType: 'text/html', body }));
+    await page.goto(url);
+    for (const [size, gutter] of [[34, 'auto'], [36, 'stable'], [37, 'stable']]) {
+      await resize(920);
+      await page.evaluate(async ([size, gutter]) => {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        document.documentElement.style.fontSize = size + 'px';
+        document.documentElement.style.scrollbarGutter = gutter;
+        void document.body.offsetHeight;
+        await document.fonts.ready;
+      }, [size, gutter]);
+      await settleLayout(page);
+      assert.ok(await page.evaluate(() => [...document.fonts].some(font => font.status === 'loaded')));
+      await page.locator('.lang-switch-toggle').focus();
+      for (const selector of ['.okh-search-trigger', '.theme-toggle']) {
+        await page.keyboard.press('Tab');
+        await settleLayout(page);
+        if (selector === '.okh-search-trigger') {
+          // Stacking the controls moved focused Search above the visible area.
+          await page.evaluate(() => window.scrollTo({ top: 28, behavior: 'instant' }));
+          await settleLayout(page);
+          await resize(769);
+          assert.equal(await page.evaluate(() => scrollY), 28);
+        }
+        assert.ok(await page.locator(selector).evaluate(button => {
+          const box = button.getBoundingClientRect();
+          const root = document.documentElement;
+          const right = Math.min(root.clientWidth, root.getBoundingClientRect().right);
+          return button.matches(':focus-visible') && !scrollX && box.width >= 44 && box.height >= 44 &&
+            box.left >= 5 && box.right <= right - 5 && box.top >= 5 && box.bottom <= innerHeight - 5 &&
+            button.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+        }), `${locale} ${size}px: keep ${selector} fully visible after Tab`);
+      }
+    }
+  }
+
   // A reserved scrollbar can tip a large label onto a second line.
   for (const [size, gutter] of [[32, 'auto'], [33, 'stable'], [34, 'stable']]) {
     await resize(769);
