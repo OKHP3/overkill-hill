@@ -166,7 +166,7 @@ their `src/`, pnpm, Vite deployment, or app-governance requirements here.
 **Canonical stylesheet:** https://raw.githubusercontent.com/OKHP3/OverKill-Hill/main/assets/css/theme.css
 **Version:** 3.2
 **GitHub:** https://github.com/OKHP3/OverKill-Hill
-**Notion Anchor:** https://app.notion.com/p/2cc812e0ced480389730dbd833839ae6
+**Capability lineage:** `docs/capability-lineage.md` (kept here so this repository does not depend on Notion)
 **Local path (Windows):** `C:\Users\jamie\OKH-Local\04_GitHub_Mirrors\overkill-hill`
 **Local path (Mac):** `/Volumes/OKH-Local/04_GitHub_Mirrors/OverKill-Hill`
 
