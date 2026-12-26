@@ -3544,7 +3544,9 @@ html[data-theme="light"] .pf-boundary-label--private    { color: #475569; }
      refreshes the compact controls, even when the window stays the same width. */
   body:not(.glee-main, .askjamie-main) .site-header:has(.site-specials--okh) .container {
     container: forge-header / size;
-    padding-inline: min(1.5rem, 24px);
+    /* Reserve 23rem for the enlarged navigation when possible. Use the
+       available width so a scrollbar does not force the labels to wrap. */
+    padding-inline: clamp(12px, 50% - 11.5rem, min(1.5rem, 24px));
     column-gap: 10px;
   }
 
