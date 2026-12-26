@@ -424,14 +424,24 @@ async function checkDropdownFocus(page, parent) {
         await page.evaluate(() => window.scrollTo({ top: 50, behavior: 'instant' }));
         await settleLayout(page);
         await checkLink(link, 'Before narrowing the navigation');
-        const lines = () => parent.evaluate(a => a.getClientRects().length);
-        const initialLines = await lines();
+        const geometry = () => parent.evaluate(a => ({
+          lines: a.getClientRects().length,
+          top: a.nextElementSibling.getBoundingClientRect().top,
+          heading: document.querySelector('h1').getBoundingClientRect().top,
+          size: getComputedStyle(document.documentElement).fontSize,
+        }));
+        const initial = await geometry();
         assert.equal(await page.evaluate(() => scrollY), 50);
         for (const width of [769, 784]) {
           await page.setViewportSize({ width, height: 320 });
           await settleLayout(page);
           assert.equal(await page.evaluate(() => scrollY), 50, 'Resizing the navigation must not scroll the page');
-          assert.equal(await lines(), initialLines, 'Keep the Projects label on the same number of lines');
+          const current = await geometry();
+          if (initial.size === '32px') {
+            assert.equal(current.lines, initial.lines, 'Keep the Projects label on the same number of lines');
+          }
+          assert.ok(Math.abs(current.top - initial.top) <= 1, 'Keep the dropdown steady even if its label wraps');
+          assert.ok(Math.abs(current.heading - initial.heading) <= 1, 'Keep the reading position steady');
           await checkLink(link, `After resizing to ${width}px`);
         }
         await page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), y);
@@ -536,18 +546,22 @@ async function checkNavCollapse(page) {
     assert.equal(await toggle.evaluate(el => el.matches(':focus')), size === 16);
   }
 
-  await resize(769);
-  await page.goto('https://footer.test/writings/');
-  await page.evaluate(async () => {
-    document.documentElement.style.fontSize = '32px';
-    void document.body.offsetHeight;
-    await document.fonts.ready;
-  });
-  await settleLayout(page);
-  assert.ok(await page.evaluate(() => [...document.fonts].some(font => font.status === 'loaded')));
-  const projects = nav.locator(':scope > ul > li > a[href="/projects/"]');
-  await projects.focus();
-  await checkDropdownFocus(page, projects);
+  // A reserved scrollbar can tip a large label onto a second line.
+  for (const [size, gutter] of [[32, 'auto'], [33, 'stable'], [34, 'stable']]) {
+    await resize(769);
+    await page.goto('https://footer.test/writings/');
+    await page.evaluate(async ([size, gutter]) => {
+      document.documentElement.style.fontSize = size + 'px';
+      document.documentElement.style.scrollbarGutter = gutter;
+      void document.body.offsetHeight;
+      await document.fonts.ready;
+    }, [size, gutter]);
+    await settleLayout(page);
+    assert.ok(await page.evaluate(() => [...document.fonts].some(font => font.status === 'loaded')));
+    const projects = nav.locator(':scope > ul > li > a[href="/projects/"]');
+    await projects.focus();
+    await checkDropdownFocus(page, projects);
+  }
 }
 
 async function checkPageHeader() {
