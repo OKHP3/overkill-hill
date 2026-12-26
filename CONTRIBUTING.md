@@ -21,15 +21,15 @@ This repository primarily contains public website source, writing artifacts, and
 3. Keep suggestions practical, respectful, and public-artifact focused.
 
 ## Validation before you commit
-This repo gates every push and PR through three Python validators (see `.github/workflows/validate.yml`). Run them locally first; CI will block merges that fail any of them.
+This repo gates every push and PR through `.github/workflows/validate.yml`. Run these core checks locally first. CI also runs CSP, link, locale, browser, and accessibility checks.
 
 ```bash
 python3 scripts/validate-site.py            # editorial + structural site validator
-python3 scripts/extract-templates.py --check # template-conformance + drift detector
+python3 scripts/build-site.py --check       # generated HTML matches site-src/
 python3 scripts/build-search-index.py --check # search-index freshness + orphan detector
 ```
 
-If you change content, run `python3 scripts/build-search-index.py` (without `--check`) to rebuild the search index. If you change a layout that has an extracted template, re-run `python3 scripts/extract-templates.py` so the template stays in sync. See `README.md` → "Build / maintenance scripts" for the full list.
+If you change content, run `python3 scripts/build-search-index.py` (without `--check`) to rebuild the search index. English pages are generated from `site-src/`, so edit the source there and run `python3 scripts/build-site.py` to rebuild the HTML. See `README.md` → "Build / maintenance scripts" for the full list.
 
 ## Maintainer
 Jamie Hill / OverKill Hill P³™  
