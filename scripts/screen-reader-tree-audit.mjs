@@ -232,7 +232,7 @@ async function auditPage(page, def) {
   // page. Scroll every diagram into view so the accessible name exists
   // before we snapshot the tree, the same way it would exist by the time a
   // real user's AT reaches that content.
-  const diagramHandles = await page.$$(".mermaid");
+  const diagramHandles = await page.$$(".mermaid:not(svg)");
   for (const handle of diagramHandles) {
     await handle.scrollIntoViewIfNeeded().catch(() => {});
     await page.waitForTimeout(120);

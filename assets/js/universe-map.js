@@ -50,6 +50,9 @@ async function renderVisible() {
       const {svg} = await mermaid.render("universe-render-" + sequence++, sources.get(element));
       element.innerHTML = svg;
       const view = element.querySelector("svg");
+      // Mermaid 13 marks its SVG role="img", which would hide the node links
+      // from assistive technology.
+      view.setAttribute("role", "graphics-document document");
       view.setAttribute("aria-label", element.closest("details").querySelector("summary").textContent);
       // Preserve readable labels on phones; the diagram scrolls inside its panel.
       element.style.overflowX = "auto";
@@ -61,7 +64,7 @@ async function renderVisible() {
         const target = new URL(link.getAttribute("href"), "https://overkillhill.com/");
         if (target.origin !== "https://overkillhill.com" || target.username || target.password) continue;
         const id = await nodeId(target.href);
-        const node = [...view.querySelectorAll("g.node")].find((item) => item.id.includes("flowchart-" + id + "-"));
+        const node = [...view.querySelectorAll("g.node")].find((item) => item.dataset.id === id);
         if (!node) continue;
         const anchor = document.createElementNS("http://www.w3.org/2000/svg", "a");
         anchor.setAttribute("href", target.pathname + target.hash);

@@ -37,31 +37,28 @@ test('FoundRy diagram remains readable and meaningfully described', async () => 
         const page = await browser.newPage({ viewport: { width, height: 844 } });
         await page.addInitScript(value => localStorage.setItem('okh-theme', value), theme);
         await page.goto(`${base}/projects/found-ry/`);
-        await page.locator('#ecosystem .mermaid g.node').first().waitFor();
+        await page.locator('#ecosystem div.mermaid g.node, #ecosystem pre.mermaid g.node').first().waitFor();
         await page.evaluate(() => document.fonts.ready);
-        if (process.env.FOUNDRY_DIAGRAM_FAULT) await page.locator('#ecosystem .mermaid').evaluate((diagram, fault) => {
-          const label = diagram.querySelector('.nodeLabel p');
+        if (process.env.FOUNDRY_DIAGRAM_FAULT) await page.locator('#ecosystem .mermaid:not(svg)').evaluate((diagram, fault) => {
+          const label = diagram.querySelector('g.node text');
           if (fault === 'hidden') label.style.visibility = 'hidden';
           if (fault === 'scaled') label.style.transform = 'scale(.5)';
-          if (fault === 'clipped') label.closest('foreignObject').setAttribute('height', '1');
-          if (fault === 'hidden-return') diagram.querySelector('[id$="L_D_C_0"]').style.display = 'none';
+          if (fault === 'clipped') label.closest('g.node').querySelector('rect').setAttribute('height', '1');
+          if (fault === 'hidden-return') diagram.querySelector('.flowchart-link[data-id="L_D_C_0"]').style.display = 'none';
           if (fault === 'swapped') {
-            diagram.querySelector('[data-id="L_D_C_0"] p').textContent = 'passes the gate';
-            diagram.querySelector('[data-id="L_D_E_0"] p').textContent = 'fails the gate';
+            diagram.querySelector('.edgeLabel[data-id="L_D_C_0"] text').textContent = 'passes the gate';
+            diagram.querySelector('.edgeLabel[data-id="L_D_E_0"] text').textContent = 'fails the gate';
           }
         }, process.env.FOUNDRY_DIAGRAM_FAULT);
-        const inspect = () => page.locator('#ecosystem .mermaid').evaluate(diagram => {
+        const inspect = () => page.locator('#ecosystem .mermaid:not(svg)').evaluate(diagram => {
           const normalize = value => value.replace(/\\n/g, ' ').replace(/\s+/g, ' ').trim();
-          const labelText = element => {
-            const copy = element.cloneNode(true);
-            copy.querySelectorAll('br').forEach(br => br.replaceWith(' '));
-            return normalize(copy.textContent);
-          };
-          const labels = [...diagram.querySelectorAll('.nodeLabel p, .edgeLabel p')].map(p => {
-            const carrier = p.closest('foreignObject');
+          // Mermaid 13 draws these labels as SVG text, one tspan per line.
+          const labelText = element => normalize([...element.querySelectorAll('tspan')].map(t => t.textContent).join(' ') || element.textContent);
+          const labels = [...diagram.querySelectorAll('g.node text, g.edgeLabel text')].map(p => {
+            const carrier = p.closest('g.node, g.edgeLabel');
             const matrix = carrier.getScreenCTM();
             const box = p.getBoundingClientRect();
-            const frame = carrier.getBoundingClientRect();
+            const frame = carrier.querySelector('rect').getBoundingClientRect();
             const svg = diagram.querySelector('svg').getBoundingClientRect();
             const shape = p.closest('g.node')?.querySelector('rect')?.getBoundingClientRect();
             const inside = outer => box.left >= outer.left - 1 && box.right <= outer.right + 1 && box.top >= outer.top - 1 && box.bottom <= outer.bottom + 1;
@@ -76,16 +73,17 @@ test('FoundRy diagram remains readable and meaningfully described', async () => 
           const ids = diagram.querySelector('svg')?.getAttribute('aria-describedby') || '';
           return {
             labels,
-            nodes: [...diagram.querySelectorAll('g.node .nodeLabel')].map(labelText),
-            edges: [...diagram.querySelectorAll('.flowchart-link')].map(e => {
+            nodes: [...diagram.querySelectorAll('g.node text')].map(labelText),
+            edges: [...diagram.querySelectorAll('.flowchart-link')].map(edge => {
+              const e = edge.querySelector(':scope > path:not(.marker)');
               const style = getComputedStyle(e);
-              const markerId = e.getAttribute('marker-end')?.match(/#([^\)]+)/)?.[1];
-              const marker = markerId && document.getElementById(markerId)?.querySelector('path');
+              // Mermaid 13 draws each arrowhead as its own path, not an SVG marker.
+              const marker = edge.querySelector(':scope > path.marker');
               const markerStyle = marker && getComputedStyle(marker);
               const length = e.getTotalLength();
               const start = e.getPointAtLength(0), end = e.getPointAtLength(length);
               const bounds = e.getBoundingClientRect();
-              return { id: e.id, visible: style.display !== 'none' && style.visibility === 'visible' && Number(style.opacity) > 0 && Number(style.strokeOpacity) > 0 && style.stroke !== 'none' && parseFloat(style.strokeWidth) > 0 && bounds.height > 0,
+              return { id: edge.getAttribute('data-id'), visible: style.display !== 'none' && style.visibility === 'visible' && Number(style.opacity) > 0 && Number(style.strokeOpacity) > 0 && style.stroke !== 'none' && parseFloat(style.strokeWidth) > 0 && bounds.height > 0,
                 markerVisible: !!markerStyle && markerStyle.display !== 'none' && markerStyle.visibility === 'visible' && Number(markerStyle.opacity) > 0 && markerStyle.fill !== 'none',
                 length, direction: end.y > start.y ? 'down' : end.y < start.y ? 'up' : 'horizontal' };
             }),
