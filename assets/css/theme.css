@@ -3540,14 +3540,12 @@ html[data-theme="light"] .pf-boundary-label--private    { color: #475569; }
 
 /* Desktop dropdowns follow the site theme. Mobile submenus stay inline. */
 @media (width > 768px) {
-  /* The row is 3.75rem tall. Track both dimensions so text resizing alone
-     refreshes the compact controls, even when the window stays the same width. */
+  /* Track row height for text-only resizing. */
   body:not(.glee-main, .askjamie-main) .site-header:has(.site-specials--okh) .container {
     container: forge-header / size;
-    /* Reserve 23rem for the enlarged navigation when possible. Use the
-       available width so a scrollbar does not force the labels to wrap. */
-    padding-inline: clamp(12px, 50% - 11.5rem, min(1.5rem, 24px));
-    column-gap: 10px;
+    /* Reserve 23rem for navigation, allowing for scrollbars. */
+    padding-inline: clamp(8px, 50% - 11.5rem, min(1.5rem, 24px));
+    column-gap: clamp(6px, 100% - 23rem, 10px);
   }
 
   body:not(.glee-main, .askjamie-main) .site-header:has(.site-specials--okh) .primary-nav .has-submenu > .submenu {
@@ -3557,8 +3555,7 @@ html[data-theme="light"] .pf-boundary-label--private    { color: #475569; }
   @container forge-header (width < 40rem) {
     .logo { flex-shrink: 0; }
     .primary-nav > ul { gap: 12px; }
-    /* Keep the dropdown edge steady when its label wraps. While a link
-       inside has keyboard focus, anchor the page outside the changing row. */
+    /* Keep the dropdown and scroll anchor steady when a label wraps. */
     .primary-nav > ul > .has-submenu { min-height: 2lh; align-content: center; }
     .primary-nav:has(.submenu :focus-visible) { overflow-anchor: none; }
     .primary-nav .has-submenu:nth-last-child(-n + 2) > .submenu { left: auto; right: 0; }
@@ -3569,6 +3566,12 @@ html[data-theme="light"] .pf-boundary-label--private    { color: #475569; }
     .okh-search-trigger { width: 48px; height: 48px; padding: 0; justify-content: center; }
     .okh-search-trigger kbd,
     .okh-search-trigger .okh-search-label { display: none; }
+  }
+
+  @container forge-header (width < 23rem) {
+    .primary-nav:has(+ .lang-switch) > ul { gap: 6px; letter-spacing: normal; }
+    .site-header .lang-switch { margin-right: 0; padding-right: 6px; }
+    .lang-switch + .header-controls > button { width: 44px; height: 44px; }
   }
 
   .primary-nav .has-submenu > .submenu {
