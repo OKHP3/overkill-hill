@@ -3565,6 +3565,10 @@ html[data-theme="light"] .pf-boundary-label--private    { color: #475569; }
   @container forge-header (width < 40rem) {
     .logo { flex-shrink: 0; }
     .primary-nav > ul { gap: 12px; }
+    /* Keep the dropdown edge steady when its label wraps. While a link
+       inside has keyboard focus, anchor the page outside the changing row. */
+    .primary-nav > ul > .has-submenu { min-height: 2lh; align-content: center; }
+    .primary-nav:has(.submenu :focus-visible) { overflow-anchor: none; }
     .primary-nav .has-submenu:nth-last-child(-n + 2) > .submenu { left: auto; right: 0; }
     .header-controls { gap: 8px; }
     .site-header .lang-switch { margin-right: 8px; padding-right: 8px; }
