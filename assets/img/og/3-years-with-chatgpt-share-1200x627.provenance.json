@@ -1,0 +1,25 @@
+{
+  "artifact": "3-years-with-chatgpt-share-1200x627.jpg",
+  "purpose": "Open Graph and Twitter share card for /writings/3-years-with-chatgpt/",
+  "source": {
+    "repository": "https://github.com/OKHP3/3-years-with-chatgpt",
+    "path": "assets/social-series/3-years-with-chatgpt-part01.png",
+    "revision": "e4999a7292d95ce528665a57467790a6ac5408f6",
+    "sha256": "b09a0c32cb79cef08f97dbfc3de1229efd2b2ec6bf285b2dd6043915162ae816",
+    "dimensions": [
+      1200,
+      627
+    ],
+    "mode": "RGB"
+  },
+  "derivative": {
+    "sha256": "fb22b9d06282e1d8b894b75f6d2c3d6c0e3be3b414be6c6e327eb782810bab57",
+    "dimensions": [
+      1200,
+      627
+    ],
+    "mode": "RGB",
+    "transformation": "Progressive JPEG at quality 86, same dimensions"
+  },
+  "scope": "Share-card derivative of the first picture in the series, made 2026-12-27. The original PNG is kept in writings/3-years-with-chatgpt/source/."
+}

@@ -2,6 +2,14 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-27: 3 Years with ChatGPT joins the Writings
+
+- Add `/writings/3-years-with-chatgpt/`, a permanent copy of the eight-part series Jamie Hill published on LinkedIn on
+  November 18, 2025, with its eight pictures and a link to the original.
+- Keep the ten source files beside the page in `writings/3-years-with-chatgpt/source/`. The release package does not
+  publish that folder.
+- Let the em dash check pass marked paragraphs on that one page, because a reprint keeps its original punctuation.
+
 ## 2026-12-26: Mermaid 13
 
 - Move the self-hosted diagram runtime from Mermaid 12.2.0 to 13.0.0.
