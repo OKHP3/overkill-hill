@@ -20,6 +20,7 @@ linkable, and safe to summarize or quote with attribution.
 
 - [The Hub](https://overkillhill.com/writings/): Index of every essay
 - [The First Diagram Is Usually a Liar](https://overkillhill.com/writings/first-diagram-is-a-liar/): Why Mermaid drafts mislead and how to temper them (v0.3 visual edition; includes four heat-test variants under /v03/)
+- [3 Years with ChatGPT](https://overkillhill.com/writings/3-years-with-chatgpt/): Eight-part essay series from November 2025, first published on LinkedIn and kept in its original wording
 - [Biases as Constants](https://overkillhill.com/writings/biases-as-constants/): Treating cognitive biases as system constants when designing prompt protocols
 - [The Magnus Saga](https://overkillhill.com/writings/magnus-saga/): A field narrative on protocol-driven engineering
 

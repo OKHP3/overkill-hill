@@ -1,7 +1,7 @@
 {
   "site": "https://overkillhill.com",
   "generated": "static",
-  "count": 195,
+  "count": 196,
   "entries": [
     {
       "url": "/",
@@ -289,10 +289,28 @@
         "Featured from the Forge",
         "The MurderBird",
         "The First Diagram Is Usually a Liar",
+        "3 Years with ChatGPT",
         "The Magnus Saga",
         "Biases as Constants"
       ],
       "body": "OverKill Hill P³™ Writings from the Hill Essays, articles, and speculative fiction from the forge. Some are arguments. Some are experiments. All of them earned their space. Featured from the Forge Speculative Fiction · Origin Story The MurderBird What the Water Kept. An ancient body, an industrial resurrection, and the heart and mind that finally awaken the forge’s sentinel. Read the story → Featured · v1.0 Live: The Final Cut The First Diagram Is Usually a Liar The complete case study of ROY, structured disagreement, visual consistency, and process knowledge. Read the Final Cut, then explore the Diagram Truth interactive guide."
+    },
+    {
+      "url": "/writings/3-years-with-chatgpt/",
+      "title": "3 Years with ChatGPT: The Complete Series | OverKill Hill P³™",
+      "category": "Writing",
+      "description": "Eight short pieces by Jamie Hill on three years with ChatGPT, from arguing with it as a toy to building systems with it. First published on LinkedIn in 2025.",
+      "headings": [
+        "PART 1 — The First Ask",
+        "PART 2 — The Robot Learns Back",
+        "PART 3 — The Voice Era Begins",
+        "PART 4 – The Builder Turn",
+        "PART 5 - AI for Life (The Human Hours)",
+        "PART 6 - BFS: The Shield & the Sword",
+        "PART 7 - The Delegation Shift",
+        "PART 8 — OverKill Hill: The Next Chapter"
+      ],
+      "body": "OverKill Hill P³™ › Writings › 3 Years with ChatGPT Essay series First published on LinkedIn 3 Years with ChatGPT — The Complete 8-Part Series Jamie Hill OverKill Hill P³™ November 18, 2025 About 8 min read From the archive. Jamie Hill first published this series as a LinkedIn article on November 18, 2025. This page keeps the original wording. Tool names, project status, plans and links describe that moment. PART 1 — The First Ask I didn’t fall in love with AI — I argued with it first. Three years ago, I opened ChatGPT for the first time and immediately thought, “This is a half-assed search engine with a cute interface.” I treated it like a toy. Funny voice impersonations."
     },
     {
       "url": "/writings/murderbird/",

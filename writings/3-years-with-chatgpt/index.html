@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- ========================================
+       METADATA: Core Document & Character Set
+       ======================================== -->
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="strict-origin-when-cross-origin" name="referrer"/><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-2NPQY0ewseycVRsC+HHUhYLy0axbXFwhzfvpOSU+nIw=' 'sha256-3Cackdtp7Do2OrDkhZ8HQxibdFsvQhw0sUCB/9aSLkI=' 'sha256-3e+uz8JyUVREayOofGtT7xzNexRt5TCg6RldkSFGZwk=' 'sha256-4rs1GhG4jH6g9YTwg6mvRmmHv7bjyUH7GvZnMekLv8k=' 'sha256-5zoTvMYhq4W21HfXLARBsu3xrPV9/TmLgyEVBwN8Lws=' 'sha256-6qQFrumK+MBJP2jBD5/c2oyyWQl9kmfvYhkrAHbwAQI=' 'sha256-7//FvIo12Na/Gl24V5LF1JFIQrbnz6eFUWZuNysAJ98=' 'sha256-7xDjo2X53t3p3w5O/66XkJRrLrYP4BolkoKOjhBaQ18=' 'sha256-9+gDIB/FoOZbtN1NX7WLQUlPsi9h3u6HN1J0LVyv/44=' 'sha256-AA2PW7k11qt91Zc8yW1+ZfayiKhkDFCQsf15o1P30IQ=' 'sha256-AoOtS/Oy98lq33Bzi2Ql2ULsxM3fbrxb09xvuAGMkWw=' 'sha256-JMyr3Pxl9VQui6820YcOMyUBWroXCUutuhfps8+ZWhI=' 'sha256-JSwcPjWGXDAYaTZGfCB+6cpd0/AW82XCWneB7fLvyJo=' 'sha256-JcnFHpoLBroEu/WlUr4fHL8SRGYk/fKHdvVqQ5H0kSM=' 'sha256-KPE5ui6CfQFY1vcShV5JQqG/wFuo8fkRFVxhoOlZo8A=' 'sha256-MeFc1OBrUnHhSWGybWiv3K9SoMc8Yylep3SY/tuq16U=' 'sha256-OAONgQjqD0jx821ebrSh+nheLk0gXXQQQ/9iqNKQm80=' 'sha256-Onl0f/cB5mLfyrrQukG9H6HRVimBA+jiu8yf0axtdB4=' 'sha256-Tas+0h0CkkBgZYJbPhHpNPO3V3PfPz8NXZJSp/H7xKY=' 'sha256-WSDkVylC2ryMql5mrf9gYiOpx45jep9Nmq96Yi2igzM=' 'sha256-WwnnOCDpTxPsK2RDrm6unyMaoiIBSRhanv1aPVlHyRc=' 'sha256-ZCip9CRySfoKaD5D2GhNFISP5pMJCXca5ESTFC14RuQ=' 'sha256-bQeG3wkgT3Z17xF+L0egnr+92D4uADxrE7UZvPoCz/E=' 'sha256-eoZKPPj7R1opAA3EaZUGTmO56gm1hhyiyo8phdpFl9c=' 'sha256-eutEWLHrZOpCF5cjTQT1hpIOS/uleI6nDTbPZlWVQ/A=' 'sha256-ifPtde5wXsLugO5t9IqZOGJUJMDQhWM+R63RDPpO6uA=' 'sha256-krcOfrw9BPVyVjNuLfF3q89x0nSY7DBLmIOqyEf9jR8=' 'sha256-l/PdTy5HWMe1nzt7m5liItsDDozCwJs4PXnNtMfVw8Q=' 'sha256-lF+ti2jwAVkclmfUfadvnIPEVg5xCxth9S+VP6+XGqw=' 'sha256-mp6lyUlmS9p/vWjep6wkQJYFgohVN7+KFcLvsnyQgIY=' 'sha256-uH8MtSiF/h0fM04cWoSyV2KPDwS69cYz6TA0ylq6yEM=' 'sha256-vMipR6Pj+J1+uzPBaR4tLBFZWq18gxHQrsF4Yl9osVQ=' 'sha256-vbjnumaGfnX0chgJjnlz2mHY4K4YSldoiIN5tMpsJ8w=' 'sha256-xh7CUIAeDEyuZ439ct3hPfIQiNb6U+VN/0//lRZ6kZg=' 'sha256-yUOkJaqPNIZARyYqMlDbRGTCmZ/C+wMChomy6GJP3QI=' 'sha256-z+kbhAfYnais1UUyDCDwulWuXH8+RLiV94ugXlzKRl8='; script-src-attr 'none'; style-src 'self' 'sha256-+/8l6fxQyrdundiK66ViWS5VlHiQUAi4V/Ir8XXFYh0=' 'sha256-02ObSVUox8Jemge0oiQ9C1xwK2uZrOMeqo8pLzcnFpU=' 'sha256-4ABrSkoP1/Af9jwER6ZHoKy+DIHE9hcdKtberkZwsQI=' 'sha256-4tOJl/LDQ37yihVDrOJTU8JF655RR92gpymrNA5hPak=' 'sha256-AC3CbEeLPJf2W6daVbkfUpWh5e6gLviBovIHzqhb7I4=' 'sha256-BVQwI1XMs+judwuBp6qTSKeBm7Qe/9Y0vierNK2EKW4=' 'sha256-Dw2yuZXpfLbQGVSS6+Dc1yQqtnkxA5bItx0dDpfEL7k=' 'sha256-G/EXI3nAn343k9zX00AXuWnDLIfGCfMFrLNYLazYwn4=' 'sha256-HNiWpXaWt2LIZnxwvhkuVd7Wm1LEyIXrCJ3LC4ED7jw=' 'sha256-JamKOmpIVQSPv+gDrYtzbxnVclnrvhrOMLmA+WaGPIE=' 'sha256-JkcUl1N8/ZqQ17T0hfO0ayOxtdvjh/bW1olXdBFpYew=' 'sha256-PcnIAdtr1NmNZcLFf5ftF5SvhkwLfoF+o79JrRr9ylA=' 'sha256-RCsCPlU52CtIRNNS7jAHKQnZEcAOjjd8Oeo0MPekLSw=' 'sha256-SZEeY3BjbbuYB9q7WMKkH+vVi//Im1FmD+bhHtViozw=' 'sha256-TOaIIZeh/Z50l+BRNbNisks9iBtnjrws592kTESLTN0=' 'sha256-XIBB7vkTmAUIJl44z0N7ywoeVnnl7kVsLHvhi2EwqUE=' 'sha256-cqi81knIZxngzyb4XrnqGdtxXgRacT17c5EgKXhc/BQ=' 'sha256-i2sZysJsK6bSduhXCopySYrSJWwkyofJX+CaFV8z00c=' 'sha256-o8nFr6pN4NzYV5vroc+6INvuMSqnMnjDaeyL6r9Khf0=' 'sha256-r7zPOqM+1h0txetMIbk4qyJDeS62YpiQ8jkhkzFtS2k=' 'sha256-y5obLVRChtKifE0CL62I5G9KcKibCbsobXYQpYejssY=' 'sha256-z+AkgkT28yIyST9LT2RBjr0JxOfBXijJkLuTEYGGKLg='; style-src-attr 'unsafe-hashes' 'sha256-+/8l6fxQyrdundiK66ViWS5VlHiQUAi4V/Ir8XXFYh0=' 'sha256-02ObSVUox8Jemge0oiQ9C1xwK2uZrOMeqo8pLzcnFpU=' 'sha256-4ABrSkoP1/Af9jwER6ZHoKy+DIHE9hcdKtberkZwsQI=' 'sha256-4tOJl/LDQ37yihVDrOJTU8JF655RR92gpymrNA5hPak=' 'sha256-AC3CbEeLPJf2W6daVbkfUpWh5e6gLviBovIHzqhb7I4=' 'sha256-BVQwI1XMs+judwuBp6qTSKeBm7Qe/9Y0vierNK2EKW4=' 'sha256-Dw2yuZXpfLbQGVSS6+Dc1yQqtnkxA5bItx0dDpfEL7k=' 'sha256-G/EXI3nAn343k9zX00AXuWnDLIfGCfMFrLNYLazYwn4=' 'sha256-HNiWpXaWt2LIZnxwvhkuVd7Wm1LEyIXrCJ3LC4ED7jw=' 'sha256-JamKOmpIVQSPv+gDrYtzbxnVclnrvhrOMLmA+WaGPIE=' 'sha256-JkcUl1N8/ZqQ17T0hfO0ayOxtdvjh/bW1olXdBFpYew=' 'sha256-PcnIAdtr1NmNZcLFf5ftF5SvhkwLfoF+o79JrRr9ylA=' 'sha256-RCsCPlU52CtIRNNS7jAHKQnZEcAOjjd8Oeo0MPekLSw=' 'sha256-SZEeY3BjbbuYB9q7WMKkH+vVi//Im1FmD+bhHtViozw=' 'sha256-TOaIIZeh/Z50l+BRNbNisks9iBtnjrws592kTESLTN0=' 'sha256-XIBB7vkTmAUIJl44z0N7ywoeVnnl7kVsLHvhi2EwqUE=' 'sha256-cqi81knIZxngzyb4XrnqGdtxXgRacT17c5EgKXhc/BQ=' 'sha256-i2sZysJsK6bSduhXCopySYrSJWwkyofJX+CaFV8z00c=' 'sha256-o8nFr6pN4NzYV5vroc+6INvuMSqnMnjDaeyL6r9Khf0=' 'sha256-r7zPOqM+1h0txetMIbk4qyJDeS62YpiQ8jkhkzFtS2k=' 'sha256-y5obLVRChtKifE0CL62I5G9KcKibCbsobXYQpYejssY=' 'sha256-z+AkgkT28yIyST9LT2RBjr0JxOfBXijJkLuTEYGGKLg='; font-src 'self' data:; img-src 'self' data: https://overkillhill.com https://*.github.io https://avatars.githubusercontent.com https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://okhp3.github.io; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests" /><meta content="English" name="language"/>
+<!-- ========================================
+       METADATA: Primary Title & Description
+       ======================================== -->
+<title>3 Years with ChatGPT: The Complete Series | OverKill Hill P³™</title>
+<meta content="Eight short pieces by Jamie Hill on three years with ChatGPT, from arguing with it as a toy to building systems with it. First published on LinkedIn in 2025." name="description"/>
+<meta content="ChatGPT, three years with ChatGPT, AI journey, custom GPTs, BrandGuard, human hours, voice to text, OverKill Hill P³, LinkedIn article" name="keywords"/>
+<meta content="OverKill Hill P³™" name="author"/>
+<meta content="OverKill Hill P³™" name="creator"/>
+<meta content="OverKill Hill P³™" name="publisher"/>
+<!-- ========================================
+       METADATA: Open Graph (Social Sharing)
+       ======================================== -->
+<meta content="3 Years with ChatGPT: The Complete Series | OverKill Hill P³™" property="og:title"/>
+<meta content="Eight short pieces by Jamie Hill on three years with ChatGPT, from arguing with it as a toy to building systems with it. First published on LinkedIn in 2025." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="https://overkillhill.com/writings/3-years-with-chatgpt/" property="og:url"/>
+<meta content="https://overkillhill.com/assets/img/og/3-years-with-chatgpt-share-1200x627.jpg" property="og:image"/>
+<meta content="Illustration: a worried man in a suit looks at a computer screen showing a smiling ChatGPT logo and a speech bubble with three dots." property="og:image:alt"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="627" property="og:image:height"/>
+<meta content="image/jpeg" property="og:image:type"/>
+<meta content="OverKill Hill P³™" property="og:site_name"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="2025-11-18" property="article:published_time"/>
+<!-- ========================================
+       METADATA: Twitter Card (X Social)
+       ======================================== -->
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="3 Years with ChatGPT: The Complete Series | OverKill Hill P³™" name="twitter:title"/>
+<meta content="Eight short pieces by Jamie Hill on three years with ChatGPT, from arguing with it as a toy to building systems with it. First published on LinkedIn in 2025." name="twitter:description"/>
+<meta content="https://overkillhill.com/assets/img/og/3-years-with-chatgpt-share-1200x627.jpg" name="twitter:image"/>
+<meta content="Illustration: a worried man in a suit looks at a computer screen showing a smiling ChatGPT logo and a speech bubble with three dots." name="twitter:image:alt"/>
+<meta content="@OverKillHillP3" name="twitter:site"/>
+<meta content="@OverKillHillP3" name="twitter:creator"/>
+<!-- ========================================
+       METADATA: Search & Crawling
+       ======================================== -->
+<meta content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" name="robots"/>
+<meta content="index, follow" name="googlebot"/>
+<meta content="index, follow" name="bingbot"/>
+<meta content="7 days" name="revisit-after"/>
+<link href="/humans.txt" rel="author"/>
+<link href="https://overkillhill.com/writings/3-years-with-chatgpt/" rel="canonical"/>
+<link href="https://overkillhill.com/writings/3-years-with-chatgpt/" hreflang="en" rel="alternate"/><link href="/feed.xml" rel="alternate" title="OverKill Hill P³™ writing feed" type="application/atom+xml"/>
+<!-- ========================================
+       METADATA: Color Scheme & Theme
+       ======================================== -->
+<meta content="#2a2320" name="theme-color"/>
+<meta content="dark light" name="color-scheme"/>
+<!-- ========================================
+       METADATA: Web App & PWA
+       ======================================== -->
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<!-- ========================================
+       FAVICONS: Multi-Format Icon Support
+       ======================================== -->
+<link href="/assets/img/favicons/murderbird-v2-icon-browser-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/assets/img/favicons/murderbird-v2-icon-browser-16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="/assets/img/favicons/murderbird-v2-icon-browser-48.png" rel="icon" sizes="48x48" type="image/png"/>
+<link href="/assets/img/favicons/murderbird-v2-icon-opaque-180.png" rel="apple-touch-icon" sizes="180x180" type="image/png"/>
+<link href="/assets/img/favicons/murderbird-v2-icon.ico" rel="icon" sizes="any"/>
+<link href="/site.webmanifest" rel="manifest"/>
+<!-- ========================================
+       STYLESHEETS & FONTS
+       ======================================== -->
+<!-- AUTOGEN:SELF-HOSTED-FONTS -->
+<!-- OverKill Hill P³ fonts are loaded by the shared theme stylesheet. -->
+<link href="https://www.googletagmanager.com" rel="dns-prefetch"/>
+<script>!function(){var s=null;try{s=localStorage.getItem("okh-theme")}catch(e){s=null}document.documentElement.setAttribute("data-theme",s==="dark"||(s!=="light"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light")}();</script>
+<link href="/assets/css/theme.css?v=a654720c" rel="stylesheet"/>
+<script type="speculationrules">
+    {
+      "prefetch": [
+        { "source": "document", "where": { "and": [
+          { "href_matches": "/*" },
+          { "not": { "selector_matches": "[rel~=nofollow]" } },
+          { "not": { "href_matches": "/*.{png,jpg,jpeg,webp,svg,ico,gif,pdf,zip}" } }
+        ]}, "eagerness": "moderate" }
+      ]
+    }
+    </script>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-VJ1BKXS27H"></script>
+<script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-VJ1BKXS27H');
+    </script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://overkillhill.com/#organization",
+  "name": "OverKill Hill P³™",
+  "url": "https://overkillhill.com/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://overkillhill.com/assets/img/favicons/murderbird-v2-icon-1024.png",
+    "width": 1024,
+    "height": 1024
+  },
+  "sameAs": [
+    "https://www.linkedin.com/company/overkillhillp3",
+    "https://facebook.com/OverKillHillP3/",
+    "https://x.com/OverKillHillP3",
+    "https://www.youtube.com/@OverKillHillP3",
+    "https://ko-fi.com/overkillhillp3",
+    "https://pro.fiverr.com/s/VYKPpoB"
+  ]
+}
+</script>
+</head>
+
+<body>
+  <a class="okh-skip-link" href="#main">Skip to main content</a>
+<header class="site-header" id="top">
+<div class="container">
+<div class="logo">
+<a aria-label="OverKill Hill P³ home" href="/">
+<img alt="OverKill Hill P³" height="40" loading="eager" src="/assets/img/murderbird-v2-icon-nav-96.png" width="40"/>
+<span class="sr-only">OverKill Hill P³™ Home</span>
+</a>
+</div>
+<nav aria-label="Primary" class="primary-nav" id="navigation">
+<ul>
+<li><a href="/#forge">The Forge</a></li>
+<li class="has-submenu">
+<a href="/projects/">Our Projects</a>
+<ul class="submenu">
+<li><a href="/skillz-forge/">Skillz Forge</a></li>
+<li><a href="/skillz-forge/skillz-shield/">Skillz Shield</a></li>
+<li><a href="/projects/found-ry/">Found‑Rᵧ</a></li>
+<li><a href="/projects/mermaid-theme-builder/">Mermaid Theme Builder</a></li>
+<li><a href="/projects/bpmn-for-mermaid/">BPMN for Mermaid</a></li>
+<li><a href="/projects/diagram-truth/">Diagram Truth</a></li>
+<li><a href="/projects/mac-studio-local-ai-workbench/">Mac Studio Local AI Workbench</a></li>
+<li><a href="/projects/safety-of-the-ai-shoal/">Safety of the [AI] Shoal</a></li>
+<li><a href="/projects/infusing-a-soul/">Infusing a Soul</a></li>
+<li><a href="/projects/abrahamic-reference-engine/">Abrahamic Reference Engine</a></li>
+<li><a href="/projects/murderbird-uncaged/">MurderBird: Uncaged</a></li>
+<li><a href="/projects/glee-fully-chai-chasers/">Glee-fully Chai Chasers</a></li>
+<li><a href="/projects/kierans-lifetrkr/">Kieran's LifeTrkr</a></li>
+<li><a href="/projects/telling-forward/">Telling Forward</a></li>
+</ul>
+</li>
+<!-- Writings cluster: Manifesto / MurderBird / Promptcraft / FDIAL -->
+<li class="has-submenu">
+<a aria-current="page" data-current-family="" href="/writings/">Writings</a>
+<ul class="submenu">
+<li><a href="/manifesto/">The Manifesto</a></li>
+<li><a href="/writings/murderbird/">The MurderBird</a></li>
+<li><a href="/prompt-forge/">The Prompt Forge</a></li>
+<li><a href="/writings/first-diagram-is-a-liar/">The First Diagram is a Liar</a></li>
+</ul>
+</li>
+<!-- About cluster: Universe / About / Contact / Legal -->
+<li class="has-submenu">
+<a href="/about/">About</a>
+<ul class="submenu">
+<li><a href="/universe/">OKHP³™ Universe</a></li>
+<li><a href="/about/">About OKHP³™</a></li>
+<li><a href="/contact/">Contact</a></li>
+<li><a href="/legal/">Legal</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+<button aria-controls="navigation" aria-expanded="false" class="nav-toggle">
+<span class="sr-only">Toggle navigation</span>
+<span class="bar"></span><span class="bar"></span><span class="bar"></span>
+</button>
+</div>
+<section aria-label="Forge update" class="site-specials site-specials--okh">
+<span class="site-specials-label">🔥Hot off the FORGE⚒️</span>
+<a class="site-specials-link" data-banner-release="v1.0" href="/writings/first-diagram-is-a-liar/#read-or-interact">The Final Cut is live: read the complete story or explore Diagram Truth, the interactive guide to more honest diagrams. Read or explore →</a>
+</section>
+</header>
+
+  <main id="main">
+<section aria-labelledby="page-title" class="article-hero forge-masthead forge-masthead--writing"><div aria-hidden="true" class="brand-stripes brand-stripes--okh"></div><div aria-hidden="true" class="hero-blueprint-bg"></div><div class="container hero-inner">
+<nav aria-label="Breadcrumb" class="article-breadcrumb">
+<a href="/">OverKill Hill P³™</a>
+<span class="sep">›</span>
+<a href="/writings/">Writings</a>
+<span class="sep">›</span>
+<span>3 Years with ChatGPT</span>
+</nav>
+<div class="article-eyebrow"><span>Essay series</span><span>First published on LinkedIn</span></div>
+<h1 data-verbatim id="page-title">3 Years with ChatGPT — The Complete 8-Part Series</h1>
+<div class="article-meta">
+<span class="article-meta-author">
+<img alt="" height="24" loading="eager" src="/assets/img/murderbird-v2-icon-nav-96.png" width="24"/>
+              Jamie Hill
+            </span>
+<span class="article-meta-dot"></span>
+<span>OverKill Hill P³™</span>
+<span class="article-meta-dot"></span>
+<time datetime="2025-11-18">November 18, 2025</time>
+<span class="article-meta-dot"></span>
+<span>About 8 min read</span>
+</div>
+</div></section>
+<div class="content-section article-body-section"><div class="container"><div class="article-layout">
+<article class="article-body" id="series">
+<p><strong>From the archive.</strong> Jamie Hill first published this series as a <a href="https://www.linkedin.com/pulse/i-didnt-fall-love-ai-argued-first-jamie-hill-rgxec/" rel="noopener noreferrer" target="_blank">LinkedIn article</a> on November 18, 2025. This page keeps the original wording. Tool names, project status, plans and links describe that moment.</p>
+<p><img class="diagram-static-img" alt="Illustration: a worried man in a suit and tie, hand on chin, looks at a computer screen showing a smiling ChatGPT logo and a speech bubble with three dots." height="627" fetchpriority="high" loading="eager" sizes="(max-width: 767px) calc(100vw - 48px), 680px" src="/assets/img/webp/3-years-with-chatgpt-part01-1200.webp" srcset="/assets/img/webp/3-years-with-chatgpt-part01-720.webp 720w, /assets/img/webp/3-years-with-chatgpt-part01-1200.webp 1200w" width="1200"/></p>
+<section aria-labelledby="part-1">
+<h2 data-verbatim id="part-1">PART 1 — The First Ask</h2>
+<p data-verbatim>I didn’t fall in love with AI — I argued with it first.</p>
+<p data-verbatim>Three years ago, I opened ChatGPT for the first time and immediately thought, “This is a half-assed search engine with a cute interface.” I treated it like a toy. Funny voice impersonations. Pop-culture rewrites. Novelty questions. I threw it curveballs from the lumber world: kiln-dried, joist-hanger nails, left-handed doors, engineered beams, and its answers were… let’s be honest, rough.</p>
+<p data-verbatim>But here’s the part I didn’t expect: It kept getting just good enough to keep me curious.<br/>At the time, I didn’t understand turns, threads, token limits, or how context decays. I didn’t understand that I was talking to a model optimized for patterns, not precision. Most importantly, I didn’t yet understand that the user’s skill matters as much as the model’s capabilities.</p>
+<p data-verbatim>Back then, the friction was high. Today, I’m grateful for that friction, it forced me to learn how to think with the model instead of treating it like a vending machine for answers.</p>
+<p data-verbatim>Looking back, this “skeptical beginning” was the best possible foundation. If the tool had been magical on day one, I never would’ve learned how to drive it. And what came next; the speed, the strategy, the system building — only happened because I pushed past the novelty phase.</p>
+<p data-verbatim>What was your very first impression of ChatGPT — toy, tool, or something in between?</p>
+<p data-verbatim>#AIJourney #ChatGPT #OverKillHillP3 #FutureOfWork #PromptCraft #DigitalTransformation</p>
+</section>
+<section aria-labelledby="part-2">
+<h2 data-verbatim id="part-2">PART 2 — The Robot Learns Back</h2>
+<p data-verbatim>The biggest surprise wasn’t that ChatGPT improved — it was that I did.</p>
+<p data-verbatim>After the novelty wore off, something unexpected happened: ChatGPT started getting better at sounding like me. Not perfectly. Not magically. But enough to make me stop and ask:</p>
+<p data-verbatim>“Is it learning me… or am I learning to work with it?” It was the latter.</p>
+<p data-verbatim>I started to notice patterns.<br/>If I gave cleaner instructions, I got clearer output.<br/>If I repeated structure, it mirrored structure.<br/>If I corrected its tone, it kept that tone for a while.<br/>It wasn’t “smart” — it was responsive.</p>
+<p><img class="diagram-static-img" alt="Illustration: a smiling man in a suit points at a cheerful robot with CHATGPT on its chest, which holds a page of notes." height="627" loading="lazy" decoding="async" sizes="(max-width: 767px) calc(100vw - 48px), 680px" src="/assets/img/webp/3-years-with-chatgpt-part02-1200.webp" srcset="/assets/img/webp/3-years-with-chatgpt-part02-720.webp 720w, /assets/img/webp/3-years-with-chatgpt-part02-1200.webp 1200w" width="1200"/></p>
+<p data-verbatim>And responsiveness, if you know how to shape it, becomes capability.</p>
+<p data-verbatim>That’s when the model stopped being a parlor trick and started becoming a partner. The moment I realized I could “coach” the model — teach it preferences, constrain its tone, shape its behavior — everything changed.</p>
+<p data-verbatim>This wasn’t automation. This was collaboration.<br/>People underestimate how much of ChatGPT’s power comes from user technique. Not prompts — patterns. Not magic words — methodology.</p>
+<p data-verbatim>That shift is what unlocked everything that came later: voice-to-prose drafting, systems building, Projects, Instructions, Knowledge stacks… but this was the inflection point where it stopped being entertainment and became leverage.</p>
+<p data-verbatim>When did ChatGPT first feel like a collaborator instead of a tool?</p>
+<p data-verbatim>#AIInPractice #PromptEngineering #ChatGPT #Collaboration #SystemsThinking #OverKillHillP3</p>
+</section>
+<section aria-labelledby="part-3">
+<h2 data-verbatim id="part-3">PART 3 — The Voice Era Begins</h2>
+<p data-verbatim>I stopped writing first drafts — and my productivity exploded.</p>
+<p data-verbatim>I’ve spent years staring at blank pages, convincing myself that writing had to begin with typing. It doesn’t. My breakthrough came the day I picked up a cheap microphone and just started talking.</p>
+<p data-verbatim>I rambled. I wandered. I said half-finished ideas. And ChatGPT turned it into structured prose.</p>
+<p data-verbatim>That was the moment everything cracked open for me. This wasn’t a writing tool — this was a thought accelerator.</p>
+<p data-verbatim>Today my workflow is simple:<br/>Talk first. No self-editing. No judgment.<br/>Let ChatGPT structure it. Outline, organize, clarify.<br/>Play “warmer/colder.” Fast feedback trains the tone.<br/>Iterate until the draft clicks.</p>
+<p><img class="diagram-static-img" alt="Illustration: a man speaks into a red microphone while his other hand rests on a laptop whose screen reads DRAFT." height="627" loading="lazy" decoding="async" sizes="(max-width: 767px) calc(100vw - 48px), 680px" src="/assets/img/webp/3-years-with-chatgpt-part03-1200.webp" srcset="/assets/img/webp/3-years-with-chatgpt-part03-720.webp 720w, /assets/img/webp/3-years-with-chatgpt-part03-1200.webp 1200w" width="1200"/></p>
+<p data-verbatim>I call it the Court Reporter Workflow. My job is to think; the model’s job is to take the minutes.</p>
+<p data-verbatim>The result? Emails, proposals, essays, documentation, instruction sets, everything moves 3× faster, with less stress and more clarity. And ironically, my writing has never sounded more like me.</p>
+<p data-verbatim>The real story here isn’t AI. It’s momentum. Once you remove friction from creation, your thinking expands.</p>
+<p data-verbatim>If you tried “talk-first, edit-later,” what did it change for you?</p>
+<p data-verbatim>#AIWriting #VoiceToText #Productivity #ChatGPT #WritingProcess #OverKillHillP3</p>
+</section>
+<section aria-labelledby="part-4">
+<h2 data-verbatim id="part-4">PART 4 – The Builder Turn</h2>
+<p data-verbatim>ChatGPT stopped being a tool the moment I realized I could build on top of it.</p>
+<p data-verbatim>Everything changed the day I discovered Custom GPTs. I went from “power user” to “architect” almost overnight.</p>
+<p data-verbatim>Instructions.<br/>Knowledge files.<br/>At-mentions.<br/>Handoffs.<br/>Persistent context.</p>
+<p data-verbatim>It was the closest thing to LEGO I’d touched since childhood, except the bricks were logic, tone, and behavior.</p>
+<p><img class="diagram-static-img" alt="Illustration: a bearded man holds up a red toy brick beside a small tower of building blocks." height="627" loading="lazy" decoding="async" sizes="(max-width: 767px) calc(100vw - 48px), 680px" src="/assets/img/webp/3-years-with-chatgpt-part04-1200.webp" srcset="/assets/img/webp/3-years-with-chatgpt-part04-720.webp 720w, /assets/img/webp/3-years-with-chatgpt-part04-1200.webp 1200w" width="1200"/></p>
+<p data-verbatim>Constraints actually made it better:<br/>8,000 characters of instruction.<br/>20 knowledge files.<br/>No monoliths allowed.</p>
+<p data-verbatim>So, I built a system instead —&gt; a full forest:<br/>🧰 Toolbox (the coach or Trunk)<br/>🪚 Tools (the quarterbacks or Branches)<br/>🔩 Tool-ettes (the specialists or Twigs)<br/>⚙️ Functions + Subfunctions (the moves and micro-moves or Leaves)</p>
+<p data-verbatim>One of my favorite twigs right now is Neighborly Bazaar — a Tool‑ette that helps you decide what to sell, donate, or gift so your space (and budget) can breathe again.</p>
+<p data-verbatim>It wasn’t “prompt engineering.” It was process engineering.<br/>This became the foundation for the [GPT] Found-Rᵧ.<br/>This is how OverKill Hill P³ took shape.<br/>This is how Glee-fully Personalizable Tools™ was born — a suite I’m still actively building out. 🧰 <a href="https://lnkd.in/gRWWFcPy" rel="noopener noreferrer" target="_blank">https://lnkd.in/gRWWFcPy</a></p>
+<p data-verbatim>Right now, the forest is in active beta: some Tools are fully live, others are still in the Found‑Rᵧ getting forged, tempered, or honed.</p>
+<p data-verbatim>And it all started with one realization: I don’t need to code to design software behavior. I just need structure, clarity, language, and intent.</p>
+<p data-verbatim>That’s the power shift. AI isn’t replacing builders; it’s enabling more of them.</p>
+<p data-verbatim>Have you built a Custom GPT yet? What stopped you, complexity or clarity?</p>
+<p data-verbatim>#GPTBuilders #CustomGPTs #PromptArchitecture #OverKillHillP3 #SoftwareDesign #AIInnovation</p>
+</section>
+<section aria-labelledby="part-5">
+<h2 data-verbatim id="part-5">PART 5 - AI for Life (The Human Hours)</h2>
+<p data-verbatim>The real ROI of AI isn’t at work —&gt; it’s at home.</p>
+<p data-verbatim>Somewhere along the way, I stopped asking, “How can AI make me more productive at work?” I started asking, “Why aren’t we using AI to give people their lives back?”</p>
+<p data-verbatim>We talk a lot about workplace efficiency. We don’t talk enough about life efficiency.<br/>The mental load.<br/>The meal planning.<br/>The scheduling.<br/>The “Did I pay that bill?” anxiety.<br/>The endless admin ("adulting") that steals evenings and weekends.</p>
+<p><img class="diagram-static-img" alt="Illustration: a smiling woman in a red sweater touches the screen of a friendly robot whose speech bubble reads The Human Hours." height="627" loading="lazy" decoding="async" sizes="(max-width: 767px) calc(100vw - 48px), 680px" src="/assets/img/webp/3-years-with-chatgpt-part05-1200.webp" srcset="/assets/img/webp/3-years-with-chatgpt-part05-720.webp 720w, /assets/img/webp/3-years-with-chatgpt-part05-1200.webp 1200w" width="1200"/></p>
+<p data-verbatim>That’s where AI matters most.<br/>Glee-fully Personalizable Tools™ was designed around that idea — and the full ecosystem <a href="https://lnkd.in/gd_2b5K5" rel="noopener noreferrer" target="_blank">https://lnkd.in/gd_2b5K5</a> is growing🪴. Some tools are fully live, others are in alpha or beta, but the direction has been clear from day one:</p>
+<p data-verbatim>AI shouldn’t just help businesses extract more value from workers... it should help humans reclaim the hours they’ve been losing for decades.</p>
+<p data-verbatim>AI can simplify:<br/>shopping<br/>health journaling<br/>planning<br/>tracking<br/>organizing<br/>decision-making</p>
+<p data-verbatim>It’s not about laziness. It's about bandwidth. When people get an hour back... even one, life feels different!</p>
+<p data-verbatim>This is the “Human Hours” philosophy: Use AI to shrink the chores and expand the meaningful moments.</p>
+<p data-verbatim>If AI could give you one recurring hour back every week, where would you spend it?</p>
+<p data-verbatim>#AIForLife #Wellbeing #Productivity #HumanHours #GleeFullyTools #OverKillHillP3</p>
+</section>
+<section aria-labelledby="part-6">
+<h2 data-verbatim id="part-6">PART 6 - BFS: The Shield &amp; the Sword</h2>
+<p data-verbatim>AI won’t replace your workforce —&gt; but it will expose your brand if you’re not ahead of it.</p>
+<p data-verbatim>As LLMs become the primary interface for information, brands face a new kind of risk:<br/>Whoever publishes first defines the narrative.</p>
+<p data-verbatim>That’s why I built an independent BrandGuard-style GPT using publicly available information about Builders FirstSource — not as a vanity project, but as a prototype for digital risk management. 🔨<a href="https://lnkd.in/g-36ammD" rel="noopener noreferrer" target="_blank">https://lnkd.in/g-36ammD</a></p>
+<p data-verbatim>This wasn’t about marketing.<br/>It was about protection — and about demonstrating what’s possible.</p>
+<p data-verbatim>A BrandGuard GPT organizes:<br/>public facts<br/>brand-aligned language<br/>tone<br/>mission context<br/>safety and compliance considerations<br/>community impact themes<br/>official public references</p>
+<p data-verbatim>It ensures AI-generated answers are more consistent, grounded, and structured — not hallucinated, incomplete, or shaped by outsiders.</p>
+<p data-verbatim>In the mid 1990s, people squatted domain names.</p>
+<p data-verbatim>In the mid 2020s, they’ll squat knowledge.</p>
+<p data-verbatim>Companies that don’t proactively stake their territory will eventually fight to reclaim it.</p>
+<p><img class="diagram-static-img" alt="Illustration: a man in a suit holds a sword and a shield with the Builders FirstSource name and logo, in front of a house and three workers carrying lumber." height="627" loading="lazy" decoding="async" sizes="(max-width: 767px) calc(100vw - 48px), 680px" src="/assets/img/webp/3-years-with-chatgpt-part06-1200.webp" srcset="/assets/img/webp/3-years-with-chatgpt-part06-720.webp 720w, /assets/img/webp/3-years-with-chatgpt-part06-1200.webp 1200w" width="1200"/></p>
+<p data-verbatim>For BFS, the BrandGuard is both shield and sword:<br/>Shield: defends culture, safety, and values.<br/>Sword: enables employees to communicate clearly, operate faster, and cut through noise.</p>
+<p data-verbatim>This isn’t the future —&gt; it’s already happening.<br/>Brands that don’t build their voice for AI will have one assigned to them — or be relegated to silence.</p>
+<p data-verbatim>Which brand do you think needs a BrandGuard right now before someone else claims your space?</p>
+<p data-verbatim>#BrandGuard #ReputationManagement #AIinEnterprise #OverKillHillP3 #DigitalStrategy</p>
+</section>
+<section aria-labelledby="part-7">
+<h2 data-verbatim id="part-7">PART 7 - The Delegation Shift</h2>
+<p data-verbatim>The moment I trusted AI to work for me, my stress dropped faster than my workload.</p>
+<p data-verbatim>There’s a very real difference between “using AI” and “delegating to AI.”<br/>Most people never cross that line.</p>
+<p data-verbatim>For me, the turning point was simple: XM Radio tried to bump my rate again. Normally I’d waste an hour fighting the bot or the rep. This time, I documented my goal (“Get me back to $6/month”), copied the chat messages into ChatGPT, and let the model craft every response.</p>
+<p data-verbatim>Copy → paste → reply → done.<br/>Seventeen minutes later: success.</p>
+<p><img class="diagram-static-img" alt="Illustration: a man in a suit leans back in a red armchair, hands behind his head, while a smiling robot looks on from a laptop screen." height="627" loading="lazy" decoding="async" sizes="(max-width: 767px) calc(100vw - 48px), 680px" src="/assets/img/webp/3-years-with-chatgpt-part07-1200.webp" srcset="/assets/img/webp/3-years-with-chatgpt-part07-720.webp 720w, /assets/img/webp/3-years-with-chatgpt-part07-1200.webp 1200w" width="1200"/></p>
+<p data-verbatim>From there, delegation expanded fast:<br/>A whole-house water system purchase I would’ve mishandled? Solved<br/>Doctors notes I couldn’t decipher? Clarified<br/>Valuing, and posting a Nintendo Switch on Facebook Marketplace? Sold</p>
+<p data-verbatim>Complex purchases, forms, and research tasks? Shortened from hours to minutes.</p>
+<p data-verbatim>The theme isn’t laziness. It’s load reduction.<br/>The moment you stop trying to “beat” the model and start letting it carry weight, your mental bandwidth opens up.</p>
+<p data-verbatim>You think clearer.<br/>You decide faster.<br/>You work from a calmer place.</p>
+<p data-verbatim>This is the shift most people miss: AI isn’t about doing more — it’s about doing less of the things that don’t deserve your energy.</p>
+<p data-verbatim>What’s one everyday task you wish you could hand off to AI?</p>
+<p data-verbatim>#AIProductivity #Automation #ChatGPT #LifeEfficiency #OverKillHillP3 #Delegation</p>
+</section>
+<section aria-labelledby="part-8">
+<h2 data-verbatim id="part-8">PART 8 — OverKill Hill: The Next Chapter</h2>
+<p data-verbatim>Three years in, the story isn’t about AI — it’s about what we can build because AI exists.</p>
+<p data-verbatim>Standing here now, I can say this with confidence:<br/>This next chapter isn’t about novelty, prompts, or surface-level use cases. It’s about architecture. Systems. Repeatable pipelines. Tools that scale the human experience.</p>
+<p data-verbatim>OverKill Hill P³ is my platform for that work the intersection of personal AI systems, custom GPT ecosystems, content pipelines, and the broader human-hours philosophy.</p>
+<p data-verbatim>Glee-fully Personalizable Tools™ is the consumer brand born from it.<br/>The Found-Rᵧ is the manufacturing logic behind it.</p>
+<p data-verbatim>And the upcoming YouTube channel will open the curtain for everyone — the good, the messy, the real workflows that actually deliver value.</p>
+<p><img class="diagram-static-img" alt="Illustration: a man in a suit stands on a rock labeled OVERKILL HILL and points toward a flag that reads NEXT CHAPTER at sunrise." height="627" loading="lazy" decoding="async" sizes="(max-width: 767px) calc(100vw - 48px), 680px" src="/assets/img/webp/3-years-with-chatgpt-part08-1200.webp" srcset="/assets/img/webp/3-years-with-chatgpt-part08-720.webp 720w, /assets/img/webp/3-years-with-chatgpt-part08-1200.webp 1200w" width="1200"/></p>
+<p data-verbatim>What’s next?<br/>Tool launches<br/>Blueprints<br/>Templates<br/>Architect-level instruction sets<br/>BrandGuard playbooks<br/>Deep-dive tutorials<br/>And a public commitment to help people get their time back</p>
+<p data-verbatim>AI isn’t the hero. It’s the catalyst.<br/>The story — the real story — is all of us learning how to build with it.</p>
+<p data-verbatim>What do you want to see next — tools, tutorials, behind-the-scenes, or the system blueprints?</p>
+<p data-verbatim>#NextChapter #OverKillHillP3 #AIJourney #FutureOfWork #GPTBuilders #InnovationLeadership</p>
+</section>
+</article>
+<aside aria-label="About this article" class="article-sidebar">
+<div class="sidebar-widget">
+<h4>About This Article</h4>
+<p>Eight short pieces on three years with ChatGPT, from the first skeptical question to building systems.</p>
+<ul class="sidebar-links">
+<li><a href="https://www.linkedin.com/pulse/i-didnt-fall-love-ai-argued-first-jamie-hill-rgxec/" rel="noopener noreferrer" target="_blank">Original on LinkedIn ↗</a></li>
+<li><a href="/writings/">More writings from the Hill</a></li>
+</ul>
+</div>
+<div class="sidebar-widget" id="toc-widget" tabindex="-1">
+<h4>On This Page</h4>
+<ul class="toc-list"><li><a href="#part-1">1. The First Ask</a></li><li><a href="#part-2">2. The Robot Learns Back</a></li><li><a href="#part-3">3. The Voice Era Begins</a></li><li><a href="#part-4">4. The Builder Turn</a></li><li><a href="#part-5">5. AI for Life (The Human Hours)</a></li><li><a href="#part-6">6. BFS: The Shield &amp; the Sword</a></li><li><a href="#part-7">7. The Delegation Shift</a></li><li><a href="#part-8">8. OverKill Hill: The Next Chapter</a></li></ul>
+</div>
+</aside>
+</div></div></div>
+
+  </main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-column">
+<h3>OverKill <wbr/>Hill P³™</h3>
+<p>Protocol-first AI systems design: local inference, multi-model coordination, and the governance layer the platforms forgot to build.</p>
+</div>
+<div class="footer-column">
+<h4>Navigation</h4>
+<ul>
+<li><a href="/#forge">The Forge</a></li>
+<li><a href="/universe/">P³ Universe</a></li>
+<li><a href="/manifesto/">The Manifesto</a></li>
+<li><a href="/projects/">Our Projects</a></li>
+<li><a href="/capability-transition/">Capability transition</a></li>
+<li><a href="/writings/">Writings</a></li>
+<li><a href="/about/">About OKH P³</a></li>
+<li><a href="/contact/">Contact OKH P³</a></li>
+<li><a href="/legal/">Legal</a></li>
+</ul>
+</div>
+<div class="footer-column">
+<h4>Connect</h4>
+<ul>
+<li><a href="mailto:contact@overkillhill.com">contact@<wbr/>overkillhill.com</a></li>
+<li><a href="https://ko-fi.com/overkillhillp3" rel="noopener noreferrer" target="_blank">Ko-fi</a></li>
+<li><a href="https://pro.fiverr.com/s/VYKPpoB" rel="noopener noreferrer" target="_blank">Fiverr</a></li>
+<li><a href="https://www.linkedin.com/company/overkillhillp3" rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
+<li><a href="https://facebook.com/OverKillHillP3/" rel="noopener noreferrer" target="_blank">Facebook</a></li>
+<li><a href="https://x.com/OverKillHillP3" rel="noopener noreferrer" target="_blank">X (Twitter)</a></li>
+<li><a href="https://www.youtube.com/@OverKillHillP3" rel="noopener noreferrer" target="_blank">YouTube</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span class="footer-built-with">Built with <a href="https://replit.com/refer/overkillhillp3/" rel="noopener noreferrer" target="_blank">Replit</a></span>
+<p class="footer-copyright">© <span id="current-year"></span> OverKill Hill P³™. All rights reserved.</p>
+<span></span>
+</div>
+</footer>
+
+    <script src="/assets/js/app.js?v=d0187501"></script>
+<div aria-hidden="true" class="reading-progress" id="reading-progress"></div>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "3 Years with ChatGPT: The Complete 8-Part Series",
+  "description": "Eight short pieces by Jamie Hill on three years with ChatGPT, from arguing with it as a toy to building systems with it. First published on LinkedIn in 2025.",
+  "author": {
+    "@type": "Person",
+    "name": "Jamie Hill",
+    "url": "https://www.linkedin.com/in/jamiehill75"
+  },
+  "publisher": {
+    "@id": "https://overkillhill.com/#organization"
+  },
+  "datePublished": "2025-11-18",
+  "dateModified": "2026-12-27",
+  "inLanguage": "en-US",
+  "image": "https://overkillhill.com/assets/img/og/3-years-with-chatgpt-share-1200x627.jpg",
+  "mainEntityOfPage": "https://overkillhill.com/writings/3-years-with-chatgpt/",
+  "url": "https://overkillhill.com/writings/3-years-with-chatgpt/",
+  "sameAs": "https://www.linkedin.com/pulse/i-didnt-fall-love-ai-argued-first-jamie-hill-rgxec/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "OverKill Hill P³™",
+      "item": "https://overkillhill.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Writings",
+      "item": "https://overkillhill.com/writings/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "3 Years with ChatGPT",
+      "item": "https://overkillhill.com/writings/3-years-with-chatgpt/"
+    }
+  ]
+}
+</script>
+
+</body>
+</html>

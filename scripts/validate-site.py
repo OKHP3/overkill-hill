@@ -2581,6 +2581,12 @@ class Finding:
         self.msg = msg
 
 
+# Reprints of already published writing keep their original punctuation. Both
+# conditions must hold: the page is listed here and the line carries the marker.
+VERBATIM_REPRINT_PAGES = frozenset({"writings/3-years-with-chatgpt/index.html"})
+VERBATIM_LINE_RE = re.compile(r"^\s*<p data-verbatim(?:=\"\")?>")
+
+
 def check_em_dashes(path: Path, raw: str) -> list[Finding]:
     """
     Scan for em dashes (U+2014, &mdash;, &#8212;) outside allowed contexts.
@@ -2595,6 +2601,7 @@ def check_em_dashes(path: Path, raw: str) -> list[Finding]:
       - Lines containing a <title> tag
       - Lines with og:title / twitter:title / og:image:alt / twitter:image:alt
       - Lines containing the builder-sig class
+      - <p data-verbatim> lines on a page in VERBATIM_REPRINT_PAGES
     """
     rel = path.relative_to(ROOT).as_posix()
     findings: list[Finding] = []
@@ -2636,6 +2643,7 @@ def check_em_dashes(path: Path, raw: str) -> list[Finding]:
                 line, re.IGNORECASE,
             )
             or "builder-sig" in line
+            or (rel in VERBATIM_REPRINT_PAGES and VERBATIM_LINE_RE.search(line))
         )
 
         if not line_allowed and EM_DASH_RE.search(line):

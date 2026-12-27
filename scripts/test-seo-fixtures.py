@@ -5716,5 +5716,21 @@ class SEOFixtureTests(unittest.TestCase):
                 "a stray location must not enter locale-route inventory",
             )
 
+
+class VerbatimReprintEmDashTests(unittest.TestCase):
+    """The reprint exemption needs both the listed page and the line marker."""
+
+    REPRINT = ROOT / "writings/3-years-with-chatgpt/index.html"
+    OTHER = ROOT / "writings/index.html"
+
+    def test_exemption_is_limited_to_marked_lines_on_the_listed_page(self) -> None:
+        dash = chr(0x2014)
+        marked = f"<p data-verbatim>One {dash} two</p>"
+        plain = f"<p>One {dash} two</p>"
+        self.assertEqual(validator.check_em_dashes(self.REPRINT, marked), [])
+        self.assertEqual(len(validator.check_em_dashes(self.REPRINT, plain)), 1)
+        self.assertEqual(len(validator.check_em_dashes(self.OTHER, marked)), 1)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

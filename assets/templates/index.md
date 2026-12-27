@@ -52,6 +52,7 @@ required HTML filename), then replace every `[[ ]]` token before publishing.
 | `writings/biases-as-constants/index.html` | `template--project-detail.html` |
 | `writings/magnus-saga/index.html` | `template--project-detail.html` |
 | `writings/first-diagram-is-a-liar/index.html` | `template--article.html` |
+| `writings/3-years-with-chatgpt/index.html` | `template--article.html` |
 | `writings/first-diagram-is-a-liar/v03/v1-heat-a/index.html` | `template--article-study.html` |
 | `writings/first-diagram-is-a-liar/v03/v1-heat-b/index.html` | `template--article-study.html` |
 | `writings/first-diagram-is-a-liar/v03/v2-heat-a/index.html` | `template--article-study.html` |
