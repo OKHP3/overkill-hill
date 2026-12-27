@@ -20,7 +20,7 @@ The ideas carry forward. Custom GPTs were a valuable learning platform, and thei
 | | UNT01 | Geared-Up | Gear selection, fit, and setup guidance |
 | | UNT02 | Dialed-In | Form, shot process, and accuracy improvement |
 | | UNT03 | Hunted-Down | Applied archery for hunting and field use |
-| PathScrib-R | PSR00 | PathScrib-R | Narrative copilot for plot, character arcs, and story structure |
+| PathScrib-R | PSR00 | PathScrib-R | Origin of the process diagram work: a 2025 GPT that interviewed people about a process and drew it. Carried forward in BPMN for Mermaid |
 | Abrahamic Reference Engine | ARE00 | Abrahamic Reference Engine | Structured, respectful reference across Abrahamic traditions |
 | HomeTools | HMT00 | Parent | Home and property suite |
 | | HMT01 | Homestead-R | Homestead and sustainable-living planning |

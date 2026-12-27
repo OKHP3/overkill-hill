@@ -218,9 +218,9 @@
     /found-ry/ is a noindex redirect to /projects/found-ry/, which is the
     canonical, indexable project URL listed above.
 
-    /projects/hometools/, /projects/pathscrib-r/, and /projects/un-nocked-truth/
-    are noindex WIP pages behind an active "under construction" gate
-    (data-wip-key="found-ry"). scripts/validate-site.py rejects noindex URLs
+    /projects/hometools/ and /projects/un-nocked-truth/ are noindex WIP pages
+    behind an active "under construction" gate (data-wip-key="found-ry").
+    /projects/pathscrib-r/ is a noindex origin record without that gate. scripts/validate-site.py rejects noindex URLs
     in this sitemap; scripts/check-links.py records them as intentional
     exclusions.
   -->

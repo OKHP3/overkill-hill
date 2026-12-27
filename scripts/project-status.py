@@ -103,7 +103,7 @@ def visitor_summary(record):
     if record['id'] == 'murderbird-uncaged':
         # Closed at v1.0. One live observation is not a delivery certificate.
         return text + ' Exhibit observed live November 27, 2026 in a browser without WebGL; 3D operation unverified.'
-    software = record['availability'] in ('Published project', 'Published catalog project', 'Noindex concept page')
+    software = record['availability'] in ('Published project', 'Published catalog project', 'Noindex concept page', 'Noindex origin record')
     label = 'Operation unverified.' if software else 'Delivery unverified.'
     return text + ' ' + label
 

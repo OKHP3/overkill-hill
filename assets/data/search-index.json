@@ -881,6 +881,9 @@
         "The current options",
         "bpmn-beta",
         "Four repositories, one owner for each thing",
+        "BPMN for Mermaid",
+        "Mermaid Theme Builder",
+        "Diagram Truth",
         "Mermaid-Native DSL",
         "Pools & Lanes",
         "BPMN Shapes",
@@ -962,9 +965,9 @@
       "url": "/projects/bpmn-for-mermaid/#related-resources",
       "title": "Related Resources — BPMN for Mermaid | OverKill Hill P³™",
       "category": "Project",
-      "description": "Related Mermaid Theme Builder ↗ Mermaid.js Theming Docs ↗ BPMN.org ↗ OMG BPMN 2.0 Spec ↗ Mermaid GitHub ↗ All OverKill Hill Projects",
+      "description": "Related Mermaid Theme Builder ↗ Diagram Truth ↗ Mermaid.js Theming Docs ↗ BPMN.org ↗ OMG BPMN 2.0 Spec ↗ Mermaid GitHub ↗ All OverKill Hill Projects",
       "headings": [],
-      "body": "Related Mermaid Theme Builder ↗ Mermaid.js Theming Docs ↗ BPMN.org ↗ OMG BPMN 2.0 Spec ↗ Mermaid GitHub ↗ All OverKill Hill Projects",
+      "body": "Related Mermaid Theme Builder ↗ Diagram Truth ↗ Mermaid.js Theming Docs ↗ BPMN.org ↗ OMG BPMN 2.0 Spec ↗ Mermaid GitHub ↗ All OverKill Hill Projects",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
@@ -997,6 +1000,9 @@
         "Revision is part of the evidence.",
         "Read the argument in full.",
         "Test the method against your own thinking.",
+        "BPMN for Mermaid",
+        "Mermaid Theme Builder",
+        "Diagram Truth",
         "Find the hidden claim.",
         "Count understanding against explanation.",
         "Show the shape of the work.",
@@ -1064,9 +1070,9 @@
       "url": "/projects/diagram-truth/#related-resources",
       "title": "Related Resources — Diagram Truth | OverKill Hill P³™",
       "category": "Project",
-      "description": "Related The First Diagram Is Usually a Liar Writing Mermaid Theme Builder All OverKill Hill Projects Repository planning and release docs ↗",
+      "description": "Related The First Diagram Is Usually a Liar Writing Mermaid Theme Builder BPMN for Mermaid All OverKill Hill Projects Repository planning and release docs ↗",
       "headings": [],
-      "body": "Related The First Diagram Is Usually a Liar Writing Mermaid Theme Builder All OverKill Hill Projects Repository planning and release docs ↗",
+      "body": "Related The First Diagram Is Usually a Liar Writing Mermaid Theme Builder BPMN for Mermaid All OverKill Hill Projects Repository planning and release docs ↗",
       "parent": "/projects/diagram-truth/"
     },
     {

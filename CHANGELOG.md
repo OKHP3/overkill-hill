@@ -2,6 +2,16 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-27: PathScrib-R gets its real story back
+
+- Rewrite `/projects/pathscrib-r/` as the origin record of the 2025 process diagram GPT and point it to BPMN for
+  Mermaid. The page had described a fiction-writing concept. It stays out of search engines, and the "under
+  construction" gate is gone.
+- Correct the same description in `llms.txt`, `README.md`, `docs/capability-lineage.md` and the capability transition page.
+- Add BPMN for Mermaid and Diagram Truth to `llms.txt`.
+- Link BPMN for Mermaid, Mermaid Theme Builder and Diagram Truth to each other. The first and last show how the three
+  fit. Theme Builder gets one line, because that page is at its size budget.
+
 ## 2026-12-27: 3 Years with ChatGPT joins the Writings
 
 - Add `/writings/3-years-with-chatgpt/`, a permanent copy of the eight-part series Jamie Hill published on LinkedIn on
