@@ -3,6 +3,8 @@ import mermaid from "/assets/vendor/mermaid/mermaid.esm.min.mjs";
 
 const diagrams = [...document.querySelectorAll(".universe-diagram")];
 const sources = new Map(diagrams.map((element) => [element, element.textContent]));
+const revealedPositions = new WeakMap();
+const focusGap = 6; // Outline, offset and one pixel of clearance.
 const compactViewport = window.matchMedia("(max-width: 360px)");
 let sequence = 0;
 let pending = Promise.resolve();
@@ -38,6 +40,36 @@ function applyDiagramWidth(element, view = element.querySelector("svg")) {
   view.style.width = Math.max(minimumWidth, view.viewBox.baseVal.width) + "px";
 }
 
+function revealNode(link) {
+  if (!link) return;
+  link.scrollIntoView({behavior: "instant", block: "nearest", inline: "nearest"});
+
+  // A wrapped announcement can extend past the page's scroll padding.
+  const header = document.querySelector(".site-header");
+  const sticky = header && getComputedStyle(header).position === "sticky";
+  const edge = sticky ? header.getBoundingClientRect().bottom : 0;
+  const box = link.getBoundingClientRect();
+  const top = Math.floor(box.top - focusGap - edge);
+  const bottom = Math.ceil(box.bottom + focusGap - window.innerHeight);
+  if (box.height + 2 * focusGap <= window.innerHeight - edge && (top < 0 || bottom > 0)) {
+    window.scrollBy({top: top < 0 ? top : bottom, behavior: "instant"});
+  }
+  const panel = link.closest(".universe-diagram");
+  revealedPositions.set(link, {y: window.scrollY, x: panel.scrollLeft});
+}
+
+// A width change can move a focused node even on the same side of the compact breakpoint.
+window.addEventListener("resize", () => {
+  const link = document.activeElement;
+  const position = revealedPositions.get(link);
+  if (!position || window.scrollY !== position.y) return;
+  const panel = link.closest(".universe-diagram");
+  // Respect manual scrolling. A wider panel can reduce its maximum scroll offset.
+  if (panel.scrollLeft === Math.min(position.x, panel.scrollWidth - panel.clientWidth)) {
+    revealNode(link);
+  }
+});
+
 async function renderVisible() {
   configure();
   for (const element of diagrams) {
@@ -70,7 +102,7 @@ async function renderVisible() {
         anchor.setAttribute("href", target.pathname + target.hash);
         anchor.setAttribute("aria-label", link.textContent);
         anchor.setAttribute("tabindex", "0");
-        anchor.style.scrollMargin = "6px";
+        anchor.style.scrollMargin = `${focusGap}px`;
         while (node.firstChild) anchor.append(node.firstChild);
         node.append(anchor);
       }
@@ -83,7 +115,7 @@ async function renderVisible() {
         ));
         if (replacement) {
           replacement.focus({preventScroll: true});
-          replacement.scrollIntoView({behavior: "instant", block: "nearest", inline: "nearest"});
+          revealNode(replacement);
         }
       }
     } catch (error) {
@@ -101,12 +133,12 @@ function enqueue() {
 }
 document.querySelector(".universe-generated")?.addEventListener("focusin", (event) => {
   const link = event.target.closest?.(".universe-diagram svg a[href]");
-  link?.scrollIntoView({behavior: "instant", block: "nearest", inline: "nearest"});
+  revealNode(link);
 });
 compactViewport.addEventListener("change", () => {
   diagrams.forEach((element) => applyDiagramWidth(element));
   const focusedLink = document.activeElement?.closest(".universe-diagram svg a[href]");
-  focusedLink?.scrollIntoView({behavior: "instant", block: "nearest", inline: "nearest"});
+  revealNode(focusedLink);
 });
 document.querySelectorAll(".universe-generated details").forEach((details) => details.addEventListener("toggle", enqueue));
 new MutationObserver(() => {
