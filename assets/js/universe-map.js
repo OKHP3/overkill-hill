@@ -55,20 +55,59 @@ function revealNode(link) {
     window.scrollBy({top: top < 0 ? top : bottom, behavior: "instant"});
   }
   const panel = link.closest(".universe-diagram");
-  revealedPositions.set(link, {y: window.scrollY, x: panel.scrollLeft});
+  // Firefox can leave the outline beyond the panel after the SVG shrinks.
+  const bounds = panel.getBoundingClientRect();
+  const start = bounds.left + panel.clientLeft;
+  const left = Math.floor(box.left - focusGap - start);
+  const right = Math.ceil(box.right + focusGap - start - panel.clientWidth);
+  if (box.width + 2 * focusGap <= panel.clientWidth && (left < 0 || right > 0)) {
+    panel.scrollLeft += left < 0 ? left : right;
+  }
+  revealedPositions.set(link, {
+    y: window.scrollY, x: panel.scrollLeft, width: panel.clientWidth, top: bounds.top + window.scrollY,
+  });
 }
 
-// A width change can move a focused node even on the same side of the compact breakpoint.
-window.addEventListener("resize", () => {
+function panelMoved(panel, position) {
+  return Math.abs(panel.getBoundingClientRect().top + window.scrollY - position.top) > 1;
+}
+
+// Only a scroll in a stable panel should cancel focus tracking. During reflow
+// the browser can move the page or clamp a pan to the new scroll range.
+document.addEventListener("scroll", ({target}) => {
   const link = document.activeElement;
   const position = revealedPositions.get(link);
-  if (!position || window.scrollY !== position.y) return;
+  if (!position) return;
   const panel = link.closest(".universe-diagram");
-  // Respect manual scrolling. A wider panel can reduce its maximum scroll offset.
-  if (panel.scrollLeft === Math.min(position.x, panel.scrollWidth - panel.clientWidth)) {
+  if (panel.clientWidth !== position.width || panelMoved(panel, position)) return;
+  if ((target === document && window.scrollY !== position.y)
+    || (target === panel && panel.scrollLeft !== position.x)) {
+    revealedPositions.delete(link);
+  }
+}, true);
+
+// A width change can move a focused node even on the same side of the compact breakpoint.
+function maintainFocus() {
+  const link = document.activeElement;
+  const position = revealedPositions.get(link);
+  if (!position) return;
+  const panel = link.closest(".universe-diagram");
+  // A resize can arrive before the reader's scroll event. Check whether
+  // wrapping content actually moved the panel within the document.
+  if ((window.scrollY === position.y || panelMoved(panel, position))
+    && (panel.clientWidth !== position.width || panel.scrollLeft === position.x)) {
     revealNode(link);
   }
-});
+}
+
+window.addEventListener("resize", maintainFocus);
+// The panel can settle after the viewport and media query change.
+if (typeof ResizeObserver === "function") {
+  const observer = new ResizeObserver((entries) => {
+    if (entries.some(({target}) => target.contains(document.activeElement))) maintainFocus();
+  });
+  diagrams.forEach((panel) => observer.observe(panel));
+}
 
 async function renderVisible() {
   configure();
@@ -138,7 +177,7 @@ document.querySelector(".universe-generated")?.addEventListener("focusin", (even
 compactViewport.addEventListener("change", () => {
   diagrams.forEach((element) => applyDiagramWidth(element));
   const focusedLink = document.activeElement?.closest(".universe-diagram svg a[href]");
-  revealNode(focusedLink);
+  if (revealedPositions.has(focusedLink)) revealNode(focusedLink);
 });
 document.querySelectorAll(".universe-generated details").forEach((details) => details.addEventListener("toggle", enqueue));
 new MutationObserver(() => {

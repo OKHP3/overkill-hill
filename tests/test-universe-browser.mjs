@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import {chromium} from 'playwright';
+import {chromium, firefox} from 'playwright';
 
 const root = path.resolve(import.meta.dirname, '..');
 const evidenceDir = process.env.W06_FOCUS_EVIDENCE_DIR;
@@ -664,6 +664,51 @@ async function runAnnouncementJourney(browser) {
   }
 }
 
+async function runPortraitJourney(browser, reducedMotion) {
+  const page = await browser.newPage({viewport: {width: 769, height: 375}, reducedMotion});
+  try {
+    const origin = `http://127.0.0.1:${server.address().port}`;
+    await page.goto(`${origin}/universe/`);
+    await waitForDiagram(page, 0);
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('.universe-generated summary').first().focus();
+    await page.keyboard.press('Tab');
+    // Firefox includes the scrollable panel in the keyboard sequence.
+    if (await page.evaluate(() => document.activeElement.matches('.universe-diagram'))) {
+      await page.keyboard.press('Tab');
+    }
+    assert.equal((await focusedNodeGeometry(page))?.href, '/');
+    await page.keyboard.press('Tab');
+    const about = page.locator('.universe-diagram svg a[href="/about/"]').first();
+    assert.ok(await about.evaluate((link) => link === document.activeElement));
+    await page.setViewportSize({width: 320, height: 874});
+    await waitForDiagram(page, 0, 320);
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    const label = `${browser.browserType().name()} portrait with ${reducedMotion}`;
+    const geometry = await assertFocusedNodeVisible(page, label);
+    assert.equal(geometry.href, '/about/');
+    const edge = await page.locator('.site-header').evaluate((header) => header.getBoundingClientRect().bottom);
+    assert.ok(geometry.ring.top >= edge - 0.5, `${label}: sticky header obscures About`);
+    await assertNoDocumentOverflow(page, 320, label);
+
+    // Leave About focused while looking at another part of the map.
+    const panel = page.locator('.universe-diagram').first();
+    const pan = await panel.evaluate((element) => {
+      element.scrollLeft = 72;
+      return element.scrollLeft;
+    });
+    assert.equal(pan, 72);
+    await page.evaluate(() => new Promise(requestAnimationFrame));
+    await page.setViewportSize({width: 361, height: 874});
+    await waitForDiagram(page, 0, 361);
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    assert.equal(await panel.evaluate((element) => element.scrollLeft), pan, `${label}: manual pan lost`);
+    assert.ok(await about.evaluate((link) => link === document.activeElement));
+  } finally {
+    await page.close();
+  }
+}
+
 async function runNoJavaScriptCheck(browser) {
   const context = await browser.newContext({javaScriptEnabled: false, viewport: {width: 320, height: 874}});
   try {
@@ -684,6 +729,17 @@ try {
     launchOptions.executablePath = process.env.REPLIT_PLAYWRIGHT_CHROMIUM_EXECUTABLE;
   }
   browser = await chromium.launch(launchOptions);
+  for (const motion of ['reduce', 'no-preference']) await runPortraitJourney(browser, motion);
+  if (fs.existsSync(firefox.executablePath())) {
+    const gecko = await firefox.launch();
+    try {
+      for (const motion of ['reduce', 'no-preference']) await runPortraitJourney(gecko, motion);
+    } finally {
+      await gecko.close();
+    }
+  } else {
+    console.log('SKIP: optional Firefox portrait focus check (browser not installed)');
+  }
   await runAnnouncementJourney(browser);
   let focusStops = 0;
   let axSummary = null;
