@@ -611,6 +611,59 @@ async function runKeyboardJourney(browser, width, height) {
   }
 }
 
+async function runAnnouncementJourney(browser) {
+  const page = await browser.newPage({viewport: {width: 769, height: 375}, reducedMotion: 'reduce'});
+  try {
+    const origin = `http://127.0.0.1:${server.address().port}`;
+    await page.goto(`${origin}/universe/`);
+    await waitForDiagram(page, 0);
+    await page.evaluate(() => document.fonts.ready);
+    const first = page.locator('.universe-generated details').first();
+    const about = first.locator('svg a[href="/about/"]');
+    assert.ok(await page.locator('.site-header .site-specials-link').isVisible());
+    await first.locator('summary').focus();
+    await page.keyboard.press('Tab');
+    // Model a reader who has scrolled the next node partly behind the sticky announcement.
+    const before = await about.evaluate((link) => {
+      const header = document.querySelector('.site-header');
+      const edge = header.getBoundingClientRect().bottom;
+      window.scrollBy({top: link.getBoundingClientRect().top - edge + 12, behavior: 'instant'});
+      const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+      return {edge, padding, top: link.getBoundingClientRect().top, position: getComputedStyle(header).position};
+    });
+    assert.equal(before.position, 'sticky');
+    assert.ok(before.edge > before.padding, 'exercise an announcement taller than the page scroll padding');
+    assert.ok(before.top < before.edge, 'the next node must start under the sticky header');
+    await page.keyboard.press('Tab');
+    for (const width of [769, 1280, 769]) {
+      await page.setViewportSize({width, height: 375});
+      await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      const geometry = await assertFocusedNodeVisible(page, `${width}px Universe with announcement`);
+      assert.equal(geometry.href, '/about/');
+      assert.match(geometry.labelText, /^About\b/);
+      const edge = await page.locator('.site-header').evaluate((header) => header.getBoundingClientRect().bottom);
+      assert.ok(geometry.ring.top >= edge - 0.5, `About focus ring starts at ${geometry.ring.top}px behind the header ending at ${edge}px`);
+      await assertNoDocumentOverflow(page, width, 'Universe with announcement');
+    }
+
+    // The reader can move away without moving focus. A resize must respect that scroll.
+    const manual = await page.evaluate(() => {
+      window.scrollBy({top: 220, behavior: 'instant'});
+      return window.scrollY;
+    });
+    await page.setViewportSize({width: 780, height: 375});
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    assert.equal(await page.evaluate(() => window.scrollY), manual);
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    assert.equal((await assertFocusedNodeVisible(page, 'About after reverse Tab')).href, '/about/');
+    await Promise.all([page.waitForURL(`${origin}/about/`), page.keyboard.press('Enter')]);
+    assert.match(await page.locator('main h1').innerText(), /^About\b/);
+  } finally {
+    await page.close();
+  }
+}
+
 async function runNoJavaScriptCheck(browser) {
   const context = await browser.newContext({javaScriptEnabled: false, viewport: {width: 320, height: 874}});
   try {
@@ -631,6 +684,7 @@ try {
     launchOptions.executablePath = process.env.REPLIT_PLAYWRIGHT_CHROMIUM_EXECUTABLE;
   }
   browser = await chromium.launch(launchOptions);
+  await runAnnouncementJourney(browser);
   let focusStops = 0;
   let axSummary = null;
   for (const [width, height] of [[320, 874], [1280, 900]]) {
@@ -642,7 +696,7 @@ try {
   const axResult = negativeControlMode === 'remove-svg-name'
     ? 'browser-only SVG accessible-name negative control rejected'
     : `${axSummary.mapCount} named AX disclosures and graphics roots; ${axSummary.svgLinkCount} SVG/outline links; ${axSummary.outlineDescriptionCount} outline descriptions`;
-  console.log(`PASS: six native disclosures; ${focusStops} sequential Tab stops at 320px and 1280px; visible node focus and rings; resize, light/dark rerender, descriptions, no-JavaScript fallback; ${axResult}`);
+  console.log(`PASS: keyboard navigation to About below the announcement; six native disclosures; ${focusStops} sequential Tab stops at 320px and 1280px; visible node focus and rings; resize, light/dark rerender, descriptions, no-JavaScript fallback; ${axResult}`);
 } finally {
   if (browser) await browser.close();
   await new Promise((resolve) => server.close(resolve));
