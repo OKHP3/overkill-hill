@@ -155,7 +155,7 @@ because host-controlled security and cache headers remained blocked. See
 │   ├── bfs-framing-intelligent-futures/
 │   ├── abrahamic-reference-engine/
 │   ├── hometools/                   Homestead-R
-│   ├── pathscrib-r/                 Narrative copilot
+│   ├── pathscrib-r/                 Origin record, leads to BPMN for Mermaid
 │   └── un-nocked-truth/             Inclusive archery program
 ├── writings/
 │   ├── index.html                   Writings hub

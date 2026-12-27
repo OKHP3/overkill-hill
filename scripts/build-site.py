@@ -341,7 +341,7 @@ def render_page(page: dict[str, str], csp_policies: dict[str, str], classify) ->
         "/projects/bfs-framing-intelligent-futures/": "legacy",
         "/projects/found-ry/": "workbench",
         "/projects/hometools/": "concept",
-        "/projects/pathscrib-r/": "concept",
+        "/projects/pathscrib-r/": "origin",
         "/projects/un-nocked-truth/": "concept",
         "/prompt-forge/": "methods",
         "/vault/": "methods",
@@ -351,6 +351,7 @@ def render_page(page: dict[str, str], csp_policies: dict[str, str], classify) ->
         qualifier = {
             "legacy": "This page records a legacy GPT prototype. Its replacement is not announced here.",
             "workbench": "This workbench retains GPT-era design material while its capability scope evolves.",
+            "origin": "This page records an early GPT. Its ideas carry on in BPMN for Mermaid.",
             "concept": "The GPT components described here are concepts, not released replacements.",
             "methods": "This page includes GPT-era methods and records; references are not replacement releases.",
         }.get(transition_kind, "I’m actively working to carry useful GPT-era concepts and systems into Agent Skills and plugins.")

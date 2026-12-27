@@ -236,18 +236,18 @@
       "title": "PathScrib‑R",
       "route": "/projects/pathscrib-r/",
       "kind": "detail",
-      "availability": "Noindex concept page",
-      "maturity": "Planned capabilities; no public launch established",
-      "reviewed": "2026-09-07",
+      "availability": "Noindex origin record",
+      "maturity": "Origin record; carried forward in BPMN for Mermaid",
+      "reviewed": "2026-12-27",
       "shelf": false,
-      "shelf_exception": "Concept, not selected for the main shelf.",
+      "shelf_exception": "Origin record, not selected for the main shelf.",
       "evidence": {
         "tier": "source-described",
         "summary": "Source description only.",
         "source": "site-src/pages/projects/pathscrib-r/index.main.html",
         "delivery": "unknown",
-        "revision": "98922aebf71d90b2b18ecc34c8b00a041fff51c7",
-        "url": "https://github.com/OKHP3/OverKill-Hill/blob/98922aebf71d90b2b18ecc34c8b00a041fff51c7/projects/pathscrib-r/index.html"
+        "revision": "b73c9212dbe63af8de13845bec874693613fd0fc",
+        "url": "https://github.com/OKHP3/overkill-hill-foundry/blob/b73c9212dbe63af8de13845bec874693613fd0fc/capabilities/pathscribr/README.md"
       }
     },
     {

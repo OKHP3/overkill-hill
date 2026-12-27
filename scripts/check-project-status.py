@@ -34,7 +34,7 @@ def main():
                 if len(main.select(f'[data-project-status="{record["id"]}"]')) != 1:
                     raise ValueError(f'{route}: missing or duplicated detail status')
                 noindex = 'noindex' in soup.find('meta', attrs={'name': 'robots'})['content']
-                if noindex != (record['availability'] == 'Noindex concept page'):
+                if noindex != (record['availability'] in ('Noindex concept page', 'Noindex origin record')):
                     raise ValueError(f'{route}: availability disagrees with indexing policy')
                 found = [e for e in entries if e['url'].split('#')[0] == route]
                 if noindex and found:

@@ -28,10 +28,12 @@ linkable, and safe to summarize or quote with attribution.
 
 - [The Hub](https://overkillhill.com/projects/): All projects
 - [Mermaid Theme Builder](https://overkillhill.com/projects/mermaid-theme-builder/): Theming utility for Mermaid diagrams
+- [BPMN for Mermaid](https://overkillhill.com/projects/bpmn-for-mermaid/): Open-source Mermaid plugin and agent skills for capturing and drawing business processes
+- [Diagram Truth](https://overkillhill.com/projects/diagram-truth/): Interactive guide to checking whether a diagram is honest, companion to The First Diagram Is Usually a Liar
 - [BFS Framing Intelligent Futures](https://overkillhill.com/projects/bfs-framing-intelligent-futures/): Forecasting GPT
 - [Abrahamic Reference Engine](https://overkillhill.com/projects/abrahamic-reference-engine/): Cross-tradition reference GPT
 - [Hometools](https://overkillhill.com/projects/hometools/): Domestic operations GPT
-- [PathScrib-R](https://overkillhill.com/projects/pathscrib-r/): Pathology scribe GPT
+- [PathScrib-R](https://overkillhill.com/projects/pathscrib-r/): Origin record of the 2025 process diagram GPT that led to BPMN for Mermaid
 - [Un-Nocked Truth](https://overkillhill.com/projects/un-nocked-truth/): Bow-and-arrow domain GPT
 
 ## Other
