@@ -45,6 +45,121 @@ before(async () => {
 });
 after(async () => { await new Promise((resolveClose, rejectClose) => server.close((error) => error ? rejectClose(error) : resolveClose())); });
 
+test("AskJamie Search returns to the menu item and leaves the next Escape to navigation", async () => {
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const press = key => page.keyboard.press(key);
+    const resize = width => page.setViewportSize({ width, height: 900 });
+    const open = async (key = "/") => {
+      await press(key);
+      await page.locator(".okh-search-input:focus").waitFor({ timeout: 3000 });
+    };
+    const focus = async selector => {
+      assert.equal(await page.locator(".okh-search-overlay[data-open=true]").count(), 0);
+      assert.ok(await page.locator(selector + ":focus").isVisible(), selector);
+    };
+    await page.route("**/menu-fixture/", route => route.fulfill({
+      contentType: "text/html",
+      body: `<!doctype html><style>
+        .has-submenu:not(:focus-within) .submenu { display: none }
+        @media (min-width: 769px) { .nav-toggle { display: none } }
+        @media (max-width: 768px) {
+          header:not(.nav-open) nav { display: none }
+          .has-submenu .submenu { display: block !important }
+        }
+        .okh-search-overlay[data-open=false] { display: none }
+      </style><script defer src="/assets/js/app.js"></script>
+      <body class="askjamie-main"><header class="site-header"><div class="container">
+        <nav id="navigation"><div class="has-submenu">
+          <a href="/about/">About</a><div class="submenu">
+            <a href="/contact/">Contact</a><a href="/legal/">Legal</a>
+          </div>
+        </div></nav><button class="nav-toggle" aria-controls="navigation">Menu</button>
+      </div></header></body>`,
+    }));
+    await page.goto(baseUrl + "/menu-fixture/");
+    const about = page.locator('a[href="/about/"]');
+    const contact = 'a[href="/contact/"]';
+    await about.focus();
+    await press("Tab");
+    await focus(contact);
+    await open("ControlOrMeta+k");
+    await press("Escape");
+    await focus(contact);
+    await press("Tab");
+    await focus('a[href="/legal/"]');
+
+    await resize(768);
+    await page.locator("#navigation[inert]").waitFor({ state: "attached" });
+    await page.locator(".nav-toggle").press("Enter");
+    await page.locator("#navigation a:focus").waitFor();
+    await press("Tab");
+    await focus(contact);
+    await open();
+    await press("Escape");
+    await focus(contact);
+    assert.equal(await page.locator(".nav-toggle").getAttribute("aria-expanded"), "true");
+    await press("Escape");
+    await focus('.nav-toggle[aria-expanded="false"]');
+    assert.equal(await page.locator("#navigation[inert]").count(), 1);
+
+    await open();
+    await resize(769);
+    await page.locator("#navigation:not([inert])").waitFor();
+    await press("Escape");
+    await focus(".okh-search-trigger");
+    await about.focus();
+    await open();
+    await resize(768);
+    await page.locator("#navigation[inert]").waitFor({ state: "attached" });
+    await page.locator(".okh-search-close").click();
+    await focus(".nav-toggle");
+
+    await resize(1280);
+    await page.locator("#navigation:not([inert])").waitFor();
+    for (const attribute of ["hidden", "inert", "aria-hidden"]) {
+      await about.focus();
+      await press("Tab");
+      await focus(contact);
+      await open();
+      await page.locator(contact).evaluate((link, name) => link.setAttribute(name, "true"), attribute);
+      await press("Escape");
+      await focus(".okh-search-trigger");
+      await page.locator(contact).evaluate((link, name) => link.removeAttribute(name), attribute);
+    }
+  } finally {
+    await browser.close();
+  }
+});
+
+test("the transition dialog restores a usable opener or falls back to the skip link", async () => {
+  const browser = await chromium.launch();
+  try {
+    for (const disabled of [false, true]) {
+      const page = await browser.newPage();
+      await page.route("**/transition-fixture/", route => route.fulfill({
+        contentType: "text/html",
+        body: `<!doctype html><a class="okh-skip-link" href="#main">Skip</a>
+          <button id="opener">Details</button><main id="main"></main>
+          <dialog id="capability-transition-dialog"><button data-close-transition>Close</button></dialog>`,
+      }));
+      await page.goto(baseUrl + "/transition-fixture/");
+      await page.locator("#opener").focus();
+      await page.addScriptTag({ url: baseUrl + "/assets/js/app.js" });
+      await page.locator("dialog[open]").waitFor();
+      if (disabled) await page.locator("#opener").evaluate(button => { button.disabled = true; });
+      await page.locator("[data-close-transition]").click();
+      // Native dialog dismissal can restore focus before the close handler runs.
+      await page.waitForFunction(() => sessionStorage.getItem("okh-capability-transition-2026-09-29") === "dismissed");
+      await page.locator(disabled ? ".okh-skip-link:focus" : "#opener:focus").waitFor({ timeout: 3000 });
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+  }
+});
+
 function makeSearchEntries() {
   const entries = [];
   for (let i = 1; i <= 60; i += 1) entries.push({ url: `/brand-${String(i).padStart(2, "0")}/`, title: `Brand ${i}`, category: "Brand", description: `omega brand ${i}`, headings: [], body: `omega brand ${i}` });

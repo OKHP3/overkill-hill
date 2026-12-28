@@ -8,6 +8,18 @@
   else loadBrandGuardFonts();
 })();
 
+function okhFocusCandidate(target) {
+  return target?.isConnected && target !== document.body && target !== document.documentElement &&
+    typeof target.focus === "function" && !target.matches(":disabled") &&
+    !target.closest("[hidden], [inert], [aria-hidden='true']");
+}
+
+function okhCanFocus(target) {
+  if (!okhFocusCandidate(target)) return false;
+  const style = getComputedStyle(target);
+  return style.display !== "none" && style.visibility !== "hidden" && target.getClientRects().length > 0;
+}
+
 // French interaction drafts and source provenance: i18n/pilot/fr/interactions/.
 // The versioned announcement is dismissed for this tab's session only.
 (function () {
@@ -16,18 +28,10 @@
     if (!dialog || typeof dialog.showModal !== "function") return;
     const key = "okh-capability-transition-2026-09-29";
     const previousFocus = document.activeElement;
-    const canRestoreFocus = target => {
-      if (!target || target === document.body || target === document.documentElement
-          || target === dialog || dialog.contains(target) || !target.isConnected
-          || typeof target.focus !== "function"
-          || target.matches(":disabled, [hidden], [inert], [aria-hidden='true']")
-          || target.closest("[hidden], [inert], [aria-hidden='true']")) return false;
-      const style = getComputedStyle(target);
-      return style.display !== "none" && style.visibility !== "hidden" && target.getClientRects().length > 0;
-    };
     const remember = () => {
       try { sessionStorage.setItem(key, "dismissed"); } catch (_) { /* Storage is optional. */ }
-      const target = canRestoreFocus(previousFocus) ? previousFocus : document.querySelector(".okh-skip-link");
+      const target = !dialog.contains(previousFocus) && okhCanFocus(previousFocus)
+        ? previousFocus : document.querySelector(".okh-skip-link");
       if (target) target.focus();
     };
     dialog.addEventListener("close", remember);
@@ -204,6 +208,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "#current-year, #current-year-about, #current-year-manifesto, #current-year-projects, #current-year-glee, #current-year-askjamie"
   );
   const body = document.body;
+  const isAskJamie = body.classList.contains("askjamie-main");
   const forgeAnnouncement = header?.querySelector(".site-specials--okh") &&
     !body.matches(".askjamie-main, .glee-main");
   let dismissMenu;
@@ -259,10 +264,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && navWasOpen && mobileNavQuery.matches) {
+        // Ask keeps the menu open even if Search handled Escape first.
+        const searchOpen = document.querySelector('.okh-search-overlay[data-open="true"]');
+        if (isAskJamie && (searchOpen || event.defaultPrevented)) return;
         event.preventDefault();
-        // Search owns focus restoration even before its input receives focus.
-        const searchOpen = forgeAnnouncement && document.querySelector('.okh-search-overlay[data-open="true"]');
-        setNavOpen(false, !searchOpen);
+        setNavOpen(false, !(forgeAnnouncement && searchOpen));
       }
     });
 
@@ -675,12 +681,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Optional scroll animation. Visibility never depends on this controller.
   const gleeReveal = body.classList.contains("glee-main");
-  const askReveal = body.classList.contains("askjamie-main");
   const revealEls = document.querySelectorAll(".reveal-on-scroll");
   function showWithoutObserver() {
     // Both sibling sites mark fallback content visible. On the primary site
     // that same marker starts an animation, so leave the base style in place.
-    revealEls.forEach((el) => el.classList.toggle("is-visible", gleeReveal || askReveal));
+    revealEls.forEach((el) => el.classList.toggle("is-visible", gleeReveal || isAskJamie));
   }
   let revealObserver;
   try {
@@ -704,7 +709,7 @@ document.addEventListener("DOMContentLoaded", () => {
           const startsInViewport = rect.bottom > 0 && rect.top < window.innerHeight;
           el.classList.add(startsInViewport ? "is-visible" : "is-reveal-animate");
         }
-        if (askReveal) el.classList.add("is-reveal-ready");
+        if (isAskJamie) el.classList.add("is-reveal-ready");
         revealObserver.observe(el);
       });
     } else {
@@ -1344,17 +1349,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (overlay.dataset.open === "true" && !overlay.contains(document.activeElement)) input.focus();
       }, 30);
     }
-    function canRestoreSearchFocus(target) {
-      if (!target || target === document.body || target === document.documentElement
-          || !target.isConnected || typeof target.focus !== "function"
-          || target.matches(":disabled, [hidden], [inert], [aria-hidden='true']")
-          || target.closest("[hidden], [inert], [aria-hidden='true']")) return false;
-      const style = getComputedStyle(target);
-      return style.display !== "none" && style.visibility !== "hidden" && target.getClientRects().length > 0;
-    }
     function restoreSearchFocus(target) {
-      if (!canRestoreSearchFocus(target)) target = document.querySelector(".okh-search-trigger");
-      if (!canRestoreSearchFocus(target)) return;
+      if (!okhCanFocus(target)) target = document.querySelector(".okh-search-trigger");
+      if (!okhCanFocus(target)) return;
       const temporary = !target.hasAttribute("tabindex") && target.tabIndex < 0;
       if (temporary) target.setAttribute("tabindex", "-1");
       try { target.focus({ preventScroll: true }); } catch (_) { /* Focus is best effort. */ }
@@ -1375,7 +1372,17 @@ document.addEventListener("DOMContentLoaded", () => {
         document.documentElement.style.setProperty("scrollbar-gutter", previousScrollbarGutter.value, previousScrollbarGutter.priority);
       }
       previousScrollbarGutter = null;
-      if (restoreFocus) restoreSearchFocus(target);
+      if (restoreFocus) {
+        if (isAskJamie && target?.isConnected && target.closest("#navigation[inert]")) {
+          target = document.querySelector('.nav-toggle[aria-controls="navigation"]');
+        } else if (isAskJamie && okhFocusCandidate(target) &&
+                   target.closest("#navigation .submenu") && !target.getClientRects().length) {
+          // Restore :focus-within before focusing the submenu link.
+          const parent = target.closest(".has-submenu")?.querySelector(":scope > a");
+          if (okhCanFocus(parent)) parent.focus({ preventScroll: true });
+        }
+        restoreSearchFocus(target);
+      }
       lastFocus = null;
     }
     function renderEmpty() {
@@ -1443,7 +1450,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const active = document.activeElement;
         if (active && active !== document.body && active !== document.documentElement
             && !overlay.contains(active) && active !== target) return;
-        const rect = canRestoreSearchFocus(target) ? target.getBoundingClientRect() : null;
+        const rect = okhCanFocus(target) ? target.getBoundingClientRect() : null;
         const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom || 0;
         const visible = rect && rect.top >= Math.max(0, headerBottom) && rect.top < innerHeight;
         restoreSearchFocus(visible ? target : document.querySelector(".okh-search-trigger"));
