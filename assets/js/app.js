@@ -939,15 +939,11 @@ document.addEventListener("DOMContentLoaded", () => {
   setTimeout(setActive, 100);
 }());
 
-// 5. OKH Search overlay and dedicated /search/ page
-// Consolidated from search.js (2026-05-03). All 26 production pages load this.
-// Index: /assets/data/search-index.json  Styles: inlined into theme.css (2026-05-04)
-// Keyboard: Ctrl/Cmd+K or "/" to open · Esc to close · ↑/↓ navigate · ↵ follow
+// 5. Search overlay and /search/
 (function () {
   "use strict";
 
-  // AskJamie has only an English catalog. Glee's offline cache keys its
-  // English catalog by the short hash supplied by that page's build.
+  // AskJamie uses English. Glee caches by build hash.
   const isAskJamie = document.body.classList.contains("askjamie-main");
   const isGlee = () => document.body.classList.contains("glee-main");
   const pageLocale = (document.documentElement.lang || "en").toLowerCase().split("-", 1)[0];
@@ -977,7 +973,6 @@ document.addEventListener("DOMContentLoaded", () => {
       : ["mermaid", "ROY", "council", "manifesto", "diagram", "visual edition"],
   };
 
-  // ----- index loader (cached promise) -----
   let _indexPromise = null;
   function loadIndex(forceRetry) {
     if (!_indexPromise || forceRetry) {
@@ -1002,7 +997,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return _indexPromise;
   }
 
-  // ----- scoring -----
   function normalizeSearchText(value) {
     return String(value || "")
       .normalize("NFKD")
@@ -1064,7 +1058,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return scored.slice(0, normalized.limit || 30).map(([s, e]) => ({ score: s, entry: e }));
   }
 
-  // ----- snippet + highlight -----
   function escapeHtml(s) {
     return String(s ?? "").replace(/[&<>"']/g, (c) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -1151,7 +1144,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return labels[category] || category;
   }
 
-  // ----- result rendering -----
   function renderResultHtml(result, tokens) {
     const e = result.entry;
     const snip = snippetFor(e, tokens, 220);
@@ -1575,6 +1567,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function normalizeCategory(category) {
+      // History can restore a filter before its button exists.
+      if (isAskJamie && !indexLoaded) return category;
       if (!cats || category === "all") return "all";
       return Array.from(cats.querySelectorAll("button")).some((button) =>
         button.getAttribute("data-cat") === category
@@ -1690,16 +1684,23 @@ document.addEventListener("DOMContentLoaded", () => {
         indexLoaded = true;
         entries = d;
         const initial = readQueryFromURL();
-        input.value = initial.q;
+        // AskJamie may already have edits.
+        if (!isAskJamie) input.value = initial.q;
         activeCategory = initial.category || "all";
         buildCategoryChips();
         activeCategory = normalizeCategory(activeCategory);
         syncCategoryButtons();
-        input.focus();
+        // Preserve link and dialog focus.
+        if (!isAskJamie || (document.activeElement === document.body &&
+            !document.querySelector('.okh-search-overlay[data-open="true"]'))) {
+          input.focus();
+        }
         render();
       }).catch(setIndexLoadError);
     }
-    input.value = readQueryFromURL().q;
+    const initialState = readQueryFromURL();
+    if (!isAskJamie || !input.value) input.value = initialState.q;
+    if (isAskJamie) activeCategory = initialState.category;
     initialize(false);
 
     input.addEventListener("input", () => {

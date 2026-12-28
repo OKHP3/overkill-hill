@@ -409,6 +409,87 @@ test("uses each site's identity and vocabulary in the shared search overlay", as
   } finally { await browser.close(); }
 });
 
+test("AskJamie search preserves input, filters and focus during startup", async (t) => {
+  const browser = await chromium.launch();
+  try {
+    for (const action of ["type", "filter", "link", "dialog", "history"]) {
+      await t.test(action, async () => {
+        const page = await browser.newPage();
+        const field = page.locator("#search-page-input");
+        const link = page.locator("#updates");
+        const overlay = page.locator(".okh-search-input");
+        const held = action === "type" ? "/assets/js/app.js" : "/assets/data/search-index.json";
+        let release;
+        const pending = new Promise(resolve => { release = resolve; });
+        try {
+          await page.route("**/ask-search/**", route => route.fulfill({
+            contentType: "text/html",
+            body: `<!doctype html><html lang="en"><body class="askjamie-main">
+              <a id="updates" href="/whats-next/">Updates</a>
+              <main><input id="search-page-input" type="search">
+              <div id="search-categories"></div><div id="search-results"></div></main>
+              <script defer src="/assets/js/app.js"></script></body></html>`,
+          }));
+          await page.route("**/assets/js/askjamie-analytics.js", route =>
+            route.fulfill({ contentType: "text/javascript", body: "export {};" }));
+          await page.route("**/assets/**", async route => {
+            const path = new URL(route.request().url()).pathname;
+            if (path === held) await pending;
+            if (path !== "/assets/data/search-index.json") return route.fallback();
+            await route.fulfill({ json: { entries: [
+              { url: "/lens/", title: "Lens", category: "Lens System" },
+              { url: "/other/", title: "Lens notes", category: "Article" },
+            ] } });
+          });
+          const url = new URL("/ask-search/", baseUrl);
+          if (action === "filter" || action === "history") url.searchParams.set("cat", "Lens System");
+          const requested = page.waitForRequest(r => new URL(r.url()).pathname === held);
+          await Promise.all([requested, page.goto(url.href, { waitUntil: "commit" })]);
+          if (action === "link" || action === "dialog") {
+            await link.focus();
+            if (action === "dialog") {
+              await page.keyboard.press("ControlOrMeta+k");
+              await page.locator(".okh-search-input:focus").waitFor();
+            }
+          } else {
+            await field.fill("Lens");
+            if (action === "history") await page.goBack();
+          }
+          release();
+          await page.locator("#search-categories button").first().waitFor({ state: "attached" });
+          if (action === "dialog") {
+            await page.keyboard.type("Lens");
+            assert.equal(await overlay.inputValue(), "Lens");
+            assert.equal(await field.inputValue(), "");
+            assert.equal(new URL(page.url()).searchParams.has("q"), false);
+            await page.keyboard.press("Escape");
+          }
+          if (action === "link" || action === "dialog") {
+            assert.equal(await link.evaluate(el => el.matches(":focus")), true);
+          } else {
+            assert.equal(await field.inputValue(), action === "history" ? "" : "Lens");
+            if (action !== "type") {
+              assert.equal(new URL(page.url()).searchParams.get("cat"), "Lens System");
+              assert.equal(await page.locator('[data-cat="Lens System"]').getAttribute("aria-pressed"), "true");
+            }
+            const results = page.locator("#search-results a");
+            if (action === "history") {
+              assert.equal(new URL(page.url()).searchParams.has("q"), false);
+              assert.equal(await results.count(), 0);
+              await page.goForward();
+              assert.equal(await field.inputValue(), "Lens");
+              assert.equal(new URL(page.url()).searchParams.get("cat"), "Lens System");
+            }
+            assert.equal(new URL(page.url()).searchParams.get("q"), "Lens");
+            assert.equal(await results.count(), action === "type" ? 2 : 1);
+            if (action !== "type") assert.equal(await results.getAttribute("href"), "/lens/");
+          }
+        } finally { release(); await page.close(); }
+      });
+    }
+  } finally { await browser.close(); }
+});
+
 async function openSearchPage(page, indexResponder, path = "/search/?q=omega&cat=Project") {
   let requestCount = 0;
   await page.route("**/assets/data/search-index.json", async (route) => { requestCount += 1; await indexResponder(route, requestCount); });
