@@ -1820,9 +1820,9 @@
       "url": "/projects/mermaid-theme-builder/#roadmap",
       "title": "Where the build is going — Mermaid Theme Builder | OverKill Hill P³™",
       "category": "Project",
-      "description": "Roadmap Where the build is going ✓ V0.1: Foundation Shipped Paste, detect, palette, preview, export. Four utility palettes. Prompt scaffold modal. GitHub Pages deploy.",
+      "description": "Roadmap Where the build is going ✓ v0.1: Foundation Shipped Paste, detect, theme, preview, export. Seven palettes and three export formats. April 2026.",
       "headings": [],
-      "body": "Roadmap Where the build is going ✓ V0.1: Foundation Shipped Paste, detect, palette, preview, export. Four utility palettes. Prompt scaffold modal. GitHub Pages deploy. ✓ V0.2: Brand System Shipped OverKill Hill P³, Glee-fully, and AskJamie brand palettes. Family-specific theming overlays. Extract mode. ✓ V0.3: Architecture Hardening Shipped React 19 + Vite + TypeScript monorepo. Compose tab. 5-tier typography hierarchy. ✓ V0.4: Renderer Intelligence Shipped 7 renderer profiles with parity matrix. Look API (Classic, Neo, Hand-Drawn). Dark/light/system preview. 26+ example files. Diff view. ✓ v0.5.x: SKILL.md Hardening Shipped Governance logic as portable SKILL.md agent skills for Claude Code, Cursor, and GitHub Copilot. Automated export and renderer-profile tests.",
+      "body": "Roadmap Where the build is going ✓ v0.1: Foundation Shipped Paste, detect, theme, preview, export. Seven palettes and three export formats. April 2026. ✓ v0.2: Capability Registry Shipped Compose and Examples tabs, Extract, diff view, share links, and light and dark modes. April 2026. ✓ v0.3: App Icon & Palette Corrections Shipped Corrected brand colors, better touch handling, diagram fixes. May 2026. ✓ v0.4: Reference Tab Shipped A searchable list of diagram types and a link to each tab. May 2026. ✓ v0.5: Forge UI Shipped A shared design system, with pan and zoom on every preview. The agent skill and renderer profiles followed later in May 2026.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
