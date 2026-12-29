@@ -1229,6 +1229,7 @@ document.addEventListener("DOMContentLoaded", () => {
       setActive(index);
       results[Math.min(index, results.length - 1)].focus();
     }
+    if (isAskJamie) input.addEventListener("focus", () => setActive(0));
     input.addEventListener("keydown", event => {
       // Let text composition and modified editing shortcuts keep input focus.
       if (event.isComposing || event.keyCode === 229 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;

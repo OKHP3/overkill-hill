@@ -524,6 +524,62 @@ test("uses each site's identity and vocabulary in the shared search overlay", as
   } finally { await browser.close(); }
 });
 
+test("returning to the Search field restores the first result only on AskJamie", async (t) => {
+  const browser = await chromium.launch();
+  try {
+    for (const brand of ["askjamie-main", "glee-main", ""]) {
+      for (const overlay of [false, true]) {
+        await t.test(`${brand || "OverKill Hill"} ${overlay ? "overlay" : "page"}`, async () => {
+          const page = await browser.newPage();
+          try {
+            await page.route(`${baseUrl}/refocus/`, route => route.fulfill({
+              contentType: "text/html",
+              body: `<!doctype html><body class="${brand}"><header class="site-header"><div class="container"></div></header>
+                <main><input id="search-page-input" type="search"><div id="search-results"></div></main>
+                <script defer src="/assets/js/app.js"></script></body>`,
+            }));
+            await page.route(/\/assets\/js\/(?:glee-site-enhancements|askjamie-analytics)\.js$/, route =>
+              route.fulfill({ contentType: "text/javascript", body: "export {};" }));
+            await page.route("**/assets/data/search-index.json", route =>
+              route.fulfill({ json: { entries: makeSearchEntries().slice(0, 3) } }));
+            await page.route("**/brand-*/", route => route.fulfill({ contentType: "text/html", body: "Result" }));
+            await page.goto(`${baseUrl}/refocus/`);
+            if (overlay) await page.keyboard.press("ControlOrMeta+k");
+            const field = page.locator(overlay ? ".okh-search-input" : "#search-page-input");
+            const results = page.locator(overlay ? ".okh-search-results a" : "#search-results a");
+            await field.fill("omega");
+            await results.nth(2).waitFor({ timeout: 3000 });
+            const destinations = () => results.evaluateAll(links => links.map(link => link.href));
+            const original = await destinations();
+            assert.equal(new Set(original).size, 3);
+            const checkResult = async index => {
+              assert.ok(await results.evaluateAll((links, i) => links[i].matches(":focus-visible") &&
+                links.every((link, j) => (link.dataset.active === "true") === (i === j)), index));
+            };
+            await field.press("ArrowDown");
+            await checkResult(0);
+            await page.keyboard.press("ArrowUp");
+            assert.ok(await field.evaluate(input => input.matches(":focus")));
+            await page.keyboard.press("ArrowDown");
+            await page.keyboard.press("ArrowDown");
+            await checkResult(1);
+            await field.focus();
+            assert.equal(await field.inputValue(), "omega");
+            assert.ok(await field.evaluate(input => input.matches(":focus")));
+            const expected = brand === "askjamie-main" ? 0 : 1;
+            const target = original[expected];
+            assert.deepEqual(await destinations(), original);
+            assert.deepEqual(await results.evaluateAll(links =>
+              links.filter(link => link.dataset.active === "true").map(link => link.href)), [target]);
+            await page.keyboard.press("Enter");
+            await page.waitForURL(target, { timeout: 3000 });
+          } finally { await page.close(); }
+        });
+      }
+    }
+  } finally { await browser.close(); }
+});
+
 test("AskJamie search preserves input, filters and focus during startup", async (t) => {
   const browser = await chromium.launch();
   try {
