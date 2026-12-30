@@ -1,7 +1,7 @@
 {
   "site": "https://overkillhill.com",
   "generated": "static",
-  "count": 196,
+  "count": 206,
   "entries": [
     {
       "url": "/",
@@ -873,6 +873,7 @@
         "GitHub Repo ↗",
         "Agent Skills Browser ↗",
         "User Guide ↗",
+        "Two Cookies, One Kitchen",
         "What it is",
         "Why bpmn-beta is the visual output layer, not the whole product",
         "The 15 core skills -- grouped by layer",
@@ -949,7 +950,7 @@
       "category": "Project",
       "description": "Project Surfaces Where to find the project ▶ Try the Playground ↗ In-browser parser and SVG renderer. Paste bpmn-beta, see output. ◻ GitHub Repo ↗ Full source, DSL spec, architecture notes, and decision log.",
       "headings": [],
-      "body": "Project Surfaces Where to find the project ▶ Try the Playground ↗ In-browser parser and SVG renderer. Paste bpmn-beta, see output. ◻ GitHub Repo ↗ Full source, DSL spec, architecture notes, and decision log. ⬡ Agent Skills Browser ↗ Browse and download the 15 core BP-SKILL agent skills, one at a time or as a suite ZIP, with variable layer templates. ☰ User Guide ↗ A first diagram, every construct with a picture, embedding, and troubleshooting. For an assistant, start with the agent quick reference .",
+      "body": "Project Surfaces Where to find the project ▶ Try the Playground ↗ In-browser parser and SVG renderer. Paste bpmn-beta, see output. ◻ GitHub Repo ↗ Full source, DSL spec, architecture notes, and decision log. ⬡ Agent Skills Browser ↗ Browse and download the 15 core BP-SKILL agent skills, one at a time or as a suite ZIP, with variable layer templates. ☰ User Guide ↗ A first diagram, every construct with a picture, embedding, and troubleshooting. For an assistant, start with the agent quick reference . ⇄ Two Cookies, One Kitchen A worked example: two processes compared step by step, then combined into one.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
@@ -965,9 +966,9 @@
       "url": "/projects/bpmn-for-mermaid/#related-resources",
       "title": "Related Resources — BPMN for Mermaid | OverKill Hill P³™",
       "category": "Project",
-      "description": "Related Mermaid Theme Builder ↗ Diagram Truth ↗ Mermaid.js Theming Docs ↗ BPMN.org ↗ OMG BPMN 2.0 Spec ↗ Mermaid GitHub ↗ All OverKill Hill Projects",
+      "description": "Related Two Cookies, One Kitchen Mermaid Theme Builder ↗ Diagram Truth ↗ Mermaid.js Theming Docs ↗ BPMN.org ↗ OMG BPMN 2.0 Spec ↗ Mermaid GitHub ↗ All OverKill Hill Projects",
       "headings": [],
-      "body": "Related Mermaid Theme Builder ↗ Diagram Truth ↗ Mermaid.js Theming Docs ↗ BPMN.org ↗ OMG BPMN 2.0 Spec ↗ Mermaid GitHub ↗ All OverKill Hill Projects",
+      "body": "Related Two Cookies, One Kitchen Mermaid Theme Builder ↗ Diagram Truth ↗ Mermaid.js Theming Docs ↗ BPMN.org ↗ OMG BPMN 2.0 Spec ↗ Mermaid GitHub ↗ All OverKill Hill Projects",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
@@ -978,6 +979,111 @@
       "headings": [],
       "body": "Where It Fits Where Mermaid, BPMN, and agent skills meet A written procedure for an AI agent and a business process have the same parts: steps, an order, decisions, exceptions, and somebody who acts. Three layers describe them, and each has its own job. Layer What it says Written as Process Who acts, when, what waits for a person, and what happens when it goes wrong bpmn-beta Skill How one step is done SKILL.md and its files Run What a machine does right now An engine, a script, or Mermaid's agentflow BPMN has a sign for the seam between the first two. The plus on an activity means \"the steps are somewhere else\", and a skill's reference file is that somewhere else.",
       "parent": "/projects/bpmn-for-mermaid/"
+    },
+    {
+      "url": "/projects/bpmn-for-mermaid/two-cookies-one-kitchen/",
+      "title": "Two Cookies, One Kitchen | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Two cookie recipes drawn as business processes, compared step by step and combined into one kitchen: a plain example of how merged companies can line up their work.",
+      "headings": [
+        "About this example",
+        "The same shape, with other numbers in it",
+        "Nineteen steps, and only four real differences",
+        "Both recipes, lined up",
+        "Three things you only see side by side",
+        "One kitchen that bakes both",
+        "One shopping list, and flour that almost matches",
+        "The same method for two merged companies",
+        "The recipes behind it",
+        "Same",
+        "Similar",
+        "Different",
+        "One kitchen's exception is the other's rule",
+        "One wrote a number, the other wrote a word",
+        "The same question can carry different stakes"
+      ],
+      "body": "Availability: Published example. Maturity: Worked example; the combined kitchen has not been baked. Evidence: Source description only. The diagrams were drawn with version 0.3.0 of the plugin. Delivery: unknown. overkillhill.com / projects / bpmn-for-mermaid / two-cookies-one-kitchen Two Cookies, One Kitchen Comparing and combining two business processes, explained with cookies. Worked example; the combined kitchen has not been baked. Delivery unverified. Status and source Availability: Published example. Maturity: Worked example; the combined kitchen has not been baked. Evidence: Source description only. The diagrams were drawn with version 0.3.0 of the plugin. Delivery: unknown."
+    },
+    {
+      "url": "/projects/bpmn-for-mermaid/two-cookies-one-kitchen/#merged-companies",
+      "title": "The same method for two merged companies — Two Cookies, One Kitchen | OverKill Hill P³™",
+      "category": "Project",
+      "description": "From Kitchen to Company The same method for two merged companies Write both down at the same level of detail before anybody suggests a winner.",
+      "headings": [],
+      "body": "From Kitchen to Company The same method for two merged companies Write both down at the same level of detail before anybody suggests a winner. Comparing one team's five boxes with another's fifty steps only starts a fight. Match steps by the job they do. Teams use different names for the same thing, and the same name for different things. Mark each pair same, similar or different, so that most of the meeting can be about the few that differ. Ask what each difference is for. A customer, a product or a law may need it. If it is only habit, try one way. Find the rules that outrank efficiency and put those in first, then arrange everything else around them. Draw the combined process and try it on one batch, then ask people from both kitchens what broke.",
+      "parent": "/projects/bpmn-for-mermaid/two-cookies-one-kitchen/"
+    },
+    {
+      "url": "/projects/bpmn-for-mermaid/two-cookies-one-kitchen/#one-kitchen",
+      "title": "One kitchen that bakes both — Two Cookies, One Kitchen | OverKill Hill P³™",
+      "category": "Project",
+      "description": "The Combined Process One kitchen that bakes both Two rules pull in opposite directions here. The oven argues for peanut butter first, because its cookies bake at 350°F and the others at 375°F, and an oven can heat…",
+      "headings": [],
+      "body": "The Combined Process One kitchen that bakes both Two rules pull in opposite directions here. The oven argues for peanut butter first, because its cookies bake at 350°F and the others at 375°F, and an oven can heat itself up but has to wait to cool down. The peanuts argue for going last, because whatever they touch, the next batch touches too. Food Allergy Research & Education, a nonprofit, advises cooking for the person with the allergy first . That argument has a winner, because a safety rule outranks an efficiency rule. The work around it can then be arranged so that the rule costs very little: the oven cools down while somebody washes the bowl and mixes the second dough, and that time was going to pass anyway.",
+      "parent": "/projects/bpmn-for-mermaid/two-cookies-one-kitchen/"
+    },
+    {
+      "url": "/projects/bpmn-for-mermaid/two-cookies-one-kitchen/#recipes",
+      "title": "The recipes behind it — Two Cookies, One Kitchen | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Sources The recipes behind it The chocolate chip process follows the recipe that Nestlé publishes , which goes back to Ruth Wakefield . The peanut butter one follows a recipe from Hershey .",
+      "headings": [],
+      "body": "Sources The recipes behind it The chocolate chip process follows the recipe that Nestlé publishes , which goes back to Ruth Wakefield . The peanut butter one follows a recipe from Hershey . The steps here are in my own words, and neither company has anything to do with this page. Bake from the originals. Every diagram on this page is text in bpmn-beta . Steps that do the same job have the same id in both recipes, which is what makes them easy to line up.",
+      "parent": "/projects/bpmn-for-mermaid/two-cookies-one-kitchen/"
+    },
+    {
+      "url": "/projects/bpmn-for-mermaid/two-cookies-one-kitchen/#related-resources",
+      "title": "Related Resources — Two Cookies, One Kitchen | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Related BPMN for Mermaid ↗ Mermaid Theme Builder ↗ Diagram Truth ↗ All OverKill Hill Projects",
+      "headings": [],
+      "body": "Related BPMN for Mermaid ↗ Mermaid Theme Builder ↗ Diagram Truth ↗ All OverKill Hill Projects",
+      "parent": "/projects/bpmn-for-mermaid/two-cookies-one-kitchen/"
+    },
+    {
+      "url": "/projects/bpmn-for-mermaid/two-cookies-one-kitchen/#shopping-list",
+      "title": "One shopping list, and flour that almost matches — Two Cookies, One Kitchen | OverKill Hill P³™",
+      "category": "Project",
+      "description": "What They Share One shopping list, and flour that almost matches Buy once Chocolate chip Peanut butter Together Flour 2 1/4 cups 1 cup 3 1/4 cups Baking soda 1 tsp 1/2 tsp 1 1/2 tsp Salt 1 tsp 1/4 tsp 1 1/4 tsp Butter 1…",
+      "headings": [],
+      "body": "What They Share One shopping list, and flour that almost matches Buy once Chocolate chip Peanut butter Together Flour 2 1/4 cups 1 cup 3 1/4 cups Baking soda 1 tsp 1/2 tsp 1 1/2 tsp Salt 1 tsp 1/4 tsp 1 1/4 tsp Butter 1 cup 1/2 cup 1 1/2 cups White sugar 3/4 cup 1/2 cup 1 1/4 cups Brown sugar 3/4 cup 1/2 cup 1 1/4 cups Vanilla 1 tsp 1/2 tsp 1 1/2 tsp Eggs 2 1 3 Chocolate chips 2 cups none 2 cups Peanut butter none 1/2 cup 1/2 cup Peanut butter candies none 1 cup 1 cup Both recipes mix flour, baking soda and salt, so one big bowl looks like an easy win. The chocolate chip recipe, though, uses 1 teaspoon of salt for 2 1/4 cups of flour, and the other uses 1/4 teaspoon for 1 cup.",
+      "parent": "/projects/bpmn-for-mermaid/two-cookies-one-kitchen/"
+    },
+    {
+      "url": "/projects/bpmn-for-mermaid/two-cookies-one-kitchen/#side-by-side",
+      "title": "The same shape, with other numbers in it — Two Cookies, One Kitchen | OverKill Hill P³™",
+      "category": "Project",
+      "description": "The Comparison The same shape, with other numbers in it This is the baking stage of both kitchens. Each one makes dough while the oven heats, then drops, bakes and cools one sheet after another until the dough is gone.",
+      "headings": [],
+      "body": "The Comparison The same shape, with other numbers in it This is the baking stage of both kitchens. Each one makes dough while the oven heats, then drops, bakes and cools one sheet after another until the dough is gone. Most of what differs between them is a number inside a box. Shapes without a word under them are the same in both. The words and colors were added to this picture, because the plugin has no marks for a comparison. Open the diagram in the playground ↗",
+      "parent": "/projects/bpmn-for-mermaid/two-cookies-one-kitchen/"
+    },
+    {
+      "url": "/projects/bpmn-for-mermaid/two-cookies-one-kitchen/#step-by-step",
+      "title": "Both recipes, lined up — Two Cookies, One Kitchen | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Step by Step Both recipes, lined up Two steps match when they do the same job, whatever each recipe calls them. “Golden brown” and “edges lightly browned” both answer the question of whether the cookies are done.",
+      "headings": [],
+      "body": "Step by Step Both recipes, lined up Two steps match when they do the same job, whatever each recipe calls them. “Golden brown” and “edges lightly browned” both answer the question of whether the cookies are done. Step Chocolate chip Peanut butter candy Verdict In one kitchen Stage 1: Get the ingredients Ask who can't have what Nuts are optional. Leave them out if somebody has to avoid them. Peanuts are in the dough. Bake something else. Different Ask once, about nuts and peanuts, before anybody shops. Check the cupboards Look for what the list names The same Same One look, one list. Eight ingredients are in both recipes. Buy what's missing Read the labels for nuts No label step. Peanuts are expected. Similar One trip. Read the labels for both, and carry the peanut things apart.",
+      "parent": "/projects/bpmn-for-mermaid/two-cookies-one-kitchen/"
+    },
+    {
+      "url": "/projects/bpmn-for-mermaid/two-cookies-one-kitchen/#the-count",
+      "title": "Nineteen steps, and only four real differences — Two Cookies, One Kitchen | OverKill Hill P³™",
+      "category": "Project",
+      "description": "The Count Nineteen steps, and only four real differences 6 Same Both kitchens do these six steps alike, so one kitchen writes them down once. 9 Similar These nine are the same job with another setting.",
+      "headings": [],
+      "body": "The Count Nineteen steps, and only four real differences 6 Same Both kitchens do these six steps alike, so one kitchen writes them down once. 9 Similar These nine are the same job with another setting. Keep one step and record its settings. 4 Different These four are another way of working, and each one has to earn its place in the combined process.",
+      "parent": "/projects/bpmn-for-mermaid/two-cookies-one-kitchen/"
+    },
+    {
+      "url": "/projects/bpmn-for-mermaid/two-cookies-one-kitchen/#what-it-shows",
+      "title": "Three things you only see side by side — Two Cookies, One Kitchen | OverKill Hill P³™",
+      "category": "Project",
+      "description": "What It Shows Three things you only see side by side 01 One kitchen's exception is the other's rule When the butter runs out, the chocolate chip kitchen has a problem and a fallback, which is margarine.",
+      "headings": [],
+      "body": "What It Shows Three things you only see side by side 01 One kitchen's exception is the other's rule When the butter runs out, the chocolate chip kitchen has a problem and a fallback, which is margarine. The other recipe says “butter or margarine” on its first line. The fix that one team keeps improvising may be normal practice next door. 02 One wrote a number, the other wrote a word “Two minutes” and “cool slightly” probably mean the same thing. When only one team has measured a step, start with its number and check whether it holds for both. 03 The same question can carry different stakes Both kitchens ask about nuts. In the first one the answer is a setting, because the nuts are optional. In the second one peanuts are the cookie, so the answer decides whether there is a batch at all.",
+      "parent": "/projects/bpmn-for-mermaid/two-cookies-one-kitchen/"
     },
     {
       "url": "/projects/diagram-truth/",
