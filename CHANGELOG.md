@@ -2,6 +2,12 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-30: The two cookies follow the chocolate chip example
+
+- Match `/projects/bpmn-for-mermaid/two-cookies-one-kitchen/` to the chocolate chip example of the BPMN for Mermaid
+  repository: the same four phases, step names and depth. The comparison now has 21 steps, still with four real
+  differences, and both full processes open in the playground.
+
 ## 2026-12-30: Two cookies, one kitchen
 
 - Add `/projects/bpmn-for-mermaid/two-cookies-one-kitchen/`, a child page of BPMN for Mermaid. It compares two cookie
