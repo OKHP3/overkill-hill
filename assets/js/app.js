@@ -1,6 +1,9 @@
+// A sibling may omit the local catalog. Check its theme before importing.
 (function () {
   function loadBrandGuardFonts() {
-    if (document.body?.matches('.askjamie-main:is(.askjamie-brandguard-page, .brandguard-bfs-page, .brandguard-lvmh-page, :has(.brandguard-demo-notice))')) {
+    const body = document.body;
+    if (body?.matches('.askjamie-main:is(.askjamie-brandguard-page, .brandguard-bfs-page, .brandguard-lvmh-page, :has(.brandguard-demo-notice))') &&
+        getComputedStyle(body).getPropertyValue('--brandguard-font-policy').trim() === '1') {
       import('/assets/js/brandguard-fonts.js').catch(() => {});
     }
   }
@@ -61,16 +64,12 @@ function okhLocaleText(english, french) {
   return /^fr(?:-|$)/i.test(document.documentElement.lang || "") ? french : english;
 }
 
-//  app.js — Shared client-side script (OverKill Hill P³)
-//
-//  Sections (in load order):
-//   1. GLOBAL   · Reading-progress bar (article pages)
-//   2. GLOBAL   · DOMContentLoaded: nav, year stamps, theme controls,
-//                 scroll reveal, smooth anchors
-//   3. GLOBAL   · Under-construction overlay gate (when present)
-//   4. GLOBAL   · Sticky TOC scroll-follow + scrollspy (article pages, ≥1024px)
-//   5. GLOBAL   · Search — overlay + dedicated /search/ page
-//                 (search.js consolidated here 2026-05-03)
+// Shared sections after the BrandGuard and announcement checks
+// 1. Article reading progress
+// 2. Navigation, year stamps, themes, scroll reveal and anchors
+// 3. Under-construction overlay
+// 4. Sticky article contents and scroll tracking (≥1024px)
+// 5. Search overlay and /search/ page
 
 // BEGIN GENERATED BRAND THEME CONFIG. Do not edit this block.
 const BRAND_THEME_CONFIG = Object.freeze({
