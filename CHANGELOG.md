@@ -22,6 +22,12 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Link it from the BPMN for Mermaid page, the sitemap and `llms.txt`. It uses the shared stylesheet only.
 - The universe page now draws seven maps, because BPMN for Mermaid has a child page. Its browser test expects seven.
 
+## 2026-12-30: The live check asks again before it fails
+
+- Let `scripts/verify-live-edge.py` ask an address up to three times when the host answers 429, 500, 502, 503 or 504. Two
+  publishing runs ended red on one such answer each, although both releases were live. A page that stays broken, is
+  missing or has the wrong content still fails the run.
+
 ## 2026-12-27: Theme Builder roadmap follows its changelog
 
 - Name v0.1 to v0.5 on the Mermaid Theme Builder page the way the app's changelog does. The old names and several

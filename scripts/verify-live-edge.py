@@ -43,6 +43,10 @@ SEARCH_INDEX = ROOT / "assets" / "data" / "search-index.json"
 ATOM_FEED = ROOT / "feed.xml"
 RELEASE_MANIFEST = "/assets/audit/release-manifest.json"
 TIMEOUT = 10.0
+FETCH_ATTEMPTS = 3
+# The host answered, but not with a verdict on the page. A 404 or a wrong body
+# is a verdict and is never asked for twice.
+RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
 USER_AGENT = "OKHP3-live-edge-verifier/1.0 (read-only)"
 GITHUB_PAGES_POLICY_NOTE = (
     "GitHub Pages serves this response but does not apply repository _headers; "
@@ -422,6 +426,30 @@ def fetch(
     timeout: float = TIMEOUT,
     max_bytes: int | None = None,
     same_origin_redirects_only: bool = False,
+) -> dict[str, Any]:
+    """Ask again after a momentary server error; the last answer always counts."""
+    for attempt in range(1, FETCH_ATTEMPTS + 1):
+        response = _fetch_once(
+            base, path, timeout, max_bytes, same_origin_redirects_only
+        )
+        if response["status"] not in RETRY_STATUSES or attempt == FETCH_ATTEMPTS:
+            return response
+        delay = 2**attempt
+        print(
+            f"RETRY {path}: HTTP {response['status']} on try {attempt} of "
+            f"{FETCH_ATTEMPTS}, next try in {delay} seconds",
+            file=sys.stderr,
+        )
+        time.sleep(delay)
+    raise AssertionError("FETCH_ATTEMPTS must be positive")
+
+
+def _fetch_once(
+    base: str,
+    path: str,
+    timeout: float,
+    max_bytes: int | None,
+    same_origin_redirects_only: bool,
 ) -> dict[str, Any]:
     url = urllib.parse.urljoin(base.rstrip("/") + "/", path.lstrip("/"))
     request = urllib.request.Request(
