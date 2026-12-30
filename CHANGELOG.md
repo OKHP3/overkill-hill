@@ -2,6 +2,13 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-30: Cookies at every level
+
+- Add `/projects/bpmn-for-mermaid/cookies-at-every-level/`, a child page of BPMN for Mermaid. It explains business
+  process levels 1 to 4 with one cookie process, and shows a way around missing butter.
+- Link it from the BPMN for Mermaid page, the two-cookie page, the sitemap and `llms.txt`. It uses the shared stylesheet
+  only.
+
 ## 2026-12-30: The two cookies follow the chocolate chip example
 
 - Match `/projects/bpmn-for-mermaid/two-cookies-one-kitchen/` to the chocolate chip example of the BPMN for Mermaid
