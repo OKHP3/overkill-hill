@@ -202,7 +202,7 @@ test("BPMN parent copy writes the advertised DSL payload when clipboard is avail
     await page.locator("#dsl-copy-btn").click();
     const copied = await page.evaluate(() => navigator.clipboard?.readText() || "");
     if (copied) {
-      assert.match(copied, /bpmn-beta/);
+      assert.match(copied, /process-map/);
       assert.match(copied, /Approved\?/);
     } else {
       assert.notEqual(await page.locator("#dsl-copy-btn").innerText(), "✓ Copied");
