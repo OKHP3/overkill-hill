@@ -411,7 +411,7 @@ These are the user's calls. Generation should not begin until at least the first
 | "Thread Archive — Manifesto Rewrite + Visual Sigils" | Notion page | Read via connector; private locator withheld | Snapshot 2026-06-18 |
 | `assets/img/` tree | Repository, 12 assets inspected and color-sampled | Local mirror | 2026-07-30 |
 | `assets/img/readme.md`, `assets/img/library/readme.md` | Repository documentation | Local mirror | 2026-07-30 |
-| `context/threads/three-generation-*.md` | Prior extract, used as format precedent | Local mirror | 2026-07-30 |
+| Earlier private extract, not kept in this repository | Prior extract, used as format precedent | Local mirror | 2026-07-30 |
 
 **Claim classes.** The canon layers, symbolic contract, and prompt history are `stated`, sourced to the Copilot threads and the manifesto. All measured hex values are `stated` and reproducible from the named files. The drift assessment, the submerged-freshwater environment mapping, the differential-aging strategy, the deliverable matrix, the acceptance tests, and the capability-gap analysis are `inferred` or `proposal`, produced during this synthesis. The five Copilot renders and the one bronze-thread render are `referenced-not-supplied` and were never available as files. Whether any repository asset descends from any specific Copilot render is `unknown`.
 
