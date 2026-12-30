@@ -958,9 +958,9 @@
       "url": "/projects/bpmn-for-mermaid/#prototype-status",
       "title": "What's working, what's not — BPMN for Mermaid | OverKill Hill P³™",
       "category": "Project",
-      "description": "Current Prototype Status What's working, what's not Version 0.4.0 of @okhp3/mermaid-diagram-bpmn is on npm and needs Mermaid 13 . The older 0.1.1 is for Mermaid 12.4.1. It cannot run on Mermaid 13.",
+      "description": "Current Prototype Status What's working, what's not The playground runs version 0.4.0 of @okhp3/mermaid-diagram-bpmn with Mermaid 13 . Check the published version on npm before installing.",
       "headings": [],
-      "body": "Current Prototype Status What's working, what's not Version 0.4.0 of @okhp3/mermaid-diagram-bpmn is on npm and needs Mermaid 13 . The older 0.1.1 is for Mermaid 12.4.1. It cannot run on Mermaid 13. ✓ Version 0.4.0 is a Mermaid 13 diagram plugin. It runs in the browser, in Node, and on Mermaid's command line. ✓ A diagram starts with process-map . A file that starts with bpmn-beta , the word up to 0.3.0, still draws and gives a warning. One command changes the word in a whole folder. ✓ One text holds every level of detail. Sub-processes fold, open in the page, or draw as a page of their own. Cookies at Every Level shows how. ✓ The same diagram also reads as numbered steps, and a step can link to the page behind it.",
+      "body": "Current Prototype Status What's working, what's not The playground runs version 0.4.0 of @okhp3/mermaid-diagram-bpmn with Mermaid 13 . Check the published version on npm before installing. For versions through 0.3.0, start diagrams with bpmn-beta . The older 0.1.1 is for Mermaid 12.4.1. It cannot run on Mermaid 13. ✓ Version 0.4.0 is a Mermaid 13 diagram plugin. It runs in the browser, in Node, and on Mermaid's command line. ✓ A diagram starts with process-map . A file that starts with bpmn-beta , the word up to 0.3.0, still draws and gives a warning. One command changes the word in a whole folder. ✓ One text holds every level of detail. Sub-processes fold, open in the page, or draw as a page of their own. Cookies at Every Level shows how.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
