@@ -266,7 +266,7 @@ async function assertUniverseComputedAX(page, viewportWidth) {
   }
 
   const maps = collectUniverseMapDOM(domRoot);
-  assert.equal(maps.length, 6, `${viewportWidth}px: expected all six Universe map disclosures in the DOM`);
+  assert.equal(maps.length, 7, `${viewportWidth}px: expected all seven Universe map disclosures in the DOM`);
   const expectedLinkCount = maps.reduce((total, map) => total + map.outlineItems.length, 0);
   assert.ok(expectedLinkCount > 0, `${viewportWidth}px: generated map outline is empty`);
   const includedAXNodes = axNodes.filter((node) => !node.ignored);
@@ -422,7 +422,7 @@ async function runKeyboardJourney(browser, width, height) {
     await page.goto(`http://127.0.0.1:${server.address().port}/universe/`, {waitUntil: 'load'});
     const details = page.locator('.universe-generated details');
     const total = await details.count();
-    assert.equal(total, 6, 'the page should retain all six native disclosures');
+    assert.equal(total, 7, 'the page should retain all seven native disclosures');
     await waitForDiagram(page, 0);
 
     const firstSummary = details.nth(0).locator('summary');
@@ -715,7 +715,7 @@ async function runNoJavaScriptCheck(browser) {
     const page = await context.newPage();
     await page.goto(`http://127.0.0.1:${server.address().port}/universe/`, {waitUntil: 'load'});
     assert.ok(await page.locator('.universe-generated li a[href]').count() >= 31);
-    assert.equal(await page.locator('.universe-generated details').count(), 6);
+    assert.equal(await page.locator('.universe-generated details').count(), 7);
     assert.equal(await page.locator('.universe-diagram:visible').count(), 0);
   } finally {
     await context.close();
@@ -752,7 +752,7 @@ try {
   const axResult = negativeControlMode === 'remove-svg-name'
     ? 'browser-only SVG accessible-name negative control rejected'
     : `${axSummary.mapCount} named AX disclosures and graphics roots; ${axSummary.svgLinkCount} SVG/outline links; ${axSummary.outlineDescriptionCount} outline descriptions`;
-  console.log(`PASS: keyboard navigation to About below the announcement; six native disclosures; ${focusStops} sequential Tab stops at 320px and 1280px; visible node focus and rings; resize, light/dark rerender, descriptions, no-JavaScript fallback; ${axResult}`);
+  console.log(`PASS: keyboard navigation to About below the announcement; seven native disclosures; ${focusStops} sequential Tab stops at 320px and 1280px; visible node focus and rings; resize, light/dark rerender, descriptions, no-JavaScript fallback; ${axResult}`);
 } finally {
   if (browser) await browser.close();
   await new Promise((resolve) => server.close(resolve));
