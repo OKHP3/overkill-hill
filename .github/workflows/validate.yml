@@ -570,6 +570,7 @@ jobs:
         run: |
           node tests/test-reveal-browser.mjs
           node tests/test-footer-reflow-browser.mjs
+          node tests/test-project-focus-browser.mjs
           node tests/test-ask-contrast-browser.mjs
           node tests/test-brandguard-breadcrumb-browser.mjs
           node tests/test-ask-transition-browser.mjs

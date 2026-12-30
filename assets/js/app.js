@@ -11,6 +11,8 @@
   else loadBrandGuardFonts();
 })();
 
+let okhSearchReturn;
+
 function okhFocusCandidate(target) {
   return target?.isConnected && target !== document.body && target !== document.documentElement &&
     typeof target.focus === "function" && !target.matches(":disabled") &&
@@ -304,7 +306,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const phone = window.matchMedia("(max-width: 599px)");
     const root = document.documentElement;
     const announcement = header.querySelector(".site-specials--okh .site-specials-link");
-    const gap = 8; // Leave room for the outline without centering the link.
+    const gap = 8; // Focus ring and rounding.
     const updateHeader = () => {
       // WebKit can move focus to the body between pressing and releasing a link.
       const keepPosition = window.scrollY > 0 &&
@@ -370,6 +372,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     if (typeof ResizeObserver === "function") new ResizeObserver(updateHeader).observe(header);
 
+    function revealBox(box, top) {
+      const bottom = window.innerHeight - gap;
+      if (box.bottom <= 0 || box.top >= window.innerHeight || box.height > bottom - top) return;
+      if (box.top < top || box.bottom > bottom) {
+        const delta = box.top < top ? Math.floor(box.top - top) : Math.ceil(box.bottom - bottom);
+        window.scrollBy({ top: delta, behavior: "instant" });
+      }
+    }
+
     // Reveal the focused announcement before a rapid search shortcut locks scrolling.
     // After Escape the next Tab can arrive before the header's scroll event.
     announcement?.addEventListener("focus", (event) => {
@@ -378,13 +389,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (document.activeElement !== announcement || !announcement.matches(":focus-visible") ||
           !root.classList.contains("forge-tall-header") || header.classList.contains("nav-open") ||
           document.querySelector('.okh-search-overlay[data-open="true"]')) return;
-      const box = announcement.getBoundingClientRect();
-      if (box.bottom <= 0 || box.top >= window.innerHeight || box.height + 2 * gap > window.innerHeight) return;
-      const bottom = window.innerHeight - gap;
-      if (box.top < gap || box.bottom > bottom) {
-        const delta = box.top < gap ? Math.floor(box.top - gap) : Math.ceil(box.bottom - bottom);
-        window.scrollBy({ top: delta, behavior: "instant" });
-      }
+      revealBox(announcement.getBoundingClientRect(), gap);
     });
 
     // Tab can leave the second line of a wrapped link below the open menu.
@@ -400,31 +405,26 @@ document.addEventListener("DOMContentLoaded", () => {
         const text = range.getBoundingClientRect();
         const link = text.height && (box.top > text.bottom || box.bottom < text.top) ? text : box;
         const panel = menu.getBoundingClientRect();
-        const gap = 8; // Allow for the focus outline and rounding.
         if (link.height + 2 * gap > panel.height) return;
         if (link.top < panel.top + gap) menu.scrollTop -= Math.ceil(panel.top + gap - link.top);
         else if (link.bottom > panel.bottom - gap) menu.scrollTop += Math.ceil(link.bottom - panel.bottom + gap);
       });
     });
 
-    // Native Tab can reveal only the first line of the wrapped footer address.
+    // Reveal clipped focus without moving Search returns.
     const footerMail = document.querySelector('.site-footer a[href^="mailto:"]');
-    footerMail?.addEventListener("focus", () => {
+    function revealFocus({ target }) {
+      if (target === okhSearchReturn) return;
       requestAnimationFrame(() => {
-        if (!phone.matches || document.activeElement !== footerMail || !footerMail.matches(":focus-visible")) return;
-        const box = footerMail.getBoundingClientRect();
-        // Preserve intentional offscreen focus restoration when search closes.
-        if (box.bottom <= 0 || box.top >= window.innerHeight) return;
-        const gap = 8; // The 5px focus ring plus room for rounding.
+        if (target === footerMail && !phone.matches) return;
+        if (target !== document.activeElement || !target.matches(":focus-visible")) return;
         const top = Math.max(0, header.getBoundingClientRect().bottom) + gap;
-        const bottom = window.innerHeight - gap;
-        if (box.height > bottom - top) return;
-        if (box.top < top || box.bottom > bottom) {
-          const delta = box.top < top ? Math.floor(box.top - top) : Math.ceil(box.bottom - bottom);
-          window.scrollBy({ top: delta, behavior: "instant" });
-        }
+        revealBox(target.getBoundingClientRect(), top);
       });
-    });
+    }
+    footerMail?.addEventListener("focus", revealFocus);
+    document.querySelector(".forge-masthead [data-project-status-disclosure]")
+      ?.closest(".forge-masthead").addEventListener("focusin", revealFocus);
   }
 
   // Header shadow
@@ -1354,7 +1354,9 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!okhCanFocus(target)) return;
       const temporary = !target.hasAttribute("tabindex") && target.tabIndex < 0;
       if (temporary) target.setAttribute("tabindex", "-1");
-      try { target.focus({ preventScroll: true }); } catch (_) { /* Focus is best effort. */ }
+      okhSearchReturn = target;
+      try { target.focus({ preventScroll: true }); } catch (_) { /* Best effort. */ }
+      finally { okhSearchReturn = null; }
       if (temporary) {
         const cleanup = () => { if (target.getAttribute("tabindex") === "-1") target.removeAttribute("tabindex"); };
         if (document.activeElement === target) target.addEventListener("blur", cleanup, { once: true });
