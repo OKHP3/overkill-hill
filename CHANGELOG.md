@@ -5,7 +5,7 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 ## 2026-12-30: BPMN for Cookies, a story
 
 - Add `/writings/bpmn-for-cookies/`, the story behind the cookie examples, with four of their pictures. It uses the shared
-  article layout only.
+  article layout only. Its one crossed-out phrase is announced to screen readers.
 - Link it from the Writings menu, the Writings page, both cookie pages, the sitemap and `llms.txt`.
 
 ## 2026-12-30: The BPMN pages follow version 0.4.0
