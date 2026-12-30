@@ -2,6 +2,13 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-30: The BPMN pages follow version 0.4.0
+
+- Update the BPMN for Mermaid page from version 0.2.0 to 0.4.0: the new keyword `process-map`, levels of detail,
+  numbered steps, and what happens to `bpmn-beta`.
+- Name `process-map` on both cookie pages, the project shelf, Mermaid Theme Builder and Skillz Forge. The published essay
+  keeps its wording.
+
 ## 2026-12-30: Two Cookies, One Kitchen in the menu
 
 - Add Two Cookies, One Kitchen to the Our Projects menu, after BPMN for Mermaid.
