@@ -8,14 +8,14 @@ We reconciled all **28,118 tracked blob paths** at the pinned default-branch com
 
 | Repository | Pinned branch and commit | Tracked | Text | Other | Bytes |
 | --- | --- | ---: | ---: | ---: | ---: |
-| [OKHP3/mermaid-diagram-bpmn](https://github.com/OKHP3/mermaid-diagram-bpmn/tree/1bec81ca41e1f5cd213bff99ce553129242828a9) | `main` · `1bec81c` | 1,266 | 1,239 | undefined | 18,501,989 |
-| [OKHP3/mermaid-theme-builder](https://github.com/OKHP3/mermaid-theme-builder/tree/5c262ebbaa9ee52aea6a97ddddd6be022ffe0d8a) | `main` · `5c262eb` | 1,147 | 1,112 | undefined | 12,639,040 |
-| [OKHP3/first-diagram-is-a-liar](https://github.com/OKHP3/first-diagram-is-a-liar/tree/b49656a9dd6f4183d590e9b3f14dfcd1789e5f7a) | `main` · `b49656a` | 877 | 820 | undefined | 128,025,411 |
-| [OKHP3/skillz](https://github.com/OKHP3/skillz/tree/11416c4355c2aaf77aa586fbbbdc8a5789c670ff) | `main` · `11416c4` | 4,948 | 4,917 | undefined | 45,760,392 |
-| [mermaid-js/mermaid](https://github.com/mermaid-js/mermaid/tree/8816152368322bfe6c617ceeafe4269b9c83e7ee) | `develop` · `8816152` | 17,427 | 17,381 | undefined | 234,225,947 |
-| [mermaid-js/mermaid-live-editor](https://github.com/mermaid-js/mermaid-live-editor/tree/62b0086b2498c698fd4f88499d08df190e503222) | `develop` · `62b0086` | 248 | 244 | undefined | 1,613,277 |
-| [mermaid-js/mermaid-bot](https://github.com/mermaid-js/mermaid-bot/tree/1bd73755119d66fb5a3393aff949b796d6241038) | `main` · `1bd7375` | 20 | 20 | undefined | 546,437 |
-| [mermaid-js/zenuml-core](https://github.com/mermaid-js/zenuml-core/tree/14fce97e267a3e2e6b5c51949f0f85b35ed1bbe2) | `main` · `14fce97` | 2,185 | 1,819 | undefined | 26,351,787 |
+| [OKHP3/mermaid-diagram-bpmn](https://github.com/OKHP3/mermaid-diagram-bpmn/tree/1bec81ca41e1f5cd213bff99ce553129242828a9) | `main` · `1bec81c` | 1,266 | 1,239 | 27 | 18,501,989 |
+| [OKHP3/mermaid-theme-builder](https://github.com/OKHP3/mermaid-theme-builder/tree/5c262ebbaa9ee52aea6a97ddddd6be022ffe0d8a) | `main` · `5c262eb` | 1,147 | 1,112 | 35 | 12,639,040 |
+| [OKHP3/first-diagram-is-a-liar](https://github.com/OKHP3/first-diagram-is-a-liar/tree/b49656a9dd6f4183d590e9b3f14dfcd1789e5f7a) | `main` · `b49656a` | 877 | 820 | 57 | 128,025,411 |
+| [OKHP3/skillz](https://github.com/OKHP3/skillz/tree/11416c4355c2aaf77aa586fbbbdc8a5789c670ff) | `main` · `11416c4` | 4,948 | 4,917 | 31 | 45,760,392 |
+| [mermaid-js/mermaid](https://github.com/mermaid-js/mermaid/tree/8816152368322bfe6c617ceeafe4269b9c83e7ee) | `develop` · `8816152` | 17,427 | 17,381 | 46 | 234,225,947 |
+| [mermaid-js/mermaid-live-editor](https://github.com/mermaid-js/mermaid-live-editor/tree/62b0086b2498c698fd4f88499d08df190e503222) | `develop` · `62b0086` | 248 | 244 | 4 | 1,613,277 |
+| [mermaid-js/mermaid-bot](https://github.com/mermaid-js/mermaid-bot/tree/1bd73755119d66fb5a3393aff949b796d6241038) | `main` · `1bd7375` | 20 | 20 | 0 | 546,437 |
+| [mermaid-js/zenuml-core](https://github.com/mermaid-js/zenuml-core/tree/14fce97e267a3e2e6b5c51949f0f85b35ed1bbe2) | `main` · `14fce97` | 2,185 | 1,819 | 366 | 26,351,787 |
 
 Original source, test fixtures, article revisions, and media stay at their pinned authorities. The review carries forward evidence with provenance and uses original synthesis and cross-links. It does not redistribute repository archives, fixture credentials, fonts, or unpublished material. Root license statements are a starting point and do not cover every vendored asset or subpackage. See the inventory and the project-specific notes below.
 
