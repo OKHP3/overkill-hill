@@ -1,7 +1,7 @@
 {
   "site": "https://overkillhill.com",
   "generated": "static",
-  "count": 218,
+  "count": 219,
   "entries": [
     {
       "url": "/",
@@ -289,6 +289,7 @@
         "Featured from the Forge",
         "The MurderBird",
         "The First Diagram Is Usually a Liar",
+        "BPMN for Cookies",
         "3 Years with ChatGPT",
         "The Magnus Saga",
         "Biases as Constants"
@@ -311,6 +312,25 @@
         "PART 8 — OverKill Hill: The Next Chapter"
       ],
       "body": "OverKill Hill P³™ › Writings › 3 Years with ChatGPT Essay series First published on LinkedIn 3 Years with ChatGPT — The Complete 8-Part Series Jamie Hill OverKill Hill P³™ November 18, 2025 About 8 min read From the archive. Jamie Hill first published this series as a LinkedIn article on November 18, 2025. This page keeps the original wording. Tool names, project status, plans and links describe that moment. PART 1 — The First Ask I didn’t fall in love with AI — I argued with it first. Three years ago, I opened ChatGPT for the first time and immediately thought, “This is a half-assed search engine with a cute interface.” I treated it like a toy. Funny voice impersonations."
+    },
+    {
+      "url": "/writings/bpmn-for-cookies/",
+      "title": "BPMN for Cookies | OverKill Hill P³™",
+      "category": "Writing",
+      "description": "How one chocolate chip cookie explains a business process: who has a hand in it, how closely each person needs to look, and what happens when the butter runs out.",
+      "headings": [
+        "The cookie did not just show up",
+        "Why I picked cookies",
+        "Not just the executives",
+        "People care about what they care about",
+        "The step nobody wrote down",
+        "The night shift does it differently",
+        "Zooming in and out",
+        "Meanwhile, back in the kitchen",
+        "So I'm building it",
+        "Find your route"
+      ],
+      "body": "OverKill Hill P³™ › Writings › BPMN for Cookies Story · Process The tale behind the cookies BPMN for Cookies A story about a cookie, everybody who had a hand in it, and how closely each of them needs to look. Jamie Hill OverKill Hill P³™ December 30, 2026 About 7 min read Find your route The cookie did not just show up Why I picked cookies Not just the executives People care about what they care about The step nobody wrote down The night shift does it differently Zooming in and out Meanwhile, back in the kitchen So I'm building it The cookie did not just show up Almost everybody can relate to how a cookie tastes."
     },
     {
       "url": "/writings/murderbird/",
@@ -1071,9 +1091,9 @@
       "url": "/projects/bpmn-for-mermaid/cookies-at-every-level/#related-resources",
       "title": "Related Resources — Cookies at Every Level | OverKill Hill P³™",
       "category": "Project",
-      "description": "Related BPMN for Mermaid ↗ Two Cookies, One Kitchen Mermaid Theme Builder ↗ Diagram Truth ↗ All OverKill Hill Projects",
+      "description": "Related BPMN for Mermaid ↗ Two Cookies, One Kitchen BPMN for Cookies, the Story Mermaid Theme Builder ↗ Diagram Truth ↗ All OverKill Hill Projects",
       "headings": [],
-      "body": "Related BPMN for Mermaid ↗ Two Cookies, One Kitchen Mermaid Theme Builder ↗ Diagram Truth ↗ All OverKill Hill Projects",
+      "body": "Related BPMN for Mermaid ↗ Two Cookies, One Kitchen BPMN for Cookies, the Story Mermaid Theme Builder ↗ Diagram Truth ↗ All OverKill Hill Projects",
       "parent": "/projects/bpmn-for-mermaid/cookies-at-every-level/"
     },
     {
@@ -1158,9 +1178,9 @@
       "url": "/projects/bpmn-for-mermaid/two-cookies-one-kitchen/#related-resources",
       "title": "Related Resources — Two Cookies, One Kitchen | OverKill Hill P³™",
       "category": "Project",
-      "description": "Related BPMN for Mermaid ↗ Cookies at Every Level Mermaid Theme Builder ↗ Diagram Truth ↗ All OverKill Hill Projects",
+      "description": "Related BPMN for Mermaid ↗ Cookies at Every Level BPMN for Cookies, the Story Mermaid Theme Builder ↗ Diagram Truth ↗ All OverKill Hill Projects",
       "headings": [],
-      "body": "Related BPMN for Mermaid ↗ Cookies at Every Level Mermaid Theme Builder ↗ Diagram Truth ↗ All OverKill Hill Projects",
+      "body": "Related BPMN for Mermaid ↗ Cookies at Every Level BPMN for Cookies, the Story Mermaid Theme Builder ↗ Diagram Truth ↗ All OverKill Hill Projects",
       "parent": "/projects/bpmn-for-mermaid/two-cookies-one-kitchen/"
     },
     {

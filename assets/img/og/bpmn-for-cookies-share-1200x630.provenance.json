@@ -1,0 +1,18 @@
+{
+  "artifact": "bpmn-for-cookies-share-1200x630.jpg",
+  "purpose": "Open Graph and Twitter share card for /writings/bpmn-for-cookies/",
+  "source": {
+    "path": "assets/img/bpmn-cookies-level-1.png",
+    "sha256": "13c9f65ce9c689547ee788070c59cd09ae6d7930489924d017b533d37825b23e"
+  },
+  "derivative": {
+    "sha256": "431c134c5db83d2a69fe15d29632d9dcc1ffd93b3fef75857bea5d9aa5738e8b",
+    "dimensions": [
+      1200,
+      630
+    ],
+    "mode": "RGB",
+    "transformation": "The level 1 picture on a card with the site's colors and fonts, and a cookie drawn for this card. Progressive JPEG at quality 90"
+  },
+  "scope": "Share card drawn for the story, made 2026-12-30."
+}

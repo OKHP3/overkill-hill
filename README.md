@@ -161,6 +161,7 @@ because host-controlled security and cache headers remained blocked. See
 │   ├── index.html                   Writings hub
 │   ├── first-diagram-is-a-liar/     Featured essay (v0.3 Visual Edition)
 │   │   └── v03/                     v1/v2 heat pages (poll bracket)
+│   ├── bpmn-for-cookies/            Story behind the cookie process examples
 │   ├── 3-years-with-chatgpt/        Archived LinkedIn series, with its source files
 │   ├── biases-as-constants/
 │   └── magnus-saga/                 Speculative fiction series
@@ -184,7 +185,7 @@ because host-controlled security and cache headers remained blocked. See
 Brand: `/`, `/about/`, `/manifesto/`, `/universe/`, `/contact/`, `/legal/`
 Projects: `/projects/`, `/projects/mermaid-theme-builder/`, `/projects/bfs-framing-intelligent-futures/`, `/projects/abrahamic-reference-engine/`, `/projects/hometools/`, `/projects/pathscrib-r/`, `/projects/un-nocked-truth/`
 Tools: `/prompt-forge/`, `/found-ry/`, `/search/`
-Writings: `/writings/`, `/writings/first-diagram-is-a-liar/` (+ four `v03/v1-heat-*` and `v03/v2-heat-*` subpages), `/writings/3-years-with-chatgpt/`, `/writings/biases-as-constants/`, `/writings/magnus-saga/`
+Writings: `/writings/`, `/writings/first-diagram-is-a-liar/` (+ four `v03/v1-heat-*` and `v03/v2-heat-*` subpages), `/writings/bpmn-for-cookies/`, `/writings/3-years-with-chatgpt/`, `/writings/biases-as-constants/`, `/writings/magnus-saga/`
 Utility: `/404.html`, `/under-construction.html`
 
 ## Validation

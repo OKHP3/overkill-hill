@@ -41,6 +41,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://overkillhill.com/writings/bpmn-for-cookies/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://overkillhill.com/writings/3-years-with-chatgpt/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>yearly</changefreq>
