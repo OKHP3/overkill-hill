@@ -1,7 +1,7 @@
 {
   "site": "https://overkillhill.com",
   "generated": "static",
-  "count": 206,
+  "count": 218,
   "entries": [
     {
       "url": "/",
@@ -873,6 +873,7 @@
         "GitHub Repo ↗",
         "Agent Skills Browser ↗",
         "User Guide ↗",
+        "Cookies at Every Level",
         "Two Cookies, One Kitchen",
         "What it is",
         "Why bpmn-beta is the visual output layer, not the whole product",
@@ -950,7 +951,7 @@
       "category": "Project",
       "description": "Project Surfaces Where to find the project ▶ Try the Playground ↗ In-browser parser and SVG renderer. Paste bpmn-beta, see output. ◻ GitHub Repo ↗ Full source, DSL spec, architecture notes, and decision log.",
       "headings": [],
-      "body": "Project Surfaces Where to find the project ▶ Try the Playground ↗ In-browser parser and SVG renderer. Paste bpmn-beta, see output. ◻ GitHub Repo ↗ Full source, DSL spec, architecture notes, and decision log. ⬡ Agent Skills Browser ↗ Browse and download the 15 core BP-SKILL agent skills, one at a time or as a suite ZIP, with variable layer templates. ☰ User Guide ↗ A first diagram, every construct with a picture, embedding, and troubleshooting. For an assistant, start with the agent quick reference . ⇄ Two Cookies, One Kitchen A worked example: two processes compared step by step, then combined into one.",
+      "body": "Project Surfaces Where to find the project ▶ Try the Playground ↗ In-browser parser and SVG renderer. Paste bpmn-beta, see output. ◻ GitHub Repo ↗ Full source, DSL spec, architecture notes, and decision log. ⬡ Agent Skills Browser ↗ Browse and download the 15 core BP-SKILL agent skills, one at a time or as a suite ZIP, with variable layer templates. ☰ User Guide ↗ A first diagram, every construct with a picture, embedding, and troubleshooting. For an assistant, start with the agent quick reference . ⊟ Cookies at Every Level A worked example: what process levels 1 to 4 mean, one box at a time. ⇄ Two Cookies, One Kitchen A worked example: two processes compared step by step, then combined into one.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
@@ -966,9 +967,9 @@
       "url": "/projects/bpmn-for-mermaid/#related-resources",
       "title": "Related Resources — BPMN for Mermaid | OverKill Hill P³™",
       "category": "Project",
-      "description": "Related Two Cookies, One Kitchen Mermaid Theme Builder ↗ Diagram Truth ↗ Mermaid.js Theming Docs ↗ BPMN.org ↗ OMG BPMN 2.0 Spec ↗ Mermaid GitHub ↗ All OverKill Hill Projects",
+      "description": "Related Cookies at Every Level Two Cookies, One Kitchen Mermaid Theme Builder ↗ Diagram Truth ↗ Mermaid.js Theming Docs ↗ BPMN.org ↗ OMG BPMN 2.0 Spec ↗ Mermaid GitHub ↗ All OverKill Hill Projects",
       "headings": [],
-      "body": "Related Two Cookies, One Kitchen Mermaid Theme Builder ↗ Diagram Truth ↗ Mermaid.js Theming Docs ↗ BPMN.org ↗ OMG BPMN 2.0 Spec ↗ Mermaid GitHub ↗ All OverKill Hill Projects",
+      "body": "Related Cookies at Every Level Two Cookies, One Kitchen Mermaid Theme Builder ↗ Diagram Truth ↗ Mermaid.js Theming Docs ↗ BPMN.org ↗ OMG BPMN 2.0 Spec ↗ Mermaid GitHub ↗ All OverKill Hill Projects",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
@@ -979,6 +980,128 @@
       "headings": [],
       "body": "Where It Fits Where Mermaid, BPMN, and agent skills meet A written procedure for an AI agent and a business process have the same parts: steps, an order, decisions, exceptions, and somebody who acts. Three layers describe them, and each has its own job. Layer What it says Written as Process Who acts, when, what waits for a person, and what happens when it goes wrong bpmn-beta Skill How one step is done SKILL.md and its files Run What a machine does right now An engine, a script, or Mermaid's agentflow BPMN has a sign for the seam between the first two. The plus on an activity means \"the steps are somewhere else\", and a skill's reference file is that somewhere else.",
       "parent": "/projects/bpmn-for-mermaid/"
+    },
+    {
+      "url": "/projects/bpmn-for-mermaid/cookies-at-every-level/",
+      "title": "Cookies at Every Level | OverKill Hill P³™",
+      "category": "Project",
+      "description": "What process levels 1 to 4 mean, shown with one batch of chocolate chip cookies: a business process that opens from four phases down to a single action.",
+      "headings": [
+        "About this example",
+        "The whole thing, on one line",
+        "Open one box, and roles appear",
+        "Open one step, and it repeats",
+        "Open one more, and somebody is looking at a cookie",
+        "A level is a question, not a size",
+        "The butter is gone. Now what?",
+        "Three things a recipe card hides",
+        "Nobody agrees on them",
+        "One text holds every level",
+        "Where the recipe comes from",
+        "A wait hides in an adjective",
+        "One choice shows up in another step",
+        "The baking time covers one sheet"
+      ],
+      "body": "Availability: Published example. Maturity: Worked example; the level numbers are explained on the page. Evidence: Source description only. The diagrams were drawn with version 0.3.0 of the plugin. Delivery: unknown. overkillhill.com / projects / bpmn-for-mermaid / cookies-at-every-level Cookies at Every Level Business process levels, explained with one batch of chocolate chip cookies. Worked example; the level numbers are explained on the page. Delivery unverified. Status and source Availability: Published example. Maturity: Worked example; the level numbers are explained on the page. Evidence: Source description only. The diagrams were drawn with version 0.3.0 of the plugin."
+    },
+    {
+      "url": "/projects/bpmn-for-mermaid/cookies-at-every-level/#level-1",
+      "title": "The whole thing, on one line — Cookies at Every Level | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Level 1 The whole thing, on one line Four phases, from buying the ingredients to enjoying the cookies. This is the picture for whoever wants to know what happens and in what order, and has a minute to find out.",
+      "headings": [],
+      "body": "Level 1 The whole thing, on one line Four phases, from buying the ingredients to enjoying the cookies. This is the picture for whoever wants to know what happens and in what order, and has a minute to find out. A small plus on a box says that there is more inside. Select a picture for its full size, or open it in the playground ↗ and select a box to open it in place.",
+      "parent": "/projects/bpmn-for-mermaid/cookies-at-every-level/"
+    },
+    {
+      "url": "/projects/bpmn-for-mermaid/cookies-at-every-level/#level-2",
+      "title": "Open one box, and roles appear — Cookies at Every Level | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Level 2 Open one box, and roles appear Inside “Make the cookies” there are two lanes, because two parties do the work. The baker makes the dough while the oven heats, and nothing gets baked until both are done.",
+      "headings": [],
+      "body": "Level 2 Open one box, and roles appear Inside “Make the cookies” there are two lanes, because two parties do the work. The baker makes the dough while the oven heats, and nothing gets baked until both are done. That wait is invisible at level 1. Whoever plans the afternoon needs it. Open this level ↗ The other three phases open too: procure , distribute and enjoy .",
+      "parent": "/projects/bpmn-for-mermaid/cookies-at-every-level/"
+    },
+    {
+      "url": "/projects/bpmn-for-mermaid/cookies-at-every-level/#level-3",
+      "title": "Open one step, and it repeats — Cookies at Every Level | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Level 3 Open one step, and it repeats “Bake it, sheet by sheet” turns out to be a loop. Fill a sheet, bake it, wait, move the cookies to a rack, and go again while there is dough left.",
+      "headings": [],
+      "body": "Level 3 Open one step, and it repeats “Bake it, sheet by sheet” turns out to be a loop. Fill a sheet, bake it, wait, move the cookies to a rack, and go again while there is dough left. Whoever does the job, or trains the next person to do it, works at this level. Open this level ↗",
+      "parent": "/projects/bpmn-for-mermaid/cookies-at-every-level/"
+    },
+    {
+      "url": "/projects/bpmn-for-mermaid/cookies-at-every-level/#level-4",
+      "title": "Open one more, and somebody is looking at a cookie — Cookies at Every Level | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Level 4 Open one more, and somebody is looking at a cookie Now every box is a single action: put the sheet in, wait 9 minutes, look at the color, and give it another minute if it isn’t golden brown, up to 11.",
+      "headings": [],
+      "body": "Level 4 Open one more, and somebody is looking at a cookie Now every box is a single action: put the sheet in, wait 9 minutes, look at the color, and give it another minute if it isn’t golden brown, up to 11. A new baker needs exactly this. The person who asked how the cookies are coming along does not. Open this level ↗",
+      "parent": "/projects/bpmn-for-mermaid/cookies-at-every-level/"
+    },
+    {
+      "url": "/projects/bpmn-for-mermaid/cookies-at-every-level/#missing-butter",
+      "title": "The butter is gone. Now what? — Cookies at Every Level | OverKill Hill P³™",
+      "category": "Project",
+      "description": "When It Goes Wrong The butter is gone. Now what? A process that only shows the good day is half a process. Here the failure has a name, an order of things to try, and a place to come back in.",
+      "headings": [],
+      "body": "When It Goes Wrong The butter is gone. Now what? A process that only shows the good day is half a process. Here the failure has a name, an order of things to try, and a place to come back in. The small circle on the edge of “Set the butter out to soften” is where the good day ends. Try If yes Back in at What it costs Margarine Use the same amount Setting it out to soften A little taste Getting butter Go to the store The shopping Time Oil 3/4 to 7/8 cup for the cup of butter The dough, with a different way to start it Texture None of these Stop Level 1, which answers “No cookies today” The cookies Each question is asked only when the one before it got a no, and that small decision is a level 3 picture of its own .",
+      "parent": "/projects/bpmn-for-mermaid/cookies-at-every-level/"
+    },
+    {
+      "url": "/projects/bpmn-for-mermaid/cookies-at-every-level/#one-text",
+      "title": "One text holds every level — Cookies at Every Level | OverKill Hill P³™",
+      "category": "Project",
+      "description": "How It Works One text holds every level All of these pictures come from one text file in bpmn-beta . The levels are boxes inside boxes, and folding hides the inside of a box without deleting it.",
+      "headings": [],
+      "body": "How It Works One text holds every level All of these pictures come from one text file in bpmn-beta . The levels are boxes inside boxes, and folding hides the inside of a box without deleting it. An executive, a manager and a new baker each open the same process where they need it, so there is no second diagram that quietly goes out of date. The steps that come from the recipe have a link in the drawing, which leads to the recipe and its source . The rest is made up for this example, because a cookie doesn’t start at the oven or end at the cooling rack.",
+      "parent": "/projects/bpmn-for-mermaid/cookies-at-every-level/"
+    },
+    {
+      "url": "/projects/bpmn-for-mermaid/cookies-at-every-level/#recipes",
+      "title": "Where the recipe comes from — Cookies at Every Level | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Sources Where the recipe comes from Ruth Wakefield of the Toll House Inn in Whitman, Massachusetts, published her chocolate chip cookie in 1938, as the Library of Congress tells it .",
+      "headings": [],
+      "body": "Sources Where the recipe comes from Ruth Wakefield of the Toll House Inn in Whitman, Massachusetts, published her chocolate chip cookie in 1938, as the Library of Congress tells it . The baking here follows the recipe that Nestlé publishes today , in my own words, and Nestlé has nothing to do with this page. Project Gutenberg lists a 1939 booklet with an early version as public domain in the USA. That one greases the sheet and makes much smaller cookies. Bake from the originals.",
+      "parent": "/projects/bpmn-for-mermaid/cookies-at-every-level/"
+    },
+    {
+      "url": "/projects/bpmn-for-mermaid/cookies-at-every-level/#related-resources",
+      "title": "Related Resources — Cookies at Every Level | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Related BPMN for Mermaid ↗ Two Cookies, One Kitchen Mermaid Theme Builder ↗ Diagram Truth ↗ All OverKill Hill Projects",
+      "headings": [],
+      "body": "Related BPMN for Mermaid ↗ Two Cookies, One Kitchen Mermaid Theme Builder ↗ Diagram Truth ↗ All OverKill Hill Projects",
+      "parent": "/projects/bpmn-for-mermaid/cookies-at-every-level/"
+    },
+    {
+      "url": "/projects/bpmn-for-mermaid/cookies-at-every-level/#the-numbers",
+      "title": "Nobody agrees on them — Cookies at Every Level | OverKill Hill P³™",
+      "category": "Project",
+      "description": "The Numbers Nobody agrees on them So before anybody asks you for “a Level 3,” ask what one box on it should be. These are six published schemes, and where each one would put this whole batch of cookies.",
+      "headings": [],
+      "body": "The Numbers Nobody agrees on them So before anybody asks you for “a Level 3,” ask what one box on it should be. These are six published schemes, and where each one would put this whole batch of cookies. Source Starts at All of “cookies” is Deepest level it describes SAP Signavio wiki 0, value chain Level 1 4, work instructions. It says some organizations go on to 5, 6 or 7. Advaiya 1, process landscape Level 1 5, technical execution Creately 1, overview Level 1 5, work instructions A Project Management Institute paper 0, process groupings Level 1 4, exceptions to the rules APQC 1, category About Level 2 5, task SAP Learning course 1, value chain Level 3 4, sub-processes This is my reading of their pages in December 2026, not a mapping that they publish.",
+      "parent": "/projects/bpmn-for-mermaid/cookies-at-every-level/"
+    },
+    {
+      "url": "/projects/bpmn-for-mermaid/cookies-at-every-level/#the-question",
+      "title": "A level is a question, not a size — Cookies at Every Level | OverKill Hill P³™",
+      "category": "Project",
+      "description": "The Idea A level is a question, not a size Each level answers what one kind of reader wants to know, and a good map lets that reader stop there. Going deeper adds detail to a step. It never changes what the step is for.",
+      "headings": [],
+      "body": "The Idea A level is a question, not a size Each level answers what one kind of reader wants to know, and a good map lets that reader stop there. Going deeper adds detail to a step. It never changes what the step is for. Level What you see With cookies In a business Who can stop here 0 Where the process sits among all the others Baking cookies, next to laundry and groceries Everything the company does, on one page Whoever decides what to work on 1 The whole process in a few phases Procure, make, distribute, enjoy Order to cash, from the order to the payment Whoever answers for the result 2 One phase, with roles, decisions and waits The baker mixes while the oven heats Sales, credit and the warehouse handing an order along Whoever runs that part 3 One step, as the steps inside it Fill,…",
+      "parent": "/projects/bpmn-for-mermaid/cookies-at-every-level/"
+    },
+    {
+      "url": "/projects/bpmn-for-mermaid/cookies-at-every-level/#what-it-shows",
+      "title": "Three things a recipe card hides — Cookies at Every Level | OverKill Hill P³™",
+      "category": "Project",
+      "description": "What It Shows Three things a recipe card hides 01 A wait hides in an adjective The ingredient list says butter, “softened.” That one word is a step with an owner and a wait, and it has to start before anybody turns on a…",
+      "headings": [],
+      "body": "What It Shows Three things a recipe card hides 01 A wait hides in an adjective The ingredient list says butter, “softened.” That one word is a step with an owner and a wait, and it has to start before anybody turns on a mixer. “Approved invoice” hides an approval in the same way. 02 One choice shows up in another step Leaving out the nuts changes the flour: 1 to 2 tablespoons more. Whoever reads only the flour step never learns why. The level above has both steps in one picture. 03 The baking time covers one sheet 9 to 11 minutes is true at level 4. The afternoon also has a trip to the store, soft butter, a second sheet and cookies that need to cool. That answer lives at levels 1 and 2.",
+      "parent": "/projects/bpmn-for-mermaid/cookies-at-every-level/"
     },
     {
       "url": "/projects/bpmn-for-mermaid/two-cookies-one-kitchen/",
@@ -1035,9 +1158,9 @@
       "url": "/projects/bpmn-for-mermaid/two-cookies-one-kitchen/#related-resources",
       "title": "Related Resources — Two Cookies, One Kitchen | OverKill Hill P³™",
       "category": "Project",
-      "description": "Related BPMN for Mermaid ↗ Mermaid Theme Builder ↗ Diagram Truth ↗ All OverKill Hill Projects",
+      "description": "Related BPMN for Mermaid ↗ Cookies at Every Level Mermaid Theme Builder ↗ Diagram Truth ↗ All OverKill Hill Projects",
       "headings": [],
-      "body": "Related BPMN for Mermaid ↗ Mermaid Theme Builder ↗ Diagram Truth ↗ All OverKill Hill Projects",
+      "body": "Related BPMN for Mermaid ↗ Cookies at Every Level Mermaid Theme Builder ↗ Diagram Truth ↗ All OverKill Hill Projects",
       "parent": "/projects/bpmn-for-mermaid/two-cookies-one-kitchen/"
     },
     {
