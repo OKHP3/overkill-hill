@@ -8,6 +8,8 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   numbered steps, and what happens to `bpmn-beta`.
 - Name `process-map` on both cookie pages, the project shelf, Mermaid Theme Builder and Skillz Forge. The published essay
   keeps its wording.
+- Match the cookie example as reworded on the same day: the step now reads "Set the butter or margarine out to soften",
+  in the text and in the missing butter picture. The playground links on the two-cookie page open the current text.
 
 ## 2026-12-30: Two Cookies, One Kitchen in the menu
 
