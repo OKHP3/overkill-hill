@@ -173,6 +173,7 @@ def active_route(route: str) -> str:
                 "/projects/abrahamic-reference-engine/",
                 "/projects/glee-fully-chai-chasers/", "/projects/kierans-lifetrkr/",
                 "/projects/diagram-truth/",
+                "/projects/bpmn-for-mermaid/two-cookies-one-kitchen/",
                 "/projects/telling-forward/", "/projects/murderbird-uncaged/",
                 "/writings/", "/writings/murderbird/",
                 "/writings/first-diagram-is-a-liar/", "/manifesto/",

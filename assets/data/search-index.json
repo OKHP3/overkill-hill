@@ -860,7 +860,7 @@
       "description": "BPMN for Mermaid is an independent, pre-1.0 Mermaid plugin for a documented BPMN 2.0 descriptive subset. See the DSL, Playground and limits.",
       "headings": [
         "About the project",
-        "What bpmn-beta looks like",
+        "What process-map looks like",
         "Where to find the project",
         "BP-SKILL",
         "What's working, what's not",
@@ -876,12 +876,12 @@
         "Cookies at Every Level",
         "Two Cookies, One Kitchen",
         "What it is",
-        "Why bpmn-beta is the visual output layer, not the whole product",
+        "Why process-map is the visual output layer, not the whole product",
         "The 15 core skills -- grouped by layer",
         "The standards it aligns to",
         "Install the suite",
         "The current options",
-        "bpmn-beta",
+        "process-map",
         "Four repositories, one owner for each thing",
         "BPMN for Mermaid",
         "Mermaid Theme Builder",
@@ -906,34 +906,34 @@
       "category": "Project",
       "description": "Business Process Agent Skill Suite BP-SKILL What it is Skills are the AI analogue of SOPs -- executable, version-controlled, platform-portable instruction sets that auto-activate on semantic match.",
       "headings": [],
-      "body": "Business Process Agent Skill Suite BP-SKILL What it is Skills are the AI analogue of SOPs -- executable, version-controlled, platform-portable instruction sets that auto-activate on semantic match. The Agent Skills open standard ( agentskills.io ) defines the SKILL.md format. Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, Cursor, and VS Code all support it as of May 2026. BP-SKILL is a suite of 15 core business process agent skills, organized around the process lifecycle and packaged in the Agent Skills open standard. The repository also carries four supplemental packages. Why bpmn-beta is the visual output layer, not the whole product Most process work never reaches the diagram.",
+      "body": "Business Process Agent Skill Suite BP-SKILL What it is Skills are the AI analogue of SOPs -- executable, version-controlled, platform-portable instruction sets that auto-activate on semantic match. The Agent Skills open standard ( agentskills.io ) defines the SKILL.md format. Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, Cursor, and VS Code all support it as of May 2026. BP-SKILL is a suite of 15 core business process agent skills, organized around the process lifecycle and packaged in the Agent Skills open standard. The repository also carries five supplemental packages. Why process-map is the visual output layer, not the whole product Most process work never reaches the diagram.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
       "url": "/projects/bpmn-for-mermaid/#build-progress",
       "title": "Where the project is — BPMN for Mermaid | OverKill Hill P³™",
       "category": "Project",
-      "description": "Build Progress Where the project is The prototype became a published plugin. Version 0.2.0 rebuilds it for Mermaid 13. ✓ Prototype Shipped Hand-written line parser, automatic layout, and SVG renderer with no bpmn-js.",
+      "description": "Build Progress Where the project is The prototype became a published plugin. Version 0.2.0 rebuilt it for Mermaid 13, 0.3.0 added levels of detail, and 0.4.0 has a keyword of its own.",
       "headings": [],
-      "body": "Build Progress Where the project is The prototype became a published plugin. Version 0.2.0 rebuilds it for Mermaid 13. ✓ Prototype Shipped Hand-written line parser, automatic layout, and SVG renderer with no bpmn-js. Showed that a readable text language can draw BPMN shapes inside Mermaid. ✓ v0.1: npm Plugin Shipped Published to npm in August 2026. Use the tested pairing with Mermaid 12.4.1. ✓ v0.2: Mermaid 13 Shipped Rebuilt engine, the rest of the descriptive element set, position-aware errors, editor support, accessibility titles, theme colors, and tests. ○ v1.0: Stable Syntax Planned Lock the syntax after community feedback.",
+      "body": "Build Progress Where the project is The prototype became a published plugin. Version 0.2.0 rebuilt it for Mermaid 13, 0.3.0 added levels of detail, and 0.4.0 has a keyword of its own. ✓ Prototype Shipped Hand-written line parser, automatic layout, and SVG renderer with no bpmn-js. Showed that a readable text language can draw BPMN shapes inside Mermaid. ✓ v0.1: npm Plugin Shipped Published to npm in August 2026. Use the tested pairing with Mermaid 12.4.1. ✓ v0.2: Mermaid 13 Shipped Rebuilt engine, the rest of the descriptive element set, position-aware errors, editor support, accessibility titles, theme colors, and tests. ✓ v0.3: Levels of Detail Shipped Sub-processes that fold, open in the page, or draw as a page of their own.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
       "url": "/projects/bpmn-for-mermaid/#dsl-showcase",
-      "title": "What bpmn-beta looks like — BPMN for Mermaid | OverKill Hill P³™",
+      "title": "What process-map looks like — BPMN for Mermaid | OverKill Hill P³™",
       "category": "Project",
-      "description": "DSL Example What bpmn-beta looks like The canonical purchase order approval flow: three lanes, a gateway, and a rejection path, in plain text. No XML, no drag-and-drop, no proprietary format.",
+      "description": "DSL Example What process-map looks like The canonical purchase order approval flow: three lanes, a gateway, and a rejection path, in plain text. No XML, no drag-and-drop, no proprietary format.",
       "headings": [],
-      "body": "DSL Example What bpmn-beta looks like The canonical purchase order approval flow: three lanes, a gateway, and a rejection path, in plain text. No XML, no drag-and-drop, no proprietary format. bpmn-beta · Canonical Example ⎘ Copy bpmn-beta accTitle : Purchase Order Approval pool company \"Company\" { lane requester \"Requester\" { start s1 \"Need Identified\" task:user t1 \"Submit Purchase Request\" } lane manager \"Manager\" { task:user t2 \"Review Request\" xor g1 \"Approved?\" end e2 \"Rejected\" } lane procurement \"Procurement\" { task:service t3 \"Create Purchase Order\" end e1 \"PO Issued\" } s1 --> t1 t1 --> t2 t2 --> g1 g1 --> t3 : \"yes\" g1 --> e2 : \"no\" t3 --> e1 } Paste this into the live playground → okhp3.github.io/mermaid-diagram-bpmn",
+      "body": "DSL Example What process-map looks like The canonical purchase order approval flow: three lanes, a gateway, and a rejection path, in plain text. No XML, no drag-and-drop, no proprietary format. process-map · Canonical Example ⎘ Copy process-map accTitle : Purchase Order Approval pool company \"Company\" { lane requester \"Requester\" { start s1 \"Need Identified\" task:user t1 \"Submit Purchase Request\" } lane manager \"Manager\" { task:user t2 \"Review Request\" xor g1 \"Approved?\" end e2 \"Rejected\" } lane procurement \"Procurement\" { task:service t3 \"Create Purchase Order\" end e1 \"PO Issued\" } s1 --> t1 t1 --> t2 t2 --> g1 g1 --> t3 : \"yes\" g1 --> e2 : \"no\" t3 --> e1 } Paste this into the live playground → okhp3.github.io/mermaid-diagram-bpmn",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
       "url": "/projects/bpmn-for-mermaid/#features",
       "title": "What the project does — BPMN for Mermaid | OverKill Hill P³™",
       "category": "Project",
-      "description": "Features What the project does 🔷 Mermaid-Native DSL Starts with the bpmn-beta keyword. Register once with mermaid.registerPlugins([bpmnPlugin]) . No XML, no schema to import.",
+      "description": "Features What the project does 🔷 Mermaid-Native DSL Starts with the process-map keyword. Register once with mermaid.registerPlugins([bpmnPlugin]) . No XML, no schema to import.",
       "headings": [],
-      "body": "Features What the project does 🔷 Mermaid-Native DSL Starts with the bpmn-beta keyword. Register once with mermaid.registerPlugins([bpmnPlugin]) . No XML, no schema to import. It also reads the spelling proposed in Mermaid issue #9252. ⊞ Pools & Lanes Pools and one level of lanes, with sequence flows inside a pool and message flows between pools. A pool can also stand for a participant whose process is not shown. ◆ BPMN Shapes Events with triggers, boundary events, typed tasks, call activities, collapsed and expanded sub-processes, five gateways, data objects and stores, notes, and groups. A documented BPMN 2.0 descriptive subset, not flowchart approximations. 🤖 AI-Generatable Syntax Designed to make bpmn-beta easier for LLMs and non-experts to write.",
+      "body": "Features What the project does 🔷 Mermaid-Native DSL Starts with the process-map keyword. Register once with mermaid.registerPlugins([bpmnPlugin]) . No XML, no schema to import. It also reads the spelling proposed in Mermaid issue #9252. ⊞ Pools & Lanes Pools and one level of lanes, with sequence flows inside a pool and message flows between pools. A pool can also stand for a participant whose process is not shown. ◆ BPMN Shapes Events with triggers, boundary events, typed tasks, call activities, collapsed and expanded sub-processes, five gateways, data objects and stores, notes, and groups. A documented BPMN 2.0 descriptive subset, not flowchart approximations. 🤖 AI-Generatable Syntax Designed to make process-map easier for LLMs and non-experts to write.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
@@ -949,18 +949,18 @@
       "url": "/projects/bpmn-for-mermaid/#project-surfaces",
       "title": "Where to find the project — BPMN for Mermaid | OverKill Hill P³™",
       "category": "Project",
-      "description": "Project Surfaces Where to find the project ▶ Try the Playground ↗ In-browser parser and SVG renderer. Paste bpmn-beta, see output. ◻ GitHub Repo ↗ Full source, DSL spec, architecture notes, and decision log.",
+      "description": "Project Surfaces Where to find the project ▶ Try the Playground ↗ In-browser parser and SVG renderer. Paste process-map, see output. ◻ GitHub Repo ↗ Full source, DSL spec, architecture notes, and decision log.",
       "headings": [],
-      "body": "Project Surfaces Where to find the project ▶ Try the Playground ↗ In-browser parser and SVG renderer. Paste bpmn-beta, see output. ◻ GitHub Repo ↗ Full source, DSL spec, architecture notes, and decision log. ⬡ Agent Skills Browser ↗ Browse and download the 15 core BP-SKILL agent skills, one at a time or as a suite ZIP, with variable layer templates. ☰ User Guide ↗ A first diagram, every construct with a picture, embedding, and troubleshooting. For an assistant, start with the agent quick reference . ⊟ Cookies at Every Level A worked example: what process levels 1 to 4 mean, one box at a time. ⇄ Two Cookies, One Kitchen A worked example: two processes compared step by step, then combined into one.",
+      "body": "Project Surfaces Where to find the project ▶ Try the Playground ↗ In-browser parser and SVG renderer. Paste process-map, see output. ◻ GitHub Repo ↗ Full source, DSL spec, architecture notes, and decision log. ⬡ Agent Skills Browser ↗ Browse and download the 15 core BP-SKILL agent skills, one at a time or as a suite ZIP, with variable layer templates. ☰ User Guide ↗ A first diagram, every construct with a picture, embedding, and troubleshooting. For an assistant, start with the agent quick reference . ⊟ Cookies at Every Level A worked example: what process levels 1 to 4 mean, one box at a time. ⇄ Two Cookies, One Kitchen A worked example: two processes compared step by step, then combined into one.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
       "url": "/projects/bpmn-for-mermaid/#prototype-status",
       "title": "What's working, what's not — BPMN for Mermaid | OverKill Hill P³™",
       "category": "Project",
-      "description": "Current Prototype Status What's working, what's not Version 0.2.0 of @okhp3/mermaid-diagram-bpmn is on npm and needs Mermaid 13 . The older 0.1.1 is for Mermaid 12.4.1. It cannot run on Mermaid 13.",
+      "description": "Current Prototype Status What's working, what's not Version 0.4.0 of @okhp3/mermaid-diagram-bpmn is on npm and needs Mermaid 13 . The older 0.1.1 is for Mermaid 12.4.1. It cannot run on Mermaid 13.",
       "headings": [],
-      "body": "Current Prototype Status What's working, what's not Version 0.2.0 of @okhp3/mermaid-diagram-bpmn is on npm and needs Mermaid 13 . The older 0.1.1 is for Mermaid 12.4.1. It cannot run on Mermaid 13. ✓ Version 0.2.0 is a Mermaid 13 diagram plugin. It runs in the browser, in Node, and on Mermaid's command line. ✓ Draws events, activities, five gateways, data, notes, groups, pools, lanes, and flows, with markers for loops, repeated work, and compensation. ✓ The project tests text adaptations of 22 BPMN Model Interchange Working Group examples. The coverage page lists the features the language cannot express in those examples. ✓ Also draws the process in text characters, for terminals, code comments, and pull requests. ✓ Every line of a file is understood or reported with its position.",
+      "body": "Current Prototype Status What's working, what's not Version 0.4.0 of @okhp3/mermaid-diagram-bpmn is on npm and needs Mermaid 13 . The older 0.1.1 is for Mermaid 12.4.1. It cannot run on Mermaid 13. ✓ Version 0.4.0 is a Mermaid 13 diagram plugin. It runs in the browser, in Node, and on Mermaid's command line. ✓ A diagram starts with process-map . A file that starts with bpmn-beta , the word up to 0.3.0, still draws and gives a warning. One command changes the word in a whole folder. ✓ One text holds every level of detail. Sub-processes fold, open in the page, or draw as a page of their own. Cookies at Every Level shows how. ✓ The same diagram also reads as numbered steps, and a step can link to the page behind it.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
@@ -978,7 +978,7 @@
       "category": "Project",
       "description": "Where It Fits Where Mermaid, BPMN, and agent skills meet A written procedure for an AI agent and a business process have the same parts: steps, an order, decisions, exceptions, and somebody who acts.",
       "headings": [],
-      "body": "Where It Fits Where Mermaid, BPMN, and agent skills meet A written procedure for an AI agent and a business process have the same parts: steps, an order, decisions, exceptions, and somebody who acts. Three layers describe them, and each has its own job. Layer What it says Written as Process Who acts, when, what waits for a person, and what happens when it goes wrong bpmn-beta Skill How one step is done SKILL.md and its files Run What a machine does right now An engine, a script, or Mermaid's agentflow BPMN has a sign for the seam between the first two. The plus on an activity means \"the steps are somewhere else\", and a skill's reference file is that somewhere else.",
+      "body": "Where It Fits Where Mermaid, BPMN, and agent skills meet A written procedure for an AI agent and a business process have the same parts: steps, an order, decisions, exceptions, and somebody who acts. Three layers describe them, and each has its own job. Layer What it says Written as Process Who acts, when, what waits for a person, and what happens when it goes wrong process-map Skill How one step is done SKILL.md and its files Run What a machine does right now An engine, a script, or Mermaid's agentflow BPMN has a sign for the seam between the first two. The plus on an activity means \"the steps are somewhere else\", and a skill's reference file is that somewhere else.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
@@ -1046,16 +1046,16 @@
       "category": "Project",
       "description": "When It Goes Wrong The butter is gone. Now what? A process that only shows the good day is half a process. Here the failure has a name, an order of things to try, and a place to come back in.",
       "headings": [],
-      "body": "When It Goes Wrong The butter is gone. Now what? A process that only shows the good day is half a process. Here the failure has a name, an order of things to try, and a place to come back in. The small circle on the edge of “Set the butter out to soften” is where the good day ends. Try If yes Back in at What it costs Margarine Use the same amount Setting it out to soften A little taste Getting butter Go to the store The shopping Time Oil 3/4 to 7/8 cup for the cup of butter The dough, with a different way to start it Texture None of these Stop Level 1, which answers “No cookies today” The cookies Each question is asked only when the one before it got a no, and that small decision is a level 3 picture of its own .",
+      "body": "When It Goes Wrong The butter is gone. Now what? A process that only shows the good day is half a process. Here the failure has a name, an order of things to try, and a place to come back in. The small circle on the edge of “Set the butter or margarine out to soften” is where the good day ends. Open this phase ↗ Try If yes Back in at What it costs Margarine Use the same amount Setting it out to soften A little taste Getting butter Go to the store The shopping Time Oil 3/4 to 7/8 cup for the cup of butter The dough, with a different way to start it Texture None of these Stop Level 1, which answers “No cookies today” The cookies Each question is asked only when the one before it got a no, and that small decision is a level 3 picture of its own .",
       "parent": "/projects/bpmn-for-mermaid/cookies-at-every-level/"
     },
     {
       "url": "/projects/bpmn-for-mermaid/cookies-at-every-level/#one-text",
       "title": "One text holds every level — Cookies at Every Level | OverKill Hill P³™",
       "category": "Project",
-      "description": "How It Works One text holds every level All of these pictures come from one text file in bpmn-beta . The levels are boxes inside boxes, and folding hides the inside of a box without deleting it.",
+      "description": "How It Works One text holds every level All of these pictures come from one text file in process-map . The levels are boxes inside boxes, and folding hides the inside of a box without deleting it.",
       "headings": [],
-      "body": "How It Works One text holds every level All of these pictures come from one text file in bpmn-beta . The levels are boxes inside boxes, and folding hides the inside of a box without deleting it. An executive, a manager and a new baker each open the same process where they need it, so there is no second diagram that quietly goes out of date. The steps that come from the recipe have a link in the drawing, which leads to the recipe and its source . The rest is made up for this example, because a cookie doesn’t start at the oven or end at the cooling rack.",
+      "body": "How It Works One text holds every level All of these pictures come from one text file in process-map . The levels are boxes inside boxes, and folding hides the inside of a box without deleting it. An executive, a manager and a new baker each open the same process where they need it, so there is no second diagram that quietly goes out of date. The steps that come from the recipe have a link in the drawing, which leads to the recipe and its source . The rest is made up for this example, because a cookie doesn’t start at the oven or end at the cooling rack.",
       "parent": "/projects/bpmn-for-mermaid/cookies-at-every-level/"
     },
     {
@@ -1151,7 +1151,7 @@
       "category": "Project",
       "description": "Sources The recipes behind it The chocolate chip process follows the recipe that Nestlé publishes , which goes back to Ruth Wakefield . The peanut butter one follows a recipe from Hershey .",
       "headings": [],
-      "body": "Sources The recipes behind it The chocolate chip process follows the recipe that Nestlé publishes , which goes back to Ruth Wakefield . The peanut butter one follows a recipe from Hershey . The steps here are in my own words, and neither company has anything to do with this page. Bake from the originals. Every diagram on this page is text in bpmn-beta . Both recipes have the same four phases and open to the same depth, down to single actions, and steps that do the same job have the same id in both. That is what makes them easy to line up. Open the chocolate chip process ↗ or the peanut butter one ↗ in the playground, and click a box to look inside.",
+      "body": "Sources The recipes behind it The chocolate chip process follows the recipe that Nestlé publishes , which goes back to Ruth Wakefield . The peanut butter one follows a recipe from Hershey . The steps here are in my own words, and neither company has anything to do with this page. Bake from the originals. Every diagram on this page is text in process-map . Both recipes have the same four phases and open to the same depth, down to single actions, and steps that do the same job have the same id in both. That is what makes them easy to line up. Open the chocolate chip process ↗ or the peanut butter one ↗ in the playground, and click a box to look inside.",
       "parent": "/projects/bpmn-for-mermaid/two-cookies-one-kitchen/"
     },
     {

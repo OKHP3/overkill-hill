@@ -10,7 +10,7 @@
 <div class="tag-row" data-project-labels="">
 <span class="tag">Open Source</span>
 <span class="tag">Mermaid Plugin</span>
-<span class="tag">bpmn-beta DSL</span>
+<span class="tag">process-map DSL</span>
 <span class="tag">BP-SKILL Agent Suite</span>
 </div>
 <h1 id="page-title">BPMN for Mermaid</h1><p class="hero-sub">Text-first BPMN diagramming and a companion suite of Business Process Agent Skills.</p>
@@ -23,7 +23,7 @@
 </div>
 </div></section>
 <section class="container content-section project-introduction" aria-labelledby="project-introduction-title"><h2 id="project-introduction-title">About the project</h2><p class="hero-sub">Text-first. Standards-aware. Git-native. Agent-ready.</p><p>
-            Two things live in this project. First: <code style="font-family:'JetBrains Mono',monospace;font-size:0.92rem;color:var(--okh-orange);">bpmn-beta</code>, a text language for business process diagrams, built as a Mermaid diagram plugin. It draws a documented BPMN 2.0 descriptive subset. No XML, no heavyweight tools, no bpmn-js. Second: BP-SKILL, a 15-skill Business Process Agent Skill Suite that uses bpmn-beta as its visual output layer, packaged in the Agent Skills open standard and compatible with Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, and Cursor.
+            Two things live in this project. First: <code style="font-family:'JetBrains Mono',monospace;font-size:0.92rem;color:var(--okh-orange);">process-map</code>, a text language for business process diagrams, built as a Mermaid diagram plugin. It draws a documented BPMN 2.0 descriptive subset. No XML, no heavyweight tools, no bpmn-js. Second: BP-SKILL, a 15-skill Business Process Agent Skill Suite that uses process-map as its visual output layer, packaged in the Agent Skills open standard and compatible with Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, and Cursor.
           </p></section>
 
 
@@ -77,7 +77,7 @@
 <!-- DSL SHOWCASE ─────────────────────────────────── -->
 <div class="content-block" data-search-index="" id="dsl-showcase" style="scroll-margin-top: 8rem;">
 <div class="section-label">DSL Example</div>
-<h2>What bpmn-beta looks like</h2>
+<h2>What process-map looks like</h2>
 <p style="font-size:0.9rem;color:var(--color-muted);margin-bottom:1rem;">
                 The canonical purchase order approval flow: three lanes, a gateway, and a rejection path, in plain text. No XML, no drag-and-drop, no proprietary format.
               </p>
@@ -85,13 +85,13 @@
 <div class="dsl-showcase-header">
 <div class="dsl-lang-badge">
 <span class="dsl-live-dot"></span>
-                    bpmn-beta · Canonical Example
+                    process-map · Canonical Example
                   </div>
 <button class="dsl-copy-btn" id="dsl-copy-btn" title="Copy to clipboard">
                     ⎘ Copy
                   </button>
 </div>
-<pre class="dsl-code" id="dsl-example-code"><span class="dsl-kw">bpmn-beta</span>
+<pre class="dsl-code" id="dsl-example-code"><span class="dsl-kw">process-map</span>
 <span class="dsl-kw2">accTitle</span><span class="dsl-op">:</span> Purchase Order Approval
 
 <span class="dsl-kw">pool</span> <span class="dsl-id">company</span> <span class="dsl-str">"Company"</span> <span class="dsl-op">{</span>
@@ -133,7 +133,7 @@
 <div aria-hidden="true" class="feature-icon">▶</div>
 <div>
 <h3><a href="https://okhp3.github.io/mermaid-diagram-bpmn/" rel="noopener noreferrer" target="_blank">Try the Playground ↗</a></h3>
-<p>In-browser parser and SVG renderer. Paste bpmn-beta, see output.</p>
+<p>In-browser parser and SVG renderer. Paste process-map, see output.</p>
 </div>
 </div>
 <div class="feature-item">
@@ -182,11 +182,11 @@
                 Skills are the AI analogue of SOPs -- executable, version-controlled, platform-portable instruction sets that auto-activate on semantic match. The Agent Skills open standard (<a href="https://agentskills.io" rel="noopener noreferrer" style="color:var(--okh-orange);" target="_blank">agentskills.io</a>) defines the SKILL.md format. Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, Cursor, and VS Code all support it as of May 2026.
               </p>
 <p style="font-size:0.9rem;color:var(--color-muted);margin-bottom:1.25rem;line-height:1.7;">
-                BP-SKILL is a suite of 15 core business process agent skills, organized around the process lifecycle and packaged in the Agent Skills open standard. The repository also carries four supplemental packages.
+                BP-SKILL is a suite of 15 core business process agent skills, organized around the process lifecycle and packaged in the Agent Skills open standard. The repository also carries five supplemental packages.
               </p>
-<h3 style="font-size:1rem;margin:0 0 0.5rem;font-family:var(--font-body);">Why bpmn-beta is the visual output layer, not the whole product</h3>
+<h3 style="font-size:1rem;margin:0 0 0.5rem;font-family:var(--font-body);">Why process-map is the visual output layer, not the whole product</h3>
 <p style="font-size:0.9rem;color:var(--color-muted);margin-bottom:1.25rem;line-height:1.7;">
-                Most process work never reaches the diagram. Discovery, elicitation, stakeholder mapping, narrative documentation, gap analysis, controls definition, SOP generation, RACI matrices, and SIPOC charts all come before the diagram -- and most of them come after it too. bpmn-beta covers the visual modeling step. BP-SKILL covers the lifecycle.
+                Most process work never reaches the diagram. Discovery, elicitation, stakeholder mapping, narrative documentation, gap analysis, controls definition, SOP generation, RACI matrices, and SIPOC charts all come before the diagram -- and most of them come after it too. process-map covers the visual modeling step. BP-SKILL covers the lifecycle.
               </p>
 <h3 style="font-size:1rem;margin:0 0 0.5rem;font-family:var(--font-body);">The 15 core skills -- grouped by layer</h3>
 <div style="overflow-x:auto;margin-bottom:1.5rem;">
@@ -237,7 +237,7 @@
 </tr>
 <tr>
 <td class="dsl-kwd" style="font-size:0.75rem;white-space:nowrap;">Visual Modeling</td>
-<td class="dsl-desc">Visual Process Modeling <em style="font-size:0.7rem;opacity:0.6;">(uses bpmn-beta)</em></td>
+<td class="dsl-desc">Visual Process Modeling <em style="font-size:0.7rem;opacity:0.6;">(uses process-map)</em></td>
 <td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--okh-orange);">Core</span></td>
 </tr>
 <tr>
@@ -303,9 +303,12 @@
 <div class="section-label">Current Prototype Status</div>
 <h2>What's working, what's not</h2>
 <div class="status-callout">
-<p id="npm-status">Version 0.2.0 of <code>@okhp3/mermaid-diagram-bpmn</code> is on npm and needs <a href="https://github.com/OKHP3/mermaid-diagram-bpmn/blob/main/docs/mermaid-compatibility.md" rel="noopener noreferrer" target="_blank">Mermaid 13</a>. The older 0.1.1 is for Mermaid 12.4.1. It cannot run on Mermaid 13.</p>
+<p id="npm-status">Version 0.4.0 of <code>@okhp3/mermaid-diagram-bpmn</code> is on npm and needs <a href="https://github.com/OKHP3/mermaid-diagram-bpmn/blob/main/docs/mermaid-compatibility.md" rel="noopener noreferrer" target="_blank">Mermaid 13</a>. The older 0.1.1 is for Mermaid 12.4.1. It cannot run on Mermaid 13.</p>
 <ul>
-<li><span class="s-ok">✓</span> Version 0.2.0 is a Mermaid 13 diagram plugin. It runs in the browser, in Node, and on Mermaid's command line.</li>
+<li><span class="s-ok">✓</span> Version 0.4.0 is a Mermaid 13 diagram plugin. It runs in the browser, in Node, and on Mermaid's command line.</li>
+<li><span class="s-ok">✓</span> A diagram starts with <code>process-map</code>. A file that starts with <code>bpmn-beta</code>, the word up to 0.3.0, still draws and gives a warning. One command changes the word in a whole folder.</li>
+<li><span class="s-ok">✓</span> One text holds every level of detail. Sub-processes fold, open in the page, or draw as a page of their own. <a href="/projects/bpmn-for-mermaid/cookies-at-every-level/">Cookies at Every Level</a> shows how.</li>
+<li><span class="s-ok">✓</span> The same diagram also reads as numbered steps, and a step can link to the page behind it.</li>
 <li><span class="s-ok">✓</span> Draws events, activities, five gateways, data, notes, groups, pools, lanes, and flows, with markers for loops, repeated work, and compensation.</li>
 <li><span class="s-ok">✓</span> The project tests text adaptations of 22 BPMN Model Interchange Working Group examples. The <a href="https://github.com/OKHP3/mermaid-diagram-bpmn/blob/main/app/docs/conformance.md" rel="noopener noreferrer" target="_blank">coverage page</a> lists the features the language cannot express in those examples.</li>
 <li><span class="s-ok">✓</span> Also draws the process in text characters, for terminals, code comments, and pull requests.</li>
@@ -335,13 +338,13 @@
 <div class="why-col">
 <div class="why-col-header">
 <span class="why-mark why-mark--yes">✓</span>
-<h3>bpmn-beta</h3>
+<h3>process-map</h3>
 </div>
 <p>Write BPMN as a Markdown code fence. Commit it alongside your code. Let LLMs generate it. Have process analysts read it. Render BPMN shapes without XML, without a graphical editor, without bpmn-js.</p>
 </div>
 </div>
 <div class="why-note">
-                This is an <strong>independent open-source Mermaid plugin</strong>, not a commercial product. It is not part of Mermaid. Mermaid issue <a href="https://github.com/mermaid-js/mermaid/issues/9252" rel="noopener noreferrer" target="_blank">#9252</a> proposes a first-party BPMN diagram with the same keyword. The proposal was still open on December 24, 2026.
+                This is an <strong>independent open-source Mermaid plugin</strong>, not a commercial product. It is not part of Mermaid. Mermaid issue <a href="https://github.com/mermaid-js/mermaid/issues/9252" rel="noopener noreferrer" target="_blank">#9252</a> proposes a first-party BPMN diagram with the keyword <code>bpmn-beta</code>, which this plugin used up to version 0.3.0. The proposal was still open on December 30, 2026.
               </div>
 </div>
 <!-- WHERE IT FITS ────────────────────────────────── -->
@@ -355,7 +358,7 @@
 <tr><th style="width:90px;">Layer</th><th>What it says</th><th>Written as</th></tr>
 </thead>
 <tbody>
-<tr><td class="dsl-kwd">Process</td><td class="dsl-desc">Who acts, when, what waits for a person, and what happens when it goes wrong</td><td class="dsl-desc"><code>bpmn-beta</code></td></tr>
+<tr><td class="dsl-kwd">Process</td><td class="dsl-desc">Who acts, when, what waits for a person, and what happens when it goes wrong</td><td class="dsl-desc"><code>process-map</code></td></tr>
 <tr><td class="dsl-kwd">Skill</td><td class="dsl-desc">How one step is done</td><td class="dsl-desc"><code>SKILL.md</code> and its files</td></tr>
 <tr><td class="dsl-kwd">Run</td><td class="dsl-desc">What a machine does right now</td><td class="dsl-desc">An engine, a script, or Mermaid's <code>agentflow</code></td></tr>
 </tbody>
@@ -404,7 +407,7 @@
 <div aria-hidden="true" class="feature-icon">🔷</div>
 <div>
 <h3>Mermaid-Native DSL</h3>
-<p>Starts with the <code>bpmn-beta</code> keyword. Register once with <code>mermaid.registerPlugins([bpmnPlugin])</code>. No XML, no schema to import. It also reads the spelling proposed in Mermaid issue #9252.</p>
+<p>Starts with the <code>process-map</code> keyword. Register once with <code>mermaid.registerPlugins([bpmnPlugin])</code>. No XML, no schema to import. It also reads the spelling proposed in Mermaid issue #9252.</p>
 </div>
 </div>
 <div class="feature-item">
@@ -425,7 +428,7 @@
 <div aria-hidden="true" class="feature-icon">🤖</div>
 <div>
 <h3>AI-Generatable Syntax</h3>
-<p>Designed to make <code>bpmn-beta</code> easier for LLMs and non-experts to write. Check generated output: errors name the line and column.</p>
+<p>Designed to make <code>process-map</code> easier for LLMs and non-experts to write. Check generated output: errors name the line and column.</p>
 </div>
 </div>
 <div class="feature-item">
@@ -446,7 +449,7 @@
 <div aria-hidden="true" class="feature-icon">📚</div>
 <div>
 <h3>Playground &amp; DSL Reference</h3>
-<p>A React app with a playground, DSL reference, worked examples, and skills browser. The repository has 14 canonical examples.</p>
+<p>A React app with a playground, DSL reference, worked examples, and skills browser. The repository has 16 canonical examples.</p>
 </div>
 </div>
 <div class="feature-item">
@@ -486,7 +489,7 @@
 <li><span class="scope-yes">✓</span> BP-SKILL is a proposed domain extension to the Agent Skills open standard (agentskills.io).</li>
 <li><span class="scope-yes">✓</span> Compatible with Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, Cursor, VS Code, and all other Agent Skills-conformant platforms.</li>
 <li><span class="scope-no">✗</span> Not executable BPMN: no process engine, no token simulation, no runtime semantics.</li>
-<li><span class="scope-no">✗</span> Not BPMN XML round-tripping: no import or export of BPMN 2.0 XML files.</li>
+<li><span class="scope-no">✗</span> Not a BPMN XML tool: the plugin does not read or write BPMN 2.0 files. A script in the visual modeling skill converts between them and the text.</li>
 <li><span class="scope-no">✗</span> Not full BPMN 2.0 conformance: choreography, conversation, event sub-processes, transactions, and nested lanes are not supported.</li>
 <li><span class="scope-no">✗</span> Not part of Mermaid: it is an external plugin that each host has to register.</li>
 <li><span class="scope-no">✗</span> Not a replacement for BABOK, BPM CBOK, APQC, or any other body of knowledge -- it references these standards but does not reproduce them.</li>
@@ -498,7 +501,7 @@
 <div class="section-label">Build Progress</div>
 <h2>Where the project is</h2>
 <p style="font-size:0.875rem;color:var(--color-muted);margin-bottom:0.5rem;">
-                The prototype became a published plugin. Version 0.2.0 rebuilds it for Mermaid 13.
+                The prototype became a published plugin. Version 0.2.0 rebuilt it for Mermaid 13, 0.3.0 added levels of detail, and 0.4.0 has a keyword of its own.
               </p>
 <ul class="progress-track">
 <li class="progress-phase">
@@ -520,6 +523,20 @@
 <div class="progress-phase-content">
 <p class="progress-phase-title">v0.2: Mermaid 13 <span class="phase-pill phase-pill--shipped">Shipped</span></p>
 <p class="progress-phase-desc">Rebuilt engine, the rest of the descriptive element set, position-aware errors, editor support, accessibility titles, theme colors, and tests.</p>
+</div>
+</li>
+<li class="progress-phase">
+<span class="progress-marker progress-marker--done">✓</span>
+<div class="progress-phase-content">
+<p class="progress-phase-title">v0.3: Levels of Detail <span class="phase-pill phase-pill--shipped">Shipped</span></p>
+<p class="progress-phase-desc">Sub-processes that fold, open in the page, or draw as a page of their own. The process as numbered steps, links from a step to its page, and lanes inside sub-processes.</p>
+</div>
+</li>
+<li class="progress-phase">
+<span class="progress-marker progress-marker--done">✓</span>
+<div class="progress-phase-content">
+<p class="progress-phase-title">v0.4: process-map <span class="phase-pill phase-pill--shipped">Shipped</span></p>
+<p class="progress-phase-desc">A keyword of its own, a command that changes the old one, a check for a folder of diagrams, and two new warnings for faults that used to draw without a word.</p>
 </div>
 </li>
 <li class="progress-phase">
@@ -573,7 +590,7 @@
 </summary>
 <div class="collapsible-body">
 <p style="font-size:0.875rem;color:var(--color-muted);margin-bottom:0.75rem;">
-                    The bpmn-beta element vocabulary, flow operators, and pool/lane rules for version 0.2.0. Version 0.1.1 reads a smaller set.
+                    The process-map element vocabulary, flow operators, and pool/lane rules for version 0.4.0. Older versions read a smaller set, and start with <code>bpmn-beta</code>.
                   </p>
 <div class="section-label" style="margin-top:0.5rem;">Event Keywords</div>
 <div style="overflow-x:auto;">
@@ -609,6 +626,7 @@
 <tr><td class="dsl-kwd">call</td><td class="dsl-desc">Call activity</td><td class="dsl-desc">Thick border and plus marker</td></tr>
 <tr><td class="dsl-kwd">subprocess</td><td class="dsl-desc">Collapsed sub-process</td><td class="dsl-desc">Plus marker</td></tr>
 <tr><td class="dsl-kwd">subprocess ... { }</td><td class="dsl-desc">Expanded sub-process</td><td class="dsl-desc">Frame around its flow</td></tr>
+<tr><td class="dsl-kwd">id@{ view: collapsed }</td><td class="dsl-desc">Folds a sub-process that has contents</td><td class="dsl-desc">Plus marker, and the contents stay in the text</td></tr>
 <tr><td class="dsl-kwd">loop, parallel, sequential</td><td class="dsl-desc">After a label: the activity repeats, or runs once for each item</td><td class="dsl-desc">Curled line, three upright lines, or three level lines</td></tr>
 <tr><td class="dsl-kwd">compensation</td><td class="dsl-desc">After a label: the activity undoes another one</td><td class="dsl-desc">Two triangles that point left</td></tr>
 </tbody>
@@ -683,7 +701,7 @@
 <div class="faq-list">
 <div class="faq-item">
 <p class="faq-q">Is this an official Mermaid diagram type?</p>
-<p class="faq-a">No. It is an independent external plugin, not part of Mermaid and not affiliated with OMG. The <code>bpmn-beta</code> keyword means the syntax can still change before 1.0.</p>
+<p class="faq-a">No. It is an independent external plugin, not part of Mermaid and not affiliated with OMG. The syntax can still change before 1.0.</p>
 </div>
 <div class="faq-item">
 <p class="faq-q">Will this implement the full BPMN 2.0 spec?</p>
@@ -691,7 +709,7 @@
 </div>
 <div class="faq-item">
 <p class="faq-q">Why not use bpmn.io or bpmn-js?</p>
-<p class="faq-a">bpmn-js is built around BPMN XML. <code>bpmn-beta</code> is text first, fits version control, and sits next to code in Markdown.</p>
+<p class="faq-a">bpmn-js is built around BPMN XML. <code>process-map</code> is text first, fits version control, and sits next to code in Markdown.</p>
 </div>
 <div class="faq-item">
 <p class="faq-q">Is this the only BPMN plugin for Mermaid?</p>
@@ -699,19 +717,19 @@
 </div>
 <div class="faq-item">
 <p class="faq-q">What if Mermaid ships its own BPMN diagram?</p>
-<p class="faq-a"><a href="https://github.com/mermaid-js/mermaid/issues/9252" rel="noopener noreferrer" target="_blank">Issue #9252</a> proposes a first-party Mermaid BPMN diagram with the same keyword and another spelling. The proposal was still open on December 24, 2026. Version 0.2.0 reads both spellings. Before a Mermaid diagram with this keyword ships, this plugin <a href="https://github.com/mermaid-js/mermaid/issues/9252#issuecomment-8021898901" rel="noopener noreferrer" target="_blank">will move to a keyword of its own</a>, and the change will be documented for anyone who has both installed.</p>
+<p class="faq-a"><a href="https://github.com/mermaid-js/mermaid/issues/9252" rel="noopener noreferrer" target="_blank">Issue #9252</a> proposes a first-party Mermaid BPMN diagram that starts with <code>bpmn-beta</code>. The proposal was still open on December 30, 2026. This plugin <a href="https://github.com/mermaid-js/mermaid/issues/9252#issuecomment-8021898901" rel="noopener noreferrer" target="_blank">promised to move to a keyword of its own</a> before that ships, and version 0.4.0 does. Text that starts with <code>process-map</code> comes here, and <code>bpmn-beta</code> is left to Mermaid once it has the diagram.</p>
 </div>
 <div class="faq-item">
 <p class="faq-q">Can I render this in GitHub or GitLab today?</p>
 <p class="faq-a">No. Their Markdown viewers do not load external Mermaid plugins. Register the plugin in your own page or Node script, use Mermaid's command line with <code>--plugin</code>, or export SVG from the Playground.</p>
 </div>
 <div class="faq-item">
-<p class="faq-q">Can LLMs generate valid bpmn-beta?</p>
+<p class="faq-q">Can LLMs generate a valid process-map?</p>
 <p class="faq-a">That's by design. The DSL is intentionally short and predictable. That is a design goal, not a measured first-try success rate. Errors name the line and column, so output is easy to check and repair.</p>
 </div>
 <div class="faq-item">
 <p class="faq-q">How does this relate to Mermaid Theme Builder?</p>
-<p class="faq-a"><a href="/projects/mermaid-theme-builder/">Mermaid Theme Builder</a> handles visual governance: defining and exporting themes. <code>bpmn-beta</code> adds a diagram type and takes its colors from Mermaid theme variables.</p>
+<p class="faq-a"><a href="/projects/mermaid-theme-builder/">Mermaid Theme Builder</a> handles visual governance: defining and exporting themes. <code>process-map</code> adds a diagram type and takes its colors from Mermaid theme variables.</p>
 </div>
 <div class="faq-item">
 <p class="faq-q">How do I contribute or follow along?</p>
@@ -727,7 +745,7 @@
 <blockquote>
 <p>Mermaid has flowcharts, sequence diagrams, Gantt charts, entity-relationship diagrams, state diagrams, mindmaps, and more. But if you need to show a business process to a process analyst, accurately and in a way they can read without you explaining your notation, Mermaid has nothing.</p>
 <p>BPMN is the standard. It has been since 2004. It has ISO status. It's taught in enterprise architecture programs. And it's conspicuously absent from Mermaid's diagram type library.</p>
-<p><em>Write a process in a <code>bpmn-beta</code> code fence. Use the playground or a host with this independent plugin registered to render it. Keep the text alongside the process it describes.</em></p>
+<p><em>Write a process in a <code>process-map</code> code fence. Use the playground or a host with this independent plugin registered to render it. Keep the text alongside the process it describes.</em></p>
 </blockquote>
 <p class="builder-sig">OverKill Hill P³ · May 2026</p>
 </div>
@@ -739,15 +757,15 @@
 <details class="project-record"><summary>Project details</summary><div class="meta-row">
 <div class="meta-item">
 <span class="meta-key">Status</span>
-<span class="meta-val"><span class="status-dot"></span>0.2.0 on npm, for Mermaid 13</span>
+<span class="meta-val"><span class="status-dot"></span>0.4.0 on npm, for Mermaid 13</span>
 </div>
 <div class="meta-item">
 <span class="meta-key">Build Phase</span>
-<span class="meta-val">v0.2 Mermaid 13</span>
+<span class="meta-val">v0.4 process-map</span>
 </div>
 <div class="meta-item">
 <span class="meta-key">DSL keyword</span>
-<span class="meta-val"><code>bpmn-beta</code></span>
+<span class="meta-val"><code>process-map</code></span>
 </div>
 <div class="meta-item">
 <span class="meta-key">License</span>
@@ -767,7 +785,7 @@
 </div>
 <div class="meta-item">
 <span class="meta-key">Mermaid compatibility</span>
-<span class="meta-val">0.2.0: Mermaid 13. 0.1.1: pin Mermaid 12.4.1.</span>
+<span class="meta-val">0.2.0 and later: Mermaid 13. 0.1.1: pin Mermaid 12.4.1.</span>
 </div>
 <div class="meta-item">
 <span class="meta-key">Created</span>
