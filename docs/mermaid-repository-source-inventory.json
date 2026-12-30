@@ -1,0 +1,802 @@
+{
+  "scope": "Tracked blobs at the eight pinned public default-branch commits, captured December 29, 2026 Central time. Symlink contents are counted as Git payloads. Releases, hosted applications and active branches are separate evidence surfaces.",
+  "method": "Match every recursive tree path to a Git object or archive entry. Check blob identity and size directly or through the Git object store. Group directory counts refer to tracked path entries, including repeated blobs. Text classifiers and line counters were applied per scan. These are content coverage statistics, not test counts or evidence of line-by-line interpretation.",
+  "coverage": {
+    "repositories": 8,
+    "tracked_blob_paths": 28118,
+    "verified_blob_paths": 28118,
+    "missing_blob_paths": 0,
+    "tracked_bytes": 467664280,
+    "utf8_text_paths": 27552,
+    "other_blob_paths": 566
+  },
+  "repositories": [
+    {
+      "repository": "OKHP3/mermaid-diagram-bpmn",
+      "default_branch": "main",
+      "commit": "1bec81ca41e1f5cd213bff99ce553129242828a9",
+      "root_tree": "fa21e3a998b577235d49a9d2f0df812208957a1e",
+      "source_url": "https://github.com/OKHP3/mermaid-diagram-bpmn/tree/1bec81ca41e1f5cd213bff99ce553129242828a9",
+      "tracked_blob_paths": 1266,
+      "verified_blob_paths": 1266,
+      "missing_blob_paths": 0,
+      "tracked_bytes": 18501989,
+      "text_paths": 1239,
+      "other_paths": 27,
+      "text_lines": 184911,
+      "gitlinks": 0,
+      "root_license": "MIT",
+      "method": "Git blob read plus structural text scan",
+      "top_level": {
+        ".": {
+          "paths": 23,
+          "bytes": 187757
+        },
+        ".agents": {
+          "paths": 449,
+          "bytes": 2117273,
+          "tree": "654a09561f0fa4be25b383d333c55ea51306156a"
+        },
+        ".github": {
+          "paths": 10,
+          "bytes": 29996,
+          "tree": "c79a15106d35fd4183445c5566378524beeef8ad"
+        },
+        "app": {
+          "paths": 329,
+          "bytes": 13063757,
+          "tree": "d80a50fef6070b2aa583d366db41f3aa0f5e2736"
+        },
+        "artifacts": {
+          "paths": 6,
+          "bytes": 45947,
+          "tree": "1972ae4df12c78c78be4cd527c3c1ab01de9053b"
+        },
+        "brand-styles": {
+          "paths": 3,
+          "bytes": 28659,
+          "tree": "aabdd22232c062f0b000264cdc6eda4595fbf6a1"
+        },
+        "context": {
+          "paths": 9,
+          "bytes": 27735,
+          "tree": "31b1f1c53a78c633ba59d4e53a3abc4331ac0a89"
+        },
+        "docs": {
+          "paths": 79,
+          "bytes": 929775,
+          "tree": "2ac32fb7c428d7f13a56c81f9ba006d0c636fa64"
+        },
+        "evals": {
+          "paths": 24,
+          "bytes": 58140,
+          "tree": "a142c4c411b7daa888b59e2c93455a58ce3c7d59"
+        },
+        "fixtures": {
+          "paths": 3,
+          "bytes": 8888,
+          "tree": "b9c0cda56db336593b59d04b2b29719f09f68741"
+        },
+        "lib": {
+          "paths": 17,
+          "bytes": 22961,
+          "tree": "0ee557a3fd24b168cfab428a587523240c0c66ac"
+        },
+        "scripts": {
+          "paths": 71,
+          "bytes": 408060,
+          "tree": "ffaf0adbaf6b5eb4f5edd8d69e97a3a07e8f5660"
+        },
+        "skills": {
+          "paths": 242,
+          "bytes": 1572028,
+          "tree": "cf6c8d5009ff130ce7abd9f058dd6ea2bf08bd63"
+        },
+        "standards": {
+          "paths": 1,
+          "bytes": 1013,
+          "tree": "b8d478f178ce1bda53e08ab4457e893203a77a47"
+        }
+      }
+    },
+    {
+      "repository": "OKHP3/mermaid-theme-builder",
+      "default_branch": "main",
+      "commit": "5c262ebbaa9ee52aea6a97ddddd6be022ffe0d8a",
+      "root_tree": "7a426c4f38c151fedb0e41a0bcd9db507c133e06",
+      "source_url": "https://github.com/OKHP3/mermaid-theme-builder/tree/5c262ebbaa9ee52aea6a97ddddd6be022ffe0d8a",
+      "tracked_blob_paths": 1147,
+      "verified_blob_paths": 1147,
+      "missing_blob_paths": 0,
+      "tracked_bytes": 12639040,
+      "text_paths": 1112,
+      "other_paths": 35,
+      "text_lines": 178699,
+      "gitlinks": 0,
+      "root_license": "MIT",
+      "method": "Git blob read, UTF-8 profiling, binary signature checks",
+      "top_level": {
+        ".": {
+          "paths": 30,
+          "bytes": 355035
+        },
+        ".agents": {
+          "paths": 428,
+          "bytes": 1961576,
+          "tree": "8973ce0963b60a05c54ba2631eaca0466d951888"
+        },
+        ".canvas": {
+          "paths": 1,
+          "bytes": 179840,
+          "tree": "a1ac82f296ebedf66beebec9add6ea427f464655"
+        },
+        ".github": {
+          "paths": 13,
+          "bytes": 29264,
+          "tree": "1f3a0f77e95c3d4542b7d4428e5d178aac5347d3"
+        },
+        "artifacts": {
+          "paths": 76,
+          "bytes": 268001,
+          "tree": "a387ddc3b3ae084c0950e1cbe111f79f42654a11"
+        },
+        "brand-styles": {
+          "paths": 4,
+          "bytes": 19972,
+          "tree": "9d54bd397c7d5cb31e36f929486d3c133885d89f"
+        },
+        "docs": {
+          "paths": 84,
+          "bytes": 4831536,
+          "tree": "5631d217c4f216b29663af64523a345a76287bf8"
+        },
+        "e2e": {
+          "paths": 49,
+          "bytes": 363624,
+          "tree": "36a5bbad12e8100b4db1ac279abefe34b5231411"
+        },
+        "examples": {
+          "paths": 76,
+          "bytes": 59900,
+          "tree": "cad421da34fa9bcfdb3cd838f19063c5287bcc81"
+        },
+        "public": {
+          "paths": 23,
+          "bytes": 612761,
+          "tree": "cda70dc823289c2c6e6ff0f06615817f01d9a252"
+        },
+        "scripts": {
+          "paths": 32,
+          "bytes": 163905,
+          "tree": "bccb26c96497abf84c1be14324abfbf2ada91bd6"
+        },
+        "skills": {
+          "paths": 90,
+          "bytes": 680524,
+          "tree": "020a322ee8402a23e058cebada3739b8a26e8d61"
+        },
+        "src": {
+          "paths": 239,
+          "bytes": 3092492,
+          "tree": "b0b9fa173dd56cb85fb3b0bad0708d0e6dd863b6"
+        },
+        "standards": {
+          "paths": 2,
+          "bytes": 20610,
+          "tree": "00071194861452c3a7bd6d3c8bd988297b223cbe"
+        }
+      }
+    },
+    {
+      "repository": "OKHP3/first-diagram-is-a-liar",
+      "default_branch": "main",
+      "commit": "b49656a9dd6f4183d590e9b3f14dfcd1789e5f7a",
+      "root_tree": "e84e6f507ca2e9fe9ceabdf9a9dbad310cded66d",
+      "source_url": "https://github.com/OKHP3/first-diagram-is-a-liar/tree/b49656a9dd6f4183d590e9b3f14dfcd1789e5f7a",
+      "tracked_blob_paths": 877,
+      "verified_blob_paths": 877,
+      "missing_blob_paths": 0,
+      "tracked_bytes": 128025411,
+      "text_paths": 820,
+      "other_paths": 57,
+      "text_lines": 86827,
+      "gitlinks": 0,
+      "root_license": "CC-BY-4.0",
+      "method": "Git blob read, UTF-8 profiling, evidence and container checks",
+      "top_level": {
+        ".": {
+          "paths": 19,
+          "bytes": 98513
+        },
+        ".agents": {
+          "paths": 553,
+          "bytes": 2512921,
+          "tree": "112ef6bb0e3689d91dc7cbe7f212c8a63f995cb2"
+        },
+        ".github": {
+          "paths": 6,
+          "bytes": 8491,
+          "tree": "73c3e7e9c2828ecd8b81580a05ef655b83c9fe09"
+        },
+        "archive": {
+          "paths": 134,
+          "bytes": 123598979,
+          "tree": "f1765be3f6111c36cb9b8ee698c1dba870f66267"
+        },
+        "docs": {
+          "paths": 66,
+          "bytes": 937735,
+          "tree": "4e7ebd72bdbca5ecf3d6098e26778467ea3875ac"
+        },
+        "projects": {
+          "paths": 1,
+          "bytes": 15082,
+          "tree": "1954eadb88fd7680dcb1d83bb550b917ad5255b0"
+        },
+        "public": {
+          "paths": 23,
+          "bytes": 430601,
+          "tree": "edd44f3bacfa341291142b6cfdbed3aa4a0e271e"
+        },
+        "screenshots": {
+          "paths": 1,
+          "bytes": 73521,
+          "tree": "e711c0aa3eca2b88b39b4471d305d02344f794ee"
+        },
+        "scripts": {
+          "paths": 52,
+          "bytes": 182904,
+          "tree": "ce0f9f66f75ab061a257a135d470f305bbb67bf5"
+        },
+        "skills": {
+          "paths": 9,
+          "bytes": 37116,
+          "tree": "545dbb22e167e81b893e25d413e9a022d222768e"
+        },
+        "src": {
+          "paths": 13,
+          "bytes": 129548,
+          "tree": "f0760cc51e2d38d4bcfe2a445b1fafcd5a4563e6"
+        }
+      }
+    },
+    {
+      "repository": "OKHP3/skillz",
+      "default_branch": "main",
+      "commit": "11416c4355c2aaf77aa586fbbbdc8a5789c670ff",
+      "root_tree": "e123f5a30da24a42f391cc51e6839c2b612e6f25",
+      "source_url": "https://github.com/OKHP3/skillz/tree/11416c4355c2aaf77aa586fbbbdc8a5789c670ff",
+      "tracked_blob_paths": 4948,
+      "verified_blob_paths": 4948,
+      "missing_blob_paths": 0,
+      "tracked_bytes": 45760392,
+      "text_paths": 4917,
+      "other_paths": 31,
+      "text_lines": 543962,
+      "gitlinks": 0,
+      "root_license": "MIT",
+      "method": "Git blob read plus structural text scan",
+      "top_level": {
+        ".": {
+          "paths": 18,
+          "bytes": 451493
+        },
+        ".agents": {
+          "paths": 506,
+          "bytes": 2280845,
+          "tree": "86773a1085b97cc07aff8e7a29b1e2cf6641dc5f"
+        },
+        ".claude-plugin": {
+          "paths": 1,
+          "bytes": 1285,
+          "tree": "f0e6ff1894394be79e1e84df73ab86be61ab12c9"
+        },
+        ".github": {
+          "paths": 21,
+          "bytes": 98159,
+          "tree": "ae1a8449c651d94b034d9b008508b876dc372b94"
+        },
+        "abrahamic": {
+          "paths": 116,
+          "bytes": 420472,
+          "tree": "9ceafb301c00822e09c189852c3573434247e459"
+        },
+        "agent-foundry": {
+          "paths": 23,
+          "bytes": 167695,
+          "tree": "b633dedda7788d5f15009389bdc0e6da786c6e3b"
+        },
+        "artifacts": {
+          "paths": 650,
+          "bytes": 19115397,
+          "tree": "ef4d413a3bc9df1513d48492f8ce66c37319212e"
+        },
+        "askjamie": {
+          "paths": 38,
+          "bytes": 166352,
+          "tree": "19a3dff308333f74080a83bfb72bc5db467f6687"
+        },
+        "brand-styles": {
+          "paths": 3,
+          "bytes": 17937,
+          "tree": "429699a8f0830c5249062c345b5b9140bc0c4c13"
+        },
+        "career-canon": {
+          "paths": 362,
+          "bytes": 1951427,
+          "tree": "18695c1c1b0ee6ebcc60a53258140eea63f8b3c6"
+        },
+        "community": {
+          "paths": 548,
+          "bytes": 4429860,
+          "tree": "0ad865da77d0d3ccf80bb9bd8fc3a630ed0382a8"
+        },
+        "context-extraction": {
+          "paths": 128,
+          "bytes": 597014,
+          "tree": "4adb7d800a77442a78cc4090298fd1fa249037f5"
+        },
+        "copilot": {
+          "paths": 140,
+          "bytes": 487307,
+          "tree": "e22293c1a9b41fdbd165fe8213b609579e11d9e1"
+        },
+        "dispatch-desk": {
+          "paths": 36,
+          "bytes": 161044,
+          "tree": "b981e3f3a6b4f2a0931dec93dbd1a00fadbae503"
+        },
+        "docs": {
+          "paths": 459,
+          "bytes": 6229183,
+          "symlinks": 1,
+          "tree": "000aacff8d10415dae867ad25bb1d4695bc0c2e0"
+        },
+        "glee-fully": {
+          "paths": 40,
+          "bytes": 298904,
+          "tree": "ea7f32f3915f94e3bfefa42b7756eb676519dd2f"
+        },
+        "knowledge-operations": {
+          "paths": 52,
+          "bytes": 201883,
+          "tree": "e3bb65be1b6b6a5ee5f18a433967995cff6b114f"
+        },
+        "language-mediation": {
+          "paths": 80,
+          "bytes": 416198,
+          "tree": "b7695ec46216fd9a3bd2c7331d4ac7a4add0552d"
+        },
+        "lib": {
+          "paths": 20,
+          "bytes": 21063,
+          "tree": "99150c1432d6f4b1fd5fcd65656fcb5a35d02731"
+        },
+        "lifetrkr": {
+          "paths": 45,
+          "bytes": 117949,
+          "tree": "fe7cafe9f8ef0167914e1505a72e6f474238ddbe"
+        },
+        "mermaid": {
+          "paths": 91,
+          "bytes": 700114,
+          "tree": "c5f83eeec799664496b71074ac0b7c9ee646c081"
+        },
+        "murderbird": {
+          "paths": 11,
+          "bytes": 27527,
+          "tree": "658495cfc75bb58967d84a8626d203ddc336947e"
+        },
+        "notion": {
+          "paths": 51,
+          "bytes": 284060,
+          "tree": "92d058592dbc83cecb204be5ad1ecab3891aa60f"
+        },
+        "openclaw": {
+          "paths": 13,
+          "bytes": 39962,
+          "tree": "d6894ab61fcfaab455dec2cc408c64086e6feef4"
+        },
+        "outcome-modeling": {
+          "paths": 43,
+          "bytes": 108510,
+          "tree": "30353f4953209e6b8a0964b0f79cba7595086444"
+        },
+        "process-capture": {
+          "paths": 217,
+          "bytes": 1251830,
+          "tree": "070a100190092c68df8c3af5d1cfa241bfc65e83"
+        },
+        "red-teaming": {
+          "paths": 49,
+          "bytes": 211922,
+          "tree": "41876f7586156b3c5e5da52c814fc47e50fcad5f"
+        },
+        "refolddec": {
+          "paths": 2,
+          "bytes": 9793,
+          "tree": "fa9bb422fe40c04d0dee5761053105ae9eb3a2de"
+        },
+        "replit": {
+          "paths": 63,
+          "bytes": 607887,
+          "tree": "2fedb2818bb0fbb4c0800de41bec37bc4c20ef12"
+        },
+        "scripts": {
+          "paths": 22,
+          "bytes": 115024,
+          "tree": "cfc4b6fc7e9fde99dddcbbf26b4d0a2f202f38c9"
+        },
+        "skills": {
+          "paths": 9,
+          "bytes": 37116,
+          "tree": "545dbb22e167e81b893e25d413e9a022d222768e"
+        },
+        "social-posting": {
+          "paths": 596,
+          "bytes": 1644102,
+          "tree": "1f9cdbd2ce948415e011cfd4b21f649d4cbc01b9"
+        },
+        "software-reclamation": {
+          "paths": 32,
+          "bytes": 96146,
+          "tree": "9f200ac3f1132ecd61321f7428a44af3b7314264"
+        },
+        "universal": {
+          "paths": 463,
+          "bytes": 2994932,
+          "tree": "9196500f192fa1da566c0f3fdf7b7108b3c1fb0a"
+        }
+      }
+    },
+    {
+      "repository": "mermaid-js/mermaid",
+      "default_branch": "develop",
+      "commit": "8816152368322bfe6c617ceeafe4269b9c83e7ee",
+      "root_tree": "c3efa6dfec9a7639401ee0da56f467441f07b21f",
+      "source_url": "https://github.com/mermaid-js/mermaid/tree/8816152368322bfe6c617ceeafe4269b9c83e7ee",
+      "tracked_blob_paths": 17427,
+      "verified_blob_paths": 17427,
+      "missing_blob_paths": 0,
+      "tracked_bytes": 234225947,
+      "text_paths": 17381,
+      "other_paths": 46,
+      "text_lines": 1798221,
+      "gitlinks": 0,
+      "root_license": "MIT",
+      "method": "Commit-pinned archive stream, structural text scan, binary header checks",
+      "top_level": {
+        ".": {
+          "paths": 32,
+          "bytes": 473159
+        },
+        ".agents": {
+          "paths": 8,
+          "bytes": 96007,
+          "tree": "e8d5aec56d6fe61fac7cecde88483c15a76f4248"
+        },
+        ".changeset": {
+          "paths": 13,
+          "bytes": 2551,
+          "tree": "a4bc032a873662ef8b69e4de4ac8242154b60c0d"
+        },
+        ".claude": {
+          "paths": 4,
+          "bytes": 9667,
+          "tree": "12cd3851f3a2ddd268be9f8082a354822ba70352"
+        },
+        ".cspell": {
+          "paths": 7,
+          "bytes": 5697,
+          "tree": "2f7699ee80002829c26922e54099392d96033035"
+        },
+        ".fallow-baseline": {
+          "paths": 3,
+          "bytes": 120662,
+          "tree": "0ae87bffcce33fc77a2fc1563a0be98e000b4757"
+        },
+        ".github": {
+          "paths": 42,
+          "bytes": 159874,
+          "tree": "05d10d9c90fd6f558d2409f363120ea7d30edc91"
+        },
+        ".husky": {
+          "paths": 2,
+          "bytes": 492,
+          "tree": "1556a43e86914db459eabe74a0fba037d2e5d9b3"
+        },
+        ".vscode": {
+          "paths": 2,
+          "bytes": 1685,
+          "tree": "5f0710b6e36ba92d8e2052a115b04897991a8744"
+        },
+        "dev-diagrams": {
+          "paths": 344,
+          "bytes": 1586088,
+          "tree": "08f25c039afed5f036286f1ec3902704411dae43"
+        },
+        "docs": {
+          "paths": 3,
+          "bytes": 20651,
+          "tree": "771a4258127c3534ec5930fcca6e3f9636224f34"
+        },
+        "e2e": {
+          "paths": 4242,
+          "bytes": 3039713,
+          "tree": "7c2f740f86d68917bb0fa9c6c4a8ac5ca1e144a3"
+        },
+        "img": {
+          "paths": 11,
+          "bytes": 184321,
+          "tree": "7f6a802e303fc8f915d1c2583788e39c2e06c636"
+        },
+        "packages": {
+          "paths": 11296,
+          "bytes": 219160678,
+          "tree": "3985493978a5947205a0f5799472ec0fe8aa32fc"
+        },
+        "patches": {
+          "paths": 1,
+          "bytes": 5112,
+          "tree": "3ad1dc4a543722aa2e583af025ce8a2bb575be97"
+        },
+        "scripts": {
+          "paths": 1,
+          "bytes": 3401,
+          "tree": "d262cf38479e033e9350d0453d26c4bc5c9f6f70"
+        },
+        "tools": {
+          "paths": 402,
+          "bytes": 2255249,
+          "tree": "ec6f779368564057ca39b303bc1991c377516dcd"
+        },
+        "v13": {
+          "paths": 1014,
+          "bytes": 7100940,
+          "tree": "dce3a7d50ba2f776ad97e603230ba88268a086ef"
+        }
+      }
+    },
+    {
+      "repository": "mermaid-js/mermaid-live-editor",
+      "default_branch": "develop",
+      "commit": "62b0086b2498c698fd4f88499d08df190e503222",
+      "root_tree": "870cd3597f16e80e39ad44a275e05512e0cce2d7",
+      "source_url": "https://github.com/mermaid-js/mermaid-live-editor/tree/62b0086b2498c698fd4f88499d08df190e503222",
+      "tracked_blob_paths": 248,
+      "verified_blob_paths": 248,
+      "missing_blob_paths": 0,
+      "tracked_bytes": 1613277,
+      "text_paths": 244,
+      "other_paths": 4,
+      "text_lines": 21204,
+      "gitlinks": 0,
+      "root_license": "MIT",
+      "method": "Commit-pinned archive stream plus structural text scan",
+      "top_level": {
+        ".": {
+          "paths": 28,
+          "bytes": 211740
+        },
+        ".github": {
+          "paths": 14,
+          "bytes": 14492,
+          "tree": "fb7eda43ab46019a5d6e03f41f6211160d3c1faf"
+        },
+        ".husky": {
+          "paths": 2,
+          "bytes": 60,
+          "tree": "96f3185fb179c34279a1bb908f5ec03bc356041e"
+        },
+        ".vscode": {
+          "paths": 3,
+          "bytes": 1883,
+          "tree": "963d0f71125ff73d510a9a3acfbe38d4b154b977"
+        },
+        "bin": {
+          "paths": 3,
+          "bytes": 2275,
+          "tree": "e967ef70dee2ece18e92a0bf33781bdf24b26aed"
+        },
+        "src": {
+          "paths": 162,
+          "bytes": 426399,
+          "tree": "9ab0e1a908292c0fbffc7b17fae5e802da9bc8f2"
+        },
+        "static": {
+          "paths": 18,
+          "bytes": 880255,
+          "tree": "59e043fdbd5906e33bd209285c86840ebf4dfc12"
+        },
+        "tests": {
+          "paths": 18,
+          "bytes": 76173,
+          "tree": "dfd7ab5645998005d2c7e230722038c93094534a"
+        }
+      }
+    },
+    {
+      "repository": "mermaid-js/mermaid-bot",
+      "default_branch": "main",
+      "commit": "1bd73755119d66fb5a3393aff949b796d6241038",
+      "root_tree": "21967928060ddd100efe44e17617a9425630fe77",
+      "source_url": "https://github.com/mermaid-js/mermaid-bot/tree/1bd73755119d66fb5a3393aff949b796d6241038",
+      "tracked_blob_paths": 20,
+      "verified_blob_paths": 20,
+      "missing_blob_paths": 0,
+      "tracked_bytes": 546437,
+      "text_paths": 20,
+      "other_paths": 0,
+      "text_lines": 14538,
+      "gitlinks": 0,
+      "root_license": "MIT",
+      "method": "Commit-pinned archive stream plus structural text scan",
+      "top_level": {
+        ".": {
+          "paths": 14,
+          "bytes": 538428
+        },
+        "src": {
+          "paths": 3,
+          "bytes": 4075,
+          "tree": "711ba1a5af120bbd46b09c3ce4867d3eea778cc5"
+        },
+        "test": {
+          "paths": 3,
+          "bytes": 3934,
+          "tree": "4385ea5dbc080bb8c740f8c8f787fbf7a050e203"
+        }
+      }
+    },
+    {
+      "repository": "mermaid-js/zenuml-core",
+      "default_branch": "main",
+      "commit": "14fce97e267a3e2e6b5c51949f0f85b35ed1bbe2",
+      "root_tree": "2b75fd19b4374a3340a462f5c7f56ed5428c52da",
+      "source_url": "https://github.com/mermaid-js/zenuml-core/tree/14fce97e267a3e2e6b5c51949f0f85b35ed1bbe2",
+      "tracked_blob_paths": 2185,
+      "verified_blob_paths": 2185,
+      "missing_blob_paths": 0,
+      "tracked_bytes": 26351787,
+      "text_paths": 1819,
+      "other_paths": 366,
+      "text_lines": 238792,
+      "gitlinks": 0,
+      "root_license": "MIT",
+      "method": "Commit-pinned archive stream plus structural text scan",
+      "top_level": {
+        ".": {
+          "paths": 46,
+          "bytes": 380469
+        },
+        ".agents": {
+          "paths": 1,
+          "bytes": 17,
+          "symlinks": 1,
+          "tree": "db97ca74a08f1490534f662a2663d66e3e2f808d"
+        },
+        ".changeset": {
+          "paths": 2,
+          "bytes": 838,
+          "tree": "c4da9d369b0711db50a9957b22c04ce794544923"
+        },
+        ".claude": {
+          "paths": 45,
+          "bytes": 214597,
+          "tree": "ce7d1fa3d5d072795c2ab3f084a6ed623aac68ce"
+        },
+        ".codex": {
+          "paths": 1,
+          "bytes": 17,
+          "symlinks": 1,
+          "tree": "db97ca74a08f1490534f662a2663d66e3e2f808d"
+        },
+        ".devcontainer": {
+          "paths": 1,
+          "bytes": 480,
+          "tree": "5de22ec350faa8c9fb06ece7284ce8e2886644b2"
+        },
+        ".github": {
+          "paths": 8,
+          "bytes": 35430,
+          "tree": "3828b743cdcc2fe1ef00cd6c4483769a52275897"
+        },
+        ".kiro": {
+          "paths": 6,
+          "bytes": 16379,
+          "tree": "a7ea174d2ffdd17ce9b346fed163015c7cf87a57"
+        },
+        ".specify": {
+          "paths": 10,
+          "bytes": 55138,
+          "tree": "cac4b56b08b84149874326522c9544b4f87ccf98"
+        },
+        ".storybook": {
+          "paths": 2,
+          "bytes": 1160,
+          "tree": "5be03124d8c5089bf8641f0dde19c97708778f54"
+        },
+        "Integration": {
+          "paths": 1,
+          "bytes": 1003,
+          "tree": "c293d0c190851f52a76ae82742bfe915e8e5f55c"
+        },
+        "antlr": {
+          "paths": 1,
+          "bytes": 3547867,
+          "tree": "46c90cb6f3ac88e2d92af4269102f4672121d7a1"
+        },
+        "api": {
+          "paths": 2,
+          "bytes": 10276,
+          "tree": "26743236499c24f15fea02ddd87c4f7c29e6d0c5"
+        },
+        "apps": {
+          "paths": 25,
+          "bytes": 102474,
+          "tree": "6554fed52f6ab35693c88d8f12618730c2f0abb0"
+        },
+        "cli": {
+          "paths": 10,
+          "bytes": 74586,
+          "tree": "3569d447c4d9b846d816db4b83ab710da8984ede"
+        },
+        "docs": {
+          "paths": 235,
+          "bytes": 6646961,
+          "tree": "a16a6b411782e2d4e5e64e44904871ee2bb9876f"
+        },
+        "e2e": {
+          "paths": 30,
+          "bytes": 122358,
+          "tree": "05a2594617d921d61c03186c39d5c0384b3b9ab2"
+        },
+        "experiments": {
+          "paths": 24,
+          "bytes": 89120,
+          "tree": "53695e06f317f371fd6f8534b0b1d5cdc5980752"
+        },
+        "pages-redirect": {
+          "paths": 2,
+          "bytes": 2330,
+          "tree": "f770d98a8a01854fe5a1a534211501553b9cd8c0"
+        },
+        "public": {
+          "paths": 11,
+          "bytes": 614215,
+          "tree": "ceb56b51af2f075587dbac163086db0912232f99"
+        },
+        "scripts": {
+          "paths": 90,
+          "bytes": 898070,
+          "tree": "047f6cad491cc3d84eaaa44074a106fffdd3882a"
+        },
+        "skills": {
+          "paths": 3,
+          "bytes": 18191,
+          "tree": "ea92b2e83c5c631e8186a0e5d69b5c672aa5545c"
+        },
+        "src": {
+          "paths": 912,
+          "bytes": 3681084,
+          "tree": "5c2b8c0c0549c97b9c8ff869388dd6a54acee547"
+        },
+        "test": {
+          "paths": 425,
+          "bytes": 3801958,
+          "tree": "2ec3efb5a995ad45286078762d09fdb2d45303f0"
+        },
+        "tests": {
+          "paths": 278,
+          "bytes": 5813357,
+          "tree": "5d50a525632556a0ee4fd44851bbd9bbbc87acd7"
+        },
+        "website": {
+          "paths": 14,
+          "bytes": 223412,
+          "tree": "77b45f39e5d3a2318f206f4e4d878c4babe6b1a5"
+        }
+      }
+    }
+  ]
+}
