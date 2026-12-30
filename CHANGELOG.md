@@ -2,6 +2,12 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-30: Two Cookies, One Kitchen in the menu
+
+- Add Two Cookies, One Kitchen to the Our Projects menu, after BPMN for Mermaid.
+- Add a caption with a playground link under the missing butter picture of Cookies at Every Level.
+- The regional drafts keep their menus. Their source record names the changed English pages.
+
 ## 2026-12-30: Cookies at every level
 
 - Add `/projects/bpmn-for-mermaid/cookies-at-every-level/`, a child page of BPMN for Mermaid. It explains business
