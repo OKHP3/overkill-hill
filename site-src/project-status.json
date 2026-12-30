@@ -61,6 +61,25 @@
       }
     },
     {
+      "id": "cookies-at-every-level",
+      "title": "Cookies at Every Level",
+      "route": "/projects/bpmn-for-mermaid/cookies-at-every-level/",
+      "kind": "detail",
+      "availability": "Published example",
+      "maturity": "Worked example; the level numbers are explained on the page",
+      "reviewed": "2026-12-30",
+      "shelf": false,
+      "shelf_exception": "Child page of BPMN for Mermaid, reached from that page.",
+      "evidence": {
+        "tier": "source-described",
+        "summary": "Source description only. The diagrams were drawn with version 0.3.0 of the plugin.",
+        "source": "site-src/pages/projects/bpmn-for-mermaid/cookies-at-every-level/index.main.html",
+        "delivery": "unknown",
+        "revision": "66e94c608e9acf30c83c9260b274d73ef8a0a82b",
+        "url": "https://github.com/OKHP3/mermaid-diagram-bpmn/blob/66e94c608e9acf30c83c9260b274d73ef8a0a82b/README.md"
+      }
+    },
+    {
       "id": "two-cookies-one-kitchen",
       "title": "Two Cookies, One Kitchen",
       "route": "/projects/bpmn-for-mermaid/two-cookies-one-kitchen/",
