@@ -13,7 +13,7 @@ import subprocess
 import tempfile
 import unittest
 from email.message import Message
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -928,6 +928,71 @@ const expression = /import\(["']\.\/regex\.mjs["']\)/;
         self.assertTrue(fetched["ok"])
         standard_open.assert_called_once()
         guarded_open.assert_not_called()
+
+    def ask_live_edge(self, *answers: int | Exception | bytes):
+        """Give the verifier one answer per request; report what it made of them."""
+
+        class FixtureResponse(io.BytesIO):
+            status = 200
+            headers = {"Content-Type": "text/html"}
+
+            def geturl(self) -> str:
+                return "https://fixture.example/projects/"
+
+        served = [
+            FixtureResponse(answer)
+            if isinstance(answer, bytes)
+            else verify_live_edge.urllib.error.HTTPError(
+                "https://fixture.example/projects/", answer, "fixture", Message(), io.BytesIO()
+            )
+            if isinstance(answer, int)
+            else answer
+            for answer in answers
+        ]
+        report: list[dict[str, object]] = []
+        with (
+            patch.object(
+                verify_live_edge.urllib.request, "urlopen", side_effect=served
+            ) as requests,
+            patch.object(verify_live_edge.time, "sleep") as sleep,
+            redirect_stderr(io.StringIO()) as log,
+        ):
+            page, _ = verify_live_edge.check_page(
+                report, "https://fixture.example", "/projects/", True, 1.0, "github-pages"
+            )
+        route = next(item for item in report if item["check"] == "route /projects/")
+        waits = [call.args[0] for call in sleep.call_args_list]
+        return page, route, requests.call_count, waits, log.getvalue()
+
+    def test_momentary_server_error_is_asked_again(self) -> None:
+        for status in sorted(verify_live_edge.RETRY_STATUSES):
+            with self.subTest(status=status):
+                page, route, requests, waits, log = self.ask_live_edge(
+                    status, b"<!doctype html><title>Projects</title>"
+                )
+                self.assertIsNotNone(page)
+                self.assertNotIn(str(status), route["evidence"])
+                self.assertEqual((requests, waits), (2, [2]))
+                self.assertIn(f"RETRY /projects/: HTTP {status} on try 1 of 3", log)
+
+    def test_page_that_stays_broken_still_fails(self) -> None:
+        page, route, requests, waits, _ = self.ask_live_edge(503, 503, 503)
+        self.assertIsNone(page)
+        self.assertEqual(route["status"], "FAIL")
+        self.assertIn("503", route["evidence"])
+        self.assertEqual((requests, waits), (3, [2, 4]))
+
+    def test_missing_page_fails_at_once(self) -> None:
+        page, route, requests, waits, _ = self.ask_live_edge(404)
+        self.assertIsNone(page)
+        self.assertEqual(route["status"], "FAIL")
+        self.assertEqual((requests, waits), (1, []))
+
+    def test_network_limit_stays_blocked_and_is_not_asked_again(self) -> None:
+        page, route, requests, waits, _ = self.ask_live_edge(TimeoutError("fixture"))
+        self.assertIsNone(page)
+        self.assertEqual(route["status"], "BLOCKED")
+        self.assertEqual((requests, waits), (1, []))
 
     def test_javascript_source_fetch_is_byte_bounded(self) -> None:
         class FixtureResponse(io.BytesIO):
