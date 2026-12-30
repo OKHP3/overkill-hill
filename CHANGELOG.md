@@ -2,6 +2,13 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-30: Two cookies, one kitchen
+
+- Add `/projects/bpmn-for-mermaid/two-cookies-one-kitchen/`, a child page of BPMN for Mermaid. It compares two cookie
+  recipes as business processes, step by step, and combines them into one kitchen.
+- Link it from the BPMN for Mermaid page, the sitemap and `llms.txt`. It uses the shared stylesheet only.
+- The universe page now draws seven maps, because BPMN for Mermaid has a child page. Its browser test expects seven.
+
 ## 2026-12-27: Theme Builder roadmap follows its changelog
 
 - Name v0.1 to v0.5 on the Mermaid Theme Builder page the way the app's changelog does. The old names and several
