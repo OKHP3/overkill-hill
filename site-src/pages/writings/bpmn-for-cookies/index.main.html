@@ -1,0 +1,100 @@
+<a class="okh-skip-link" href="#toc-widget">Skip to article table of contents</a>
+<section aria-labelledby="page-title" class="article-hero forge-masthead forge-masthead--writing"><div aria-hidden="true" class="brand-stripes brand-stripes--okh"></div><div aria-hidden="true" class="hero-blueprint-bg"></div><div class="container hero-inner">
+<!-- Breadcrumb -->
+<nav aria-label="Breadcrumb" class="article-breadcrumb">
+<a href="/">OverKill Hill P³™</a>
+<span class="sep">›</span>
+<a href="/writings/">Writings</a>
+<span class="sep">›</span>
+<span>BPMN for Cookies</span>
+</nav>
+<div class="article-eyebrow"><span>Story · Process</span><span>The tale behind the cookies</span></div>
+<h1 id="page-title">BPMN for Cookies</h1>
+<p class="article-subtitle">A story about a cookie, everybody who had a hand in it, and how closely each of them needs to look.</p>
+<div class="article-meta">
+<span class="article-meta-author">
+<img alt="Jamie Hill, OverKill Hill P³™" fetchpriority="high" height="24" loading="eager" src="/assets/img/murderbird-v2-icon-nav-96.png" width="24"/>
+              Jamie Hill
+            </span>
+<span class="article-meta-dot"></span>
+<span>OverKill Hill P³™</span>
+<span class="article-meta-dot"></span>
+<time datetime="2026-12-30">December 30, 2026</time>
+<span class="article-meta-dot"></span>
+<span>About 9 min read</span>
+</div>
+</div></section>
+<div class="content-section article-body-section"><div class="container"><div class="article-layout">
+<article class="article-body" id="story"><nav aria-label="Jump to article sections" class="sidebar-widget article-jump-nav"><h3>Find your route</h3><ul class="sidebar-links"><li><a href="#the-cookie-did-not-just-show-up">The cookie did not just show up</a></li><li><a href="#why-i-picked-cookies">Why I picked cookies</a></li><li><a href="#not-just-the-executives">Not just the executives</a></li><li><a href="#people-care-about-what-they-care-about">People care about what they care about</a></li><li><a href="#the-step-nobody-wrote-down">The step nobody wrote down</a></li><li><a href="#the-night-shift-does-it-differently">The night shift does it differently</a></li><li><a href="#zooming-in-and-out">Zooming in and out</a></li><li><a href="#meanwhile-back-in-the-kitchen">Meanwhile, back in the kitchen</a></li><li><a href="#so-im-building-it">So I'm building it</a></li></ul></nav>
+<h2 id="the-cookie-did-not-just-show-up">The cookie did not just show up</h2>
+<p>Almost everybody can relate to how a cookie tastes. Most of us have had one, and most of us understand that it didn't land in our hand in some mystical, magical way. Something had to happen first.</p>
+<p>Maybe this is just me being American and growing up when I did, but the picture in my head is <s><span class="sr-only">(crossed out: </span>Mom making cookies<span class="sr-only">)</span></s> my wonderful wife making cookies. <em>(Mom doesn't like to hear it, but my wife makes better cookies than my mom did. My mom's a great cook, but my wife's got her in the baking department.)</em> Ingredients went into a mixing bowl, dough got plopped on a pan, and the pan went into the oven. That may be turning into an edge case. For a lot of people the cookie came out of a box, a bag or a plastic sleeve. But somewhere, somehow, somebody mixed the ingredients in some kind of vessel. Then the dough met a flat surface and was introduced to heat, and the heat set off more chemistry than the average person would care to know about why a cookie holds together in the form of a cookie.</p>
+<p>All of that is a process. And if those cookies are being made to be sold, it's a business process.</p>
+<figure><a href="/assets/img/bpmn-cookies-level-1.png"><picture><source srcset="/assets/img/bpmn-cookies-level-1.webp" type="image/webp"/><img alt="A BPMN diagram. A craving strikes, then come four boxes: procure the ingredients, make the cookies, distribute the cookies, enjoy the cookies. Without ingredients the answer is no cookies today. If the craving is not gone at the end, it starts again." class="diagram-static-img" decoding="async" height="534" loading="lazy" src="/assets/img/bpmn-cookies-level-1.png" width="2280"/></picture></a><figcaption><strong>Figure 1. The whole thing on one line.</strong> Four phases, from buying the ingredients to enjoying the cookies. <a href="/projects/bpmn-for-mermaid/cookies-at-every-level/#level-1">About level 1</a></figcaption></figure>
+<h2 id="why-i-picked-cookies">Why I picked cookies</h2>
+<p>I've become very familiar with documenting business processes, and none of that work belongs on a public page. It belongs to the companies I did it for. So I wanted an example that everybody already knows and that could not, in any way, shape or form, share something I shouldn't share. My past employers sold building products, and the closest a cookie has ever come to that business is a gingerbread house.</p>
+<p>The only way this becomes a conflict of interest is if I go to work for Pillsbury, Nestlé or Duncan Hines. And hey, food companies, if you would like a business process architect, I'd love to hear from you.</p>
+<h2 id="not-just-the-executives">Not just the executives</h2>
+<p>The way I learned to document a process is to meet with the people in it, and I mean the individual people, not just the executives. On a cookie assembly line, that is the person who cracks the eggs, the person who mixes in the butter, and the person who pulls the sheet from the oven and gets the cookies to the cooling rack. It's the person who packages them, the person who stacks them on pallets, and the people who load the truck, drive it to the supermarket and ring them up at the check stand.</p>
+<p>Then keep walking backward. A farmer pulled those eggs out from underneath a chicken. Somebody ran the harvester that cut the wheat. A company makes the bag the flour goes in, another one makes the equipment that grinds the flour, and another one makes the truck that brought the flour to the store, so that the person making the cookies could buy it and add it to the bowl.</p>
+<p>It's kind of amazing how many steps go into a freaking cookie.</p>
+<p>There is a standard way to draw all of those steps I just rambled on about. It's called BPMN, short for Business Process Model and Notation, and it gives the steps, the decisions, the waits and the handoffs each a shape that means the same thing in every drawing.</p>
+<h2 id="people-care-about-what-they-care-about">People care about what they care about</h2>
+<p>Now put all of that in one diagram and hand it to somebody. Which somebody?</p>
+<p>That's the problem. This is a hypothetical company with a hypothetical cookie, and the full picture is already massive. It has to cover gathering the materials, making the cookies, packaging them and distributing them, and then the money and the people behind every one of those steps. Take it all the way down to somebody picking up a piece of paper and moving it across the room, or lifting one cookie off the pan and putting it on the cooling rack, and you could be looking at hundreds of thousands of symbols on a single diagram. It's an eye chart, and there isn't enough whiteboard in the world to draw it on.</p>
+<p>So you draw one little area at a time, and that brings its own trouble. Every little section has to match all the others in language and in style, or the pieces stop fitting together. Keeping that continuity across all of those zoomed-in microcosms turns into a bigger job than drawing them was.</p>
+<p>You can't boil the ocean, and you can't put the whole ocean on one screen either. What you can do is zoom in on the one little section of ocean that matters to one person at one moment, and then zoom back out.</p>
+<p>Put the entire sea of symbols in front of everybody and everybody is lost. It's too much for anybody, or at least for anybody human. For something that isn't human, all of those symbols, flows and handoffs are amazing context. If the whole thing is structured correctly, with the right tagging and metadata, a machine can scan all of it, ignore what it doesn't care about and focus on the steps in its assigned duty. Machines can ignore. Humans end up looking at the sea.</p>
+<p>That matters for where all of this is headed, too. If we want a person to do a job, they need to know the job, so we give them directions and instructions. If we ever truly want something nonhuman to replace people in certain roles, we have to document what the people in those roles do, and how they do it, before we can hand it over and expect it to be done correctly.</p>
+<p>So the machine can have all of it, and it will find the part it needs. For people, we have to cut the diagram up and give each of them just their piece, at the depth and the width that matters to them.</p>
+<p>The person taking cookies off the line cares about taking cookies off the line. The plant foreman cares about everything going on in the building, but not down to how one worker slides a spatula. The foreman needs to know that the cookies are coming off the rack and moving to the next step. The CEO of our hypothetical cookie company needs one or two slides, and was never going to care about the level of granularity that the worker on the line does. The truck driver, the operations manager and the executive assistant each stand somewhere else again.</p>
+<p>None of them is wrong. They are looking at the same process from different distances, and most process maps are drawn for only one of those distances. So the company draws it again for the next audience, and before long nobody can say which drawing is true.</p>
+<figure><a href="/assets/img/bpmn-cookies-level-2.png"><picture><source srcset="/assets/img/bpmn-cookies-level-2.webp" type="image/webp"/><img alt="A BPMN diagram with two lanes. The baker sets the oven to 375°F, then makes the dough while the oven, in its own lane, heats up. When both are done, the baker bakes sheet by sheet until the cookies are ready." class="diagram-static-img" decoding="async" height="480" loading="lazy" src="/assets/img/bpmn-cookies-level-2.png" width="1856"/></picture></a><figcaption><strong>Figure 2. One box opened.</strong> The baker and the oven each get a lane. <a href="/projects/bpmn-for-mermaid/cookies-at-every-level/#level-2">About level 2</a></figcaption></figure>
+<h2 id="the-step-nobody-wrote-down">The step nobody wrote down</h2>
+<p>There is one day when the smallest detail matters to the foreman a great deal. It's the day the person who takes the cookies off the tray retires.</p>
+<p>Somebody new has to learn that job, and very often it was never documented. It's tribal knowledge. The person doing it today learned it from the person before, or that person was already gone and they had to figure out their own way. Maybe their way isn't the best way of getting a cookie off a pan. It's the one they've got.</p>
+<p>So the work starts there, with a conversation. How do you do it now? What do you do when one breaks? Who taught you? Then you write it down at that level of detail, one action at a time, and look at whether it could be better. Then you look up and down the whole line and ask the same thing of every step.</p>
+<p>What I care about most is that the conversation gets kept as well. A diagram shows what somebody decided to draw. The notes, the findings and the back-and-forth with the person who does the work are the reason it was drawn that way, and they are usually the first thing to disappear.</p>
+<figure><a href="/assets/img/bpmn-cookies-level-4.png"><picture><source srcset="/assets/img/bpmn-cookies-level-4.webp" type="image/webp"/><img alt="A BPMN diagram of single actions. Put the sheet in the oven, wait 9 minutes, look at the color. If the cookies are golden brown or 11 minutes are up, take the sheet out. If not, wait 1 minute and look again." class="diagram-static-img" decoding="async" height="492" loading="lazy" src="/assets/img/bpmn-cookies-level-4.png" width="1974"/></picture></a><figcaption><strong>Figure 3. Single actions.</strong> All the way down to somebody looking at the color of a cookie. <a href="/projects/bpmn-for-mermaid/cookies-at-every-level/#level-4">About level 4</a></figcaption></figure>
+<h2 id="the-night-shift-does-it-differently">The night shift does it differently</h2>
+<p>Now go and ask the night shift. Then go and ask the people in the other plant, because this company has an Eastern cookie division and a Western cookie division, and they make the same cookie.</p>
+<p>They won't do it the same way. Is anybody doing it right? Is one of them more right than the others, or do they have a different oven and a good reason? You can't answer that from two slides, and you can't answer it from memory. You need both ways of working written down at the same depth, side by side, along with what the people said about why.</p>
+<p>I tried that one too, with two recipes standing in for the two divisions. It's called <a href="/projects/bpmn-for-mermaid/two-cookies-one-kitchen/">Two Cookies, One Kitchen</a>.</p>
+<h2 id="zooming-in-and-out">Zooming in and out</h2>
+<p>There's a Japanese print you have seen even if you don't know its name, Hokusai's <em>Great Wave</em>. Look at the edge of the big wave and it breaks into claws of foam, and those break into smaller claws. The closer you look, the more wave there is, and it's still the same wave.</p>
+<p>A process works like that. From far enough away it's one line with four boxes on it. Open a box and there are people in it, and decisions, and waiting. Open one of those and you find steps, and inside a step you find somebody standing at an oven for nine minutes. The spreadsheet and the database hold the closest view and the executive slide holds the farthest one, and they should be the same picture at two distances.</p>
+<p>So how do we zoom in and out, so that the process meets each person where they need to be?</p>
+<h2 id="meanwhile-back-in-the-kitchen">Meanwhile, back in the kitchen</h2>
+<p>I know I started this off with somebody in their own kitchen and wandered into a factory. It's still that kitchen. It's just all of this other stuff as well.</p>
+<p>Person A has the refrigerator right next to the stove. Person B has to go out to the garage to get the butter. Person C walks to wherever the refrigerator is and finds out that there isn't any butter.</p>
+<p>Well, now what? Maybe there's margarine. If there isn't, maybe there's vegetable oil. If there isn't any of that either, somebody gets in the car, or gets butter delivered, because there is a bowl of flour on the counter and these cookies are getting finished.</p>
+<p>From across the street, all three kitchens made cookies. Stand in the doorway and one of them had a very different afternoon. A map that only shows the good day has nothing to say to Person C, and Person C is the one who needed it.</p>
+<figure><a href="/assets/img/bpmn-cookies-missing-butter.png"><picture><source srcset="/assets/img/bpmn-cookies-missing-butter.webp" type="image/webp"/><img alt="A BPMN diagram of procuring the ingredients. When there is not enough butter to soften, the baker looks for a stand-in. Margarine goes back to softening, getting butter goes back to the shopping, oil gets measured instead, and with nothing the phase ends without cookies." class="diagram-static-img" decoding="async" height="1068" loading="lazy" src="/assets/img/bpmn-cookies-missing-butter.png" width="2864"/></picture></a><figcaption><strong>Figure 4. The butter is gone.</strong> There are three ways back into the recipe. <a href="/projects/bpmn-for-mermaid/cookies-at-every-level/#missing-butter">How each one gets back in</a></figcaption></figure>
+<h2 id="so-im-building-it">So I'm building it</h2>
+<p>I didn't want to draw this four times for four audiences. I wanted to write it once and let each person open it as far as they care to go.</p>
+<p>That's what <a href="/projects/bpmn-for-mermaid/">BPMN for Mermaid</a> does. The process is plain text, and the boxes fold. The CEO opens it at four boxes, the foreman opens one of those, and the person learning to take cookies off the tray goes all the way down. Alongside it are agent skills for the part that comes before any drawing, which is asking people how they do the work and keeping what they said.</p>
+<p>You can open <a href="https://okhp3.github.io/mermaid-diagram-bpmn/playground?example=16-chocolate-chip-cookies&amp;levels=0" rel="noopener noreferrer" target="_blank">the whole cookie</a> and click your way down, or read <a href="/projects/bpmn-for-mermaid/cookies-at-every-level/">what each level is for</a>.</p>
+<p>The kitchen, the factory, the foreman and the farmer are all in there somewhere, different faces of the same die. Which one you see depends on who's asking.</p>
+</article>
+<aside aria-label="About this story" class="article-sidebar">
+<div class="sidebar-widget">
+<h4>About This Story</h4>
+<p>Why a chocolate chip cookie explains BPMN, the standard notation for business processes, and why one drawing has to work for everybody in the process.</p>
+<p>The baking in the pictures follows <a href="https://www.verybestbaking.com/toll-house/recipes/chocolate-chip-cookies/" rel="noopener noreferrer" target="_blank">the recipe that Nestlé publishes</a>, in my own words. It goes back to <a href="https://blogs.loc.gov/inside_adams/2025/12/ruthwakefield/" rel="noopener noreferrer" target="_blank">Ruth Wakefield, in 1938</a>. Nestlé has nothing to do with this page.</p>
+</div>
+<div class="sidebar-widget">
+<h4>Follow the Cookie</h4>
+<ul class="sidebar-links">
+<li><a href="/projects/bpmn-for-mermaid/cookies-at-every-level/">Cookies at Every Level</a></li>
+<li><a href="/projects/bpmn-for-mermaid/two-cookies-one-kitchen/">Two Cookies, One Kitchen</a></li>
+<li><a href="https://okhp3.github.io/mermaid-diagram-bpmn/playground?example=16-chocolate-chip-cookies&amp;levels=0" rel="noopener noreferrer" target="_blank">Open the process ↗</a></li>
+<li><a href="/projects/bpmn-for-mermaid/">BPMN for Mermaid</a></li>
+<li><a href="/writings/first-diagram-is-a-liar/">The First Diagram Is Usually a Liar</a></li>
+</ul>
+</div>
+<div class="sidebar-widget" id="toc-widget" tabindex="-1">
+<h4>On This Page</h4>
+<ul class="toc-list"><li><a href="#the-cookie-did-not-just-show-up">The cookie did not just show up</a></li><li><a href="#why-i-picked-cookies">Why I picked cookies</a></li><li><a href="#not-just-the-executives">Not just the executives</a></li><li><a href="#people-care-about-what-they-care-about">People care about what they care about</a></li><li><a href="#the-step-nobody-wrote-down">The step nobody wrote down</a></li><li><a href="#the-night-shift-does-it-differently">The night shift does it differently</a></li><li><a href="#zooming-in-and-out">Zooming in and out</a></li><li><a href="#meanwhile-back-in-the-kitchen">Meanwhile, back in the kitchen</a></li><li><a href="#so-im-building-it">So I'm building it</a></li></ul>
+</div>
+</aside>
+</div></div></div>
