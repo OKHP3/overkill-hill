@@ -2,18 +2,14 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
-## 2026-12-31: The manifesto, recut
+## 2026-12-31: Agentic Endpoint Orchestration, corrections and a share card
 
-- Recut the twelve living principles on `/manifesto/`. The short lines stand alone again, and four ideas from earlier drafts
-  are in: owned or orphaned complexity, wishes and protocols, designing for ambiguity, and tools that can't grow.
-- Correct the page's own record. The bird grips the monitor, not the keyboard, and its eye is the only thing lit. The third
-  prompt reads "Hill P³". The family section now says "often" and "much of that time" where it had overstated, and drops
-  lines nobody could support. The original statement is unchanged. The refined version gets back four contractions from
-  Jamie's original text.
-- Stop claiming that every Council model scored itself lower than the architect did. The article no longer treats that as
-  reproducible.
-- Give the page a 1200 by 630 share image with accurate alt text, and stop loading Mermaid on a page with no diagrams. The
-  standard content security policy is regenerated on the pages that share it. Inline links on the page are now visibly links.
+- Correct the introduction, which said that none of the named products had been tried. OpenClaw and Hermes Agent already
+  run on these computers, though not for this. Remove wording left over from before the first test.
+- Put the permission check into the diagram and the layer table, explain why nothing is installed, credit more of what
+  JetKVM and kvm-eye already do, and explain KVM, endpoint, conductor and MCP where they first appear.
+- Give the page its own share card, and say in the page description, the project card and `llms.txt` that the first test
+  failed.
 
 ## 2026-12-31: ReFolDec gets a project page
 
@@ -28,6 +24,19 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 
 - Point the license link on the FoundRy project page, and two links in dated notes, at the FoundRy's `main` branch
   instead of a fixed commit. The linked files are unchanged.
+
+## 2026-12-31: The manifesto, recut
+
+- Recut the twelve living principles on `/manifesto/`. The short lines stand alone again, and four ideas from earlier drafts
+  are in: owned or orphaned complexity, wishes and protocols, designing for ambiguity, and tools that can't grow.
+- Correct the page's own record. The bird grips the monitor, not the keyboard, and its eye is the only thing lit. The third
+  prompt reads "Hill P³". The family section now says "often" and "much of that time" where it had overstated, and drops
+  lines nobody could support. The original statement is unchanged. The refined version gets back four contractions from
+  Jamie's original text.
+- Stop claiming that every Council model scored itself lower than the architect did. The article no longer treats that as
+  reproducible.
+- Give the page a 1200 by 630 share image with accurate alt text, and stop loading Mermaid on a page with no diagrams. The
+  standard content security policy is regenerated on the pages that share it. Inline links on the page are now visibly links.
 
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
