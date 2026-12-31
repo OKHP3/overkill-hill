@@ -14,7 +14,7 @@ The call: stop adding and start subtracting. overkillhill.com becomes the exempl
 - **The repo is the weak point, not the site.** 1,696 tracked files for ~35 indexable URLs. 543 files in `.agents/`, 110 in `scripts/`, 97 in `tests/`, a 52 KB AGENTS.md, a 183 MB PNG library and a local `.git` near 1 GB. A stranger can't learn from it.
 - **Two deploy paths still exist.** GitHub Pages plus a Replit static target with its own release builder and tests. Flawless means one.
 - **Unmeasured basics.** No Lighthouse CI budget, no Atom feed for writings, a hand-maintained sitemap, GA4 as the only third-party dependency.
-- **One brand-boundary flag.** `/projects/bfs-framing-intelligent-futures/` is indexed, in the sitemap, and names the company 49 times. That's your call, not mine, but it conflicts with the stated work and personal separation.
+- **One page to decide on.** `/projects/bfs-framing-intelligent-futures/` is indexed and in the sitemap. Decide whether to keep, reframe or unlist it.
 - **Recommendation:** Option B, the pure-Pages exemplar. Five phases, each with a hard gate, ending in a public scorecard page that proves the claims live.
 
 ## Current state
