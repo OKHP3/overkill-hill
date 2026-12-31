@@ -846,7 +846,7 @@
       "url": "/projects/agentic-endpoint-orchestration/",
       "title": "Agentic Endpoint Orchestration | OverKill Hill P³™",
       "category": "Project",
-      "description": "A research concept for one local agent that would tell me which of several computers needs me. No working system exists, and the first test failed.",
+      "description": "A research concept for one local agent that would tell me which of several computers needs me. No working system exists, only tests on made-up screens.",
       "headings": [
         "About this concept",
         "Which one of these needs me?",
@@ -856,7 +856,7 @@
         "How the pieces would fit",
         "A status is only worth its evidence",
         "Most of the parts already exist",
-        "The first test failed",
+        "The first watcher failed, and the rebuilt one passed",
         "The roadmap, with exits",
         "A new question for the reef",
         "Read the brief, or tell me what I missed",
@@ -865,17 +865,13 @@
         "Needs me",
         "Can't tell",
         "One conductor, separate computers",
-        "False finishes: 5 of 28",
-        "Visible problems raised: 14 of 21",
-        "False alarms: 11 of 27",
-        "My time spent checking: not measured",
         "What hasn't been shown",
         "SHOAL",
         "Mac Studio Workbench",
         "Infusing a Soul",
         "Skillz Forge"
       ],
-      "body": "Availability: Published research concept. Maturity: Research concept; no working system and no tested hardware. Evidence: The December 28, 2026 brief, revised December 30, records a proposal, prior art, an evaluation plan and a first test on made-up screens that failed; no system has been built. Delivery: unknown. overkillhill.com / projects / agentic-endpoint-orchestration Research concept · December 2026 Agentic Endpoint Orchestration Three computers are working and one of them needs me. I'd like the desk to tell me which one. Research concept; no working system and no tested hardware. Delivery unverified. Status and source Availability: Published research concept."
+      "body": "Availability: Published research concept. Maturity: Research concept; no working system and no tested hardware. Evidence: The December 28, 2026 brief, revised December 30, records a proposal, prior art, an evaluation plan and a first test on made-up screens that failed; a second test passed on December 31 and isn't in the brief yet. No system has been built. Delivery: unknown. overkillhill.com / projects / agentic-endpoint-orchestration Research concept · December 2026 Agentic Endpoint Orchestration Three computers are working and one of them needs me. I'd like the desk to tell me which one. Research concept; no working system and no tested hardware. Delivery unverified."
     },
     {
       "url": "/projects/agentic-endpoint-orchestration/#architecture",
@@ -897,11 +893,11 @@
     },
     {
       "url": "/projects/agentic-endpoint-orchestration/#experiment",
-      "title": "The first test failed — Agentic Endpoint Orchestration | OverKill Hill P³™",
+      "title": "The first watcher failed, and the rebuilt one passed — Agentic Endpoint Orchestration | OverKill Hill P³™",
       "category": "Project",
-      "description": "The First Test The first test failed The first experiment only watched. On December 30, 2026, a simple watcher looked at 28 made-up sequences it had never seen, each with a known outcome and nothing private on screen.",
+      "description": "The Two Tests The first watcher failed, and the rebuilt one passed Both tests only watched. They used made-up screens with known outcomes and nothing private on them, and some were there to fool the watcher, including a…",
       "headings": [],
-      "body": "The First Test The first test failed The first experiment only watched. On December 30, 2026, a simple watcher looked at 28 made-up sequences it had never seen, each with a known outcome and nothing private on screen. Some were there to fool it, including a frozen clock, a black screen, and a finish notice that belonged to another job. The rule set beforehand was that a single false \"done\" meant stopping before any hardware, and there were five. 01 False finishes: 5 of 28 It called unfinished work done in five sequences. This is the number that matters most, and the limit was zero. 02 Visible problems raised: 14 of 21 A visible problem is a failure, a question for a person or a lost picture. It raised 67% of them, and the bar was 80%.",
+      "body": "The Two Tests The first watcher failed, and the rebuilt one passed Both tests only watched. They used made-up screens with known outcomes and nothing private on them, and some were there to fool the watcher, including a frozen clock, a black screen, and a finish notice that belonged to another job. The limits were set before either watcher saw a test screen. A single false \"done\" would stop the work before any hardware, and so would raising fewer than 80% of the visible problems, which are failures, questions for a person and lost pictures. A third limit compared checking time, but it used a simulated person, so I don't count it as evidence here.",
       "parent": "/projects/agentic-endpoint-orchestration/"
     },
     {
@@ -946,7 +942,7 @@
       "category": "Project",
       "description": "Planned, Not Promised The roadmap, with exits Each stage has to earn the next one, and any of them can end the project. Stopping because somebody else already solved it would count as a good result.",
       "headings": [],
-      "body": "Planned, Not Promised The roadmap, with exits Each stage has to earn the next one, and any of them can end the project. Stopping because somebody else already solved it would count as a good result. Stage What it should produce I'd stop if 1. Map the field A current list of existing work and the gaps in it. The first pass is in the brief, last revised December 30. An existing project already answers the question. 2. Made-up screens Counts of what a watcher gets right and wrong, with the misses included. The first watcher failed on December 30, so this stage runs again with a better one. A rebuilt watcher still can't tell the states apart, or it costs me more effort than checking for myself. Until one passes on new screens, nothing after this stage starts. 3.",
+      "body": "Planned, Not Promised The roadmap, with exits Each stage has to earn the next one, and any of them can end the project. Stopping because somebody else already solved it would count as a good result. Stage What it should produce I'd stop if 1. Map the field A current list of existing work and the gaps in it. The first pass is in the brief, last revised December 30. An existing project already answers the question. 2. Made-up screens Counts of what a watcher gets right and wrong, with the misses included. The first watcher failed on December 30, and the rebuilt one passed on December 31. A watcher calls unfinished work done, raises fewer than 80% of the visible problems, or costs me more effort than checking for myself.",
       "parent": "/projects/agentic-endpoint-orchestration/"
     },
     {
@@ -973,7 +969,7 @@
       "category": "Project",
       "description": "Who Decides Who may authorize this? Before asking what an agent could do with another computer, the design has to ask who gets to say yes.",
       "headings": [],
-      "body": "Who Decides Who may authorize this? Before asking what an agent could do with another computer, the design has to ask who gets to say yes. Looking at a screen, photographing it and handing that picture to another piece of software are three different acts, and permission for the first one doesn't carry over to the other two. A valid password gets somebody signed in, and that's all it proves. It doesn't show that the computer's owner agreed to have an outside agent watching. Whose computer Who says yes Place in this research My own three I do, for the computer and my own information on it. Anyone else's information on the screen still needs their yes. The first real computers I'd use, with made-up tasks only. The December 30 test used no real computer.",
+      "body": "Who Decides Who may authorize this? Before asking what an agent could do with another computer, the design has to ask who gets to say yes. Looking at a screen, photographing it and handing that picture to another piece of software are three different acts, and permission for the first one doesn't carry over to the other two. A valid password gets somebody signed in, and that's all it proves. It doesn't show that the computer's owner agreed to have an outside agent watching. Whose computer Who says yes Place in this research My own three I do, for the computer and my own information on it. Anyone else's information on the screen still needs their yes. The first real computers I'd use, with made-up tasks only. Neither test so far used a real computer.",
       "parent": "/projects/agentic-endpoint-orchestration/"
     },
     {

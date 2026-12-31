@@ -34,7 +34,7 @@ linkable, and safe to summarize or quote with attribution.
 - [Cookies at Every Level](https://overkillhill.com/projects/bpmn-for-mermaid/cookies-at-every-level/): Worked example that explains business process levels 1 to 4 with one process
 - [Two Cookies, One Kitchen](https://overkillhill.com/projects/bpmn-for-mermaid/two-cookies-one-kitchen/): Worked example that compares two processes step by step and combines them
 - [Diagram Truth](https://overkillhill.com/projects/diagram-truth/): Interactive guide to checking whether a diagram is honest, companion to The First Diagram Is Usually a Liar
-- [Agentic Endpoint Orchestration](https://overkillhill.com/projects/agentic-endpoint-orchestration/): Research concept for one agent that tells its owner which of several computers needs them; no working system, and the first test on made-up screens failed
+- [Agentic Endpoint Orchestration](https://overkillhill.com/projects/agentic-endpoint-orchestration/): Research concept for one agent that tells its owner which of several computers needs them; no working system, only tests on made-up screens, where the first watcher failed and a rebuilt one passed
 - [BFS Framing Intelligent Futures](https://overkillhill.com/projects/bfs-framing-intelligent-futures/): Record of a retired 2025 GPT prototype built on public Builders FirstSource information
 - [Abrahamic Reference Engine](https://overkillhill.com/projects/abrahamic-reference-engine/): Citation-first scripture reference tool across Judaism, Christianity and Islam
 - [Hometools](https://overkillhill.com/projects/hometools/): Concept page for homestead planning assistants, not a working tool
