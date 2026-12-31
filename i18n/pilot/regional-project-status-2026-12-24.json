@@ -2,7 +2,7 @@
   "previous_record": "i18n/pilot/regional-footer-reflow.json",
   "previous_revision": "git:b76d5e6fff9ff302ca3159f10e6731ed9d2dc071",
   "source_revision": "git:b76d5e6fff9ff302ca3159f10e6731ed9d2dc071+project-status-working-tree",
-  "scope": "Update existing status units for Skillz Forge, Skillz Shield, Mermaid Theme Builder, BPMN for Mermaid and Diagram Truth. Correct both Mermaid project descriptions on /projects/. Preserve draft and release boundaries. Amended the same day: the Mermaid Theme Builder version changed from v0.15.0 to v0.16.0 and then v0.16.1 with its source link. No translated wording changed. The December 30 update adds Two Cookies, One Kitchen to the shared English Projects menu after BPMN for Mermaid, and BPMN for Cookies to the shared English Writings menu after The First Diagram is a Liar; regional draft menus are unchanged. The same day the BPMN for Mermaid card names the keyword process-map in place of bpmn-beta, in the canonical index and in both regional drafts. The December 31 update adds Agentic Endpoint Orchestration to the shared English Projects menu after Infusing a Soul, and adds its card to the canonical index and both regional drafts; regional draft menus are unchanged.",
+  "scope": "Update existing status units for Skillz Forge, Skillz Shield, Mermaid Theme Builder, BPMN for Mermaid and Diagram Truth. Correct both Mermaid project descriptions on /projects/. Preserve draft and release boundaries. Amended the same day: the Mermaid Theme Builder version changed from v0.15.0 to v0.16.0 and then v0.16.1 with its source link. No translated wording changed. The December 30 update adds Two Cookies, One Kitchen to the shared English Projects menu after BPMN for Mermaid, and BPMN for Cookies to the shared English Writings menu after The First Diagram is a Liar; regional draft menus are unchanged. The same day the BPMN for Mermaid card names the keyword process-map in place of bpmn-beta, in the canonical index and in both regional drafts. The December 31 update adds Agentic Endpoint Orchestration to the shared English Projects menu after Infusing a Soul, and adds its card to the canonical index and both regional drafts; regional draft menus are unchanged. On December 30 the homepage Custom GPT notice also changes from a scheduled retirement to a completed one, dated December 11, 2026, in the canonical homepage and in both regional drafts. On December 31 the About page states the completed degree and drops the current job title, and the Contact page links GitHub Discussions, and the Glee-fully card describes personalizable tools instead of custom GPTs, in the canonical pages, both regional drafts and the French, German and Spanish pages.",
   "previous_normalized_routes": {
     "/": "510e0a51d403488dbee7cee389a8d263758626ff0704f2b22a4376a8fab36eff",
     "/about/": "496ef054a86a062f502c408faef9b17b929a060d7482bafac96e3fa561716253",
@@ -10,10 +10,10 @@
     "/contact/": "83e25a7c1909e40aca5d5ea504bd2723487c99879a3041909f9e0c0bddc75627"
   },
   "normalized_routes": {
-    "/": "aece3bc4a6737d97de024bac49026dfe6f9500ecbf61bc6ed96e67a963888176",
-    "/about/": "6fdc9872b4eff21ce7d1e61ff3571797579943d7310535fd8e59cd324894f9ed",
-    "/projects/": "6ee719cec95a6a8c93243b670877089484bd9a9eeb6905b538937a8cf4cc832f",
-    "/contact/": "a49cbabc132584f35d9a4ec40d8ba20345dfa0a1ffeaae4287137774023985a0"
+    "/": "fc99fb47e444a954ec64554a47f60639c7613d825881aea59604ffee3439d8ee",
+    "/about/": "3df93deeae86b1baefd385d31eeb3b0dd92e8171b180c06242a49889d8a32bf8",
+    "/projects/": "eaac67bfaaf9aa86e7b662a8cf6599bf7c784ca0c07f35eb23a747d9d24702e5",
+    "/contact/": "9719102e244e6ec083532f4cfb0e6f5e84b222a462ac08875fc432f7923f61be"
   },
   "review_status": "source-change-reviewed",
   "human_native_approved": false,
