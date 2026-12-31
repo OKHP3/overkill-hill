@@ -1178,9 +1178,20 @@ esac
         self.assertIn('cancel-in-progress: false', deploy)
         self.assertEqual(group(deploy, context()), 'pages')
 
-    def test_standalone_and_reusable_push_do_not_collide(self):
+    def test_each_push_to_main_is_validated_exactly_once(self):
+        validate_triggers = re.search(r'(?ms)^on:\n(.*?)(?=^\S)', VALIDATE)[1]
+        self.assertNotRegex(validate_triggers, r'(?m)^  push:')
+        self.assertRegex(validate_triggers, r'(?m)^  workflow_call:')
+        pages_triggers = re.search(r'(?ms)^on:\n(.*?)(?=^\S)', PAGES)[1]
+        self.assertRegex(pages_triggers, r'(?m)^  push:\n    branches: \[main\]$')
+        self.assertIn('uses: ./.github/workflows/validate.yml', job(PAGES, 'validate'))
+
+    def test_manual_and_release_validation_do_not_collide(self):
         source = job(VALIDATE, 'validate')
-        self.assertNotEqual(group(source, context()), group(source, context(workflow='Publish GitHub Pages')))
+        self.assertNotEqual(
+            group(source, context(event_name='workflow_dispatch')),
+            group(source, context(workflow='Publish GitHub Pages')),
+        )
 
     def test_rapid_pushes_and_old_rerun_do_not_cancel_latest(self):
         source = job(VALIDATE, 'validate')
