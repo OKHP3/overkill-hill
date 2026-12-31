@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- ========================================
+       METADATA: Core Document & Character Set
+       ======================================== -->
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="strict-origin-when-cross-origin" name="referrer"/><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-1KvOIJDoxfnw5aUByfk2o80E9c6/qEUIZ0hUwvm01XE=' 'sha256-3Cackdtp7Do2OrDkhZ8HQxibdFsvQhw0sUCB/9aSLkI=' 'sha256-6DuhTBpiipuy9jERXvPLChPCwm7AsB7YeVZHJ5ksPQk=' 'sha256-7cBx9QY/Bh31VpbxxCQoRsGJ3skKVq33jJgT/WH+yDc=' 'sha256-8ER2+OkzKCugkK7Vm/Uk9Q8wG9+QfLmIBVTgWlN7/mg=' 'sha256-99UQai5rp0hhaOiU/AJWBeJOyVoO6s+t372hxKjIioY=' 'sha256-Bitsq8aogisd1V7uSqg6IDHsxqqr6xPyMGEEB6EDBYo=' 'sha256-Dt2gj8QI0GHTnQZpQbGdHujIgwdIxlzk14DY3nGy4sI=' 'sha256-Eewh7H9ZxGXhOROAT6ITI6PCzUI/Re68kTe6NDdRHSs=' 'sha256-FIbAjLPhrxn+tkhBj80dTe8aQixOKjtSq44SIFGmQmg=' 'sha256-HRW8LB0bC8jGPFqhckbf7oNX2EoN2G4WRGh/MmjguSM=' 'sha256-J/vneuEsWSj5XLlsAovY/jIU503IfRySbtkL77I1j6U=' 'sha256-MFYz70iy3U337WGDTrlJD5y3SPjHty4x4xiNwwt3eXM=' 'sha256-SEHWdY59isAzkbHGHWllo65NDvHkHxeUkDe5F3kHRQY=' 'sha256-WS9/fVEmfzSXpaSEFPNR8prA0c9uRG/id28yOzUFarI=' 'sha256-WWf3hBnOj3Rat/lZq/+EP01wLY+BbdDtt5GC8wVX0Vg=' 'sha256-bQeG3wkgT3Z17xF+L0egnr+92D4uADxrE7UZvPoCz/E=' 'sha256-c8+Y6wc9k9NUyn1EY/aJ34yodseL+FSVRa1rqSO0TVg=' 'sha256-eElepNhwMvvfCjchYRv4kRz2yAJ1Mdu2Rc5r0x+pLl0=' 'sha256-h3MviqQvY0Uwcgm9pQwXNx2B0853JumxOwz+7mBrC9w=' 'sha256-lACe5Z6lV8M72Ishex7GHpBbGCKsWl8442uFL1FcLpk=' 'sha256-lG5L5JGmk+7GMLTxnSEVvCm2WFTIrX6/IqL71llxl8I=' 'sha256-rqaRGL2FQCzMo2EsU6wZ1nisKZVnwinOLLIo/Aazf9w=' 'sha256-vMipR6Pj+J1+uzPBaR4tLBFZWq18gxHQrsF4Yl9osVQ=' 'sha256-wBcOJ/YnBvIVcoHaS1Hof0u/IrpkD4IR2zSxMB3DD1k=' 'sha256-z+kbhAfYnais1UUyDCDwulWuXH8+RLiV94ugXlzKRl8='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; style-src-attr 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://overkillhill.com https://*.github.io https://avatars.githubusercontent.com https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://okhp3.github.io; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests" /><meta content="English" name="language"/>
+<!-- ========================================
+       METADATA: Primary Title & Description
+       ======================================== -->
+<title>ReFolDec: The Recursively Folding Codec | OverKill Hill P³™</title>
+<meta content="A framework for growing a rough idea into finished work and opening finished work back up into parts you can reuse, across writing, processes and diagrams." name="description"/>
+<meta content="ReFolDec, Recursively Folding Codec, fold and unfold, maturation and inversion, xMIE, idea development, plot development, process capture, writing framework, AI writing prompts, OverKill Hill P³™" name="keywords"/>
+<meta content="OverKill Hill P³™" name="author"/>
+<meta content="OverKill Hill P³™" name="creator"/>
+<meta content="OverKill Hill P³™" name="publisher"/>
+<!-- ========================================
+       METADATA: Open Graph (Social Sharing)
+       ======================================== -->
+<meta content="ReFolDec: The Recursively Folding Codec | OverKill Hill P³™" property="og:title"/>
+<meta content="A framework for growing a rough idea into finished work and opening finished work back up into parts you can reuse, across writing, processes and diagrams." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://overkillhill.com/projects/refoldec/" property="og:url"/>
+<meta content="https://overkillhill.com/assets/img/og/murderbird-v2-brand-share-1200x630.png" property="og:image"/>
+<meta content="OverKill Hill P³™: a bronze CRT computer against blueprint lines and forge colors." property="og:image:alt"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="image/png" property="og:image:type"/>
+<meta content="OverKill Hill P³™" property="og:site_name"/>
+<meta content="en_US" property="og:locale"/>
+
+<!-- ========================================
+       METADATA: Twitter Card (X Social)
+       ======================================== -->
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="ReFolDec: The Recursively Folding Codec | OverKill Hill P³™" name="twitter:title"/>
+<meta content="A framework for growing a rough idea into finished work and opening finished work back up into parts you can reuse, across writing, processes and diagrams." name="twitter:description"/>
+<meta content="https://overkillhill.com/assets/img/og/murderbird-v2-brand-share-1200x630.png" name="twitter:image"/>
+<meta content="OverKill Hill P³™: a bronze CRT computer against blueprint lines and forge colors." name="twitter:image:alt"/>
+<meta content="@OverKillHillP3" name="twitter:site"/>
+<meta content="@OverKillHillP3" name="twitter:creator"/>
+<!-- ========================================
+       METADATA: Search & Crawling
+       ======================================== -->
+<meta content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" name="robots"/>
+<meta content="index, follow" name="googlebot"/>
+<meta content="index, follow" name="bingbot"/>
+<meta content="7 days" name="revisit-after"/>
+<link href="/humans.txt" rel="author"/>
+<link href="https://overkillhill.com/projects/refoldec/" rel="canonical"/>
+<link href="https://overkillhill.com/projects/refoldec/" hreflang="en" rel="alternate"/><link href="/feed.xml" rel="alternate" title="OverKill Hill P³™ writing feed" type="application/atom+xml"/>
+<!-- ========================================
+       METADATA: Color Scheme & Theme
+       ======================================== -->
+<meta content="#2a2320" name="theme-color"/>
+<meta content="dark light" name="color-scheme"/>
+<!-- ========================================
+       METADATA: Web App & PWA
+       ======================================== -->
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<!-- ========================================
+       FAVICONS: Multi-Format Icon Support
+       ======================================== -->
+<link href="/assets/img/favicons/murderbird-v2-icon-browser-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/assets/img/favicons/murderbird-v2-icon-browser-16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="/assets/img/favicons/murderbird-v2-icon-browser-48.png" rel="icon" sizes="48x48" type="image/png"/>
+<link href="/assets/img/favicons/murderbird-v2-icon-opaque-180.png" rel="apple-touch-icon" sizes="180x180" type="image/png"/>
+<link href="/assets/img/favicons/murderbird-v2-icon.ico" rel="icon" sizes="any"/>
+<link href="/site.webmanifest" rel="manifest"/>
+<!-- ========================================
+       STYLESHEETS & FONTS
+       ======================================== -->
+<!-- AUTOGEN:SELF-HOSTED-FONTS -->
+<!-- OverKill Hill P³ fonts are loaded by the shared theme stylesheet. -->
+<link href="https://www.googletagmanager.com" rel="dns-prefetch"/>
+<script>!function(){var s=null;try{s=localStorage.getItem("okh-theme")}catch(e){s=null}document.documentElement.setAttribute("data-theme",s==="dark"||(s!=="light"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light")}();</script>
+<link href="/assets/css/theme.css?v=b51e10bd" rel="stylesheet"/>
+<script type="speculationrules">
+    {
+      "prefetch": [
+        { "source": "document", "where": { "and": [
+          { "href_matches": "/*" },
+          { "not": { "selector_matches": "[rel~=nofollow]" } },
+          { "not": { "href_matches": "/*.{png,jpg,jpeg,webp,svg,ico,gif,pdf,zip}" } }
+        ]}, "eagerness": "moderate" }
+      ]
+    }
+    </script>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-VJ1BKXS27H"></script>
+<script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-VJ1BKXS27H');
+    </script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://overkillhill.com/#organization",
+  "name": "OverKill Hill P³™",
+  "url": "https://overkillhill.com/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://overkillhill.com/assets/img/favicons/murderbird-v2-icon-1024.png",
+    "width": 1024,
+    "height": 1024
+  },
+  "sameAs": [
+    "https://www.linkedin.com/company/overkillhillp3",
+    "https://facebook.com/OverKillHillP3/",
+    "https://x.com/OverKillHillP3",
+    "https://www.youtube.com/@OverKillHillP3",
+    "https://ko-fi.com/overkillhillp3",
+    "https://pro.fiverr.com/s/VYKPpoB"
+  ]
+}
+</script>
+</head>
+
+<body class="projects-main">
+  <a class="okh-skip-link" href="#main">Skip to main content</a>
+<header class="site-header" id="top">
+<div class="container">
+<div class="logo">
+<a aria-label="OverKill Hill P³ home" href="/">
+<img alt="OverKill Hill P³" height="40" loading="eager" src="/assets/img/murderbird-v2-icon-nav-96.png" width="40"/>
+<span class="sr-only">OverKill Hill P³™ Home</span>
+</a>
+</div>
+<nav aria-label="Primary" class="primary-nav" id="navigation">
+<ul>
+<li><a href="/#forge">The Forge</a></li>
+<li class="has-submenu">
+<a data-current-family="" href="/projects/">Our Projects</a>
+<ul class="submenu">
+<li><a href="/skillz-forge/">Skillz Forge</a></li>
+<li><a href="/skillz-forge/skillz-shield/">Skillz Shield</a></li>
+<li><a href="/projects/found-ry/">Found‑Rᵧ</a></li>
+<li><a href="/projects/mermaid-theme-builder/">Mermaid Theme Builder</a></li>
+<li><a href="/projects/bpmn-for-mermaid/">BPMN for Mermaid</a></li>
+<li><a href="/projects/bpmn-for-mermaid/two-cookies-one-kitchen/">Two Cookies, One Kitchen</a></li>
+<li><a href="/projects/diagram-truth/">Diagram Truth</a></li>
+<li><a aria-current="page" href="/projects/refoldec/">ReFolDec</a></li>
+<li><a href="/projects/mac-studio-local-ai-workbench/">Mac Studio Local AI Workbench</a></li>
+<li><a href="/projects/safety-of-the-ai-shoal/">Safety of the [AI] Shoal</a></li>
+<li><a href="/projects/infusing-a-soul/">Infusing a Soul</a></li>
+<li><a href="/projects/agentic-endpoint-orchestration/">Agentic Endpoint Orchestration</a></li>
+<li><a href="/projects/abrahamic-reference-engine/">Abrahamic Reference Engine</a></li>
+<li><a href="/projects/murderbird-uncaged/">MurderBird: Uncaged</a></li>
+<li><a href="/projects/glee-fully-chai-chasers/">Glee-fully Chai Chasers</a></li>
+<li><a href="/projects/kierans-lifetrkr/">Kieran's LifeTrkr</a></li>
+<li><a href="/projects/telling-forward/">Telling Forward</a></li>
+</ul>
+</li>
+<!-- Writings cluster: Manifesto / MurderBird / Promptcraft / FDIAL -->
+<li class="has-submenu">
+<a href="/writings/">Writings</a>
+<ul class="submenu">
+<li><a href="/manifesto/">The Manifesto</a></li>
+<li><a href="/writings/murderbird/">The MurderBird</a></li>
+<li><a href="/prompt-forge/">The Prompt Forge</a></li>
+<li><a href="/writings/first-diagram-is-a-liar/">The First Diagram is a Liar</a></li>
+<li><a href="/writings/bpmn-for-cookies/">BPMN for Cookies</a></li>
+</ul>
+</li>
+<!-- About cluster: Universe / About / Contact / Legal -->
+<li class="has-submenu">
+<a href="/about/">About</a>
+<ul class="submenu">
+<li><a href="/universe/">OKHP³™ Universe</a></li>
+<li><a href="/about/">About OKHP³™</a></li>
+<li><a href="/contact/">Contact</a></li>
+<li><a href="/legal/">Legal</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+<button aria-controls="navigation" aria-expanded="false" class="nav-toggle">
+<span class="sr-only">Toggle navigation</span>
+<span class="bar"></span><span class="bar"></span><span class="bar"></span>
+</button>
+</div>
+<section aria-label="Forge update" class="site-specials site-specials--okh">
+<span class="site-specials-label">🔥Hot off the FORGE⚒️</span>
+<a class="site-specials-link" data-banner-release="v1.0" href="/writings/first-diagram-is-a-liar/#read-or-interact">The Final Cut is live: read the complete story or explore Diagram Truth, the interactive guide to more honest diagrams. Read or explore →</a>
+</section>
+</header>
+
+  <main id="main">
+<!-- HERO ────────────────────────────────────────────────── -->
+<section aria-labelledby="page-title" class="project-hero forge-masthead forge-masthead--project" data-status-presentation="disclosure"><div aria-hidden="true" class="brand-stripes brand-stripes--okh"></div><div aria-hidden="true" class="hero-blueprint-bg"></div><div class="container hero-inner">
+<nav aria-label="Breadcrumb" class="breadcrumb">
+<a href="/">overkillhill.com</a><span>/</span>
+<a href="/projects/">projects</a><span>/</span>
+<span>refoldec</span>
+</nav>
+<h1 id="page-title">ReFolDec</h1><p class="hero-sub">The line that runs through all of my ideas: rough thoughts fold up into finished work, and finished work unfolds into parts you can use again.</p><div data-project-status-disclosure="refoldec"><p data-project-status-brief="">Written method and rules; no software to run. Delivery unverified.</p><details><summary>Status and source</summary><!-- AUTOGEN:PROJECT-STATUS --><p data-project-status="refoldec"><span data-project-status-text="">Availability: Published framework page. Maturity: Written method and rules; no software to run. Evidence: The repository holds a framework paper, a fold contract and two made-up processes folded and unfolded by hand; the paper's tests have not been run. Delivery: unknown.</span> <a href="https://github.com/OKHP3/refoldec/blob/b0ba5401f42c9b87da89d7ad192ac99db1cc4d5a/README.md">Source record</a> (reviewed 2026-12-31).</p><!-- /AUTOGEN:PROJECT-STATUS --><div class="tag-row" data-project-labels="">
+<span class="tag tag--accent">Framework</span>
+<span class="tag">Open License</span>
+<span class="tag">Fold and Unfold</span>
+</div></details></div>
+<div class="hero-ctas">
+<a class="btn btn-primary" data-gtag-category="cta" data-gtag-event="refoldec_paper_open" data-gtag-label="hero" href="https://github.com/OKHP3/refoldec/blob/main/docs/maturation-and-inversion.md" rel="noopener noreferrer" target="_blank">Read the Paper</a>
+<a class="btn btn-quiet" href="#example">See an Example</a>
+<a class="btn btn-quiet" href="https://github.com/OKHP3/refoldec" rel="noopener noreferrer" target="_blank">View on GitHub</a>
+</div>
+</div></section>
+<section aria-labelledby="project-introduction-title" class="container content-section project-introduction"><h2 id="project-introduction-title">About the framework</h2><p>From the outside, my projects don't look related. There's a science fiction saga, a way to draw business processes in plain text, and a library of skills for AI agents. They all turn on the same problem: how to get from a rough thought to a finished piece without losing what I meant, and how to get back to the parts when the piece has to change.</p><p>ReFolDec is my name for the two moves I use on that problem, folding the work up and unfolding it again. It's a written method, a set of rules and a few worked examples you can check for yourself, with no app to launch.</p></section>
+<div class="container">
+<div class="project-layout">
+<div>
+<!-- THE NAME -->
+<div class="content-block card" data-search-index="" id="the-name">
+<div class="section-label">The Name</div>
+<h2>A codec for ideas</h2>
+<p>ReFolDec is short for Recursively Folding Codec. A codec is a matched pair of instructions, one that packs something up and one that opens it again, and most of them handle sound or video. This one handles ideas. Folding builds something finished out of rough material, and unfolding opens a finished piece so you can get at what's inside. The recursive part means that the parts from one round can start the next.</p>
+<p>My other words for the two directions are maturation and inversion, because an idea grows up in one direction and gets turned inside out in the other. Both came out of my writing. In June 2025 I had a tool for growing a plot line into chapters, and I asked what I'd have if I flipped it on its head and fed it finished prose. The folding name came a year later, after I'd seen the same two moves in business processes, diagrams and agent skills.</p>
+</div>
+<!-- THE ENGINES -->
+<div class="content-block" data-search-index="" id="engines">
+<div class="section-label">The Engines</div>
+<h2>Three pairs, two directions</h2>
+<p>I call each direction an engine, though what's in the repository today is a written method and not machinery. The engines come in pairs, and what changes from one pair to the next is the material you feed them. Writing came first, ideas came right behind it, and the last pair is the general case.</p>
+<div aria-label="The three engine pairs" class="data-table-wrap" role="region" tabindex="0">
+<table class="data-table">
+<thead>
+<tr><th scope="col">Material</th><th scope="col">Fold: maturation</th><th scope="col">Unfold: inversion</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>An idea or concept</strong></td><td><strong>cME</strong> grows a loose idea into a concept with some structure to it.</td><td><strong>cIE</strong> takes a concept apart, or turns it over to make a new one.</td></tr>
+<tr><td><strong>Prose</strong></td><td><strong>pME</strong> grows rough writing into finished text, one level at a time.</td><td><strong>pIE</strong> breaks finished text back into raw material.</td></tr>
+<tr><td><strong>Anything</strong></td><td><strong>xME</strong> folds raw material of any kind into finished work.</td><td><strong>xIE</strong> unfolds finished work into parts you can use again.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 class="u-mt-lg">Reading the letters</h3>
+<p>The first letter names the material, M is for maturation, I is for inversion and E is for engine. Put the last pair together and you get xMIE, which ends in the last three letters of my first name. I didn't plan that, and I still find it funny.</p>
+</div>
+<!-- THE EXAMPLE -->
+<div class="content-block card" data-search-index="" id="example">
+<div class="section-label">A Small Example</div>
+<h2>One page for the dog sitter</h2>
+<p>I made this one up, because the two moves are easier to see on something ordinary. Say I'm going away for the weekend and I have four loose notes: the dog eats twice a day, he takes a pill with breakfast, he hides under the bed when it storms, and the recycling goes out on Friday.</p>
+<h3>Folding it up</h3>
+<p>The loose idea is that somebody else could look after him. The concept engine (cME) grows that into something I can build on, which is one page that works for a person who has never met him. Then the prose engine (pME) turns my notes into sentences, in the order the day happens. Three of them make it onto the page. The recycling belongs on a different list, so I set it aside and keep it.</p>
+<p>The page also gains a line that none of my notes had: if you can't tell whether he swallowed the pill, call me before you give him another. It's a good line, and it's still something I added, so I mark it that way. Then I read the page over, decide that it's ready, and note what it came from.</p>
+<h3>Unfolding it again</h3>
+<p>A year later I open the finished page back up (pIE) to see what I can use again, and I label every part. "The pill goes in with breakfast" is found, because the page says so. The line about calling me is found too, and the mark on it says that it never came from my notes. "Breakfast matters more than dinner" is inferred, because I'm reading between the lines.</p>
+<p>The best part has no dog in it at all: if you can't tell, stop and ask instead of guessing. The page only says that about a pill, so the general version is inferred, and it could still go straight into an invoice review or a set of instructions for an AI agent.</p>
+<p>I can also turn the concept over (cIE). The opposite of a page for a stranger is one that only works when I'm in the room, and picturing it gives me a list of phrases to keep off the next page, starting with "the usual amount."</p>
+<div class="diagram-block">
+<h3>Once around the loop</h3>
+<div aria-describedby="refoldec-diagram-description" aria-label="The dog sitter example, folded and unfolded" class="mermaid" role="img">
+%%{init: {"layout":"dagre",'theme': 'classic-dark', 'themeVariables': {'edgeLabelBackground': '#181f26'}}}%%
+flowchart TB
+  Notes["Loose notes\nfour things to remember"]
+  Page[["The sitter's page\nthree notes, one added line"]]
+  Parts["Labeled parts\nfound or inferred"]
+  Notes ==&gt;|"fold"| Page
+  Page ==&gt;|"unfold"| Parts
+  Parts -.-&gt;|"start the next one"| Notes
+  style Notes fill:#2a2320,stroke:#c46a2c,color:#f5f0eb
+  style Page fill:#3d2f20,stroke:#c46a2c,color:#f5f0eb
+  style Parts fill:#2a2320,stroke:#c46a2c,color:#f5f0eb
+  linkStyle default stroke:#c46a2c
+</div>
+<p class="u-mt-md" id="refoldec-diagram-description"><strong>The diagram in words:</strong> Four loose notes fold into the sitter's page, which holds three of them and one added line. The page unfolds into parts, each labeled as found or inferred. A dotted arrow runs from the parts back to the notes, because a good part is raw material for the next piece.</p>
+</div>
+<h3>The rule underneath</h3>
+<p>Keep the two directions connected. When I open the page again I should find the notes that went into it, find what I added, and be able to say which is which. If I can't, something was lost or something was made up, and that matters even more when an AI tool did some of the folding.</p>
+</div>
+<!-- THE FAMILIES -->
+<div class="content-block" data-search-index="" id="families">
+<div class="section-label">Where It Sits</div>
+<h2>One theory over two families</h2>
+<p>ReFolDec is the theory, and two families of projects put it to use. One captures and draws how work gets done, and the other tells stories. They belong together because writing down a business process is a form of writing too. It has people, an order of events, decisions and an ending.</p>
+<h3>Diagramming and process capture</h3>
+<ul>
+<li><strong><a href="/projects/bpmn-for-mermaid/">BPMN for Mermaid</a></strong> turns a conversation about work into a written record and a process diagram.</li>
+<li><strong><a href="/projects/mermaid-theme-builder/">Mermaid Theme Builder</a></strong> takes care of how a diagram looks and whether you can read it.</li>
+<li><strong><a href="/projects/diagram-truth/">Diagram Truth</a></strong> and its essay, <a href="/writings/first-diagram-is-a-liar/">The First Diagram Is Usually a Liar</a>, ask whether you should believe the diagram.</li>
+<li><strong><a href="/projects/pathscrib-r/">PathScrib‑R</a></strong> is the 2025 agent that came before them, kept as a record.</li>
+</ul>
+<h3 class="u-mt-lg">Writing and plot management</h3>
+<ul>
+<li><strong><a href="/projects/telling-forward/">Telling Forward</a></strong> is a storytelling platform, still a prototype. The design of its concept board draws on the two directions, and that link is in the design documents today, not in shared code.</li>
+<li><strong><a href="/writings/magnus-saga/">Magnus Progenitor Saga</a></strong> and its nonfiction companion, <a href="/writings/biases-as-constants/">Biases as Constants</a>, are where the engines took shape. Neither is published yet, so those pages are placeholders.</li>
+</ul>
+<h3 class="u-mt-lg">Shared by both</h3>
+<p><a href="/skillz-forge/">Skillz Forge</a> is the public catalog for the agent skills. The <a href="https://github.com/OKHP3/refoldec/blob/main/ECOSYSTEM.md#the-family-map" rel="noopener noreferrer" target="_blank">family map</a> in the repository shows how everything connects and what each project owns.</p>
+</div>
+<!-- WHAT EXISTS -->
+<div class="content-block card" data-search-index="" id="what-exists">
+<div class="section-label">Honest Status</div>
+<h2>What exists today, and what doesn't</h2>
+<p>I built this on my own projects and I use it there, which counts as experience and not as proof. The table follows the repository as it stood on December 31, 2026.</p>
+<div aria-label="What exists in ReFolDec and what does not" class="data-table-wrap" role="region" tabindex="0">
+<table class="data-table">
+<thead>
+<tr><th scope="col">Piece</th><th scope="col">Where it stands</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>The method</strong></td><td>Written down. <a href="https://github.com/OKHP3/refoldec/blob/main/docs/maturation-and-inversion.md" rel="noopener noreferrer" target="_blank">The paper</a> is at version 2.0, with steps, examples and prompts you can paste into an AI tool.</td></tr>
+<tr><td><strong>The strict rules</strong></td><td>Written for one kind of material. <a href="https://github.com/OKHP3/refoldec/blob/main/FOLD-CONTRACT.md" rel="noopener noreferrer" target="_blank">The fold contract</a> says what has to survive when a process moves between a diagram, its code, its documentation and its agent instructions.</td></tr>
+<tr><td><strong>A worked proof</strong></td><td><a href="https://github.com/OKHP3/refoldec/blob/main/docs/proof/minimal-fold-loop.md" rel="noopener noreferrer" target="_blank">Two small made-up processes</a>, folded, unfolded and compared by hand. The names, roles, connections, branches and governance tags matched in both.</td></tr>
+<tr><td><strong>Agent skills</strong></td><td>In the repository. Their packaging has been checked, and how well they do the job is still mostly untested.</td></tr>
+<tr><td><strong>Software that folds for you</strong></td><td>None. I've put it off on purpose until the projects that would use it settle.</td></tr>
+<tr><td><strong>Story and plot tools</strong></td><td>None yet, though that's where this is headed.</td></tr>
+<tr><td><strong>Evidence that it works better</strong></td><td>None yet. I haven't tested it against another method. The paper lists five tests that could count against this one, and none of them has been run.</td></tr>
+<tr><td><strong>The other projects</strong></td><td>Related, and not certified. None of them has been checked against the fold contract.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- READ MORE -->
+<div class="content-block" data-search-index="" id="read-more">
+<div class="section-label">Read More</div>
+<h2>Where to go next</h2>
+<p>Start with <a href="https://github.com/OKHP3/refoldec/blob/main/docs/maturation-and-inversion.md" rel="noopener noreferrer" target="_blank">Maturation and Inversion</a> if you want the method. It carries a story, a single fact and a business process through both directions, and it credits the people who got to several of these ideas before I did. The <a href="https://github.com/OKHP3/refoldec/blob/main/docs/glossary.md" rel="noopener noreferrer" target="_blank">glossary</a> helps if the vocabulary gets thick.</p>
+<p>The framework is free to use, change and build on, with credit, under <a href="https://github.com/OKHP3/refoldec/blob/main/LICENSE" rel="noopener noreferrer" target="_blank">Creative Commons Attribution 4.0</a>. The code is under the MIT License, and each agent skill names its own. If you try it and it breaks, <a href="/contact/">tell me where</a>.</p>
+</div>
+</div>
+<aside aria-label="Project information" class="sidebar-rail">
+<div class="sidebar-meta">
+<details class="project-record"><summary>Project details</summary><div class="meta-row">
+<div class="meta-item"><span class="meta-key">Type</span><span class="meta-val">Framework and written method</span></div>
+<div class="meta-item"><span class="meta-key">Named</span><span class="meta-val">June 13, 2026</span></div>
+<div class="meta-item"><span class="meta-key">Paper</span><span class="meta-val">Version 2.0, December 28, 2026</span></div>
+<div class="meta-item"><span class="meta-key">Software</span><span class="meta-val">None to run or launch</span></div>
+<div class="meta-item"><span class="meta-key">License</span><span class="meta-val">CC BY 4.0 for the framework, MIT for scripts and tests</span></div>
+<div class="meta-item"><span class="meta-key">Affiliation</span><span class="meta-val">A personal project, independent of Mermaid</span></div>
+</div></details>
+<div class="sidebar-links">
+<a class="sidebar-link" href="https://github.com/OKHP3/refoldec/blob/main/docs/maturation-and-inversion.md" rel="noopener noreferrer" target="_blank">◻ The paper on GitHub</a>
+<a class="sidebar-link" href="https://github.com/OKHP3/refoldec" rel="noopener noreferrer" target="_blank">◈ ReFolDec repository</a>
+<a class="sidebar-link" href="https://github.com/OKHP3/refoldec/blob/main/ECOSYSTEM.md#the-family-map" rel="noopener noreferrer" target="_blank">◇ The family map</a>
+</div>
+</div>
+<div class="sidebar-related" id="toc-widget">
+<div class="section-label">On This Page</div>
+<ul class="toc-list">
+<li><a href="#the-name">The Name</a></li>
+<li><a href="#engines">The Engines</a></li>
+<li><a href="#example">A Small Example</a></li>
+<li><a href="#families">Where It Sits</a></li>
+<li><a href="#what-exists">Honest Status</a></li>
+<li><a href="#read-more">Where to Go Next</a></li>
+</ul>
+</div>
+<div class="sidebar-related">
+<div class="section-label">From the Hill</div>
+<ul>
+<li><a href="/projects/bpmn-for-mermaid/">BPMN for Mermaid</a></li>
+<li><a href="/projects/telling-forward/">Telling Forward</a></li>
+<li><a href="/projects/diagram-truth/">Diagram Truth</a></li>
+<li><a href="/skillz-forge/">Skillz Forge</a></li>
+<li><a href="/projects/">All OverKill Hill Projects</a></li>
+</ul>
+</div>
+</aside>
+</div>
+</div>
+
+  </main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-column">
+<h3>OverKill <wbr/>Hill P³™</h3>
+<p>Protocol-first AI systems design: local inference, multi-model coordination, and the governance layer the platforms forgot to build.</p>
+</div>
+<div class="footer-column">
+<h4>Navigation</h4>
+<ul>
+<li><a href="/#forge">The Forge</a></li>
+<li><a href="/universe/">P³ Universe</a></li>
+<li><a href="/manifesto/">The Manifesto</a></li>
+<li><a href="/projects/">Our Projects</a></li>
+<li><a href="/capability-transition/">Capability transition</a></li>
+<li><a href="/writings/">Writings</a></li>
+<li><a href="/about/">About OKH P³</a></li>
+<li><a href="/contact/">Contact OKH P³</a></li>
+<li><a href="/legal/">Legal</a></li>
+</ul>
+</div>
+<div class="footer-column">
+<h4>Connect</h4>
+<ul>
+<li><a href="mailto:contact@overkillhill.com">contact@<wbr/>overkillhill.com</a></li>
+<li><a href="https://ko-fi.com/overkillhillp3" rel="noopener noreferrer" target="_blank">Ko-fi</a></li>
+<li><a href="https://pro.fiverr.com/s/VYKPpoB" rel="noopener noreferrer" target="_blank">Fiverr</a></li>
+<li><a href="https://www.linkedin.com/company/overkillhillp3" rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
+<li><a href="https://facebook.com/OverKillHillP3/" rel="noopener noreferrer" target="_blank">Facebook</a></li>
+<li><a href="https://x.com/OverKillHillP3" rel="noopener noreferrer" target="_blank">X (Twitter)</a></li>
+<li><a href="https://www.youtube.com/@OverKillHillP3" rel="noopener noreferrer" target="_blank">YouTube</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span class="footer-built-with">Built with <a href="https://replit.com/refer/overkillhillp3/" rel="noopener noreferrer" target="_blank">Replit</a></span>
+<p class="footer-copyright">© <span id="current-year"></span> OverKill Hill P³™. All rights reserved.</p>
+<span></span>
+</div>
+</footer>
+
+    <script src="/assets/js/app.js?v=8b23d469"></script>
+<script src="/assets/js/mermaid-init.js?v=b918f06c" type="module"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "ReFolDec",
+  "alternateName": "Recursively Folding Codec",
+  "headline": "ReFolDec: a codec for ideas",
+  "description": "A framework for growing a rough idea into finished work and opening finished work back up into parts you can reuse, across writing, processes and diagrams.",
+  "url": "https://overkillhill.com/projects/refoldec/",
+  "image": "https://overkillhill.com/assets/img/og/murderbird-v2-brand-share-1200x630.png",
+  "creativeWorkStatus": "Written framework; no software",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "inLanguage": "en-US",
+  "author": {
+    "@id": "https://overkillhill.com/#organization"
+  },
+  "isBasedOn": "https://github.com/OKHP3/refoldec"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "OverKill Hill P³™",
+      "item": "https://overkillhill.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Projects",
+      "item": "https://overkillhill.com/projects/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "ReFolDec",
+      "item": "https://overkillhill.com/projects/refoldec/"
+    }
+  ]
+}
+</script>
+
+</body>
+</html>
