@@ -1,7 +1,7 @@
 {
   "site": "https://overkillhill.com",
   "generated": "static",
-  "count": 219,
+  "count": 231,
   "entries": [
     {
       "url": "/",
@@ -719,6 +719,7 @@
         "Mac Studio Local AI Workbench",
         "SHOAL",
         "Infusing a Soul",
+        "Agentic Endpoint Orchestration",
         "Prompt Forge",
         "MurderBird: Uncaged",
         "Glee-fully Chai Chasers",
@@ -838,6 +839,140 @@
       "headings": [],
       "body": "What This Is Not A reference engine. Not a religion. This project is not: -- a devotional assistant -- a preacher or a moral authority -- an apologetics engine or debate platform -- a tradition-ranking tool -- a replacement for clergy, scholars, or religious communities -- a claim that all traditions mean the same thing It is a reference engine. It helps you find text, compare themes, and understand context. What you do with that is up to you.",
       "parent": "/projects/abrahamic-reference-engine/"
+    },
+    {
+      "url": "/projects/agentic-endpoint-orchestration/",
+      "title": "Agentic Endpoint Orchestration | OverKill Hill P³™",
+      "category": "Project",
+      "description": "A research concept: one local agent that tracks authorized work across several computers and brings back only the decisions that need a person.",
+      "headings": [
+        "About this concept",
+        "Which one of these needs me?",
+        "Who may authorize this?",
+        "Installing nothing is about compatibility",
+        "Three choices that get mixed together",
+        "How the pieces would fit",
+        "A status is only worth its evidence",
+        "Most of the parts already exist",
+        "What I'd test first, and what would stop me",
+        "The roadmap, with exits",
+        "A new question for the reef",
+        "Read the brief, or tell me what I missed",
+        "Still running",
+        "Finished",
+        "Needs me",
+        "Can't tell",
+        "One conductor, separate computers",
+        "False finishes",
+        "Missed decisions",
+        "Time to notice",
+        "My time spent checking",
+        "What hasn't been shown",
+        "SHOAL",
+        "Mac Studio Workbench",
+        "Infusing a Soul",
+        "Skillz Forge"
+      ],
+      "body": "Availability: Published research concept. Maturity: Research concept; no working system and no tested hardware. Evidence: The December 28, 2026 brief records a proposal, prior art and an evaluation plan; nothing has been built or measured. Delivery: unknown. overkillhill.com / projects / agentic-endpoint-orchestration Research concept · December 2026 Agentic Endpoint Orchestration Three computers are working and one of them needs me. I'd like the desk to tell me which one. Research concept; no working system and no tested hardware. Delivery unverified. Status and source Availability: Published research concept. Maturity: Research concept; no working system and no tested hardware."
+    },
+    {
+      "url": "/projects/agentic-endpoint-orchestration/#architecture",
+      "title": "How the pieces would fit — Agentic Endpoint Orchestration | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Architecture · Proposed How the pieces would fit The Mac Studio would hold the conductor, the MacBook and the ASUS would carry on with their own work, and I'd look at one list instead of three screens.",
+      "headings": [],
+      "body": "Architecture · Proposed How the pieces would fit The Mac Studio would hold the conductor, the MacBook and the ASUS would carry on with their own work, and I'd look at one list instead of three screens. One conductor, separate computers This is a drawing of a proposal. The arrows show what would be allowed to pass, not connections that exist today. %%{init: {\"layout\":\"dagre\",\"look\":\"classic\",'theme': 'classic-dark', 'themeVariables': {'edgeLabelBackground': '#181f26'}}}%% flowchart TB You[\"👤 Operator\\ngoals · decisions · takeover\"] Conductor[[\"🪸 Conductor\\nroutes tasks · checks permission\"]] List[\"Task list\\nstatus · evidence · exceptions\"] Models[\"Models\\nlocal or approved\"] Method[\"Identity and procedures\"] You -->|\"goals and limits\"| Conductor Models --> Conductor Method --> Conductor…",
+      "parent": "/projects/agentic-endpoint-orchestration/"
+    },
+    {
+      "url": "/projects/agentic-endpoint-orchestration/#brief",
+      "title": "Read the brief, or tell me what I missed — Agentic Endpoint Orchestration | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Source and Contact Read the brief, or tell me what I missed The research brief in the SHOAL repository is the source for this page. It carries the longer argument, the full reading list and the open questions, and its…",
+      "headings": [],
+      "body": "Source and Contact Read the brief, or tell me what I missed The research brief in the SHOAL repository is the source for this page. It carries the longer argument, the full reading list and the open questions, and its history on GitHub shows every revision. If you build one of the tools above, run a lab full of machines, or know of a project that belongs in that table, I'd like to hear from you . SHOAL brought the intelligence to every screen. This asks whether it can bring my attention back to the one that matters.",
+      "parent": "/projects/agentic-endpoint-orchestration/"
+    },
+    {
+      "url": "/projects/agentic-endpoint-orchestration/#experiment",
+      "title": "What I'd test first, and what would stop me — Agentic Endpoint Orchestration | OverKill Hill P³™",
+      "category": "Project",
+      "description": "The Evidence Plan What I'd test first, and what would stop me The first experiment only watches. It uses made-up tasks with known outcomes, on screens that hold nothing private, and it compares three ways of keeping up:…",
+      "headings": [],
+      "body": "The Evidence Plan What I'd test first, and what would stop me The first experiment only watches. It uses made-up tasks with known outcomes, on screens that hold nothing private, and it compares three ways of keeping up: switching between computers by hand, seeing the screens side by side, and reading a short list of exceptions. Some of those screens are there to fool it, including a frozen picture, a lost connection, and a window that announces it's finished when it isn't. 01 False finishes How often it says \"done\" too early. This is the number that matters most. 02 Missed decisions How often something waited on me and the list didn't say so. 03 Time to notice How long it takes for a real change to become a useful alert.",
+      "parent": "/projects/agentic-endpoint-orchestration/"
+    },
+    {
+      "url": "/projects/agentic-endpoint-orchestration/#family",
+      "title": "A new question for the reef — Agentic Endpoint Orchestration | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Where It Belongs A new question for the reef SHOAL began by letting every screen in the house reach one shared AI computer. AEO turns that around and asks whether the shared computer can look back out across those…",
+      "headings": [],
+      "body": "Where It Belongs A new question for the reef SHOAL began by letting every screen in the house reach one shared AI computer. AEO turns that around and asks whether the shared computer can look back out across those screens, where it's been allowed to, and help coordinate the work. The parts it would lean on already have pages of their own. 🪸 SHOAL The parent idea: one reef that runs the models, and every device that reaches it. 🖥️ Mac Studio Workbench The compute, with a dated record of what ran on it and what didn't. 🔥 Infusing a Soul Identity, procedures and the Night Shift, a queue that ends in a short brief. 🛠️ Skillz Forge Reusable skills that an agent can load, inspect and share.",
+      "parent": "/projects/agentic-endpoint-orchestration/"
+    },
+    {
+      "url": "/projects/agentic-endpoint-orchestration/#honest-status",
+      "title": "A status is only worth its evidence — Agentic Endpoint Orchestration | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Honest Status A status is only worth its evidence The whole idea falls apart if the list says \"done\" when the work isn't. My model honesty tests already showed that a local model will sometimes report work it never did,…",
+      "headings": [],
+      "body": "Honest Status A status is only worth its evidence The whole idea falls apart if the list says \"done\" when the work isn't. My model honesty tests already showed that a local model will sometimes report work it never did, so a finished task here has to be backed by something other than the agent's own word. State What has to be true What I'd see Running A fresh view shows the assigned work moving. Nothing, unless I ask. Looks finished The screen suggests that the task is complete. Still provisional, while an allowed check runs. Finished A success test agreed in advance has passed. One short receipt. Blocked A fresh view shows an error or something missing. The reason, and what I'm allowed to do about it. Needs a decision Only a person can answer what's on the screen.",
+      "parent": "/projects/agentic-endpoint-orchestration/"
+    },
+    {
+      "url": "/projects/agentic-endpoint-orchestration/#no-install",
+      "title": "Installing nothing is about compatibility — Agentic Endpoint Orchestration | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Compatibility Installing nothing is about compatibility With the permission question answered, a practical one follows. Some computers can't easily take another agent: a test machine that has to stay exactly as it was,…",
+      "headings": [],
+      "body": "Compatibility Installing nothing is about compatibility With the permission question answered, a practical one follows. Some computers can't easily take another agent: a test machine that has to stay exactly as it was, a system that hasn't finished booting, or a mix of operating systems that no single client covers. So the concept keeps one path open where the watched computer runs nothing new. A hardware bridge receives its display signal and shows up as an ordinary keyboard and mouse, the way a KVM does. That property makes a computer reachable, and it doesn't make anything allowed. If an owner restricts outside hardware or automation, the next step is to ask the owner.",
+      "parent": "/projects/agentic-endpoint-orchestration/"
+    },
+    {
+      "url": "/projects/agentic-endpoint-orchestration/#prior-art",
+      "title": "Most of the parts already exist — Agentic Endpoint Orchestration | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Prior Art Most of the parts already exist I didn't invent the KVM, the single-cable bridge, the idea of giving an agent the controls or the one screen that watches several computers.",
+      "headings": [],
+      "body": "Prior Art Most of the parts already exist I didn't invent the KVM, the single-cable bridge, the idea of giving an agent the controls or the one screen that watches several computers. The people behind these projects did that work, and it's the reason the next question can be asked at all. Each row links to what the maker says about its own product. Project What its maker documents What this research still has to ask PiKVM Switch One PiKVM can view and control several computers, up to 20 ports, with one selected at a time for video and USB. How to follow computers that aren't the one selected. ATEN CM1284 Four video sources on one screen, including a quad view. Whether a list of exceptions beats simply seeing every screen at once.",
+      "parent": "/projects/agentic-endpoint-orchestration/"
+    },
+    {
+      "url": "/projects/agentic-endpoint-orchestration/#roadmap",
+      "title": "The roadmap, with exits — Agentic Endpoint Orchestration | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Planned, Not Promised The roadmap, with exits Each stage has to earn the next one, and any of them can end the project. Stopping because somebody else already solved it would count as a good result.",
+      "headings": [],
+      "body": "Planned, Not Promised The roadmap, with exits Each stage has to earn the next one, and any of them can end the project. Stopping because somebody else already solved it would count as a good result. Stage What it should produce I'd stop if 1. Map the field A current list of existing work and the gaps in it. The first pass is in the December 28 brief. An existing project already answers the question. 2. Made-up screens Counts from all three ways of keeping up, including the misses. It can't tell the states apart, or it costs me more effort than switching. 3. My own desk, watching only Two of my computers seen independently, with nothing installed on either. The hardware isn't compatible, or viewing can't be separated from control. 4.",
+      "parent": "/projects/agentic-endpoint-orchestration/"
+    },
+    {
+      "url": "/projects/agentic-endpoint-orchestration/#three-choices",
+      "title": "Three choices that get mixed together — Agentic Endpoint Orchestration | OverKill Hill P³™",
+      "category": "Project",
+      "description": "The Design Premise Three choices that get mixed together Most agent tools start by asking which model to use. Once several computers are involved there are three separate choices to make, and treating them as one is how…",
+      "headings": [],
+      "body": "The Design Premise Three choices that get mixed together Most agent tools start by asking which model to use. Once several computers are involved there are three separate choices to make, and treating them as one is how work lands in the wrong place. Choice The question What it depends on Model Which one should reason about this? Accuracy, context size, cost, speed, and where the information is allowed to go. Agent Who should do the work? Skills and tools. It might be a coding agent, a local research agent, or an organization's own approved assistant. Endpoint Where should it happen? Which authorized computer has the right applications, files and permissions.",
+      "parent": "/projects/agentic-endpoint-orchestration/"
+    },
+    {
+      "url": "/projects/agentic-endpoint-orchestration/#which-one",
+      "title": "Which one of these needs me? — Agentic Endpoint Orchestration | OverKill Hill P³™",
+      "category": "Project",
+      "description": "The Problem Which one of these needs me? I have three computers of my own on my desk: a Mac Studio, a MacBook Pro and an ASUS laptop. I also have a physical KVM and more than one monitor, so getting my hands onto the…",
+      "headings": [],
+      "body": "The Problem Which one of these needs me? I have three computers of my own on my desk: a Mac Studio, a MacBook Pro and an ASUS laptop. I also have a physical KVM and more than one monitor, so getting my hands onto the right machine isn't the hard part. The hard part is knowing which machine that is. I toggle over to one and it's still running, toggle to the next and it's finished, and then find out that the third has been waiting on me for an answer. A KVM lets one person share a keyboard, a screen and a mouse across several computers. It does that job well, but it can't tell me where to look, and my attention runs out long before the computers do. People who run servers already have tools for this.",
+      "parent": "/projects/agentic-endpoint-orchestration/"
+    },
+    {
+      "url": "/projects/agentic-endpoint-orchestration/#who-decides",
+      "title": "Who may authorize this? — Agentic Endpoint Orchestration | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Who Decides Who may authorize this? Before asking what an agent could do with another computer, the design has to ask who gets to say yes.",
+      "headings": [],
+      "body": "Who Decides Who may authorize this? Before asking what an agent could do with another computer, the design has to ask who gets to say yes. Looking at a screen, photographing it and handing that picture to another piece of software are three different acts, and permission for the first one doesn't carry over to the other two. A password shows who signed in. It doesn't show that the computer's owner agreed to have an outside agent watching. Whose computer Who says yes Where it stands here My own three I do The first test environment, using made-up tasks only. A hardware or software test lab The lab's owner Possible later, with no production or customer data on the screens. IT support and staging The device owner, inside its own procedures Possible later.",
+      "parent": "/projects/agentic-endpoint-orchestration/"
     },
     {
       "url": "/projects/bfs-framing-intelligent-futures/",

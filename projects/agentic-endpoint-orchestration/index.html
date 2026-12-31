@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- ========================================
+       METADATA: Core Document & Character Set
+       ======================================== -->
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="strict-origin-when-cross-origin" name="referrer"/><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-3Cackdtp7Do2OrDkhZ8HQxibdFsvQhw0sUCB/9aSLkI=' 'sha256-6DuhTBpiipuy9jERXvPLChPCwm7AsB7YeVZHJ5ksPQk=' 'sha256-7cBx9QY/Bh31VpbxxCQoRsGJ3skKVq33jJgT/WH+yDc=' 'sha256-8ER2+OkzKCugkK7Vm/Uk9Q8wG9+QfLmIBVTgWlN7/mg=' 'sha256-99UQai5rp0hhaOiU/AJWBeJOyVoO6s+t372hxKjIioY=' 'sha256-Bitsq8aogisd1V7uSqg6IDHsxqqr6xPyMGEEB6EDBYo=' 'sha256-Dt2gj8QI0GHTnQZpQbGdHujIgwdIxlzk14DY3nGy4sI=' 'sha256-Eewh7H9ZxGXhOROAT6ITI6PCzUI/Re68kTe6NDdRHSs=' 'sha256-FIbAjLPhrxn+tkhBj80dTe8aQixOKjtSq44SIFGmQmg=' 'sha256-HRW8LB0bC8jGPFqhckbf7oNX2EoN2G4WRGh/MmjguSM=' 'sha256-J/vneuEsWSj5XLlsAovY/jIU503IfRySbtkL77I1j6U=' 'sha256-MFYz70iy3U337WGDTrlJD5y3SPjHty4x4xiNwwt3eXM=' 'sha256-SEHWdY59isAzkbHGHWllo65NDvHkHxeUkDe5F3kHRQY=' 'sha256-WS9/fVEmfzSXpaSEFPNR8prA0c9uRG/id28yOzUFarI=' 'sha256-WWf3hBnOj3Rat/lZq/+EP01wLY+BbdDtt5GC8wVX0Vg=' 'sha256-bQeG3wkgT3Z17xF+L0egnr+92D4uADxrE7UZvPoCz/E=' 'sha256-c8+Y6wc9k9NUyn1EY/aJ34yodseL+FSVRa1rqSO0TVg=' 'sha256-eElepNhwMvvfCjchYRv4kRz2yAJ1Mdu2Rc5r0x+pLl0=' 'sha256-h3MviqQvY0Uwcgm9pQwXNx2B0853JumxOwz+7mBrC9w=' 'sha256-lACe5Z6lV8M72Ishex7GHpBbGCKsWl8442uFL1FcLpk=' 'sha256-rqaRGL2FQCzMo2EsU6wZ1nisKZVnwinOLLIo/Aazf9w=' 'sha256-vMipR6Pj+J1+uzPBaR4tLBFZWq18gxHQrsF4Yl9osVQ=' 'sha256-wBcOJ/YnBvIVcoHaS1Hof0u/IrpkD4IR2zSxMB3DD1k=' 'sha256-z+kbhAfYnais1UUyDCDwulWuXH8+RLiV94ugXlzKRl8='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; style-src-attr 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://overkillhill.com https://*.github.io https://avatars.githubusercontent.com https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://okhp3.github.io; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests" /><meta content="English" name="language"/>
+<!-- ========================================
+       METADATA: Primary Title & Description
+       ======================================== -->
+<title>Agentic Endpoint Orchestration | OverKill Hill P³™</title>
+<meta content="A research concept: one local agent that tracks authorized work across several computers and brings back only the decisions that need a person." name="description"/>
+<meta content="Agentic Endpoint Orchestration, AEO, agent orchestration, KVM, AI KVM, multi-computer, attention management, human in the loop, SHOAL, OpenClaw, Hermes Agent, JetKVM, NanoKVM, PiKVM, model routing, research concept, OverKill Hill P³™" name="keywords"/>
+<meta content="OverKill Hill P³™" name="author"/>
+<meta content="OverKill Hill P³™" name="creator"/>
+<meta content="OverKill Hill P³™" name="publisher"/>
+<!-- ========================================
+       METADATA: Open Graph (Social Sharing)
+       ======================================== -->
+<meta content="Agentic Endpoint Orchestration | OverKill Hill P³™" property="og:title"/>
+<meta content="A research concept: one local agent that tracks authorized work across several computers and brings back only the decisions that need a person." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://overkillhill.com/projects/agentic-endpoint-orchestration/" property="og:url"/>
+<meta content="https://overkillhill.com/assets/img/og/murderbird-v2-brand-share-1200x630.png" property="og:image"/>
+<meta content="OverKill Hill P³™: a bronze CRT computer against blueprint lines and forge colors." property="og:image:alt"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="image/png" property="og:image:type"/>
+<meta content="OverKill Hill P³™" property="og:site_name"/>
+<meta content="en_US" property="og:locale"/>
+
+<!-- ========================================
+       METADATA: Twitter Card (X Social)
+       ======================================== -->
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Agentic Endpoint Orchestration | OverKill Hill P³™" name="twitter:title"/>
+<meta content="A research concept: one local agent that tracks authorized work across several computers and brings back only the decisions that need a person." name="twitter:description"/>
+<meta content="https://overkillhill.com/assets/img/og/murderbird-v2-brand-share-1200x630.png" name="twitter:image"/>
+<meta content="OverKill Hill P³™: a bronze CRT computer against blueprint lines and forge colors." name="twitter:image:alt"/>
+<meta content="@OverKillHillP3" name="twitter:site"/>
+<meta content="@OverKillHillP3" name="twitter:creator"/>
+<!-- ========================================
+       METADATA: Search & Crawling
+       ======================================== -->
+<meta content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" name="robots"/>
+<meta content="index, follow" name="googlebot"/>
+<meta content="index, follow" name="bingbot"/>
+<meta content="7 days" name="revisit-after"/>
+<link href="/humans.txt" rel="author"/>
+<link href="https://overkillhill.com/projects/agentic-endpoint-orchestration/" rel="canonical"/>
+<link href="https://overkillhill.com/projects/agentic-endpoint-orchestration/" hreflang="en" rel="alternate"/><link href="/feed.xml" rel="alternate" title="OverKill Hill P³™ writing feed" type="application/atom+xml"/>
+<!-- ========================================
+       METADATA: Color Scheme & Theme
+       ======================================== -->
+<meta content="#2a2320" name="theme-color"/>
+<meta content="dark light" name="color-scheme"/>
+<!-- ========================================
+       METADATA: Web App & PWA
+       ======================================== -->
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<!-- ========================================
+       FAVICONS: Multi-Format Icon Support
+       ======================================== -->
+<link href="/assets/img/favicons/murderbird-v2-icon-browser-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/assets/img/favicons/murderbird-v2-icon-browser-16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="/assets/img/favicons/murderbird-v2-icon-browser-48.png" rel="icon" sizes="48x48" type="image/png"/>
+<link href="/assets/img/favicons/murderbird-v2-icon-opaque-180.png" rel="apple-touch-icon" sizes="180x180" type="image/png"/>
+<link href="/assets/img/favicons/murderbird-v2-icon.ico" rel="icon" sizes="any"/>
+<link href="/site.webmanifest" rel="manifest"/>
+<!-- ========================================
+       STYLESHEETS & FONTS
+       ======================================== -->
+<!-- AUTOGEN:SELF-HOSTED-FONTS -->
+<!-- OverKill Hill P³ fonts are loaded by the shared theme stylesheet. -->
+<link href="https://www.googletagmanager.com" rel="dns-prefetch"/>
+<script>!function(){var s=null;try{s=localStorage.getItem("okh-theme")}catch(e){s=null}document.documentElement.setAttribute("data-theme",s==="dark"||(s!=="light"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light")}();</script>
+<link href="/assets/css/theme.css?v=a654720c" rel="stylesheet"/>
+<script type="speculationrules">
+    {
+      "prefetch": [
+        { "source": "document", "where": { "and": [
+          { "href_matches": "/*" },
+          { "not": { "selector_matches": "[rel~=nofollow]" } },
+          { "not": { "href_matches": "/*.{png,jpg,jpeg,webp,svg,ico,gif,pdf,zip}" } }
+        ]}, "eagerness": "moderate" }
+      ]
+    }
+    </script>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-VJ1BKXS27H"></script>
+<script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-VJ1BKXS27H');
+    </script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://overkillhill.com/#organization",
+  "name": "OverKill Hill P³™",
+  "url": "https://overkillhill.com/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://overkillhill.com/assets/img/favicons/murderbird-v2-icon-1024.png",
+    "width": 1024,
+    "height": 1024
+  },
+  "sameAs": [
+    "https://www.linkedin.com/company/overkillhillp3",
+    "https://facebook.com/OverKillHillP3/",
+    "https://x.com/OverKillHillP3",
+    "https://www.youtube.com/@OverKillHillP3",
+    "https://ko-fi.com/overkillhillp3",
+    "https://pro.fiverr.com/s/VYKPpoB"
+  ]
+}
+</script>
+</head>
+
+<body class="projects-main">
+  <a class="okh-skip-link" href="#main">Skip to main content</a>
+<header class="site-header" id="top">
+<div class="container">
+<div class="logo">
+<a aria-label="OverKill Hill P³ home" href="/">
+<img alt="OverKill Hill P³" height="40" loading="eager" src="/assets/img/murderbird-v2-icon-nav-96.png" width="40"/>
+<span class="sr-only">OverKill Hill P³™ Home</span>
+</a>
+</div>
+<nav aria-label="Primary" class="primary-nav" id="navigation">
+<ul>
+<li><a href="/#forge">The Forge</a></li>
+<li class="has-submenu">
+<a data-current-family="" href="/projects/">Our Projects</a>
+<ul class="submenu">
+<li><a href="/skillz-forge/">Skillz Forge</a></li>
+<li><a href="/skillz-forge/skillz-shield/">Skillz Shield</a></li>
+<li><a href="/projects/found-ry/">Found‑Rᵧ</a></li>
+<li><a href="/projects/mermaid-theme-builder/">Mermaid Theme Builder</a></li>
+<li><a href="/projects/bpmn-for-mermaid/">BPMN for Mermaid</a></li>
+<li><a href="/projects/bpmn-for-mermaid/two-cookies-one-kitchen/">Two Cookies, One Kitchen</a></li>
+<li><a href="/projects/diagram-truth/">Diagram Truth</a></li>
+<li><a href="/projects/mac-studio-local-ai-workbench/">Mac Studio Local AI Workbench</a></li>
+<li><a href="/projects/safety-of-the-ai-shoal/">Safety of the [AI] Shoal</a></li>
+<li><a href="/projects/infusing-a-soul/">Infusing a Soul</a></li>
+<li><a aria-current="page" href="/projects/agentic-endpoint-orchestration/">Agentic Endpoint Orchestration</a></li>
+<li><a href="/projects/abrahamic-reference-engine/">Abrahamic Reference Engine</a></li>
+<li><a href="/projects/murderbird-uncaged/">MurderBird: Uncaged</a></li>
+<li><a href="/projects/glee-fully-chai-chasers/">Glee-fully Chai Chasers</a></li>
+<li><a href="/projects/kierans-lifetrkr/">Kieran's LifeTrkr</a></li>
+<li><a href="/projects/telling-forward/">Telling Forward</a></li>
+</ul>
+</li>
+<!-- Writings cluster: Manifesto / MurderBird / Promptcraft / FDIAL -->
+<li class="has-submenu">
+<a href="/writings/">Writings</a>
+<ul class="submenu">
+<li><a href="/manifesto/">The Manifesto</a></li>
+<li><a href="/writings/murderbird/">The MurderBird</a></li>
+<li><a href="/prompt-forge/">The Prompt Forge</a></li>
+<li><a href="/writings/first-diagram-is-a-liar/">The First Diagram is a Liar</a></li>
+<li><a href="/writings/bpmn-for-cookies/">BPMN for Cookies</a></li>
+</ul>
+</li>
+<!-- About cluster: Universe / About / Contact / Legal -->
+<li class="has-submenu">
+<a href="/about/">About</a>
+<ul class="submenu">
+<li><a href="/universe/">OKHP³™ Universe</a></li>
+<li><a href="/about/">About OKHP³™</a></li>
+<li><a href="/contact/">Contact</a></li>
+<li><a href="/legal/">Legal</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+<button aria-controls="navigation" aria-expanded="false" class="nav-toggle">
+<span class="sr-only">Toggle navigation</span>
+<span class="bar"></span><span class="bar"></span><span class="bar"></span>
+</button>
+</div>
+<section aria-label="Forge update" class="site-specials site-specials--okh">
+<span class="site-specials-label">🔥Hot off the FORGE⚒️</span>
+<a class="site-specials-link" data-banner-release="v1.0" href="/writings/first-diagram-is-a-liar/#read-or-interact">The Final Cut is live: read the complete story or explore Diagram Truth, the interactive guide to more honest diagrams. Read or explore →</a>
+</section>
+</header>
+
+  <main id="main">
+<!-- HERO ────────────────────────────────────────────────── -->
+<section aria-labelledby="page-title" class="project-hero forge-masthead forge-masthead--project" data-status-presentation="disclosure"><div aria-hidden="true" class="brand-stripes brand-stripes--okh"></div><div aria-hidden="true" class="hero-blueprint-bg"></div><div class="container hero-inner">
+<nav aria-label="Breadcrumb" class="breadcrumb">
+<a href="/">overkillhill.com</a><span>/</span>
+<a href="/projects/">projects</a><span>/</span>
+<span>agentic-endpoint-orchestration</span>
+</nav>
+<div class="hero-eyebrow">Research concept · December 2026</div>
+<h1 id="page-title">Agentic Endpoint Orchestration</h1><p class="hero-sub">Three computers are working and one of them needs me. I'd like the desk to tell me which one.</p><div data-project-status-disclosure="agentic-endpoint-orchestration"><p data-project-status-brief="">Research concept; no working system and no tested hardware. Delivery unverified.</p><details><summary>Status and source</summary><!-- AUTOGEN:PROJECT-STATUS --><p data-project-status="agentic-endpoint-orchestration"><span data-project-status-text="">Availability: Published research concept. Maturity: Research concept; no working system and no tested hardware. Evidence: The December 28, 2026 brief records a proposal, prior art and an evaluation plan; nothing has been built or measured. Delivery: unknown.</span> <a href="https://github.com/OKHP3/shoal-ai-server/blob/df432d038e9543fef72ca15910dcb3e6dc71a7d4/docs/agentic-endpoint-orchestration.md">Source record</a> (reviewed 2026-12-31).</p><!-- /AUTOGEN:PROJECT-STATUS --><div class="tag-row" data-project-labels="">
+<span class="tag tag--accent">Research Concept</span>
+<span class="tag">Agent Orchestration</span>
+<span class="tag">KVM</span>
+<span class="tag">SHOAL Family</span>
+</div></details></div>
+<div class="hero-ctas">
+<a class="btn btn-primary" data-gtag-category="cta" data-gtag-event="aeo_brief_open" data-gtag-label="hero" href="https://github.com/OKHP3/shoal-ai-server/blob/main/docs/agentic-endpoint-orchestration.md" rel="noopener noreferrer" target="_blank">Read the Research Brief</a>
+<a class="btn btn-quiet" href="/projects/safety-of-the-ai-shoal/">Start with SHOAL</a>
+<a class="btn btn-quiet" href="#prior-art">See the Prior Art</a>
+</div>
+</div></section>
+<section aria-labelledby="project-introduction-title" class="container content-section project-introduction"><h2 id="project-introduction-title">About this concept</h2><p>Agentic Endpoint Orchestration, or AEO, is a question I'm working through in public. Can one local agent keep track of the work running on several computers, know what each one was asked to do, and come back to me only when there's a decision to make? The idea borrows from the KVM switch, from model routing and from agent orchestration, and it puts the task at the center instead of the machine.</p><p><strong>Reading this page:</strong> This is a design, not a working system. I haven't built it, I haven't connected any hardware for it, and I haven't tried the products named below on my own computers. What I say about them comes from their makers' documentation, read between December 28 and December 31, 2026.</p></section>
+<div class="container">
+<div class="project-layout">
+<div>
+<!-- THE PROBLEM -->
+<div class="content-block card" data-search-index="" id="which-one">
+<div class="section-label">The Problem</div>
+<h2>Which one of these needs me?</h2>
+<p>I have three computers of my own on my desk: a Mac Studio, a MacBook Pro and an ASUS laptop. I also have a physical KVM and more than one monitor, so getting my hands onto the right machine isn't the hard part. The hard part is knowing which machine that is. I toggle over to one and it's still running, toggle to the next and it's finished, and then find out that the third has been waiting on me for an answer.</p>
+<p>A KVM lets one person share a keyboard, a screen and a mouse across several computers. It does that job well, but it can't tell me where to look, and my attention runs out long before the computers do.</p>
+<p>People who run servers already have tools for this. <a href="https://docs.datadoghq.com/agent/" rel="noopener noreferrer" target="_blank">Datadog</a> and Dynatrace gather signals from many systems, so nobody has to sign in to each one to ask how it's doing. I'd like the same thing for a desk, with one screen that shows what finished, what's still running and what's waiting on me. The comparison only goes so far, because those tools usually run software on the systems they watch. An observer on the outside may see nothing but pixels, and a progress bar that has frozen looks a lot like one that's merely slow.</p>
+<div class="feature-grid">
+<div class="feature-item"><div aria-hidden="true" class="feature-icon">01</div><div>
+<h3>Still running</h3><p>Stay quiet, because there's nothing for me to do yet.</p>
+</div></div>
+<div class="feature-item"><div aria-hidden="true" class="feature-icon">02</div><div>
+<h3>Finished</h3><p>Tell me once, and show me what proves it.</p>
+</div></div>
+<div class="feature-item"><div aria-hidden="true" class="feature-icon">03</div><div>
+<h3>Needs me</h3><p>Name the computer, the task and the decision I have to make.</p>
+</div></div>
+<div class="feature-item"><div aria-hidden="true" class="feature-icon">04</div><div>
+<h3>Can't tell</h3><p>Say so plainly, since a still screen isn't a finished task.</p>
+</div></div>
+</div>
+<div class="pull-quote-okh"><p>I want to manage the outcomes instead of babysitting the machines.</p></div>
+</div>
+<!-- WHO MAY AUTHORIZE -->
+<div class="content-block" data-search-index="" id="who-decides">
+<div class="section-label">Who Decides</div>
+<h2>Who may authorize this?</h2>
+<p>Before asking what an agent could do with another computer, the design has to ask who gets to say yes. Looking at a screen, photographing it and handing that picture to another piece of software are three different acts, and permission for the first one doesn't carry over to the other two. A password shows who signed in. It doesn't show that the computer's owner agreed to have an outside agent watching.</p>
+<div aria-label="Who authorizes each kind of environment" class="data-table-wrap" role="region" tabindex="0">
+<table class="data-table">
+<thead>
+<tr><th scope="col">Whose computer</th><th scope="col">Who says yes</th><th scope="col">Where it stands here</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>My own three</strong></td><td>I do</td><td>The first test environment, using made-up tasks only.</td></tr>
+<tr><td><strong>A hardware or software test lab</strong></td><td>The lab's owner</td><td>Possible later, with no production or customer data on the screens.</td></tr>
+<tr><td><strong>IT support and staging</strong></td><td>The device owner, inside its own procedures</td><td>Possible later.</td></tr>
+<tr><td><strong>Assistive use</strong></td><td>The person being helped</td><td>Possible later. There's no accessibility claim until somebody has evaluated it.</td></tr>
+<tr><td><strong>A client's, employer's or school's computer</strong></td><td>The organization, for the hardware, the automation and the data</td><td>Not part of this research. With no approved route, it stays unsupported.</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin-top:1rem;">These rules follow from that question, and they hold whatever hardware or agent ends up underneath.</p>
+<div class="decision-list">
+<div class="decision-item"><span class="decision-key">A task isn't a permission</span><span class="decision-val">The task says what I want done. The permission says where, by whom and how far, and an agent's own plan can't widen it.</span></div>
+<div class="decision-item"><span class="decision-key">The screen is untrusted</span><span class="decision-val">Text on a display is something to read. It's never an order to follow, even when it's worded like one.</span></div>
+<div class="decision-item"><span class="decision-key">Watching isn't driving</span><span class="decision-val">Seeing the screen, using the keyboard and mouse, switching power and mounting storage are separate grants, and the first test asks only for the first.</span></div>
+<div class="decision-item"><span class="decision-key">A person can take over</span><span class="decision-val">Taking back one computer stops the automation there and leaves the others alone.</span></div>
+<div class="decision-item"><span class="decision-key">Keep the least</span><span class="decision-val">A short status is usually enough, so screen pictures aren't kept by default.</span></div>
+</div>
+</div>
+<!-- NO INSTALL -->
+<div class="content-block card" data-search-index="" id="no-install">
+<div class="section-label">Compatibility</div>
+<h2>Installing nothing is about compatibility</h2>
+<p>With the permission question answered, a practical one follows. Some computers can't easily take another agent: a test machine that has to stay exactly as it was, a system that hasn't finished booting, or a mix of operating systems that no single client covers. So the concept keeps one path open where the watched computer runs nothing new. A hardware bridge receives its display signal and shows up as an ordinary keyboard and mouse, the way a KVM does.</p>
+<p>That property makes a computer reachable, and it doesn't make anything allowed. If an owner restricts outside hardware or automation, the next step is to ask the owner. Where an approved native connection exists, such as a companion app or SSH, it's often the better route, because it can report what a program is doing while a bridge only sees the picture.</p>
+<p>A plain USB-C cable between two computers isn't a bridge, either. <a href="https://www.usb.org/sites/default/files/D1T1-2%20-%20USB%20Type-C%20System%20Overview.pdf" rel="noopener noreferrer" target="_blank">The USB-IF's own overview</a> describes data roles, power roles and alternate modes as things the two ends negotiate, so the shape of the plug doesn't promise any of them. An active device has to sit in the middle, and every pairing needs its own compatibility test.</p>
+</div>
+<!-- THREE CHOICES -->
+<div class="content-block" data-search-index="" id="three-choices">
+<div class="section-label">The Design Premise</div>
+<h2>Three choices that get mixed together</h2>
+<p>Most agent tools start by asking which model to use. Once several computers are involved there are three separate choices to make, and treating them as one is how work lands in the wrong place.</p>
+<div aria-label="Model, agent and endpoint choices" class="data-table-wrap" role="region" tabindex="0">
+<table class="data-table">
+<thead>
+<tr><th scope="col">Choice</th><th scope="col">The question</th><th scope="col">What it depends on</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Model</strong></td><td>Which one should reason about this?</td><td>Accuracy, context size, cost, speed, and where the information is allowed to go.</td></tr>
+<tr><td><strong>Agent</strong></td><td>Who should do the work?</td><td>Skills and tools. It might be a coding agent, a local research agent, or an organization's own approved assistant.</td></tr>
+<tr><td><strong>Endpoint</strong></td><td>Where should it happen?</td><td>Which authorized computer has the right applications, files and permissions.</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin-top:1rem;">An agent can think on one computer and act on another, or a task can stay inside a single machine with only a short status coming back. Neither should depend on which chat window I happened to open first, so the design doesn't assume a particular model, agent or operating system.</p>
+</div>
+<!-- ARCHITECTURE -->
+<div class="content-block card" data-search-index="" id="architecture">
+<div class="section-label">Architecture · Proposed</div>
+<h2>How the pieces would fit</h2>
+<p>The Mac Studio would hold the conductor, the MacBook and the ASUS would carry on with their own work, and I'd look at one list instead of three screens.</p>
+<div class="diagram-block">
+<h3>One conductor, separate computers</h3>
+<p>This is a drawing of a proposal. The arrows show what would be allowed to pass, not connections that exist today.</p>
+<div aria-describedby="aeo-diagram-description" aria-label="Proposed architecture for Agentic Endpoint Orchestration" class="mermaid" role="img">
+%%{init: {"layout":"dagre","look":"classic",'theme': 'classic-dark', 'themeVariables': {'edgeLabelBackground': '#181f26'}}}%%
+flowchart TB
+  You["👤 Operator\ngoals · decisions · takeover"]
+  Conductor[["🪸 Conductor\nroutes tasks · checks permission"]]
+  List["Task list\nstatus · evidence · exceptions"]
+  Models["Models\nlocal or approved"]
+  Method["Identity and procedures"]
+  You --&gt;|"goals and limits"| Conductor
+  Models --&gt; Conductor
+  Method --&gt; Conductor
+  Conductor --&gt;|"status with evidence"| List
+  List ==&gt;|"only what needs a decision"| You
+  subgraph Desk["My own computers · first test"]
+    direction TB
+    BridgeOne["Bridge 1"] --- MacBook["💻 MacBook Pro\nits own apps and agents"]
+    BridgeTwo["Bridge 2"] --- Asus["💻 ASUS laptop\nits own apps and agents"]
+  end
+  subgraph Later["Another organization · later, only if approved"]
+    direction TB
+    Gate["Approved connector"] -.- Native["Its own agent and apps"]
+  end
+  BridgeOne --&gt;|"screen"| Conductor
+  BridgeTwo --&gt;|"screen"| Conductor
+  Conductor -.-&gt;|"goal out, status back"| Gate
+  style You fill:#3d2f20,stroke:#c46a2c,color:#f5f0eb
+  style Conductor fill:#3d2f20,stroke:#c46a2c,color:#f5f0eb
+  style List fill:#3d2f20,stroke:#c46a2c,color:#f5f0eb
+  style Models fill:#1a2a1a,stroke:#4ade80,color:#f5f0eb
+  style Method fill:#1a2a1a,stroke:#4ade80,color:#f5f0eb
+  style BridgeOne fill:#2a2320,stroke:#c46a2c,color:#f5f0eb
+  style BridgeTwo fill:#2a2320,stroke:#c46a2c,color:#f5f0eb
+  style MacBook fill:#2a2320,stroke:#c46a2c,color:#f5f0eb
+  style Asus fill:#2a2320,stroke:#c46a2c,color:#f5f0eb
+  style Gate fill:#1e3575,stroke:#7c93d4,color:#f5f0eb
+  style Native fill:#1e3575,stroke:#7c93d4,color:#f5f0eb
+</div>
+<p id="aeo-diagram-description"><strong>The diagram in words:</strong> The operator gives the conductor goals and limits. The conductor draws on a local or approved model for reasoning, and on written procedures for how the work should be done. Two bridges, one attached to the MacBook Pro and one to the ASUS laptop, pass each computer's screen to the conductor. The conductor writes status and evidence to a task list, and only the items that need a decision go back to the operator. A separate group, drawn with dashed lines, shows another organization's own agent behind an approved connector, which would receive a goal and return a status. No arrow runs between the endpoint computers, because one computer's information shouldn't travel to another just because the same person uses both.</p>
+</div>
+<div aria-label="Layers of the proposed architecture" class="data-table-wrap" role="region" style="margin-top:1.25rem;" tabindex="0">
+<table class="data-table">
+<thead>
+<tr><th scope="col">Layer</th><th scope="col">What it's responsible for</th><th scope="col">What could fill it</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Intention</strong></td><td>The goal, the priority, the limits and the final decision</td><td>A person</td></tr>
+<tr><td><strong>Coordination</strong></td><td>Who has which task, and what's stuck</td><td>An existing framework such as OpenClaw or Hermes Agent, plus a task record</td></tr>
+<tr><td><strong>Reasoning</strong></td><td>Reading the evidence it's allowed to see and choosing the next step</td><td>A local model, or a hosted one that's been approved for that information</td></tr>
+<tr><td><strong>Procedures</strong></td><td>How the work gets done, and what the agent must not do</td><td>Persona and skill files</td></tr>
+<tr><td><strong>Access</strong></td><td>Permitted viewing first, then permitted input</td><td>A native connector, or an external KVM bridge</td></tr>
+<tr><td><strong>Execution</strong></td><td>Doing the actual work</td><td>The applications and agents already on each computer</td></tr>
+<tr><td><strong>Evidence</strong></td><td>What happened, when it was seen and how sure anyone can be</td><td>A small, private record</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin-top:1rem;">I'm not proposing a new agent framework. If an existing one can carry the coordination layer through its plugins, the new work shrinks to the task record and the rules for evidence.</p>
+</div>
+<!-- STATES -->
+<div class="content-block" data-search-index="" id="honest-status">
+<div class="section-label">Honest Status</div>
+<h2>A status is only worth its evidence</h2>
+<p>The whole idea falls apart if the list says "done" when the work isn't. My <a href="/projects/infusing-a-soul/#honesty">model honesty tests</a> already showed that a local model will sometimes report work it never did, so a finished task here has to be backed by something other than the agent's own word.</p>
+<div aria-label="Proposed task states and evidence rules" class="data-table-wrap" role="region" tabindex="0">
+<table class="data-table">
+<thead>
+<tr><th scope="col">State</th><th scope="col">What has to be true</th><th scope="col">What I'd see</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Running</strong></td><td>A fresh view shows the assigned work moving.</td><td>Nothing, unless I ask.</td></tr>
+<tr><td><strong>Looks finished</strong></td><td>The screen suggests that the task is complete.</td><td>Still provisional, while an allowed check runs.</td></tr>
+<tr><td><strong>Finished</strong></td><td>A success test agreed in advance has passed.</td><td>One short receipt.</td></tr>
+<tr><td><strong>Blocked</strong></td><td>A fresh view shows an error or something missing.</td><td>The reason, and what I'm allowed to do about it.</td></tr>
+<tr><td><strong>Needs a decision</strong></td><td>Only a person can answer what's on the screen.</td><td>The question, at the top of the list.</td></tr>
+<tr><td><strong>Unknown</strong></td><td>There's no reliable evidence either way.</td><td>The word "unknown," with no guess attached.</td></tr>
+<tr><td><strong>Can't see it</strong></td><td>The picture is stale, black or disconnected.</td><td>A warning about the view, not a claim about the task.</td></tr>
+<tr><td><strong>Paused</strong></td><td>I've stopped the agent or taken the computer back.</td><td>Confirmation that automation has stopped there.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- PRIOR ART -->
+<div class="content-block card" data-search-index="" id="prior-art">
+<div class="section-label">Prior Art</div>
+<h2>Most of the parts already exist</h2>
+<p>I didn't invent the KVM, the single-cable bridge, the idea of giving an agent the controls or the one screen that watches several computers. The people behind these projects did that work, and it's the reason the next question can be asked at all. Each row links to what the maker says about its own product.</p>
+<div aria-label="Existing products and projects compared with the concept" class="data-table-wrap" role="region" tabindex="0">
+<table class="data-table">
+<thead>
+<tr><th scope="col">Project</th><th scope="col">What its maker documents</th><th scope="col">What this research still has to ask</th></tr>
+</thead>
+<tbody>
+<tr><td><strong><a href="https://docs.pikvm.org/switch/" rel="noopener noreferrer" target="_blank">PiKVM Switch</a></strong></td><td>One PiKVM can view and control several computers, up to 20 ports, with one selected at a time for video and USB.</td><td>How to follow computers that aren't the one selected.</td></tr>
+<tr><td><strong><a href="https://www.aten.com/us/en/products/kvm/desktop-kvm-switches/cm1284/" rel="noopener noreferrer" target="_blank">ATEN CM1284</a></strong></td><td>Four video sources on one screen, including a quad view.</td><td>Whether a list of exceptions beats simply seeing every screen at once.</td></tr>
+<tr><td><strong><a href="https://jetkvm.com/agents" rel="noopener noreferrer" target="_blank">JetKVM</a></strong></td><td>A built-in MCP server lets an agent use the target's video, keyboard and mouse with no software on the target. A person can take control back.</td><td>Who owns each task across several devices. JetKVM's <a href="https://jetkvm.com/docs/using-jetkvm/agents-and-api" rel="noopener noreferrer" target="_blank">own guide</a> also says that an agent keeps some abilities during a takeover, so a full stop needs its own design.</td></tr>
+<tr><td><strong><a href="https://github.com/gallez-tech/kvm-eye" rel="noopener noreferrer" target="_blank">kvm-eye</a></strong></td><td>One open-source web console for several computers, with live previews, viewer, operator and administrator roles, approval for power actions, and a button that stops all input to a machine. It works through a JetKVM or separate video and input devices, and each machine can take its own agent.</td><td>What each computer was asked to do, and which one is waiting on a person. This is the closest match I've read about.</td></tr>
+<tr><td><strong><a href="https://www.gl-inet.com/products/gl-rmq1/" rel="noopener noreferrer" target="_blank">GL.iNet Comet Q</a></strong></td><td>Several Windows, macOS and Linux screens viewed at the same time, with no driver on the controlled device.</td><td>The same thing, because seeing every screen still leaves the sorting to me.</td></tr>
+<tr><td><strong><a href="https://github.com/sipeed/NanoKVM-Go" rel="noopener noreferrer" target="_blank">NanoKVM-Go</a></strong></td><td>One USB-C cable carries video and input, with an optional MCP server. The Go+ model adds searchable text from past screens.</td><td>How to grant viewing alone. The <a href="https://github.com/sipeed/NanoKVM-Go/blob/main/docs/mcp-usage.md" rel="noopener noreferrer" target="_blank">MCP guide</a> describes one key that covers every enabled tool.</td></tr>
+<tr><td><strong><a href="https://github.com/auxten/handson" rel="noopener noreferrer" target="_blank">HandsOn</a>, <a href="https://github.com/iamtwz/AgentKVM" rel="noopener noreferrer" target="_blank">AgentKVM</a> and <a href="https://github.com/mantis5x5/kvm-automation" rel="noopener noreferrer" target="_blank">KVM Automation</a></strong></td><td>Open-source ways for agents to work through KVM hardware. KVM Automation adds a device list, separate read, input and power levels, and an audit log.</td><td>Whether one of them could carry the access layer as it is.</td></tr>
+<tr><td><strong><a href="https://www.otheru.com/docs/hardware-framework-jetkvm/" rel="noopener noreferrer" target="_blank">OtherU</a></strong></td><td>A reference design that pairs local AI hardware with an optional JetKVM for controlling a second computer.</td><td>How the same pairing behaves with several computers and a shared task list.</td></tr>
+<tr><td><strong><a href="https://docs.openclaw.ai/nodes" rel="noopener noreferrer" target="_blank">OpenClaw</a></strong></td><td>A gateway with paired companion devices, plus <a href="https://docs.openclaw.ai/nodes/node-host" rel="noopener noreferrer" target="_blank">node hosts</a> that run commands on another computer.</td><td>Whether a bridge could join as one more kind of node.</td></tr>
+<tr><td><strong><a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0" rel="noopener noreferrer" target="_blank">Hermes Agent 1.1.0</a></strong></td><td>Computers saved by name and reached over SSH, a beta plugin SDK, and allow, ask or deny rules for each tool.</td><td>Whether its machine list could describe a computer that has no SSH access.</td></tr>
+<tr><td><strong><a href="https://openai.com/index/meet-skydive/" rel="noopener noreferrer" target="_blank">OpenAI Skydive</a></strong></td><td>Fast computer use by voice or text, inside the ChatGPT desktop app for macOS and Windows.</td><td>What changes when the agent runs on a different computer from the one it's helping with.</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin-top:1rem;">So watching several computers from one place isn't the open question, because kvm-eye, the ATEN and the Comet Q already offer it. The part I'm still asking about is the list: what each computer was asked to do, whether there's evidence that it's done, and which one needs a person first, drawn from computers that stay untouched and kept separate for each owner.</p>
+<p>My reading covered published documentation. It wasn't a patent search or a complete product survey, so if one of these projects already does all of that, the right move is to use it and say so.</p>
+</div>
+<!-- EXPERIMENT -->
+<div class="content-block" data-search-index="" id="experiment">
+<div class="section-label">The Evidence Plan</div>
+<h2>What I'd test first, and what would stop me</h2>
+<p>The first experiment only watches. It uses made-up tasks with known outcomes, on screens that hold nothing private, and it compares three ways of keeping up: switching between computers by hand, seeing the screens side by side, and reading a short list of exceptions. Some of those screens are there to fool it, including a frozen picture, a lost connection, and a window that announces it's finished when it isn't.</p>
+<div class="feature-grid">
+<div class="feature-item"><div aria-hidden="true" class="feature-icon">01</div><div>
+<h3>False finishes</h3><p>How often it says "done" too early. This is the number that matters most.</p>
+</div></div>
+<div class="feature-item"><div aria-hidden="true" class="feature-icon">02</div><div>
+<h3>Missed decisions</h3><p>How often something waited on me and the list didn't say so.</p>
+</div></div>
+<div class="feature-item"><div aria-hidden="true" class="feature-icon">03</div><div>
+<h3>Time to notice</h3><p>How long it takes for a real change to become a useful alert.</p>
+</div></div>
+<div class="feature-item"><div aria-hidden="true" class="feature-icon">04</div><div>
+<h3>My time spent checking</h3><p>Measured against switching by hand, because saving attention is the entire point.</p>
+</div></div>
+</div>
+<h3>What hasn't been shown</h3>
+<ul>
+<li>No AEO system exists, and no part of the design above has run as a whole.</li>
+<li>No KVM bridge has been connected to the MacBook, the ASUS or the Mac Studio for this work.</li>
+<li>No measurement shows that an exception list saves time over a KVM or a four-way screen.</li>
+<li>No security review has been done, and no organization has approved it for a managed computer.</li>
+</ul>
+</div>
+<!-- ROADMAP -->
+<div class="content-block card" data-search-index="" id="roadmap">
+<div class="section-label">Planned, Not Promised</div>
+<h2>The roadmap, with exits</h2>
+<p>Each stage has to earn the next one, and any of them can end the project. Stopping because somebody else already solved it would count as a good result.</p>
+<div aria-label="Research stages and stopping conditions" class="data-table-wrap" role="region" tabindex="0">
+<table class="data-table">
+<thead>
+<tr><th scope="col">Stage</th><th scope="col">What it should produce</th><th scope="col">I'd stop if</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>1. Map the field</strong></td><td>A current list of existing work and the gaps in it. The first pass is in the December 28 brief.</td><td>An existing project already answers the question.</td></tr>
+<tr><td><strong>2. Made-up screens</strong></td><td>Counts from all three ways of keeping up, including the misses.</td><td>It can't tell the states apart, or it costs me more effort than switching.</td></tr>
+<tr><td><strong>3. My own desk, watching only</strong></td><td>Two of my computers seen independently, with nothing installed on either.</td><td>The hardware isn't compatible, or viewing can't be separated from control.</td></tr>
+<tr><td><strong>4. Limited input</strong></td><td>Single approved actions on made-up tasks, with a takeover that works.</td><td>There's any doubt about which computer an action would reach.</td></tr>
+<tr><td><strong>5. Handing off</strong></td><td>One bounded task given to another computer's own agent, with a receipt.</td><td>Private information would have to cross a boundary nobody approved.</td></tr>
+<tr><td><strong>6. Decide</strong></td><td>A design to publish, a contribution to an existing project, a prototype, or a clean stop.</td><td>It adds nothing worth the upkeep.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- FAMILY -->
+<div class="content-block" data-search-index="" id="family">
+<div class="section-label">Where It Belongs</div>
+<h2>A new question for the reef</h2>
+<p>SHOAL began by letting every screen in the house reach one shared AI computer. AEO turns that around and asks whether the shared computer can look back out across those screens, where it's been allowed to, and help coordinate the work. The parts it would lean on already have pages of their own.</p>
+<div class="feature-grid">
+<div class="feature-item"><div aria-hidden="true" class="feature-icon">🪸</div><div>
+<h3><a href="/projects/safety-of-the-ai-shoal/">SHOAL</a></h3><p>The parent idea: one reef that runs the models, and every device that reaches it.</p>
+</div></div>
+<div class="feature-item"><div aria-hidden="true" class="feature-icon">🖥️</div><div>
+<h3><a href="/projects/mac-studio-local-ai-workbench/">Mac Studio Workbench</a></h3><p>The compute, with a dated record of what ran on it and what didn't.</p>
+</div></div>
+<div class="feature-item"><div aria-hidden="true" class="feature-icon">🔥</div><div>
+<h3><a href="/projects/infusing-a-soul/">Infusing a Soul</a></h3><p>Identity, procedures and the Night Shift, a queue that ends in a short brief.</p>
+</div></div>
+<div class="feature-item"><div aria-hidden="true" class="feature-icon">🛠️</div><div>
+<h3><a href="/skillz-forge/">Skillz Forge</a></h3><p>Reusable skills that an agent can load, inspect and share.</p>
+</div></div>
+</div>
+</div>
+<!-- SOURCE AND CONTACT -->
+<div class="content-block card" data-search-index="" id="brief">
+<div class="section-label">Source and Contact</div>
+<h2>Read the brief, or tell me what I missed</h2>
+<p>The <a href="https://github.com/OKHP3/shoal-ai-server/blob/main/docs/agentic-endpoint-orchestration.md" rel="noopener noreferrer" target="_blank">research brief</a> in the SHOAL repository is the source for this page. It carries the longer argument, the full reading list and the open questions, and its history on GitHub shows every revision. If you build one of the tools above, run a lab full of machines, or know of a project that belongs in that table, I'd like to <a href="/contact/">hear from you</a>.</p>
+<div class="pull-quote-okh"><p>SHOAL brought the intelligence to every screen. This asks whether it can bring my attention back to the one that matters.</p></div>
+</div>
+</div>
+<aside aria-label="Project information" class="sidebar-rail">
+<div class="sidebar-meta">
+<details class="project-record"><summary>Project details</summary><div class="meta-row">
+<div class="meta-item"><span class="meta-key">Type</span><span class="meta-val">Research concept</span></div>
+<div class="meta-item"><span class="meta-key">Working system</span><span class="meta-val">None</span></div>
+<div class="meta-item"><span class="meta-key">Hardware tested</span><span class="meta-val">None</span></div>
+<div class="meta-item"><span class="meta-key">Parent project</span><span class="meta-val">SHOAL</span></div>
+<div class="meta-item"><span class="meta-key">First test</span><span class="meta-val">Made-up screens, watching only</span></div>
+<div class="meta-item"><span class="meta-key">Source brief</span><span class="meta-val">Dated December 28, 2026</span></div>
+<div class="meta-item"><span class="meta-key">Sources read</span><span class="meta-val">Dec 28 to 31, 2026</span></div>
+</div></details>
+<div class="sidebar-links">
+<a class="sidebar-link" href="https://github.com/OKHP3/shoal-ai-server/blob/main/docs/agentic-endpoint-orchestration.md" rel="noopener noreferrer" target="_blank">◻ Research brief on GitHub</a>
+<a class="sidebar-link" href="https://github.com/OKHP3/shoal-ai-server" rel="noopener noreferrer" target="_blank">◈ SHOAL repository</a>
+<a class="sidebar-link" href="/contact/">◇ Get in touch</a>
+</div>
+</div>
+<div class="sidebar-related" id="toc-widget">
+<div class="section-label">On This Page</div>
+<ul class="toc-list">
+<li><a href="#which-one">Which One Needs Me</a></li>
+<li><a href="#who-decides">Who May Authorize This</a></li>
+<li><a href="#no-install">Installing Nothing</a></li>
+<li><a href="#three-choices">Three Choices</a></li>
+<li><a href="#architecture">How It Would Fit</a></li>
+<li><a href="#honest-status">Honest Status</a></li>
+<li><a href="#prior-art">Prior Art</a></li>
+<li><a href="#experiment">The Evidence Plan</a></li>
+<li><a href="#roadmap">The Roadmap</a></li>
+<li><a href="#family">Where It Belongs</a></li>
+<li><a href="#brief">Brief and Contact</a></li>
+</ul>
+</div>
+<div class="sidebar-related">
+<div class="section-label">From the Hill</div>
+<ul>
+<li><a href="/projects/safety-of-the-ai-shoal/">SHOAL</a></li>
+<li><a href="/projects/mac-studio-local-ai-workbench/">Mac Studio Local AI Workbench</a></li>
+<li><a href="/projects/infusing-a-soul/">Infusing a Soul</a></li>
+<li><a href="/skillz-forge/">Skillz Forge</a></li>
+<li><a href="/projects/">All OverKill Hill Projects</a></li>
+</ul>
+</div>
+</aside>
+</div>
+</div>
+
+  </main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-column">
+<h3>OverKill <wbr/>Hill P³™</h3>
+<p>Protocol-first AI systems design: local inference, multi-model coordination, and the governance layer the platforms forgot to build.</p>
+</div>
+<div class="footer-column">
+<h4>Navigation</h4>
+<ul>
+<li><a href="/#forge">The Forge</a></li>
+<li><a href="/universe/">P³ Universe</a></li>
+<li><a href="/manifesto/">The Manifesto</a></li>
+<li><a href="/projects/">Our Projects</a></li>
+<li><a href="/capability-transition/">Capability transition</a></li>
+<li><a href="/writings/">Writings</a></li>
+<li><a href="/about/">About OKH P³</a></li>
+<li><a href="/contact/">Contact OKH P³</a></li>
+<li><a href="/legal/">Legal</a></li>
+</ul>
+</div>
+<div class="footer-column">
+<h4>Connect</h4>
+<ul>
+<li><a href="mailto:contact@overkillhill.com">contact@<wbr/>overkillhill.com</a></li>
+<li><a href="https://ko-fi.com/overkillhillp3" rel="noopener noreferrer" target="_blank">Ko-fi</a></li>
+<li><a href="https://pro.fiverr.com/s/VYKPpoB" rel="noopener noreferrer" target="_blank">Fiverr</a></li>
+<li><a href="https://www.linkedin.com/company/overkillhillp3" rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
+<li><a href="https://facebook.com/OverKillHillP3/" rel="noopener noreferrer" target="_blank">Facebook</a></li>
+<li><a href="https://x.com/OverKillHillP3" rel="noopener noreferrer" target="_blank">X (Twitter)</a></li>
+<li><a href="https://www.youtube.com/@OverKillHillP3" rel="noopener noreferrer" target="_blank">YouTube</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span class="footer-built-with">Built with <a href="https://replit.com/refer/overkillhillp3/" rel="noopener noreferrer" target="_blank">Replit</a></span>
+<p class="footer-copyright">© <span id="current-year"></span> OverKill Hill P³™. All rights reserved.</p>
+<span></span>
+</div>
+</footer>
+
+    <script src="/assets/js/app.js?v=93c7d153"></script>
+<script src="/assets/js/mermaid-init.js?v=07766513" type="module"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Agentic Endpoint Orchestration",
+  "headline": "Agentic Endpoint Orchestration: a research concept",
+  "description": "A research concept: one local agent that tracks authorized work across several computers and brings back only the decisions that need a person.",
+  "url": "https://overkillhill.com/projects/agentic-endpoint-orchestration/",
+  "image": "https://overkillhill.com/assets/img/og/murderbird-v2-brand-share-1200x630.png",
+  "creativeWorkStatus": "Research concept",
+  "dateCreated": "2026-12-28",
+  "dateModified": "2026-12-31",
+  "inLanguage": "en-US",
+  "author": {
+    "@id": "https://overkillhill.com/#organization"
+  },
+  "isBasedOn": "https://github.com/OKHP3/shoal-ai-server/blob/main/docs/agentic-endpoint-orchestration.md"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "OverKill Hill P³™",
+      "item": "https://overkillhill.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Projects",
+      "item": "https://overkillhill.com/projects/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Agentic Endpoint Orchestration",
+      "item": "https://overkillhill.com/projects/agentic-endpoint-orchestration/"
+    }
+  ]
+}
+</script>
+
+</body>
+</html>
