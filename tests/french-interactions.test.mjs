@@ -46,7 +46,7 @@ test("French overlay keeps localized counts, safe queries, focused links, and an
     await page.route("**/assets/data/search-index.fr.json", route => route.fulfill({contentType: "application/json", body: JSON.stringify({entries: frenchEntries})}));
     await page.goto(baseUrl + "/fr/", {waitUntil: "networkidle"});
     const trigger = page.locator(".okh-search-trigger");
-    assert.match(await trigger.getAttribute("aria-label"), /Ouvrir la recherche/);
+    assert.match(await trigger.getAttribute("aria-label"), /Rechercher/);
     assert.equal(await trigger.locator(".okh-search-label").textContent(), "Rechercher");
     await trigger.click();
     const overlay = page.getByRole("dialog", {name: "Rechercher sur OverKill Hill"});

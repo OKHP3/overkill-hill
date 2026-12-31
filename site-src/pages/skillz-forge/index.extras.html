@@ -51,17 +51,22 @@
         if (!iframe) return;
 
         var slowTimer = null;
+        var loaded = false;
+        var near = !('IntersectionObserver' in window);
 
         function showLoading() {
           if (overlay) overlay.classList.remove('loaded');
           if (fallback) fallback.classList.remove('visible');
+          loaded = false;
           clearTimeout(slowTimer);
-          slowTimer = setTimeout(function () {
+          // The frame loads lazily, so only count time once it is near the screen.
+          if (near) slowTimer = setTimeout(function () {
             if (fallback) fallback.classList.add('visible');
           }, 8000);
         }
 
         function hideLoading() {
+          loaded = true;
           clearTimeout(slowTimer);
           if (overlay) overlay.classList.add('loaded');
           if (fallback) fallback.classList.remove('visible');
@@ -77,6 +82,15 @@
         }
 
         showLoading();
+        if (!near) {
+          var watcher = new IntersectionObserver(function (entries) {
+            if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+            watcher.disconnect();
+            near = true;
+            if (!loaded) showLoading();
+          }, { rootMargin: '300px' });
+          watcher.observe(iframe);
+        }
       })();
     </script>
 <script type="application/ld+json">

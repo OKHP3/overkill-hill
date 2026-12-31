@@ -115,6 +115,32 @@ const BRAND_THEME_CONFIG = Object.freeze({
   );
 })();
 
+// 1a. Keyboard access to areas that scroll sideways
+// Some browsers skip these in the tab order unless they are focusable. The stop
+// exists only while there is something to scroll.
+(function () {
+  if (!("ResizeObserver" in window)) return;
+  const areas = document.querySelectorAll(
+    'main pre, main .diagram-embed-wrap, main div[style*="overflow-x"]'
+  );
+  const observer = new ResizeObserver((entries) => entries.forEach(({ target }) => {
+    const scrolls = target.scrollWidth > target.clientWidth + 1;
+    const added = target.dataset.scrollStop === "true";
+    if (scrolls && !added && !target.hasAttribute("tabindex") && !target.hasAttribute("role")) {
+      const heading = target.closest("section, details, .diagram-card")
+        ?.querySelector("h2, h3, h4, summary")?.textContent.replace(/\s+/g, " ").trim();
+      const note = okhLocaleText("scrollable", "défilement horizontal");
+      target.dataset.scrollStop = "true";
+      target.tabIndex = 0;
+      target.setAttribute("role", "group");
+      target.setAttribute("aria-label", heading ? `${heading}, ${note}` : note);
+    } else if (!scrolls && added && document.activeElement !== target) {
+      ["data-scroll-stop", "tabindex", "role", "aria-label"].forEach((name) => target.removeAttribute(name));
+    }
+  }));
+  areas.forEach((area) => observer.observe(area));
+})();
+
 // 1b. Mermaid text alternatives
 // This runs before deferred Mermaid modules on pages that use inline Mermaid
 // setup, and also covers pages using the shared mermaid-init module.
@@ -1503,13 +1529,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const btn      = document.createElement("button");
     btn.type       = "button";
     btn.className  = "okh-search-trigger";
-    btn.setAttribute("aria-label", okhLocaleText("Open search (", "Ouvrir la recherche (") + shortcut + ")");
+    btn.setAttribute("aria-label", okhLocaleText("Search ", "Rechercher ") + shortcut);
     btn.innerHTML = (
       '<svg class="okh-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" ' +
         'stroke="currentColor" stroke-width="2" aria-hidden="true">' +
         '<circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />' +
       "</svg>" +
-      '<span class="okh-search-label">' + okhLocaleText("Search", "Rechercher") + '</span>' +
+      '<span class="okh-search-label">' + okhLocaleText("Search", "Rechercher") + '</span> ' +
       '<kbd>' + shortcut + '</kbd>'
     );
     btn.addEventListener("click", (e) => { e.preventDefault(); openFn(btn); });
