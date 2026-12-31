@@ -2,13 +2,14 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
-## 2026-12-31: Validate each release once, and faster
+## 2026-12-31: Agentic Endpoint Orchestration, corrections and a share card
 
-- Validate each push to `main` once. `validate.yml` ran on its own and again inside `pages.yml`. The release still waits
-  for the same checks, and pull requests, the schedule and manual runs are unchanged.
-- Run two BrandGuard font cases at a time in each browser, with every case still required to report. Make the
-  live-edge check's JavaScript import scan faster; its 112 tests drop from about 68 to 6 seconds.
-- Add `scripts/measure-quality.mjs`, a manual Lighthouse and axe-core measurement of a built release.
+- Correct the introduction, which said that none of the named products had been tried. OpenClaw and Hermes Agent already
+  run on these computers, though not for this. Remove wording left over from before the first test.
+- Put the permission check into the diagram and the layer table, explain why nothing is installed, credit more of what
+  JetKVM and kvm-eye already do, and explain KVM, endpoint, conductor and MCP where they first appear.
+- Give the page its own share card, and say in the page description, the project card and `llms.txt` that the first test
+  failed.
 
 ## 2026-12-31: ReFolDec gets a project page
 
@@ -23,6 +24,14 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 
 - Point the license link on the FoundRy project page, and two links in dated notes, at the FoundRy's `main` branch
   instead of a fixed commit. The linked files are unchanged.
+
+## 2026-12-31: Validate each release once, and faster
+
+- Validate each push to `main` once. `validate.yml` ran on its own and again inside `pages.yml`. The release still waits
+  for the same checks, and pull requests, the schedule and manual runs are unchanged.
+- Run two BrandGuard font cases at a time in each browser, with every case still required to report. Make the
+  live-edge check's JavaScript import scan faster; its 112 tests drop from about 68 to 6 seconds.
+- Add `scripts/measure-quality.mjs`, a manual Lighthouse and axe-core measurement of a built release.
 
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
@@ -144,13 +153,11 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Add a November 2026 section to `/projects/mac-studio-local-ai-workbench/` announcing `okhp3-local-ai-stack-upgrade`, the stack upgrade routine published as a downloadable Agent Skill in OKHP3/skillz, with links to its Skillz Forge catalog page, `.skill` bundle, install guide and source folder.
 - Add a matching status-board row, an On This Page entry and a Build Your Own card, and the related page keywords. Refresh generated HTML and the search index.
 
-
 ## 2026-11-15: Connect MurderBird pages to Living Plates
 
 - Add the v1.1 Living Plates entry point, interaction description, release links, and preserved v1.0 model-likeness limits to the project page.
 - Connect the story and manifesto to the interactive reference art without changing their existing prose or media.
 - Refresh generated HTML, search and universe data, project status, and the two regional draft project-card summaries.
-
 
 ## 2026-11-13: MurderBird: Uncaged project page closeout
 
