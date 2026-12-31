@@ -29,6 +29,14 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Restore the authored line breaks in the entries. The shared Mermaid script had dropped them, which ran words together.
 - Extend `tests/diagram-legibility.test.mjs` to check text size and line breaks on these pages.
 
+## 2026-12-31: Lighter homepage image, and the Fiverr link paused
+
+- Serve the homepage ETCH-AI-SKETCH image as a 232 KB WebP in place of the 1.86 MB lossless one. The original PNG stays
+  as the fallback. The build and comparison scripts follow the new file.
+- Pause the Fiverr link across the site: the footer, the project page buttons, the About page, and the structured data.
+  Get in touch and the email address stay.
+- Remove the second archived copy of the October 1 site-enhancement proposal. The first copy stays in `docs/archive/`.
+
 ## 2026-12-31: Only the latest commit publishes
 
 - Skip publishing when `main` has moved to a newer commit. A slower run for an older commit could put an older site back.

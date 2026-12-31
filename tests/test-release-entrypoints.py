@@ -60,7 +60,6 @@ def organization_json() -> str:
                 "https://x.com/OverKillHillP3",
                 "https://www.youtube.com/@OverKillHillP3",
                 "https://ko-fi.com/overkillhillp3",
-                "https://pro.fiverr.com/s/VYKPpoB",
             ],
         }
     )
