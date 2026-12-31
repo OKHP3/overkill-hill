@@ -1021,6 +1021,7 @@
         "BP-SKILL",
         "What's working, what's not",
         "The gap Mermaid has always had",
+        "What I've offered to Mermaid",
         "Where Mermaid, BPMN, and agent skills meet",
         "What the project does",
         "What this is, and what it isn't",
@@ -1099,6 +1100,15 @@
       "description": "Honest Scope What this is, and what it isn't This is a Mermaid plugin for a documented BPMN 2.0 descriptive subset. ✓ A readable text language for events, activities, gateways, data, flows, pools, and lanes.",
       "headings": [],
       "body": "Honest Scope What this is, and what it isn't This is a Mermaid plugin for a documented BPMN 2.0 descriptive subset. ✓ A readable text language for events, activities, gateways, data, flows, pools, and lanes. ✓ Text-first, Git-native, works inside a Markdown code fence. ✓ AI-generatable: designed for LLM authoring, with output validation still required. ✓ The visual output layer of the business process documentation methodology described by BP-SKILL. ✓ BP-SKILL is an independent suite in the open Agent Skills format (agentskills.io). It is not part of the standard. ✓ Compatible with Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, Cursor, VS Code, and all other Agent Skills-conformant platforms. ✗ Not executable BPMN: no process engine, no token simulation, no runtime semantics.",
+      "parent": "/projects/bpmn-for-mermaid/"
+    },
+    {
+      "url": "/projects/bpmn-for-mermaid/#mermaid-community",
+      "title": "What I've offered to Mermaid — BPMN for Mermaid | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Mermaid Community What I've offered to Mermaid When an idea could help people who will never install my plugin, I offer it to Mermaid.",
+      "headings": [],
+      "body": "Mermaid Community What I've offered to Mermaid When an idea could help people who will never install my plugin, I offer it to Mermaid. I also build my own version here, because I shouldn't ask anyone for something I won't try myself. This project is independent of Mermaid. The statuses are from December 31, 2026, and open means open, not accepted. What Status Click to open a folded group. I described my need on a request from 2024 . The code is another contributor's, and their pull request thanks me for a proposal and a review. #9593 , open A nested example for the flowchart guide. #9632 , draft Two lines for the community integrations list, for this plugin and Mermaid Theme Builder. #9633 , open An order-to-cash test text for Mermaid's own BPMN proposal.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
