@@ -5,7 +5,7 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 ## 2026-12-31: AGENTS.md matches the repositories it governs
 
 - State which `AGENTS.md` rules are universal and how each OKHP3 repository carries them. Four of the guides no longer copy
-  the sections, so the file no longer says they do. AskJamie and Glee-fully follow parts of this file.
+  the sections, so the file no longer says they do.
 - Describe both web application layouts, flat and `app/`, with their real workflow and build paths.
 - Remove instructions that named archived scripts, a second `assets/downloads/` entry, and image counts that had gone stale.
 - Mark `docs/cross-site-sync-plan.md` as history and point to `scripts/sync-foundation-files.py`.

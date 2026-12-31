@@ -113,12 +113,12 @@ their `src/`, pnpm, Vite deployment, or app-governance requirements here.
 > for the OKHP3 repository ecosystem. When another OKHP3 guide is silent or
 > ambiguous on a governance matter, this file resolves it.
 >
-> **What is universal:** Sections 0 (language), 1 (naming), 3 (detritus),
-> 4 (`.gitignore`), and 7 (guardrails). They apply in every OKHP3 repo whether or
-> not that repo's guide repeats them. Sections 5 and 8 are prompts to paste when
-> needed.
+> **What is universal:** Sections 0 (language), 1 (naming), 2.1 (forbidden root
+> folders), 3 (detritus), 4 (`.gitignore`), and 7 (guardrails). They apply in every
+> OKHP3 repo whether or not that repo's guide repeats them. Sections 5 and 8 are
+> prompts to paste when needed.
 >
-> **What depends on the repo:** Section 2 covers static sites. Section 2B covers
+> **What depends on the repo:** The rest of Section 2 covers static sites. Section 2B covers
 > web applications. Section 6 is this brand's contract; each brand has its own.
 > Section 2.2.1 and app-level governance (Section 9) are always local.
 >
@@ -147,8 +147,8 @@ their `src/`, pnpm, Vite deployment, or app-governance requirements here.
 > writes the rule out or contradicts it. Put each repo's edit in its own pull
 > request, and list in this file's pull request any repo still waiting.
 >
-> **Override rule:** A repo may override a universal rule only by saying so in its
-> own guide, with the reason.
+> **Override rule:** A repo may override a universal rule in its own guide, which
+> then wins in that repo. Say that it is an override, and give the reason.
 
 ---
 
@@ -160,7 +160,7 @@ their `src/`, pnpm, Vite deployment, or app-governance requirements here.
 **GitHub:** https://github.com/OKHP3/OverKill-Hill
 **Capability lineage:** `docs/capability-lineage.md` (kept here so this repository does not depend on Notion)
 **Local path (Windows):** `C:\Users\jamie\OKH-Local\04_GitHub_Mirrors\overkill-hill`
-**Local path (Mac):** `/Volumes/OKH-Local/04_GitHub_Mirrors/overkill-hill` (Mac Studio), `~/OKH-Local/04_GitHub_Mirrors/overkill-hill` (MacBook)
+**Local path (Mac):** `/Volumes/OKH-Local/04_GitHub_Mirrors/overkill-hill` or `~/OKH-Local/04_GitHub_Mirrors/overkill-hill`
 
 This section governs how files and folders are named, what structure all sibling
 repos share, what counts as detritus, and the brand contract this repo serves.
@@ -389,7 +389,8 @@ Written automatically by the validator and QA scripts -- never hand-edited.
 
 Expected file types and naming patterns:
 - `links-report-YYYY-MM-DD.json` -- `scripts/check-links.py` output
-- `release-manifest.json` -- `scripts/build-release.py` output
+- `release-manifest.json` -- written by `scripts/build-release.py` inside the
+  release package it builds, not in the checkout
 - `live-edge-report.json` -- `scripts/verify-live-edge.py` output
 - `lighthouse-YYYY-MM-DD.json` -- Lighthouse CI output (if run)
 - `screenshots/` subdirectory -- retained visual-QA captures and Playwright failure captures (gitignored at root)
@@ -600,9 +601,10 @@ scripts. Node.js QA runners (`.mjs`) also live here. All filenames must be
 kebab-case. Scripts are run manually from the command line or invoked from
 `post-merge.sh`; they are never served to browsers.
 
-`scripts/README.md` lists every script and says whether it is active,
-reference-only, or retired. Run only active ones. Archived scripts live in
-`scripts/archive/` and are not pipeline commands. The kinds in use:
+`scripts/README.md` classifies most scripts as active, reference-only, or
+retired. Archived scripts live in `scripts/archive/` and are not pipeline
+commands. If a top-level script is not listed there, read its header and check
+which workflow or script calls it. The main ones in use:
 
 - **Validators** (exit non-zero on regressions; safe for CI):
   `validate-site.py`, `check-links.py`, `audit-site.py`
@@ -652,7 +654,7 @@ stale within days; list the directory instead.
 | `assets/img/webp/` | Converted WebP files | The conversion scripts are archived; see `scripts/README.md` before reusing one |
 | `assets/js/` | `app.js`, `mermaid-init.js`, `universe-map.js`, `brandguard-fonts.js` | |
 | `assets/templates/` | 10 HTML templates plus `index.md` | Article, hub, project-detail, form, and utility types |
-| `dist/` | Not present in this checkout | Reserved, ignored cross-site sync staging area when the sync workflow is run |
+| `dist/` | Not present in this checkout | Ignored. The archived `cross-site-sync.py` staged files here; no current script does |
 | `docs/` | Publishing, policy, boundary, audit, and cross-site planning docs plus subdirectories | Start with `site-maintenance-map.md` and `publishing.md` |
 | `docs/archive/` | 11 archived sprint, audit, and proposal docs | Historical records from 2026 |
 | `scripts/` | Active tools plus archived historical tools | See `scripts/README.md` for the current classification |
@@ -707,8 +709,8 @@ by default and must be gitignored, moved to a proper home, or deleted.
 - **`coverage/`**: same.
 - **`build/`**, **`.next/`**, **`.vite/`**: build output. Gitignore.
 - **`dist/`**: build output on most projects. Gitignore. **Exception: OverKill Hill P³.**
-  In this repo `dist/` is the cross-site sync staging area (see section 2.2.1).
-  Its contents are still gitignored, but the directory is intentional; do not delete it.
+  Here `dist/` was the staging area for the archived cross-site sync tool. It
+  stays gitignored. If a local copy exists, look inside before deleting it.
 - **`node_modules/`**: already gitignored by default; verify.
 
 #### 3.3 IDE and OS junk
@@ -957,9 +959,8 @@ is found there, that is a Replit scaffolding artifact requiring correction.
  
 #### 2B.2 Build output and deployment
  
-Web application repos always gitignore `dist/`. Unlike OverKill Hill P3 (where
-`dist/` is an intentional cross-site sync staging area), `dist/` in web app repos
-is pure Vite build output and must never be committed.
+Web application repos always gitignore `dist/`. It is pure Vite build output and
+must never be committed.
  
 GitHub Pages deployment runs from one workflow: `deploy-pages.yml` in MTB,
 `deploy-gh-pages.yml` in BPMN for Mermaid. The workflow passes the base path
@@ -1002,8 +1003,8 @@ The sync circuit at the top of this file says which sections are universal.
 Section 9 is different. It defines the *slot* for app-level governance content -- content that is
 intentionally local to one repo and must not be synchronized across siblings.
  
-Each web application repo covers the following topics in its own guide. MTB
-numbers them as Section 9. BPMN for Mermaid covers them under its own headings.
+Web application repos cover these topics in their own guides. MTB numbers them as
+Section 9. BPMN for Mermaid covers most of them under its own headings.
 Static site repos do not carry a Section 9.
  
 #### 9.1 Project identity and brand firewall
