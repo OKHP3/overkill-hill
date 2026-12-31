@@ -360,7 +360,7 @@ def render_page(page: dict[str, str], csp_policies: dict[str, str], classify) ->
             '<!-- AUTOGEN:CAPABILITY-TRANSITION -->\n'
             '<aside class="capability-transition-notice container" aria-labelledby="transition-notice-title">'
             '<h2 id="transition-notice-title">Capability transition</h2>'
-            '<p>OpenAI has scheduled the retirement of Custom GPTs for December 11, 2026. '
+            '<p>OpenAI retired Custom GPTs on December 11, 2026 for most accounts and workspaces. '
             + qualifier + '</p><a href="/capability-transition/">Read the transition plan →</a></aside>\n'
             + main
         )
