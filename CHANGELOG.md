@@ -2,6 +2,16 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-31: The About page describes a personal project
+
+- Rewrite "Who's on the Hill" and the closing section of `/about/`. The page now calls OverKill Hill a personal project
+  and continuing education in practical AI, as the LinkedIn page does, and no longer speaks of clients. Fiverr stays
+  linked for paid work. The credentials and "Why the Hill exists" are unchanged.
+- Drop "internal client work" from the introduction to `/projects/`.
+- Link the two free downloads from the About page, the diagram sheet from the resource list of The First Diagram Is
+  Usually a Liar, and the setup template from the capability transition page. The published essay keeps its wording.
+- The British English, French, German and Spanish pages follow. Two mistranslated headings are corrected.
+
 ## 2026-12-31: Agentic Endpoint Orchestration, a research concept
 
 - Add `/projects/agentic-endpoint-orchestration/`, a project page for a research concept in the SHOAL family. It names no

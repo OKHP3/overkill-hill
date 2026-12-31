@@ -45,14 +45,14 @@
         "Who’s on the Hill",
         "Experience behind the work",
         "Why the Hill exists",
-        "How I work with you",
+        "How you can use it",
         "13+ years",
         "28",
         "Enterprise scale",
         "~5,000 users",
         "Education"
       ],
-      "body": "The Forge About OverKill Hill P³™ OverKill Hill P³™ is where design, precision, and automation converge: between the idea and the system that makes it real, between “we should automate this” and “we trust what we’ve built together.” Explore the projects Back to the forge Who’s on the Hill At OverKill Hill P³™, I specialize in designing AI systems built to hold under real-world pressure: local inference stacks, agentic workflows, multi-model coordination, and the governance layer that makes it repeatable. My approach combines deep enterprise experience with hands-on AI architecture to deliver solutions that are innovative, practical, and built to outlast the platform they started on."
+      "body": "The Forge About OverKill Hill P³™ OverKill Hill P³™ is where design, precision, and automation converge: between the idea and the system that makes it real, between “we should automate this” and “we trust what we’ve built together.” Explore the projects Back to the forge Who’s on the Hill OverKill Hill P³™ isn’t a company in the usual sense. It’s a hobby that grew into the name I put on my own continuing education in practical AI. The projects and writing here are the record of it, including the parts that are still unfinished. I’m Jamie Hill, an enterprise architect by trade."
     },
     {
       "url": "/contact/",
@@ -472,9 +472,9 @@
       "url": "/writings/first-diagram-is-a-liar/#explore-the-tools-and-reusable-methods",
       "title": "Explore the tools and reusable methods — The First Diagram Is Usually a Liar: The Final Cut | OverKill Hill P³™",
       "category": "Article Section",
-      "description": "Diagram Truth: project home · start the interactive field guide · try the Draw the Truth workbench . Skillz Forge: project and approach · browse the skill catalog .",
+      "description": "One-page sheet: Three Questions for Any Diagram (PDF) , free to print, copy and share. Pick one box and ask the person who does that step.",
       "headings": [],
-      "body": "Diagram Truth: project home · start the interactive field guide · try the Draw the Truth workbench . Skillz Forge: project and approach · browse the skill catalog . Mermaid Theme Builder: project and styling workflow · open the workbench . BPMN for Mermaid: process-knowledge project · explore the application . Mermaid: open-source overview · upstream code and contributions . Agent Skills: format and ecosystem · upstream specification repository . Working tools: Replit for building and iteration; Notion for editorial organization and knowledge custody. Topics: #OverKillHill #SkillzForge #MermaidThemeBuilder #BPMNForMermaid #Mermaid #AgentSkills #Replit #Notion #ProcessImprovement #VisualCommunication",
+      "body": "One-page sheet: Three Questions for Any Diagram (PDF) , free to print, copy and share. Pick one box and ask the person who does that step. Diagram Truth: project home · start the interactive field guide · try the Draw the Truth workbench . Skillz Forge: project and approach · browse the skill catalog . Mermaid Theme Builder: project and styling workflow · open the workbench . BPMN for Mermaid: process-knowledge project · explore the application . Mermaid: open-source overview · upstream code and contributions . Agent Skills: format and ecosystem · upstream specification repository . Working tools: Replit for building and iteration; Notion for editorial organization and knowledge custody.",
       "parent": "/writings/first-diagram-is-a-liar/"
     },
     {
@@ -732,7 +732,7 @@
         "Protocol Libraries",
         "Ready to build your own?"
       ],
-      "body": "The Forge Projects from the Hill A sampling of the systems currently being forged at OverKill Hill P³™: some public-facing, some internal client work, all built with the same protocol-driven mindset. Selected work Project records distinguish published descriptions from verified operation. Skillz Forge Discoverable, inspectable, and installable Agent Skill contracts. Active build; package maturity varies. Operation unverified. Status and source Availability: Published catalog project. Maturity: Active build; package maturity varies. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-12-24)."
+      "body": "The Forge Projects from the Hill A sampling of the systems currently being forged at OverKill Hill P³™: some you can open and use today, some still concepts, all built with the same protocol-driven mindset. Selected work Project records distinguish published descriptions from verified operation. Skillz Forge Discoverable, inspectable, and installable Agent Skill contracts. Active build; package maturity varies. Operation unverified. Status and source Availability: Published catalog project. Maturity: Active build; package maturity varies. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-12-24)."
     },
     {
       "url": "/projects/abrahamic-reference-engine/",
@@ -2792,6 +2792,7 @@
         "I'm aware of the change, and I'm working on it.",
         "What OpenAI changed",
         "How I'm carrying the work forward",
+        "Save your own setup",
         "What this means for the pages here"
       ],
       "body": "Platform transition · Updated December 30, 2026 The era of Custom GPTs has ended. The work continues. Preserving the learning. Reworking the capabilities. Testing what comes next. I'm aware of the change, and I'm working on it. Custom GPTs were an important part of my learning: a place to explore ideas, develop working methods, and discover what useful AI assistance could become. Across OverKill Hill, AskJamie, and Glee-fully, that work includes published GPTs, prototypes, unfinished concepts, and supporting documents. OpenAI has retired Custom GPTs for most accounts and workspaces."
@@ -2828,14 +2829,14 @@
         "Qui travaille sur la colline",
         "L’expérience derrière le travail",
         "Pourquoi la colline existe",
-        "Comment je travaille avec vous",
+        "Ce que vous pouvez en faire",
         "13+ ans",
         "28",
         "À l’échelle de l’entreprise",
         "~5 000 utilisateurs",
         "Formation"
       ],
-      "body": "La forge À propos d’OverKill Hill P³™ OverKill Hill P³™ est le point de rencontre du design, de la précision et de l’automatisation : entre l’idée et le système qui la rend concrète, entre « il faudrait automatiser ça » et « nous faisons confiance à ce que nous avons construit ensemble ». Explorer les projets Retour à la forge Qui travaille sur la colline Chez OverKill Hill P³™, je conçois des systèmes d’IA capables de tenir sous la pression du monde réel : piles d’inférence locale, flux de travail agentiques, coordination multimodèle et couche de gouvernance qui rend le tout reproductible."
+      "body": "La forge À propos d’OverKill Hill P³™ OverKill Hill P³™ est le point de rencontre du design, de la précision et de l’automatisation : entre l’idée et le système qui la rend concrète, entre « il faudrait automatiser ça » et « nous faisons confiance à ce que nous avons construit ensemble ». Explorer les projets Retour à la forge Qui travaille sur la colline OverKill Hill P³™ n’est pas une entreprise au sens habituel. C’est un loisir qui a fini par donner son nom à ma propre formation continue en IA pratique. Les projets et les textes réunis ici en gardent la trace, y compris ce qui n’est pas encore terminé. Je suis Jamie Hill, architecte d’entreprise de métier."
     },
     {
       "url": "/fr/contact/",
@@ -2872,7 +2873,7 @@
         "Bibliothèques de protocoles",
         "Prêt à construire le vôtre ?"
       ],
-      "body": "Les projets de la colline Un aperçu des systèmes actuellement forgés chez OverKill Hill P³™ : certains sont publics, d’autres réalisés pour des clients, tous construits avec la même approche guidée par les protocoles. Forgés sur la colline Des outils, des prototypes, des compléments aux écrits et des réalisations documentées. Chaque dossier distingue la disponibilité de la page, la maturité et les éléments probants sur le fonctionnement réel. Skillz Forge Construction active ; maturité variable selon les packages. Fonctionnement réel : non vérifié. État et source Disponibilité : Projet de catalogue publié. Maturité : Construction active ; maturité variable selon les packages."
+      "body": "Les projets de la colline Un aperçu des systèmes actuellement forgés chez OverKill Hill P³™ : certains peuvent déjà être ouverts et utilisés, d’autres ne sont encore que des concepts, tous construits avec la même approche guidée par les protocoles. Forgés sur la colline Des outils, des prototypes, des compléments aux écrits et des réalisations documentées. Chaque dossier distingue la disponibilité de la page, la maturité et les éléments probants sur le fonctionnement réel. Skillz Forge Construction active ; maturité variable selon les packages. Fonctionnement réel : non vérifié. État et source Disponibilité : Projet de catalogue publié."
     }
   ]
 }
