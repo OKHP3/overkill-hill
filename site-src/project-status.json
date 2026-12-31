@@ -118,6 +118,25 @@
       }
     },
     {
+      "id": "refoldec",
+      "title": "ReFolDec",
+      "route": "/projects/refoldec/",
+      "kind": "detail",
+      "availability": "Published framework page",
+      "maturity": "Written method and rules; no software to run",
+      "reviewed": "2026-12-31",
+      "shelf": true,
+      "shelf_exception": null,
+      "evidence": {
+        "tier": "source-described",
+        "summary": "The repository holds a framework paper, a fold contract and two made-up processes folded and unfolded by hand; the paper's tests have not been run.",
+        "source": "site-src/pages/projects/refoldec/index.main.html",
+        "delivery": "unknown",
+        "revision": "b0ba5401f42c9b87da89d7ad192ac99db1cc4d5a",
+        "url": "https://github.com/OKHP3/refoldec/blob/b0ba5401f42c9b87da89d7ad192ac99db1cc4d5a/README.md"
+      }
+    },
+    {
       "id": "found-ry",
       "title": "Found‑Rᵧ",
       "route": "/projects/found-ry/",
