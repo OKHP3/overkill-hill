@@ -3,7 +3,7 @@
 Audit date: 2026-08-16  
 Target: `https://overkillhill.com/`  
 Scope: 32 production HTML pages, including six live pages absent from `sitemap.xml`  
-Status: findings-only; no production code was changed during this audit
+Status: findings-only; no production code was changed during this audit. See [the status of each finding](#status-on-december-31-2026) at the end.
 
 ## 1. Executive Summary
 
@@ -197,3 +197,19 @@ Target: Flesch Reading Ease **≥60** and Flesch-Kincaid Grade **≤8**. Scores 
 - Prior audit material consulted: `assets/audit/links-report-2026-08-08.json` and `assets/docs/audit-bpmn-for-mermaid-public-page-2026-08-06.md`. No previously resolved finding was reopened solely because it appeared in those artifacts.
 - Browser limitations: no native screen-reader speech output, no reliable full Tab traversal, no true browser zoom override, no cross-origin iframe DOM access, and no network-transfer timing budget. Those limitations are marked as unknown or needs human verification above.
 - External UI guidance consulted: [Vercel Web Interface Guidelines](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md), used as an additional heuristic reference rather than as a WCAG conformance substitute.
+
+## Status on December 31, 2026
+
+The findings above are kept as written in August. This table records what happened to each one.
+
+| ID | Status | Evidence |
+|---|---|---|
+| A11Y-01, A11Y-02, UX-01, UX-02 | Fixed in August | Mobile menu focus and search announcements in `assets/js/app.js` |
+| A11Y-03 | Fixed | The manifesto image has its width and height |
+| UX-03 | Fixed | The Contact page says what to send and what to do if the email link does not open |
+| A11Y-04 | Fixed, except as noted | 68 public pages checked with Tab and at 320px wide (the same as 400% zoom of a 1280px window). On five project pages a few links can still sit under the "On This Page" menu at 1280px |
+| UX-04 | Fixed on six pages | Glossary at `/prompt-forge/#plain-terms`, with a plain lead on five project pages. The home, About and Projects pages were left alone, because they were being rewritten separately |
+| UX-05 | Fixed on this site | Loading panels are announced, the fallback link takes focus, and `tests/reader-access.test.mjs` checks all seven |
+
+Not covered: a pass with a real screen reader on a real phone, and keyboard behavior inside the embedded demos, which are
+separate apps.

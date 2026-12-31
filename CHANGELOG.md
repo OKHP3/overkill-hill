@@ -2,6 +2,21 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-31: Readable text, visible focus and plain-English terms
+
+- Fix the Ko-fi section of the Contact page, which was almost invisible in dark mode in every language (1.2 to 1).
+- Use the existing link color for small rust-orange text, which was too faint in both themes. The brand orange stays on
+  borders, backgrounds and buttons. On a dark band the lighter link color applies in both themes.
+- Show the focus ring on the theme and language buttons, and underline links inside sentences.
+- Let keyboard users reach and scroll code samples and tables that are wider than the screen.
+- Announce the "Loading" panel of the seven embedded demos to screen readers. Its "Taking longer than expected?" link now
+  waits until the demo is on its way, and leaves the tab order once the demo has loaded.
+- Add "The Terms, in Plain English" to the Prompt Forge, and a short plain lead to five project pages that points to it.
+- Add `tests/reader-access.test.mjs` to CI. It measures text contrast on every public page in both themes, except text
+  over a gradient or picture, and checks the focus rings, wide areas and demo panels.
+- Raise the asset budget of the Mermaid Theme Builder page from 640 to 700 KiB. The page had 92 bytes left and this adds 4 KB.
+- `theme.css` and `app.js` are shared with AskJamie and Glee-fully. Their own color rules are unchanged.
+
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
 - Report the first made-up-screens test on `/projects/agentic-endpoint-orchestration/`: the watcher failed its preset stop

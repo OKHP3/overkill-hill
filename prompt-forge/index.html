@@ -78,7 +78,7 @@
 <!-- OverKill Hill P³ fonts are loaded by the shared theme stylesheet. -->
 <link href="https://www.googletagmanager.com" rel="dns-prefetch"/>
 <script>!function(){var s=null;try{s=localStorage.getItem("okh-theme")}catch(e){s=null}document.documentElement.setAttribute("data-theme",s==="dark"||(s!=="light"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light")}();</script>
-<link href="/assets/css/theme.css?v=6daa0028" rel="stylesheet"/>
+<link href="/assets/css/theme.css?v=9ac3b94b" rel="stylesheet"/>
 <script type="speculationrules">
     {
       "prefetch": [
@@ -232,6 +232,7 @@
 <h2 id="pf-thesis-h">Prompts Are Not the Artifact</h2>
 <p>A prompt is the interface layer between intent, context, constraints, tools, memory, and execution. Weak prompts ask for output. Strong prompts define the operating conditions under which useful output can exist.</p>
 <p>OverKill Hill P³™ treats promptcraft as architecture: define the role, bind the context, declare the boundaries, shape the output, test the result, and route the artifact to the next system.</p>
+<p>New to the vocabulary? <a href="#plain-terms">Read the terms in plain English</a>.</p>
 <p>Most prompts are disposable. OverKill Hill treats prompts as durable instruments. A strong prompt carries context, role, boundaries, test criteria, failure modes, output shape, and revision logic. The best prompts become protocols. The best protocols become systems. The best systems become reusable public methods.</p>
 <blockquote aria-label="Pull quote" class="pull-quote">
 <p>The best prompt is not clever. The best prompt is durable.</p>
@@ -584,6 +585,31 @@ Handoff:
 <p>The result is not a better answer to a prompt. It is a better operating contract for the execution agent.</p>
 </div>
 </section>
+<!-- ── PLAIN-ENGLISH TERMS ──────────────────────────── -->
+<section aria-labelledby="pf-terms-h" class="content-section" id="plain-terms">
+<div class="container">
+<div class="section-label">Glossary</div>
+<h2 id="pf-terms-h">The Terms, in Plain English</h2>
+<p>These words show up all over the site. Here’s what I mean by each one.</p>
+<dl class="plain-terms">
+<div class="plain-terms__item" id="term-promptcraft"><dt>Promptcraft</dt><dd>Writing instructions for an AI with the care you’d give a design document: the role, the context, the limits, and how the result gets checked.</dd></div>
+<div class="plain-terms__item" id="term-protocol"><dt>Protocol, protocol-first</dt><dd>A prompt written as a reusable procedure, with clear steps, boundaries, and a plan for when something goes wrong. Protocol-first means starting from that procedure instead of a one-off question.</dd></div>
+<div class="plain-terms__item" id="term-roy"><dt>ROY</dt><dd>Return on Your Words. A rule of thumb that weighs the useful understanding an explanation creates against the effort that went into it. <a href="/writings/first-diagram-is-a-liar/#roy">Read how it works</a>.</dd></div>
+<div class="plain-terms__item" id="term-council-of-ais"><dt>Council of AIs</dt><dd>Several AI systems given separate jobs, such as research, critique, and synthesis, so one can catch what another missed. <a href="#council">See the operating model</a>.</dd></div>
+<div class="plain-terms__item" id="term-knowledge-routing"><dt>Knowledge routing</dt><dd>Notes that tell an assistant which document answers which kind of question.</dd></div>
+<div class="plain-terms__item" id="term-ship-gate"><dt>Ship gate</dt><dd>The last check a build has to pass before it’s released. If it can’t fail anything, it isn’t a gate.</dd></div>
+<div class="plain-terms__item" id="term-governance"><dt>Governance layer</dt><dd>The rules around an AI system: what it may do, what gets checked, and who decides.</dd></div>
+<div class="plain-terms__item" id="term-custom-gpt"><dt>Custom GPT</dt><dd>A ChatGPT assistant set up with its own instructions and files. OpenAI retired them for most accounts on December 11, 2026. <a href="/capability-transition/">See what happens to the ones built here</a>.</dd></div>
+<div class="plain-terms__item" id="term-agent-skill"><dt>Agent Skill</dt><dd>A folder, built around a <code>SKILL.md</code> file, that teaches an AI agent how to do one kind of job.</dd></div>
+<div class="plain-terms__item" id="term-agentic-workflow"><dt>Agentic workflow</dt><dd>Work where an AI takes several steps and uses tools along the way, instead of answering once.</dd></div>
+<div class="plain-terms__item" id="term-local-inference"><dt>Local inference</dt><dd>Running an AI model on your own computer instead of sending the work to a cloud service.</dd></div>
+<div class="plain-terms__item" id="term-rag"><dt>RAG</dt><dd>Retrieval-augmented generation. The AI looks things up in a set of documents before it answers.</dd></div>
+<div class="plain-terms__item" id="term-mcp"><dt>MCP</dt><dd>Model Context Protocol. A shared way to connect an AI application to outside tools and data.</dd></div>
+<div class="plain-terms__item" id="term-mermaid"><dt>Mermaid</dt><dd>A text format for diagrams. You type short lines, and it draws the picture.</dd></div>
+<div class="plain-terms__item" id="term-bpmn"><dt>BPMN</dt><dd>Business Process Model and Notation. A standard set of symbols for drawing how work moves from step to step.</dd></div>
+</dl>
+</div>
+</section>
 <!-- ── 9. PUBLIC-SAFE BOUNDARY ─────────────────────────────────────── -->
 <section aria-labelledby="pf-boundary-h" class="content-section" id="boundary">
 <div class="container">
@@ -674,6 +700,7 @@ Handoff:
 <li><a href="#flagship-systems">Six Flagship Systems</a></li>
 <li><a href="#anatomy">The Prompt Anatomy</a></li>
 <li><a href="#operating-model">From Raw Intent to Protocol</a></li>
+<li><a href="#plain-terms">Terms in Plain English</a></li>
 <li><a href="#boundary">What Gets Published</a></li>
 <li><a href="#related">Related Paths</a></li>
 </ul>

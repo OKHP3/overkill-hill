@@ -2089,6 +2089,26 @@ body:not(.askjamie-main):not(.glee-main) .mermaid foreignObject .edgeLabel :is(p
   font-style: italic;
 }
 
+/* Plain-English glossary and the one-line leads that point to it */
+.plain-terms {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: 1rem 1.5rem;
+  margin: 1.25rem 0 0;
+}
+.plain-terms__item {
+  border-top: 2px solid var(--color-accent);
+  padding-top: 0.75rem;
+  scroll-margin-top: 8rem;
+}
+.plain-terms dt { font-weight: 700; }
+.plain-terms dd { margin: 0.25rem 0 0; line-height: 1.6; }
+.plain-lead {
+  border-left: 3px solid var(--color-accent);
+  padding-left: 1rem;
+  max-width: 68ch;
+}
+
 /* Six flagship system cards */
 .pf-system-grid {
   display: grid;
@@ -3364,6 +3384,7 @@ html[data-theme="light"] body .timeline-row-label.broke   { color: #b91c1c; }
 html[data-theme="light"] body .bench-pass                 { color: #166534; }
 html[data-theme="light"] body .bench-warn                 { color: #92400e; }
 html[data-theme="light"] body .bench-fail                 { color: #b91c1c; }
+html[data-theme="light"] body .why-mark--no               { color: #b91c1c; }
 html[data-theme="light"] body .data-table tr:nth-child(even) td { background: rgba(0, 0, 0, 0.03); }
 html[data-theme="light"] body .data-table code,
 html[data-theme="light"] body .status-item code           { background: rgba(0, 0, 0, 0.07); color: var(--color-fg); }
