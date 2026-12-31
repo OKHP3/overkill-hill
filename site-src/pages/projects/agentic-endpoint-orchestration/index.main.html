@@ -117,42 +117,29 @@
 <p>This is a drawing of a proposal. The arrows show what would be allowed to pass, not connections that exist today.</p>
 <div aria-describedby="aeo-diagram-description" aria-label="Proposed architecture for Agentic Endpoint Orchestration" class="mermaid" role="img">
 %%{init: {"layout":"dagre","look":"classic",'theme': 'classic-dark', 'themeVariables': {'edgeLabelBackground': '#181f26'}}}%%
-flowchart TB
-  You["👤 Operator\ngoals · decisions · takeover"]
-  Conductor[["🪸 Conductor\nroutes tasks · checks permission"]]
-  List["Task list\nstatus · evidence · exceptions"]
-  Models["Models\nlocal or approved"]
-  Method["Identity and procedures"]
-  You -->|"goals and limits"| Conductor
-  Models --> Conductor
-  Method --> Conductor
-  Conductor -->|"status with evidence"| List
-  List ==>|"only what needs a decision"| You
-  subgraph Desk["My own computers · first test"]
-    direction TB
-    BridgeOne["Bridge 1"] --- MacBook["💻 MacBook Pro\nits own apps and agents"]
-    BridgeTwo["Bridge 2"] --- Asus["💻 ASUS laptop\nits own apps and agents"]
+flowchart BT
+  subgraph Desk["My own computers"]
+    direction BT
+    MacBook["💻 MacBook Pro\nown apps and agents"]
+    Asus["💻 ASUS laptop\nown apps and agents"]
   end
-  subgraph Later["Another organization · later, only if approved"]
-    direction TB
-    Gate["Approved connector"] -.- Native["Its own agent and apps"]
-  end
-  BridgeOne -->|"screen"| Conductor
-  BridgeTwo -->|"screen"| Conductor
-  Conductor -.->|"goal out, status back"| Gate
+  Conductor[["🪸 Conductor\non the Mac Studio\nlocal model"]]
+  List["Task list\nstatus and evidence"]
+  You["👤 Operator\ngoals and decisions"]
+  MacBook --&gt;|"screen, by bridge 1"| Conductor
+  Asus --&gt;|"screen, by bridge 2"| Conductor
+  Conductor --&gt;|"every task"| List
+  List ==&gt;|"only what needs a decision"| You
+  You --&gt;|"goals and limits"| Conductor
   style You fill:#3d2f20,stroke:#c46a2c,color:#f5f0eb
   style Conductor fill:#3d2f20,stroke:#c46a2c,color:#f5f0eb
   style List fill:#3d2f20,stroke:#c46a2c,color:#f5f0eb
-  style Models fill:#1a2a1a,stroke:#4ade80,color:#f5f0eb
-  style Method fill:#1a2a1a,stroke:#4ade80,color:#f5f0eb
-  style BridgeOne fill:#2a2320,stroke:#c46a2c,color:#f5f0eb
-  style BridgeTwo fill:#2a2320,stroke:#c46a2c,color:#f5f0eb
   style MacBook fill:#2a2320,stroke:#c46a2c,color:#f5f0eb
   style Asus fill:#2a2320,stroke:#c46a2c,color:#f5f0eb
-  style Gate fill:#1e3575,stroke:#7c93d4,color:#f5f0eb
-  style Native fill:#1e3575,stroke:#7c93d4,color:#f5f0eb
+  linkStyle default stroke:#c46a2c
 </div>
-<p id="aeo-diagram-description"><strong>The diagram in words:</strong> The operator gives the conductor goals and limits. The conductor draws on a local or approved model for reasoning, and on written procedures for how the work should be done. Two bridges, one attached to the MacBook Pro and one to the ASUS laptop, pass each computer's screen to the conductor. The conductor writes status and evidence to a task list, and only the items that need a decision go back to the operator. A separate group, drawn with dashed lines, shows another organization's own agent behind an approved connector, which would receive a goal and return a status. No arrow runs between the endpoint computers, because one computer's information shouldn't travel to another just because the same person uses both.</p>
+<p id="aeo-diagram-description"><strong>The diagram in words:</strong> The operator, at the top, gives the conductor goals and limits. The conductor runs on the Mac Studio, where it reasons with a local model and follows written procedures. Two bridges, one attached to the MacBook Pro and one to the ASUS laptop, pass each computer's screen up to the conductor, while both computers keep their own applications and agents. The conductor writes every task to a list with its status and evidence, and only the items that need a decision go back to the operator.</p>
+<p>No arrow runs between the two computers, because one computer's information shouldn't travel to another just because the same person uses both. Another organization's agent isn't in the drawing, either. If that ever came later, it would sit behind a connector that the organization approved, receive a goal and return a status, and nothing more would cross.</p>
 </div>
 <div aria-label="Layers of the proposed architecture" class="data-table-wrap" role="region" style="margin-top:1.25rem;" tabindex="0">
 <table class="data-table">
@@ -211,7 +198,7 @@ flowchart TB
 <tr><td><strong><a href="https://docs.pikvm.org/switch/" rel="noopener noreferrer" target="_blank">PiKVM Switch</a></strong></td><td>One PiKVM can view and control several computers, up to 20 ports, with one selected at a time for video and USB.</td><td>How to follow computers that aren't the one selected.</td></tr>
 <tr><td><strong><a href="https://www.aten.com/us/en/products/kvm/desktop-kvm-switches/cm1284/" rel="noopener noreferrer" target="_blank">ATEN CM1284</a></strong></td><td>Four video sources on one screen, including a quad view.</td><td>Whether a list of exceptions beats simply seeing every screen at once.</td></tr>
 <tr><td><strong><a href="https://jetkvm.com/agents" rel="noopener noreferrer" target="_blank">JetKVM</a></strong></td><td>A built-in MCP server lets an agent use the target's video, keyboard and mouse with no software on the target. A person can take control back.</td><td>Who owns each task across several devices. JetKVM's <a href="https://jetkvm.com/docs/using-jetkvm/agents-and-api" rel="noopener noreferrer" target="_blank">own guide</a> also says that an agent keeps some abilities during a takeover, so a full stop needs its own design.</td></tr>
-<tr><td><strong><a href="https://github.com/gallez-tech/kvm-eye" rel="noopener noreferrer" target="_blank">kvm-eye</a></strong></td><td>One open-source web console for several computers, with live previews, viewer, operator and administrator roles, approval for power actions, and a button that stops all input to a machine. It works through a JetKVM or separate video and input devices, and each machine can take its own agent.</td><td>What each computer was asked to do, and which one is waiting on a person. This is the closest match I've read about.</td></tr>
+<tr><td><strong><a href="https://github.com/gallez-tech/kvm-eye" rel="noopener noreferrer" target="_blank">kvm-eye</a></strong></td><td>An open-source web console for several computers, with live previews, three user roles, approval for power actions, and a button that stops all input to a machine. An agent can connect to a specific machine over MCP.</td><td>What each computer was asked to do, and which one is waiting on a person. This is the closest match I've read about.</td></tr>
 <tr><td><strong><a href="https://www.gl-inet.com/products/gl-rmq1/" rel="noopener noreferrer" target="_blank">GL.iNet Comet Q</a></strong></td><td>Several Windows, macOS and Linux screens viewed at the same time, with no driver on the controlled device.</td><td>The same thing, because seeing every screen still leaves the sorting to me.</td></tr>
 <tr><td><strong><a href="https://github.com/sipeed/NanoKVM-Go" rel="noopener noreferrer" target="_blank">NanoKVM-Go</a></strong></td><td>One USB-C cable carries video and input, with an optional MCP server. The Go+ model adds searchable text from past screens.</td><td>How to grant viewing alone. The <a href="https://github.com/sipeed/NanoKVM-Go/blob/main/docs/mcp-usage.md" rel="noopener noreferrer" target="_blank">MCP guide</a> describes one key that covers every enabled tool.</td></tr>
 <tr><td><strong><a href="https://github.com/auxten/handson" rel="noopener noreferrer" target="_blank">HandsOn</a>, <a href="https://github.com/iamtwz/AgentKVM" rel="noopener noreferrer" target="_blank">AgentKVM</a> and <a href="https://github.com/mantis5x5/kvm-automation" rel="noopener noreferrer" target="_blank">KVM Automation</a></strong></td><td>Open-source ways for agents to work through KVM hardware. KVM Automation adds a device list, separate read, input and power levels, and an audit log.</td><td>Whether one of them could carry the access layer as it is.</td></tr>
