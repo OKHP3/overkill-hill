@@ -3664,8 +3664,9 @@ html[data-theme="light"] .pf-boundary-label--private    { color: #475569; }
 /* Keep the language switcher beside the mobile controls when the menu closes. */
 @media (max-width: 768px) {
   .site-header .lang-switch {
-    margin-right: 0.5rem;
-    padding-right: 0.5rem;
+    margin-right: clamp(10px, 3vw, 16px);
+    padding-right: clamp(10px, 3vw, 16px);
+    border-color: rgba(148, 163, 184, 0.5);
   }
 
   /* Span the header: a menu hung from the button could leave the screen. */
@@ -3705,11 +3706,6 @@ html[data-theme="light"] .pf-boundary-label--private    { color: #475569; }
       min-width: 0;
       padding-left: min(1.25rem, 20px);
     }
-  }
-
-  .site-header .lang-switch {
-    margin-right: 0.35rem;
-    padding-right: 0.35rem;
   }
 }
 

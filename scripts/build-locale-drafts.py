@@ -424,7 +424,6 @@ def build_es_mx(source: str, canonical: str, route: str, dictionary: dict) -> st
     # visible current-locale label compact enough to remain wholly on-screen;
     # the expanded accessible name retains the full regional wording.
     page = page.replace('Español</span>', 'ES-MX · Borrador</span>')
-    page = page.replace('aria-label="Language: Español"', 'aria-label="Language: Español (México) · Borrador"')
     page = page.replace('aria-label="Español"', 'aria-label="Español (México) · Borrador"')
     page = re.sub(r'<link[^>]+rel="alternate"[^>]*>', '', page, flags=re.I)
     page = re.sub(r'<svg aria-hidden="true" class="lang-flag".*?</svg>', MEXICO, page, count=1, flags=re.S)

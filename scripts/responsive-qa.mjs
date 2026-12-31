@@ -175,6 +175,9 @@ async function runWithPlaywright() {
         const menu = document.querySelector('.lang-switch-menu');
         if (!toggle || !menu) return [];
         toggle.click();
+        if (menu.hidden || !document.querySelector('.header-controls')) {
+          return ['LANG MENU did not open: the header script has not run'];
+        }
         const viewportWidth = document.documentElement.clientWidth;
         const elements = [
           { element: menu, label: 'container' },
@@ -196,8 +199,8 @@ async function runWithPlaywright() {
           failures.push('LANG SWITCH is not visible in the header row');
         }
         if (viewportWidth <= 768) {
-          const controls = document.querySelector('.header-controls')?.getBoundingClientRect();
-          const gap = controls ? controls.left - toggleBox.right : NaN;
+          const controls = document.querySelector('.header-controls').getBoundingClientRect();
+          const gap = controls.left - toggleBox.right;
           if (!(gap >= 8 && gap <= 40)) failures.push(`LANG SWITCH is ${gap.toFixed(1)}px from the header controls (expected 8 to 40)`);
           const shortest = Math.min(...Array.from(menu.querySelectorAll('.lang-switch-option'), o => o.getBoundingClientRect().height));
           if (shortest < 44) failures.push(`LANG MENU links are ${shortest.toFixed(1)}px tall (expected 44 or more)`);
