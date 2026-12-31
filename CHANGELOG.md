@@ -2,6 +2,17 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-31: The About page describes a personal project
+
+- Rewrite "Who's on the Hill", "Why the Hill exists" and the closing section of `/about/`. The page now calls OverKill
+  Hill a hobby and continuing education in practical AI, as the LinkedIn page does, and no longer speaks of clients.
+  Fiverr stays linked for paid work. The credentials are unchanged.
+- Replace the two service pitches on the homepage, and drop "internal client work" from the introduction to `/projects/`.
+- Link the two free downloads from the About page, the diagram sheet from the resource list of The First Diagram Is
+  Usually a Liar, and the setup template from the capability transition page. The published essay keeps its wording.
+- The British English, French, German and Spanish pages follow, with corrections to two mistranslated headings, the
+  German page title and the Spanish degree name.
+
 ## 2026-12-31: Agentic Endpoint Orchestration, corrections and a share card
 
 - Correct the introduction, which said that none of the named products had been tried. OpenClaw and Hermes Agent already
@@ -24,6 +35,12 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 
 - Point the license link on the FoundRy project page, and two links in dated notes, at the FoundRy's `main` branch
   instead of a fixed commit. The linked files are unchanged.
+
+## 2026-12-31: Mermaid community work on the BPMN page
+
+- Add a Mermaid Community section to the BPMN for Mermaid page: five public contributions, each with a link and its status
+  on December 31, 2026. It says that the project is independent and that the click-to-open code is another contributor's.
+  It uses the shared stylesheet only.
 
 ## 2026-12-31: Where BPMN for Mermaid came from
 
