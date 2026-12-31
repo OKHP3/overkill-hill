@@ -6,8 +6,11 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 
 - Add the design tokens of Mermaid Theme Builder and BPMN for Mermaid to `assets/css/theme.css`, as one block between
   `@forge-tokens` markers. Both apps copy the block, so a token is edited here once. No page looks different.
-- Raise the asset budget of the Mermaid Theme Builder page from 640 to 660 KiB. The block adds 14 KB to the stylesheet, or
-  3 KB compressed, and the page had 92 bytes left.
+- Raise the asset budget of the Mermaid Theme Builder page from 640 to 680 KiB. The token block adds 14 KB to the stylesheet
+  (3 KB compressed), the merged site rules add 8 KB, and the page had 92 bytes left.
+- Merge the three versions of `theme.css` (OverKill Hill, Glee-fully Tools and AskJamie) into one file that all three
+  sites can use. Each site keeps its own look through its brand scope. `docs/audit/theme-css-reconciliation-2026-12-31.md`
+  lists every difference and what was done with it.
 - Add `tests/test-forge-tokens.py` and run it in site validation. Record the rule in `AGENTS.md`, Section 2.2.
 
 ## 2026-12-31: Agentic Endpoint Orchestration, a research concept

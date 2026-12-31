@@ -23,7 +23,7 @@ try {
           ? r.fulfill({ contentType: 'text/css', body: css })
           : r.fulfill({ contentType: 'text/html', body: `<!doctype html><html ${attrs}><head><meta charset="utf-8">
             <link rel="stylesheet" href="/theme.css"></head><body class="${brand}">
-            <header class="site-header"><div class="container"><nav class="primary-nav"><ul><li><a href="#case">Case study</a></li></ul></nav></div></header>
+            <header class="site-header"><div class="container"><nav class="primary-nav"><ul><li class="has-submenu"><a href="#case">Case study</a><ul class="submenu"><li><a href="#case">Details</a></li></ul></li></ul></nav></div></header>
             <main><div class="askjamie-hero-inner"><div class="two-column"><p>ReferenceWithoutNaturalBreaksForTestingShrinkConstraints</p><p>Second column</p></div></div>
             <div class="hero-actions"><a class="btn" href="#case">Read the case study and its supporting evidence</a></div>
             <ul class="grid"><li><a id="case" class="card brandguard-case-card" href="/case/"><h2>Public case study</h2><p>Inspect the documented evidence.</p></a></li></ul></main>
@@ -38,6 +38,7 @@ try {
             const style = selector => getComputedStyle(document.querySelector(selector));
             const card = document.querySelector('.brandguard-case-card');
             return { mainWrap: style('main').overflowWrap, navWrap: style('.primary-nav > ul').flexWrap,
+              navCase: style('.primary-nav > ul').textTransform, submenu: style('.submenu').backgroundColor,
               childMinWidth: style('.two-column > p').minWidth, footerMinWidth: style('.footer-grid > div').minWidth,
               heroMinWidth: style('.askjamie-hero-inner').minWidth, buttonWrap: style('.hero-actions .btn').whiteSpace,
               outline: style('.brandguard-case-card').outlineWidth, decoration: style('.brandguard-case-card').textDecorationLine,
@@ -47,6 +48,10 @@ try {
           assert.ok(state.name.includes('Public case study'));
           assert.equal(state.href, '/case/');
           assert.equal(state.nestedControls, 0);
+          // Each site keeps its own header look in the shared stylesheet.
+          assert.equal(state.navCase, brand ? 'uppercase' : 'none', `${brand || 'OKH'} navigation letter case`);
+          // Sibling submenu links are dark in both schemes, so the panel must stay light.
+          if (brand && width > 768) assert.equal(state.submenu, 'rgb(255, 255, 255)', `${brand} submenu panel`);
           if (brand === 'askjamie-main') {
             const measureOverflow = () => page.evaluate(() => {
               const root = document.documentElement;
