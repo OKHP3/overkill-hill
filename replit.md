@@ -164,7 +164,7 @@ work must follow this publication contract; Replit itself is not the publisher:
 
 ## Site Validation (CI)
 
-The full validation harness runs automatically on every push and pull request to `main` via `.github/workflows/validate.yml`. Its structural validation command is:
+The full validation harness runs automatically via `.github/workflows/validate.yml` on every pull request to `main`, and once more on every push to `main` when `.github/workflows/pages.yml` calls it before deploying. Its structural validation command is:
 
 ```
 python3 scripts/validate-site.py
