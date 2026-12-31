@@ -25,6 +25,11 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   both themes, and text size on a phone for the project diagrams. Some First Diagram comparison drawings stay
   very small.
 
+## 2026-12-31: Web application rules move out of AGENTS.md
+
+- Move Sections 2B and 9 of `AGENTS.md` to `docs/web-app-repo-standard.md`. They describe the two app repositories, not this
+  site, and every agent session was loading them. The rules are unchanged.
+
 ## 2026-12-31: Readable text, visible focus and plain-English terms
 
 - Fix the Ko-fi section of the Contact page, which was almost invisible in dark mode in every language (1.2 to 1).
