@@ -262,7 +262,7 @@
       "shelf_exception": null,
       "evidence": {
         "tier": "source-described",
-        "summary": "The December 28, 2026 brief, revised December 30, records a proposal, prior art, an evaluation plan and a first test on made-up screens that failed; no system has been built.",
+        "summary": "The December 28, 2026 brief, revised December 30, records a proposal, prior art, an evaluation plan and a first test on made-up screens that failed; a second test passed on December 31 and isn't in the brief yet. No system has been built.",
         "source": "site-src/pages/projects/agentic-endpoint-orchestration/index.main.html",
         "delivery": "unknown",
         "revision": "5e8c66919062b88b12e4b420cec55930ef455cf9",

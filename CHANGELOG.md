@@ -2,6 +2,12 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-31: Agentic Endpoint Orchestration, second test results
+
+- Report the second made-up-screens test on `/projects/agentic-endpoint-orchestration/` beside the first: the rebuilt
+  watcher gave no false "done" in 38 new sequences and raised 26 of 27 visible problems. The page also says what the pass
+  depends on. The project card, project record, `llms.txt` and both regional draft cards agree with it.
+
 ## 2026-12-31: The About page describes a personal project
 
 - Rewrite "Who's on the Hill", "Why the Hill exists" and the closing section of `/about/`. The page now calls OverKill
