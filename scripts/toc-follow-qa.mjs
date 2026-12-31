@@ -28,7 +28,9 @@ const geometry = (mode = 'current') => {
     const boundaryTop = Math.min(footer.top, stop?.top ?? footer.top);
     const gap = Math.max(112, (document.querySelector('.site-header')?.getBoundingClientRect().height || 0) + 16);
     const desiredTop = Math.max(gap, (innerHeight - r.height) / 2);
-    const maximum = Math.max(0, boundaryTop + scrollY - 32 - natural - r.height);
+    const column = toc.closest('.mac-body-with-sidebar, .pf-body-with-sidebar, .project-layout, .article-layout, .manifesto-layout');
+    const columnBottom = column?.getBoundingClientRect().bottom ?? Infinity;
+    const maximum = Math.max(0, Math.min(boundaryTop - 32, columnBottom) + scrollY - natural - r.height);
     const expected = natural - scrollY + Math.min(Math.max(0, scrollY + desiredTop - natural), maximum);
     const error = Math.abs(r.top - expected);
     return { top: r.top, bottom: r.bottom, height: r.height, expected, error, footer: footer.top,
@@ -152,6 +154,19 @@ try {
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
       const bottom = await page.evaluate(geometry, 'stable');
       assert(bottom.bottom <= bottom.footer - 30, `Sidebar must clear footer: ${JSON.stringify(bottom)}`);
+      // A full-width panel below the sidebar's column must stay uncovered.
+      for (const width of await page.locator('.article-footer-cta').count() ? [1024, 1440] : []) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.locator('.article-footer-cta').evaluate(panel => panel.scrollIntoView({ block: 'center' }));
+        await page.evaluate(geometry, 'stable');
+        const gap = await page.evaluate(() => {
+          const menu = document.getElementById('toc-widget').getBoundingClientRect();
+          const panel = document.querySelector('.article-footer-cta').getBoundingClientRect();
+          const apart = menu.right <= panel.left || menu.left >= panel.right || menu.top >= panel.bottom;
+          return apart ? Infinity : panel.top - menu.bottom;
+        });
+        assert(gap >= 0, `TOC covers the closing panel by ${-gap}px at ${width}px`);
+      }
       if (route === '/writings/murderbird/') {
         assert.equal(await page.locator('#toc-widget').getAttribute('data-toc-stop-before'), 'visual-record');
         for (const width of [1024, 1440]) {

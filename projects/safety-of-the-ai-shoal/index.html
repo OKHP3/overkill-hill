@@ -263,7 +263,9 @@
 <div class="diagram-block">
 <h3>One Reef, Every Screen</h3>
 <p>Every fish reaches the reef the same way, whether it sits on the home network or connects from the road through Tailscale. The ocean stays optional and deliberate.</p>
-<div class="mermaid">
+<p class="diagram-scroll-hint diagram-scroll-hint--narrow">Scroll sideways inside the diagram to see all of it.</p>
+<div aria-label="Shoal map, scrollable" class="mermaid-scroll-wrap mermaid-scroll-wrap--narrow" role="region" tabindex="0">
+<div class="mermaid" data-diagram-label="One reef for every screen: devices at home or on Tailscale reach Open WebUI, which uses local models first and cloud services by choice">
 
 %%{init: {"layout":"dagre","look":"classic",'theme': 'classic-dark', 'themeVariables': {'edgeLabelBackground': '#181f26'}}}%%
 
@@ -288,6 +290,7 @@ flowchart LR
     style E fill:#1e3575,stroke:#7c93d4,color:#f5f0eb
 
                   </div>
+</div>
 </div>
 </div>
 <!-- MY SHOAL -->

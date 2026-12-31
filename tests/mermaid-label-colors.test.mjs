@@ -113,7 +113,11 @@ test('Mermaid HTML labels retain their assigned colors across page palettes', as
         if (label.fill) assert.ok(contrast(label.foreground, label.fill) >= 4.5, `${theme}: ${label.text} has readable text/background contrast`);
       }
       const architecture = await architectureSvg.locator('.html-label').evaluateAll(elements => elements.map(e => ({text: e.textContent, fill: getComputedStyle(e).color})));
-      assert.ok(architecture.length >= 30, 'architecture labels rendered');
+      assert.ok(architecture.length >= 28, `architecture labels rendered: ${architecture.length}`);
+      const architectureText = architecture.map(label => label.text).join(' ');
+      for (const service of ['M4 Max SoC', 'WD Black SN7100', 'Model Weights', 'Qdrant Storage', 'Ollama 0.23.1', 'LM Studio', 'mlx-lm', 'Open WebUI', 'Qdrant 1.18.1', 'SearXNG', 'Larry / OpenClaw', 'Claude Desktop', 'VSCode', 'Claude Pro', 'ChatGPT Plus', 'Perplexity Pro', 'Copilot Pro', 'Replit Core', 'GitHub Copilot', 'Notion Business', 'Gemini', 'Grok', 'Mistral']) {
+        assert.ok(architectureText.includes(service), `architecture names ${service}`);
+      }
       assert.ok(architecture.every(label => label.fill !== 'rgb(0, 0, 0)'), 'architecture text retains its assigned foreground');
       await page.locator('.theme-toggle').click();
       const switched = await page.locator('html').getAttribute('data-theme');

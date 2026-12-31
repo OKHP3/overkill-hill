@@ -302,6 +302,8 @@
 <div class="diagram-block">
 <h3>One conductor, separate computers</h3>
 <p>This is a drawing of a proposal. The arrows show what would be allowed to pass while the system only watches, not connections that exist today.</p>
+<p class="diagram-scroll-hint diagram-scroll-hint--slim">Scroll sideways inside the diagram to see all of it.</p>
+<div aria-label="Proposed architecture, scrollable" class="mermaid-scroll-wrap mermaid-scroll-wrap--slim" role="region" tabindex="0">
 <div aria-describedby="aeo-diagram-description" aria-label="Proposed architecture for Agentic Endpoint Orchestration" class="mermaid" role="img">
 %%{init: {"layout":"dagre","look":"classic",'theme': 'classic-dark', 'themeVariables': {'edgeLabelBackground': '#181f26'}}}%%
 flowchart BT
@@ -327,6 +329,7 @@ flowchart BT
   style MacBook fill:#2a2320,stroke:#c46a2c,color:#f5f0eb
   style Asus fill:#2a2320,stroke:#c46a2c,color:#f5f0eb
   linkStyle default stroke:#c46a2c
+</div>
 </div>
 <p id="aeo-diagram-description"><strong>The diagram in words:</strong> The operator, at the top, gives the conductor goals and limits. The conductor runs on the Mac Studio, where it reasons with a local model and follows written procedures. Two bridges, one for the MacBook Pro and one for the ASUS laptop, connect only while the owner's permission is on record. A permission check stands between them and the conductor, and only what was granted goes through. Both computers keep their own applications and agents. The conductor writes every task to a list with its status and evidence, and only the items that finished, got stuck, became unclear or need a decision go back to the operator.</p>
 <p>No arrow runs between the two computers, because one computer's information shouldn't travel to another just because the same person uses both. Another organization's agent isn't in the drawing, either. If that ever came later, it would sit behind a connector that the organization approved, receive a goal and return a status, and nothing more would cross.</p>

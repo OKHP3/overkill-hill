@@ -1,7 +1,7 @@
 /* OverKill Hill P³ — Industrial Blueprint Theme
    Shared layout + motion across overkillhill.com, glee-fully.tools, and askjamie.bot.
 
-   ┌────────────────────────────────────────────────────────────────┐
+   ┌────────────────────┐
    │  STRUCTURE (canonical order — mirror this in sibling repos)    │
    │   1. GLOBAL        tokens, reset, base, shared utilities,      │
    │                    components used by all three sites          │
@@ -13,14 +13,12 @@
    │  Maintenance: edit here, then run                              │
    │    python3 scripts/reorg-theme-css.py --dry-run         │
    │  to verify the section a new rule lands in.                    │
-   └────────────────────────────────────────────────────────────────┘
+   └────────────────────┘
 */
 
 
-/* ╔════════════════════════════════════════════════════════════════════════════╗
-   ║  SECTION · GLOBAL                                                          ║
-   ║  Tokens, reset, base, shared utilities + components                        ║
-   ╚════════════════════════════════════════════════════════════════════════════╝ */
+/* SECTION · GLOBAL
+   Tokens, reset, base, shared utilities + components */
 
 /* OverKill Hill P³ – 2025 Industrial Blueprint Theme
    Shared layout + motion for OverKill Hill, Ask Jamie (subsite), and sibling sites.
@@ -682,7 +680,7 @@ html {
    dark at all times (brand identity). In light mode their var(--color-*)
    text tokens switch to dark values, which would make them illegible.
    These overrides keep those surfaces readable without altering the layout.
-   ─────────────────────────────────────────────────────────────────────── */
+   ──────────────────── */
 
 /* Hero eyebrow — uses var(--color-muted) inside the always-dark hero stripe area */
 html[data-theme="light"] .hero-eyebrow {
@@ -1861,7 +1859,7 @@ OverKill Hill industrial stripes.
   z-index: 0;
 }
 
-/* ── Progress bar (reading) ────────────────────────────────────────── */
+/* ── Progress bar (reading) ──────────────────── */
 .reading-progress {
   position: fixed;
   top: 0;
@@ -2418,9 +2416,7 @@ body:not(.askjamie-main):not(.glee-main) .mermaid foreignObject .edgeLabel :is(p
   margin: 0;
 }
 
-/* ╔════════════════════════════════════════════════════════════════════════════╗
-   ║  SECTION · PROMPT FORGE — /prompt-forge/ page components                   ║
-   ╚════════════════════════════════════════════════════════════════════════════╝ */
+/* SECTION · PROMPT FORGE: /prompt-forge/ page components */
 
 /* Defensive overflow: all PF card types must stay inside their grid column.
    min-width:0 overrides the default min-width:auto on grid/flex items so the
@@ -3052,7 +3048,7 @@ html[data-theme="light"] body:has(#murderbird-genesis) .footer-built-with a {
   border-radius: 18px;
   background: var(--color-surface);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
-}/* ── Breadcrumb ─────────────────────────────────────────────────────────── */
+}/* ── Breadcrumb ──────────────────── */
 .breadcrumb {
   font-family: var(--font-body);
   font-size: 0.8rem;
@@ -3063,7 +3059,7 @@ html[data-theme="light"] body:has(#murderbird-genesis) .footer-built-with a {
 .breadcrumb a:hover { color: var(--color-link-hover); }
 .breadcrumb span { margin: 0 0.4rem; }
 
-/* ── Tag badges ─────────────────────────────────────────────────────────── */
+/* ── Tag badges ──────────────────── */
 .tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
 .tag {
   display: inline-block;
@@ -3081,7 +3077,7 @@ html[data-theme="light"] body:has(#murderbird-genesis) .footer-built-with a {
   color: var(--okh-orange);
 }
 
-/* ── Project hero ───────────────────────────────────────────────────────── */
+/* ── Project hero ──────────────────── */
 .project-hero {
   position: relative;
   overflow: hidden;
@@ -3117,7 +3113,7 @@ html[data-theme="light"] body:has(#murderbird-genesis) .footer-built-with a {
 }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
-/* ── Two-column project layout ──────────────────────────────────────────── */
+/* ── Two-column project layout ──────────────────── */
 .project-layout {
   display: grid;
   grid-template-columns: 1fr;
@@ -3128,7 +3124,7 @@ html[data-theme="light"] body:has(#murderbird-genesis) .footer-built-with a {
   min-width: 0;
 }
 
-/* ── Section label + content block ─────────────────────────────────────── */
+/* ── Section label + content block ──────────────────── */
 .section-label {
   font-family: "JetBrains Mono", monospace;
   font-size: 0.72rem;
@@ -3143,7 +3139,7 @@ html[data-theme="light"] body:has(#murderbird-genesis) .footer-built-with a {
 }
 .content-block h2 { font-size: 1.35rem; margin-bottom: 1rem; }
 
-/* ── Why / Is-IsNot two-column comparison ──────────────────────────────── */
+/* ── Why / Is-IsNot two-column comparison ──────────────────── */
 .why-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -3170,7 +3166,7 @@ html[data-theme="light"] body:has(#murderbird-genesis) .footer-built-with a {
 .why-col p  { font-size: 0.875rem; color: var(--color-muted); margin: 0; }
 .why-note { border-top: 1px solid var(--color-border-subtle); padding-top: 1rem; font-size: 0.875rem; color: var(--color-muted); }
 
-/* ── Is / Is-Not grid ──────────────────────────────────────────────────── */
+/* ── Is / Is-Not grid ──────────────────── */
 .is-isnot-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -3203,7 +3199,7 @@ html[data-theme="light"] body:has(#murderbird-genesis) .footer-built-with a {
 .is-isnot-col--is    li .bullet { color: var(--okh-orange); }
 .is-isnot-col--isnot li .bullet { color: var(--color-muted); opacity: 0.5; }
 
-/* ── Feature grid ───────────────────────────────────────────────────────── */
+/* ── Feature grid ──────────────────── */
 .feature-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
@@ -3847,6 +3843,34 @@ html[data-theme="light"] .pf-boundary-label--private    { color: #475569; }
   -webkit-overflow-scrolling: touch;
 }
 
+/* These diagrams use dark-theme tokens in both page themes, so their lines
+   and bare labels need a dark surface of their own. */
+body:not(.askjamie-main):not(.glee-main) .diagram-block .mermaid:where(:not(svg)) {
+  padding: 1rem;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--mermaid-cluster-bg);
+}
+.mermaid-scroll-wrap > .mermaid:where(:not(svg)) { max-width: none; min-width: var(--diagram-min); }
+.mermaid-scroll-wrap--wide { --diagram-min: 1120px; }
+.mermaid-scroll-wrap--mid { --diagram-min: 960px; }
+.mermaid-scroll-wrap--narrow { --diagram-min: 660px; }
+.mermaid-scroll-wrap--slim { --diagram-min: 510px; }
+.diagram-scroll-hint { font-size: 0.85rem; color: var(--color-muted); }
+/* Show the hint only while its panel is narrower than the drawing. */
+.diagram-block { container-type: inline-size; }
+@container (min-width: 1120px) { .diagram-scroll-hint--wide { display: none; } }
+@container (min-width: 960px) { .diagram-scroll-hint--mid { display: none; } }
+@container (min-width: 660px) { .diagram-scroll-hint--narrow { display: none; } }
+@container (min-width: 510px) { .diagram-scroll-hint--slim { display: none; } }
+@media print {
+  .mermaid-scroll-wrap { overflow: visible; --diagram-min: 0; }
+  .diagram-scroll-hint { display: none; }
+}
+/* Mermaid's mindmap branches are near black, so lift them off this surface. */
+.diagram-block .mermaid [class*="section-edge-"] { stroke: #94a3b8 !important; }
+.diagram-block .mermaid .mindmap-node :is(rect, path, circle, polygon) { stroke: #94a3b8 !important; stroke-width: 1px !important; }
+
 .mermaid-noscript {
   margin-top: 1rem;
   padding: 1rem 1.25rem;
@@ -4339,11 +4363,9 @@ html[data-theme="light"] .pf-boundary-label--private    { color: #475569; }
   }
 }
 
-/* ╔════════════════════════════════════════════════════════════════════════════╗
-   ║  SECTION · OKH                                                             ║
-   ║  Default brand: scoped via body:not(.glee-main):not(.askjamie-main)        ║
-   ║  or uses OKH-only component classes (.article-*, .heat-*, .diagram-*, etc.)  ║
-   ╚════════════════════════════════════════════════════════════════════════════╝ */
+/* SECTION · OKH
+   Default brand: scoped via body:not(.glee-main):not(.askjamie-main)
+   or uses OKH-only component classes (.article-*, .heat-*, .diagram-*, etc.) */
 
 /* OKH search trigger — var(--color-fg) and var(--color-border-subtle) flip to
    dark values in light mode; override so the button stays readable against the
@@ -6413,10 +6435,8 @@ html body .forge-masthead :focus-visible { outline: 3px solid #ffcf91; outline-o
   html body .forge-masthead .hero-visual img { max-height: 280px; object-position: left center; }
 }
 
-/* ╔════════════════════════════════════════════════════════════════════════════╗
-   ║  SECTION · GLEE                                                            ║
-   ║  glee-fully.tools — scoped via .glee-main                                  ║
-   ╚════════════════════════════════════════════════════════════════════════════╝ */
+/* SECTION · GLEE
+   glee-fully.tools: scoped via .glee-main */
 
 /* Glee-fully platform transition: static disclosure plus a native modal. */
 .glee-main:has(.glee-transition-dialog) .construction-overlay { display: none; }
@@ -8021,10 +8041,8 @@ html[data-color-scheme="dark"] .arcade-eyebrow {
   }
 }
 
-/* ╔════════════════════════════════════════════════════════════════════════════╗
-   ║  SECTION · ASKJAMIE                                                        ║
-   ║  askjamie.bot — scoped via .askjamie-main                                  ║
-   ╚════════════════════════════════════════════════════════════════════════════╝ */
+/* SECTION · ASKJAMIE
+   askjamie.bot: scoped via .askjamie-main */
 
 /* ── Light-mode brand surface tones ──────────────────────────────────────────
    AskJamie keeps the warm-paper spirit but uses its own slightly cooler paper

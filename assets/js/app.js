@@ -122,17 +122,31 @@ const BRAND_THEME_CONFIG = Object.freeze({
   const diagrams = document.querySelectorAll(".mermaid");
   diagrams.forEach((node, index) => {
     if (node.getAttribute("aria-label") || node.getAttribute("aria-describedby")) return;
-    const source = node.textContent.replace(/\s+/g, " ").trim();
-    const labels = [...source.matchAll(/["']([^"']{2,120})["']/g)]
-      .map((match) => match[1].replace(/\\n/g, " "))
+    // Configuration, comments and styling directives are not diagram content.
+    const copy = node.cloneNode(true);
+    copy.querySelectorAll("br").forEach((br) => br.replaceWith(" "));
+    const isClassDiagram = /^\s*classDiagram/m.test(copy.textContent);
+    const source = copy.textContent
+      .replace(/^\s*---[ \t]*\n[\s\S]*?\n[ \t]*---[ \t]*\n/, "")
+      .replace(/%%\{[\s\S]*?\}%%/g, "")
+      .replace(/^\s*(?:%%|(?:classDef|style|linkStyle|click)\s).*$/gm, "")
+      .replace(isClassDiagram ? /$^/ : /^\s*class\s.*$/gm, "")
+      .replace(/<\/?[a-z][^>]*>/gi, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    // Quoted labels first, then plain ones such as A[Label] and -->|label|.
+    const labels = [...source.matchAll(/"([^"]*)"|[[({|]([^"[\](){}|]{2,160})[\])}|]/g)]
+      .map((match) => (match[1] || match[2]).replace(/\\n/g, " ").replace(/\s+/g, " ").trim())
+      .filter((label) => /[\p{L}\p{N}]/u.test(label))
       .filter((label, position, all) => all.indexOf(label) === position)
       .slice(0, 24);
+    const heading = node.closest(".diagram-block, .diagram-card, figure")
+      ?.querySelector("h2, h3, h4, figcaption")?.textContent.trim();
+    const name = [`Diagram ${index + 1}`, heading].filter(Boolean).join(", ");
     node.setAttribute(
       "aria-label",
       node.dataset.diagramLabel
-        || `Diagram ${index + 1}: ${
-          labels.join("; ") || "Diagram source is available in the page markup."
-        }`,
+        || (labels.length ? `${name}: ${labels.join("; ")}` : name),
     );
     node.setAttribute("role", "img");
   });
@@ -848,6 +862,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const wide = window.matchMedia("(min-width: 1024px)");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const rail = toc.closest(".sidebar-rail, .manifesto-sidebar");
+  const column = toc.closest(
+    ".mac-body-with-sidebar, .pf-body-with-sidebar, .project-layout, .article-layout, .manifesto-layout"
+  );
   const header = document.querySelector(".site-header");
   const stopBefore = toc.dataset.tocStopBefore
     ? document.getElementById(toc.dataset.tocStopBefore)
@@ -885,7 +902,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const stopMaximum = stopBefore
       ? stopBefore.getBoundingClientRect().top + window.scrollY - 30 - naturalTop - box.height
       : maximum;
-    const upperBound = Math.min(maximum, stopMaximum);
+    // Full-width panels can follow the sidebar's own column, so stay inside it.
+    const columnMaximum = column
+      ? Math.max(0, column.getBoundingClientRect().bottom + window.scrollY - naturalTop - box.height)
+      : maximum;
+    const upperBound = Math.min(maximum, stopMaximum, columnMaximum);
     const target = Math.min(Math.max(0, window.scrollY + centered - naturalTop), upperBound);
     // Preserve the Mac Studio 8%-per-frame feel at 60 Hz on faster displays too.
     const elapsed = previousTime ? Math.min(64, time - previousTime) : 1000 / 60;
