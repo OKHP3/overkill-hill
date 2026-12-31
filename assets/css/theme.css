@@ -16,10 +16,8 @@
 */
 
 
-/* ╔════════════════════════════════════════════════════════════════════════════╗
-   ║  SECTION · GLOBAL                                                          ║
-   ║  Tokens, reset, base, shared utilities + components                        ║
-   ╚════════════════════════════════════════════════════════════════════════════╝ */
+/* SECTION · GLOBAL
+   Tokens, reset, base, shared utilities + components */
 
 /* OverKill Hill P³ – 2025 Industrial Blueprint Theme
    Shared layout + motion for OverKill Hill, Ask Jamie (subsite), and sibling sites.
@@ -2040,9 +2038,7 @@ body:not(.askjamie-main):not(.glee-main) .mermaid foreignObject .edgeLabel :is(p
   margin: 0;
 }
 
-/* ╔════════════════════════════════════════════════════════════════════════════╗
-   ║  SECTION · PROMPT FORGE — /prompt-forge/ page components                   ║
-   ╚════════════════════════════════════════════════════════════════════════════╝ */
+/* SECTION · PROMPT FORGE — /prompt-forge/ page components */
 
 /* Defensive overflow: all PF card types must stay inside their grid column.
    min-width:0 overrides the default min-width:auto on grid/flex items so the
@@ -3962,11 +3958,9 @@ body:not(.askjamie-main):not(.glee-main) .diagram-block .mermaid:where(:not(svg)
   }
 }
 
-/* ╔════════════════════════════════════════════════════════════════════════════╗
-   ║  SECTION · OKH                                                             ║
-   ║  Default brand: scoped via body:not(.glee-main):not(.askjamie-main)        ║
-   ║  or uses OKH-only component classes (.article-*, .heat-*, .diagram-*, etc.)  ║
-   ╚════════════════════════════════════════════════════════════════════════════╝ */
+/* SECTION · OKH
+   Default brand: scoped via body:not(.glee-main):not(.askjamie-main)
+   or uses OKH-only component classes (.article-*, .heat-*, .diagram-*, etc.) */
 
 /* OKH search trigger — var(--color-fg) and var(--color-border-subtle) flip to
    dark values in light mode; override so the button stays readable against the
@@ -6036,10 +6030,8 @@ html body .forge-masthead :focus-visible { outline: 3px solid #ffcf91; outline-o
   html body .forge-masthead .hero-visual img { max-height: 280px; object-position: left center; }
 }
 
-/* ╔════════════════════════════════════════════════════════════════════════════╗
-   ║  SECTION · GLEE                                                            ║
-   ║  glee-fully.tools — scoped via .glee-main                                  ║
-   ╚════════════════════════════════════════════════════════════════════════════╝ */
+/* SECTION · GLEE
+   glee-fully.tools — scoped via .glee-main */
 
 /* Glee-fully platform transition: static disclosure plus a native modal. */
 .glee-main:has(.glee-transition-dialog) .construction-overlay { display: none; }
@@ -7634,10 +7626,8 @@ html[data-color-scheme="dark"] .arcade-eyebrow {
   }
 }
 
-/* ╔════════════════════════════════════════════════════════════════════════════╗
-   ║  SECTION · ASKJAMIE                                                        ║
-   ║  askjamie.bot — scoped via .askjamie-main                                  ║
-   ╚════════════════════════════════════════════════════════════════════════════╝ */
+/* SECTION · ASKJAMIE
+   askjamie.bot — scoped via .askjamie-main */
 
 /* ── Light-mode brand surface tones ──────────────────────────────────────────
    AskJamie keeps the warm-paper spirit but uses its own slightly cooler paper
