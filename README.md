@@ -245,7 +245,7 @@ Templates under `/assets/templates/` are **scaffolds, not pages** — they're di
 also runs the comprehensive static audit, internal-link/sitemap check, shared
 asset fingerprint check, phone browser QA, and contrast audit. On a push to
 `main`, `pages.yml` deploys the checked-out commit only after that validation
-job succeeds.
+job succeeds, and only while that commit is still the latest on `main`.
 
 ### Accessibility QA coverage
 

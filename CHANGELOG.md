@@ -24,6 +24,11 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Restore the authored line breaks in the entries. The shared Mermaid script had dropped them, which ran words together.
 - Extend `tests/diagram-legibility.test.mjs` to check text size and line breaks on these pages.
 
+## 2026-12-31: Only the latest commit publishes
+
+- Skip publishing when `main` has moved to a newer commit. A slower run for an older commit could put an older site back.
+- Let every waiting deployment keep its place in the queue.
+
 ## 2026-12-31: Project diagrams readable in both themes and on phones
 
 - Redraw the Physical Architecture diagram on the Mac Studio Local AI Workbench page. Its labels were near-white on the

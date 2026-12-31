@@ -1177,6 +1177,56 @@ esac
         self.assertIn('needs: validate', deploy)
         self.assertIn('cancel-in-progress: false', deploy)
         self.assertEqual(group(deploy, context()), 'pages')
+        self.assertRegex(deploy, r'(?m)^      queue: max$')
+
+    def test_superseded_commit_is_not_published(self):
+        deploy = job(PAGES, 'deploy')
+        gate = 'Confirm the validated commit is still main'
+        names = re.findall(r'(?m)^      - name: (.+)$', deploy)
+        self.assertEqual(names.index('Deploy to GitHub Pages'), names.index(gate) + 1)
+        self.assertRegex(step(deploy, 'Deploy to GitHub Pages'),
+                         r"(?m)^        if: steps\.current_main\.outputs\.is_current == 'true'$")
+        self.assertRegex(step(deploy, 'Verify live edge matches validated release'),
+                         r"(?m)^        if: steps\.deployment\.outcome == 'success'$")
+        self.assertIn('IS_CURRENT_MAIN: ${{ steps.current_main.outputs.is_current }}',
+                      step(deploy, 'Explain skipped live-edge verification'))
+
+        run = textwrap.dedent(re.search(r'(?ms)^\s+run: \|\n(?P<run>.*)\Z', step(deploy, gate))['run'])
+        revision = 'a' * 40
+        for current, status, expected in (
+            (revision, 0, 'is_current=true'),
+            ('b' * 40, 0, 'is_current=false'),
+            ('', 1, None),
+            (revision, 1, None),
+            ('invalid-ref', 0, None),
+        ):
+            with self.subTest(current=current, status=status), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                bin_dir = root / 'bin'
+                bin_dir.mkdir()
+                stub = bin_dir / 'gh'
+                stub.write_text(
+                    '#!/usr/bin/env bash\n'
+                    '[[ "$*" == "api repos/owner/repository/git/ref/heads/main --jq .object.sha" ]] || exit 2\n'
+                    'printf "%s\\n" "$MOCK_MAIN_SHA"\n'
+                    'exit "$MOCK_API_STATUS"\n',
+                    encoding='utf-8',
+                )
+                stub.chmod(0o755)
+                output, summary = root / 'output', root / 'summary'
+                env = dict(
+                    os.environ, GITHUB_REPOSITORY='owner/repository', GITHUB_SHA=revision,
+                    GITHUB_OUTPUT=bash_path(output), GITHUB_STEP_SUMMARY=bash_path(summary),
+                    MOCK_MAIN_SHA=current, MOCK_API_STATUS=str(status),
+                )
+                result = run_bash(run, cwd=root, env=env, path_prefix=bin_dir)
+                if expected is None:
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertFalse(output.exists())
+                else:
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                    self.assertEqual(output.read_text(encoding='utf-8').strip(), expected)
+                self.assertEqual(summary.exists(), expected == 'is_current=false')
 
     def test_each_push_to_main_is_validated_exactly_once(self):
         validate_triggers = re.search(r'(?ms)^on:\n(.*?)(?=^\S)', VALIDATE)[1]

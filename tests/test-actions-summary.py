@@ -1443,6 +1443,27 @@ class SummaryTests(unittest.TestCase):
                 self.assertNotIn('Full route evidence artifact:', summary)
                 self.assertEqual(report.read_bytes(), stale)
 
+    def test_superseded_commit_explains_the_skip_without_failing(self):
+        source = (ROOT / '.github/workflows/pages.yml').read_text(encoding='utf-8')
+        body = source.split('      - name: Explain skipped live-edge verification\n', 1)[1].split('\n      - name:', 1)[0]
+        script = '\n'.join(line[10:] for line in body.split('        run: |\n', 1)[1].splitlines())
+        for is_current, deployment, prior, code in (
+            ('false', 'skipped', 'success', 0),
+            ('true', 'skipped', 'success', 1),
+            ('', 'skipped', 'success', 1),
+            ('false', 'success', 'success', 1),
+        ):
+            with self.subTest(is_current=is_current, deployment=deployment), tempfile.TemporaryDirectory() as directory:
+                summary_path = Path(directory) / 'summary.md'
+                env = dict(os.environ, GITHUB_SHA='abc123', GITHUB_RUN_ID='100', GITHUB_RUN_ATTEMPT='1',
+                           GITHUB_STEP_SUMMARY=str(summary_path), DEPLOYMENT_OUTCOME=deployment,
+                           PRIOR_JOB_STATUS=prior, IS_CURRENT_MAIN=is_current)
+                result = subprocess.run([sys.executable, '-c', script], env=env, capture_output=True, text=True)
+                self.assertEqual(result.returncode, code, result.stdout + result.stderr)
+                summary = summary_path.read_text(encoding='utf-8')
+                self.assertIn('| Content delivery | NOT RUN |', summary)
+                self.assertEqual('main has moved to a newer commit' in summary, code == 0)
+
     def test_external_upload_or_report_failure_still_reaches_summary(self):
         source = (ROOT / '.github/workflows/validate.yml').read_text(encoding='utf-8')
         job_match = re.search(

@@ -21,6 +21,15 @@ its commit identity and recorded file hashes and byte lengths with
 covers every packaged file except the manifest itself. The manifest is a
 trusted-workflow integrity record, not an independent signature. The `pages`
 concurrency group queues deployments.
+
+Validations of different commits can overlap, so an older one can finish last.
+Just before publishing, the deploy job reads the current `main` commit. If
+`main` has moved on, the job skips publishing and the live-edge check, says so
+in the run summary, and ends green. The newer commit's own run publishes the
+site. If that newer run fails, fix it or push again, because rerunning the older
+one won't publish it. To go back to an earlier version, revert the change on
+`main`.
+
 The deployment job uses read-only contents access, Pages write access, and
 OIDC permission.
 
