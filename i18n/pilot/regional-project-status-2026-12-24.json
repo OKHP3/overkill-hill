@@ -12,7 +12,7 @@
   "normalized_routes": {
     "/": "aece3bc4a6737d97de024bac49026dfe6f9500ecbf61bc6ed96e67a963888176",
     "/about/": "6fdc9872b4eff21ce7d1e61ff3571797579943d7310535fd8e59cd324894f9ed",
-    "/projects/": "6ee719cec95a6a8c93243b670877089484bd9a9eeb6905b538937a8cf4cc832f",
+    "/projects/": "19f27c41fc12f45590a04fd70112db2b82a127e353d88405d187bc2a0dbc6e02",
     "/contact/": "a49cbabc132584f35d9a4ec40d8ba20345dfa0a1ffeaae4287137774023985a0"
   },
   "review_status": "source-change-reviewed",
