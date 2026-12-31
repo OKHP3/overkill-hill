@@ -4,7 +4,7 @@
   "date": "2026-12-31",
   "source_locale": "en-US",
   "source_path": "projects/index.html",
-  "source_sha256": "fe2ee79bc03015a5501502ddc3b58321cd2ff455bac6b96d00d6cc3317c7bbae",
+  "source_sha256": "bed33bd1e60344f54b3dfadd29235b5c694dda8267a3e444db163279f1376aa4",
   "scope": "Replace the retired diagram keyword bpmn-beta with process-map on the BPMN for Mermaid card. English and the two regional drafts changed on December 30, 2026; these three pages were missed. No other wording changed.",
   "review": {
     "method": "Keyword compared with the English card. A code identifier is not translated.",
