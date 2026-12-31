@@ -164,6 +164,19 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Link it from the Our Projects menu, the project shelf, the SHOAL page, the sitemap and `llms.txt`. Both regional draft
   catalogs carry the new card and keep their menus.
 
+## 2026-12-31: Lighter pictures and a filled-in record
+
+- Serve WebP pictures on the Found-Ry project page and the under-construction page, with the PNG files as fallback.
+- Add the missing page launches and main releases from April to December 2026 to this file. Each one comes from the Git
+  history, and its date is the local date on the commit, not the day it went live.
+- Bring the repository layout, routes and image notes in `README.md`, and the capability list in `ROADMAP.md`, up to date.
+
+## 2026-12-31: Credentials, questions and the GPT retirement
+
+- Name the finished degree on the About page, link GitHub Discussions from the Contact page, and call Glee-fully a
+  collection of personalizable tools.
+- State the Custom GPT retirement as completed wherever the site mentions it.
+
 ## 2026-12-30: BPMN for Cookies, a story
 
 - Add `/writings/bpmn-for-cookies/`, the story behind the cookie examples, with four of their pictures. It uses the shared
@@ -210,6 +223,10 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Let `scripts/verify-live-edge.py` ask an address up to three times when the host answers 429, 500, 502, 503 or 504. Two
   publishing runs ended red on one such answer each, although both releases were live. A page that stays broken, is
   missing or has the wrong content still fails the run.
+
+## 2026-12-29: Simpler story wording
+
+- Simplify the origin story in the manifesto and the wording of the LifeTrkr page.
 
 ## 2026-12-27: Theme Builder roadmap follows its changelog
 
@@ -265,6 +282,21 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - BPMN for Mermaid, SHOAL and the Mac Studio workbench: the project links are cards again. Their old classes had no
   style rules, so the links ran together as one paragraph.
 
+## 2026-12-08: Safety of the [AI] Shoal
+
+- Add `/projects/safety-of-the-ai-shoal/`, the SHOAL field guide page.
+- Bring `/projects/infusing-a-soul/` up to December 8 and add it to the project shelf and the Our Projects menu.
+
+## 2026-12-04: A Blueprint share card for the homepage
+
+- Give the English homepage its Blueprint share card. Three more Blueprint pictures join the image folder and are not on
+  a page yet.
+
+## 2026-11-27: No more pop-up on the homepage
+
+- Remove the Custom GPT transition dialog from the homepage and from the British English and Mexican Spanish
+  drafts. The notice in the page stays.
+
 ## 2026-11-25: Mac Studio workbench upgrade skill
 
 - Add a November 2026 section to `/projects/mac-studio-local-ai-workbench/` announcing `okhp3-local-ai-stack-upgrade`, the stack upgrade routine published as a downloadable Agent Skill in OKHP3/skillz, with links to its Skillz Forge catalog page, `.skill` bundle, install guide and source folder.
@@ -289,6 +321,40 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Refresh the status registry, structured data, sitemap date, search index,
   and the CSP hashes that follow from the changed JSON-LD.
 
+## 2026-10-04: An Atom feed for the writings
+
+- Publish `/feed.xml`, generated from the English articles.
+
+## 2026-10-01: Infusing a Soul
+
+- Add `/projects/infusing-a-soul/`, a build journal.
+
+## 2026-09-29: The Custom GPT retirement notice
+
+- Add `/capability-transition/`, which says what happens to the Custom GPTs, and link it from the affected pages.
+
+## 2026-09-29: The First Diagram Is Usually a Liar, the Final Cut
+
+- Publish the Final Cut of `/writings/first-diagram-is-a-liar/`: the serialized argument as one case study.
+- Add `/projects/diagram-truth/`, its interactive companion, to the project shelf and the menu.
+- Merge v0.9, the process knowledge argument behind BPMN for Mermaid, earlier the same day.
+
+## 2026-09-28: The First Diagram Is Usually a Liar, v0.6 to v0.8
+
+- Add v0.6 on Notion as the documentarian, v0.7 on Replit's late arrival, and v0.8 on visual consistency and Mermaid
+  Theme Builder.
+
+## 2026-09-27: MurderBird: Uncaged
+
+- Add `/projects/murderbird-uncaged/`. MurderBird production moved to its own repository on September 26, and
+  this site keeps the published story and its delivery files.
+- Add an Iron Verdict audio player to the MurderBird story (September 26).
+
+## 2026-09-20: Mermaid 12 and self-hosted fonts
+
+- Move the self-hosted diagram runtime to Mermaid 12.
+- Serve the brand fonts from this site instead of Google Fonts.
+
 ## 2026-09-20: Skillz Forge address and Skillz Shield companion
 
 - Move the existing Skillz Forge page to `/skillz-forge/`, preserving its
@@ -312,6 +378,19 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   development cases. Maturity remains draftable; native completion and cost
   savings are not established by these reviews.
 
+## 2026-09-12: MurderBird v2 artwork
+
+- Replace the older MurderBird artwork on the public pages and share cards. The historical galleries keep theirs.
+
+## 2026-09-08: First Choice in the MurderBird story
+
+- Add the First Choice video to `/writings/murderbird/`.
+
+## 2026-09-05: The MurderBird story
+
+- Add `/writings/murderbird/`, and give the homepage its MurderBird artwork and icon set.
+- Add British English and Mexican Spanish drafts of the main pages, marked `noindex`.
+
 ## [Unreleased — 2026-09-03]
 
 ### Changed
@@ -333,6 +412,49 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   sign-off. The review record is exported to
   `docs/editorial-review-2026-09-04.md`; no sibling-site files were changed.
 
+## 2026-08-30: German and Spanish pages
+
+- Add German and Spanish versions of the home, projects, about and contact pages. They are now drafts, marked `noindex`.
+
+## 2026-08-25: French pages
+
+- Add French home, projects, about and contact pages.
+
+## 2026-08-08 to 2026-08-26: Four project pages
+
+- Add `/projects/found-ry/` (August 8), `/projects/telling-forward/` (August 22) and `/projects/kierans-lifetrkr/`
+  (August 26).
+- Add `/projects/first-diagram-is-a-liar/` (August 26). It now redirects to `/projects/diagram-truth/`.
+
+## 2026-07-15 to 2026-07-19: Chai Chasers and Skillz Forge
+
+- Add `/projects/glee-fully-chai-chasers/` (July 15) and the first Skillz Forge page (July 19).
+
+## 2026-06-25: Abrahamic Reference Engine in the menu
+
+- Link `/projects/abrahamic-reference-engine/` from the site navigation.
+
+## 2026-05-27: The Vault
+
+- Add `/vault/`.
+
+## 2026-05-24: The First Diagram Is Usually a Liar, v0.5
+
+- Add Council-Assisted Scoring to `/writings/first-diagram-is-a-liar/`: each council member scores every submission
+  against the seven-point rubric. Round 1 agrees on Copilot V1. Round 2 splits, and the architect stays with Claude V2.
+- Add the model self-interviews. The release reported that all five scoring members rated their own
+  submission lower than the architect did.
+- Point the site-wide banner at the release.
+
+## 2026-05-15: The First Diagram Is Usually a Liar, v0.3.3 and v0.4
+
+- v0.3.3: record the closed public polls and publish the scoring debrief.
+- v0.4: explain the Council of AIs, who sat on it and how its answers were combined.
+
+## 2026-05-09 to 2026-05-13: Two project pages
+
+- Add `/projects/bpmn-for-mermaid/` (May 9) and `/projects/mac-studio-local-ai-workbench/` (May 13).
+
 ## [Unreleased — 2026-05-04]
 
 ### Changed
@@ -346,6 +468,10 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - `<link href="…/search.css">` tag stripped from all 26 live pages and all 16 source templates (42 files total).
 
 ---
+
+## 2026-04-26: Mermaid Theme Builder
+
+- Add `/projects/mermaid-theme-builder/`.
 
 ## [v0.3 — 2026-04-21] — The First Diagram Is Usually a Liar: Visual Edition
 
