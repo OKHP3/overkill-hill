@@ -792,8 +792,7 @@ html:not(.forge-tall-header):has(body:not(.glee-main, .askjamie-main) .site-spec
 }
 
 /* ========== Header: pilot-language dropdown switcher ========== */
-/* The flag identifies the page locale. Keep the language links outside
-   the collapsible navigation, separated from Search and theme by a rule. */
+/* Stays outside the collapsible menu, set apart from Search by a rule. */
 .site-header .lang-switch {
   position: relative;
   display: flex;
@@ -3661,7 +3660,7 @@ html[data-theme="light"] .pf-boundary-label--private    { color: #475569; }
   }
 }
 
-/* Keep the language switcher beside the mobile controls when the menu closes. */
+/* Phone header controls */
 @media (max-width: 768px) {
   .site-header .lang-switch {
     margin-right: clamp(10px, 3vw, 16px);
