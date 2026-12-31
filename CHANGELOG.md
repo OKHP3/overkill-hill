@@ -2,6 +2,17 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-31: The manifesto, recut
+
+- Recut the twelve living principles on `/manifesto/`. The short lines stand alone again, and four ideas from earlier drafts
+  are in: owned or orphaned complexity, wishes and protocols, designing for ambiguity, and tools that can't grow.
+- Correct the page's own record. The bird grips the monitor, not the keyboard. The third prompt reads "Hill P³". The family
+  section says "often" and "much of that time" where it had said always. The first statement is unchanged.
+- Stop claiming that every Council model scored itself lower than the architect did. The article no longer treats that as
+  reproducible.
+- Give the page a 1200 by 630 share image, fix its description, and stop loading Mermaid on a page with no diagrams. The
+  shared content security policy is regenerated on every page as a result.
+
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
 - Report the first made-up-screens test on `/projects/agentic-endpoint-orchestration/`: the watcher failed its preset stop
