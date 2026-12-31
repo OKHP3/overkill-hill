@@ -114,7 +114,7 @@
 <p>The Mac Studio would hold the conductor, the one agent that keeps the list. The MacBook and the ASUS would carry on with their own work, and I'd look at that list instead of their screens.</p>
 <div class="diagram-block">
 <h3>One conductor, separate computers</h3>
-<p>This is a drawing of a proposal. The arrows show what would be allowed to pass, not connections that exist today.</p>
+<p>This is a drawing of a proposal. The arrows show what would be allowed to pass while the system only watches, not connections that exist today.</p>
 <div aria-describedby="aeo-diagram-description" aria-label="Proposed architecture for Agentic Endpoint Orchestration" class="mermaid" role="img">
 %%{init: {"layout":"dagre","look":"classic",'theme': 'classic-dark', 'themeVariables': {'edgeLabelBackground': '#181f26'}}}%%
 flowchart BT
@@ -232,16 +232,16 @@ flowchart BT
 <h3>Visible problems raised: 14 of 21</h3><p>A visible problem is a failure, a question for a person or a lost picture. It raised 67% of them, and the bar was 80%. Another four showed up only as something to check later, and three never appeared at all.</p>
 </div></div>
 <div class="feature-item"><div aria-hidden="true" class="feature-icon">03</div><div>
-<h3>False alarms: 11 of 27</h3><p>Eleven of the 27 times it said that something needed a person, nothing did.</p>
+<h3>False alarms: 11 of 27</h3><p>It said 27 times that something needed a person, and it was wrong 11 of those times.</p>
 </div></div>
 <div class="feature-item"><div aria-hidden="true" class="feature-icon">04</div><div>
 <h3>My time spent checking: not measured</h3><p>Nobody has been timed yet, and saving attention is the entire point.</p>
 </div></div>
 </div>
-<p style="margin-top:1rem;">Most of the mistakes weren't about reading the words. The watcher read them and gave them to the wrong job, so an agent's plan to finish when a test suite passed was taken as proof that it had passed. It used text recognition and fixed rules with no AI model, on a small set of screens written to be hard. AI sessions wrote both the watcher and the screens, so they may share blind spots. One simple watcher failed, and the question is still open. A sharper picture wouldn't have fixed most of those mistakes, so the next step is a watcher that knows which task each line belongs to, tested on new screens before any hardware. The brief has the <a href="https://github.com/OKHP3/shoal-ai-server/blob/main/docs/agentic-endpoint-orchestration.md#first-result-the-synthetic-observer-failed-december-30-2026" rel="noopener noreferrer" target="_blank">full account of this test</a> and its limits.</p>
+<p style="margin-top:1rem;">Most of the mistakes weren't about reading the words. The watcher read them and gave them to the wrong job, so an agent's plan to finish when a test suite passed was taken as proof that it had passed. It used text recognition and fixed rules with no AI model, on a small set of screens written to be hard. AI sessions wrote both the watcher and the screens, so they may share blind spots. One simple watcher failed, and the question is still open. A sharper picture wouldn't have fixed most of those mistakes, so the next step is a watcher that knows which task each line belongs to, tested on new screens before any hardware. The brief explains <a href="https://github.com/OKHP3/shoal-ai-server/blob/main/docs/agentic-endpoint-orchestration.md#first-result-the-synthetic-observer-failed-december-30-2026" rel="noopener noreferrer" target="_blank">how the test worked and what limits it</a>. The screens and the raw results aren\'t public.</p>
 <h3>What hasn't been shown</h3>
 <ul>
-<li>No AEO system exists, and no part of the design above has run as a whole.</li>
+<li>No AEO system exists, and the design above has never run from end to end.</li>
 <li>No KVM bridge has been connected to the MacBook, the ASUS or the Mac Studio for this work.</li>
 <li>No person has been timed, so nothing shows that an exception list saves time over a KVM or a four-way screen.</li>
 <li>No security review has been done, and no organization has approved it for a managed computer.</li>
