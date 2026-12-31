@@ -21,7 +21,7 @@ This repository primarily contains public website source, writing artifacts, and
 3. Keep suggestions practical, respectful, and public-artifact focused.
 
 ## Validation before you commit
-This repo gates every push and PR through `.github/workflows/validate.yml`. Run these core checks locally first. CI also runs CSP, link, locale, browser, and accessibility checks.
+This repo gates every PR, and every release from `main`, through `.github/workflows/validate.yml`. Run these core checks locally first. CI also runs CSP, link, locale, browser, and accessibility checks.
 
 ```bash
 python3 scripts/validate-site.py            # editorial + structural site validator
