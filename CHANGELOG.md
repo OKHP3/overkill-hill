@@ -12,6 +12,11 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Name the switcher in the language of the page on the German, Spanish and Mexican Spanish drafts. Screen readers used to
   hear "Language" there. The responsive browser check now covers the switcher's position and link size.
 
+## 2026-12-31: FoundRy links follow its main branch
+
+- Point the license link on the FoundRy project page, and two links in dated notes, at the FoundRy's `main` branch
+  instead of a fixed commit. The linked files are unchanged.
+
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
 - Report the first made-up-screens test on `/projects/agentic-endpoint-orchestration/`: the watcher failed its preset stop
