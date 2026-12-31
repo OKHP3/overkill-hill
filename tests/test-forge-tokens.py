@@ -60,6 +60,15 @@ class ForgeTokenBlock(unittest.TestCase):
         }.items():
             self.assertEqual(shared.get(name), value, name)
 
+    def test_both_palettes_are_complete(self):
+        palette = {
+            "--background", "--foreground", "--border", "--card", "--card-foreground", "--popover",
+            "--primary", "--primary-foreground", "--secondary", "--muted", "--muted-foreground",
+            "--accent", "--accent-foreground", "--destructive", "--input", "--ring",
+        }
+        for selector in (":root", ".dark"):
+            self.assertEqual(palette - tokens(self.block, selector).keys(), set(), selector)
+
     def test_block_has_no_em_dash(self):
         self.assertNotIn("\u2014", self.block)
 
