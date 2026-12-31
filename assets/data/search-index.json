@@ -846,7 +846,7 @@
       "url": "/projects/agentic-endpoint-orchestration/",
       "title": "Agentic Endpoint Orchestration | OverKill Hill P³™",
       "category": "Project",
-      "description": "A research concept: one local agent that tracks authorized work across several computers and brings back only the decisions that need a person.",
+      "description": "A research concept for one local agent that would tell me which of several computers needs me. No working system exists, and the first test failed.",
       "headings": [
         "About this concept",
         "Which one of these needs me?",
@@ -866,7 +866,7 @@
         "Can't tell",
         "One conductor, separate computers",
         "False finishes: 5 of 28",
-        "Problems raised: 14 of 21",
+        "Visible problems raised: 14 of 21",
         "False alarms: 11 of 27",
         "My time spent checking: not measured",
         "What hasn't been shown",
@@ -881,9 +881,9 @@
       "url": "/projects/agentic-endpoint-orchestration/#architecture",
       "title": "How the pieces would fit — Agentic Endpoint Orchestration | OverKill Hill P³™",
       "category": "Project",
-      "description": "Architecture · Proposed How the pieces would fit The Mac Studio would hold the conductor, the MacBook and the ASUS would carry on with their own work, and I'd look at one list instead of three screens.",
+      "description": "Architecture · Proposed How the pieces would fit The Mac Studio would hold the conductor, the one agent that keeps the list. The MacBook and the ASUS would carry on with their own work, and I'd look at that list instead…",
       "headings": [],
-      "body": "Architecture · Proposed How the pieces would fit The Mac Studio would hold the conductor, the MacBook and the ASUS would carry on with their own work, and I'd look at one list instead of three screens. One conductor, separate computers This is a drawing of a proposal. The arrows show what would be allowed to pass, not connections that exist today. %%{init: {\"layout\":\"dagre\",\"look\":\"classic\",'theme': 'classic-dark', 'themeVariables': {'edgeLabelBackground': '#181f26'}}}%% flowchart BT subgraph Desk[\"My own computers\"] direction BT MacBook[\"💻 MacBook Pro\\nown apps and agents\"] Asus[\"💻 ASUS laptop\\nown apps and agents\"] end Conductor[[\"🪸 Conductor\\non the Mac Studio\\nlocal model\"]] List[\"Task list\\nstatus and evidence\"] You[\"👤 Operator\\ngoals and decisions\"] MacBook -->|\"screen, by bridge…",
+      "body": "Architecture · Proposed How the pieces would fit The Mac Studio would hold the conductor, the one agent that keeps the list. The MacBook and the ASUS would carry on with their own work, and I'd look at that list instead of their screens. One conductor, separate computers This is a drawing of a proposal. The arrows show what would be allowed to pass while the system only watches, not connections that exist today. %%{init: {\"layout\":\"dagre\",\"look\":\"classic\",'theme': 'classic-dark', 'themeVariables': {'edgeLabelBackground': '#181f26'}}}%% flowchart BT subgraph Desk[\"The computers being watched\"] direction BT MacBook[\"💻 MacBook Pro\\nown apps and agents\"] Asus[\"💻 ASUS laptop\\nown apps and agents\"] end Permission{{\"Permission check\\nbefore anything connects\"}} Conductor[[\"🪸 Conductor\\non the…",
       "parent": "/projects/agentic-endpoint-orchestration/"
     },
     {
@@ -899,9 +899,9 @@
       "url": "/projects/agentic-endpoint-orchestration/#experiment",
       "title": "The first test failed — Agentic Endpoint Orchestration | OverKill Hill P³™",
       "category": "Project",
-      "description": "The Evidence Plan The first test failed The first experiment only watched. On December 30, 2026, a simple watcher looked at 28 made-up sequences it had never seen, each with a known outcome and nothing private on…",
+      "description": "The First Test The first test failed The first experiment only watched. On December 30, 2026, a simple watcher looked at 28 made-up sequences it had never seen, each with a known outcome and nothing private on screen.",
       "headings": [],
-      "body": "The Evidence Plan The first test failed The first experiment only watched. On December 30, 2026, a simple watcher looked at 28 made-up sequences it had never seen, each with a known outcome and nothing private on screen. Some were there to fool it, including a frozen clock, a black screen, and a finish notice that belonged to another job. The rule set beforehand said that a single false \"done\" would stop the work at this stage, and there were five. 01 False finishes: 5 of 28 It called unfinished work done in five sequences. This is the number that matters most, and the limit was zero. 02 Problems raised: 14 of 21 Another four showed up only as something to check later, and three never appeared at all.",
+      "body": "The First Test The first test failed The first experiment only watched. On December 30, 2026, a simple watcher looked at 28 made-up sequences it had never seen, each with a known outcome and nothing private on screen. Some were there to fool it, including a frozen clock, a black screen, and a finish notice that belonged to another job. The rule set beforehand was that a single false \"done\" meant stopping before any hardware, and there were five. 01 False finishes: 5 of 28 It called unfinished work done in five sequences. This is the number that matters most, and the limit was zero. 02 Visible problems raised: 14 of 21 A visible problem is a failure, a question for a person or a lost picture. It raised 67% of them, and the bar was 80%.",
       "parent": "/projects/agentic-endpoint-orchestration/"
     },
     {
@@ -928,7 +928,7 @@
       "category": "Project",
       "description": "Compatibility Installing nothing is about compatibility With the permission question answered, a practical one follows. Some computers can't easily take another agent: a test machine that has to stay exactly as it was,…",
       "headings": [],
-      "body": "Compatibility Installing nothing is about compatibility With the permission question answered, a practical one follows. Some computers can't easily take another agent: a test machine that has to stay exactly as it was, a system that hasn't finished booting, or a mix of operating systems that no single client covers. So the concept keeps one path open where the watched computer runs nothing new. A hardware bridge receives its display signal and shows up as an ordinary keyboard and mouse, the way a KVM does. That property makes a computer reachable, and it doesn't make anything allowed. If an owner restricts outside hardware or automation, the next step is to ask the owner.",
+      "body": "Compatibility Installing nothing is about compatibility With the permission question answered, a practical one follows. Some computers can't easily take another agent: a test machine that has to stay exactly as it was, a system that hasn't finished booting, or a mix of operating systems that no single client covers. So the concept keeps one path open where the watched computer runs nothing new. A hardware bridge receives its display signal and shows up as an ordinary keyboard and mouse, the way a KVM does. That property makes a computer reachable, and it doesn't make anything allowed. If the owner hasn't said yes, the bridge stays disconnected and the next step is to ask. Finding no rule against it isn't a yes, and nobody should hide a bridge from the owner.",
       "parent": "/projects/agentic-endpoint-orchestration/"
     },
     {
@@ -937,7 +937,7 @@
       "category": "Project",
       "description": "Prior Art Most of the parts already exist I didn't invent the KVM, the single-cable bridge, the idea of giving an agent the controls, the one screen that watches several computers or the list of agents waiting on an…",
       "headings": [],
-      "body": "Prior Art Most of the parts already exist I didn't invent the KVM, the single-cable bridge, the idea of giving an agent the controls, the one screen that watches several computers or the list of agents waiting on an answer. The people behind these projects did that work, and it's the reason the next question can be asked at all. Each row links to what the maker says about its own product. Project What its maker documents What this research still has to ask PiKVM Switch One PiKVM can view and control several computers, up to 20 ports, with one selected at a time for video and USB. How to follow computers that aren't the one selected. ATEN CM1284 Four video sources on one screen, including a quad view. Whether a list of exceptions beats simply seeing every screen at once.",
+      "body": "Prior Art Most of the parts already exist I didn't invent the KVM, the single-cable bridge, the idea of giving an agent the controls, the one screen that watches several computers or the list of agents waiting on an answer. The people behind these projects did that work, and it's the reason the next question can be asked at all. Each row links to what the maker says about its own product. MCP, which comes up often, is the Model Context Protocol, a common way for an agent to use outside tools. Project What its maker documents What this research still has to ask PiKVM Switch One PiKVM can view and control several computers, up to 20 ports, with one selected at a time for video and USB. How to follow computers that aren't the one selected.",
       "parent": "/projects/agentic-endpoint-orchestration/"
     },
     {
@@ -946,7 +946,7 @@
       "category": "Project",
       "description": "Planned, Not Promised The roadmap, with exits Each stage has to earn the next one, and any of them can end the project. Stopping because somebody else already solved it would count as a good result.",
       "headings": [],
-      "body": "Planned, Not Promised The roadmap, with exits Each stage has to earn the next one, and any of them can end the project. Stopping because somebody else already solved it would count as a good result. Stage What it should produce I'd stop if 1. Map the field A current list of existing work and the gaps in it. The first pass is in the December 28 brief. An existing project already answers the question. 2. Made-up screens Counts from all three ways of keeping up, including the misses. The first run failed on December 30, so this stage gets repeated. It can't tell the states apart, or it costs me more effort than switching. 3. My own desk, watching only Two of my computers seen independently, with nothing installed on either.",
+      "body": "Planned, Not Promised The roadmap, with exits Each stage has to earn the next one, and any of them can end the project. Stopping because somebody else already solved it would count as a good result. Stage What it should produce I'd stop if 1. Map the field A current list of existing work and the gaps in it. The first pass is in the brief, last revised December 30. An existing project already answers the question. 2. Made-up screens Counts of what a watcher gets right and wrong, with the misses included. The first watcher failed on December 30, so this stage runs again with a better one. A rebuilt watcher still can't tell the states apart, or it costs me more effort than checking for myself. Until one passes on new screens, nothing after this stage starts. 3.",
       "parent": "/projects/agentic-endpoint-orchestration/"
     },
     {
@@ -964,7 +964,7 @@
       "category": "Project",
       "description": "The Problem Which one of these needs me? I have three computers of my own on my desk: a Mac Studio, a MacBook Pro and an ASUS laptop. I also have a physical KVM and more than one monitor, so getting my hands onto the…",
       "headings": [],
-      "body": "The Problem Which one of these needs me? I have three computers of my own on my desk: a Mac Studio, a MacBook Pro and an ASUS laptop. I also have a physical KVM and more than one monitor, so getting my hands onto the right machine isn't the hard part. The hard part is knowing which machine that is. I toggle over to one and it's still running, toggle to the next and it's finished, and then find out that the third has been waiting on me for an answer. A KVM lets one person share a keyboard, a screen and a mouse across several computers. It does that job well, but it can't tell me where to look, and my attention runs out long before the computers do. People who run servers already have tools for this.",
+      "body": "The Problem Which one of these needs me? I have three computers of my own on my desk: a Mac Studio, a MacBook Pro and an ASUS laptop. I also have a physical KVM and more than one monitor, so getting my hands onto the right machine isn't the hard part. The hard part is knowing which machine that is. I toggle over to one and it's still running, toggle to the next and it's finished, and then find out that the third has been waiting on me for an answer. A KVM does its job well, but it can't tell me where to look, and my attention runs out long before the computers do. People who run servers already have tools for this. Datadog and Dynatrace gather signals from many systems, so nobody has to sign in to each one to ask how it's doing.",
       "parent": "/projects/agentic-endpoint-orchestration/"
     },
     {
@@ -973,7 +973,7 @@
       "category": "Project",
       "description": "Who Decides Who may authorize this? Before asking what an agent could do with another computer, the design has to ask who gets to say yes.",
       "headings": [],
-      "body": "Who Decides Who may authorize this? Before asking what an agent could do with another computer, the design has to ask who gets to say yes. Looking at a screen, photographing it and handing that picture to another piece of software are three different acts, and permission for the first one doesn't carry over to the other two. A password shows who signed in. It doesn't show that the computer's owner agreed to have an outside agent watching. Whose computer Who says yes Where it stands here My own three I do The first test environment, using made-up tasks only. A hardware or software test lab The lab's owner Possible later, with no production or customer data on the screens. IT support and staging The device owner, inside its own procedures Possible later.",
+      "body": "Who Decides Who may authorize this? Before asking what an agent could do with another computer, the design has to ask who gets to say yes. Looking at a screen, photographing it and handing that picture to another piece of software are three different acts, and permission for the first one doesn't carry over to the other two. A valid password gets somebody signed in, and that's all it proves. It doesn't show that the computer's owner agreed to have an outside agent watching. Whose computer Who says yes Place in this research My own three I do, for the computer and my own information on it. Anyone else's information on the screen still needs their yes. The first real computers I'd use, with made-up tasks only. The December 30 test used no real computer.",
       "parent": "/projects/agentic-endpoint-orchestration/"
     },
     {
