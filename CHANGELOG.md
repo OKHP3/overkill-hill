@@ -20,6 +20,13 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   new card and keep their menus.
 - Correct the Found-Ry page, which placed the ReFolDec framework in the FoundRy repository. It has its own.
 
+## 2026-12-31: Same line endings on every computer
+
+- Make LF the default line ending in `.gitattributes`, so a Windows checkout no longer shows unchanged files as modified.
+  `tests/test-line-endings.py` checks it. No stored file changes its bytes.
+- Name `process-map` in place of `bpmn-beta` on the French, German and Spanish project shelves, as in English.
+- State in the translation guide that stale translations are reported but do not fail the check.
+
 ## 2026-12-31: FoundRy links follow its main branch
 
 - Point the license link on the FoundRy project page, and two links in dated notes, at the FoundRy's `main` branch
