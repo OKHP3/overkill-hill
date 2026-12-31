@@ -23,7 +23,7 @@ referenced during its audit.
 
 Evidence: [FoundRy PR25](https://github.com/OKHP3/OverKill-Hill-FoundRy/pull/25),
 [website PR64](https://github.com/OKHP3/OverKill-Hill/pull/64), and
-[committed batch closeout](https://github.com/OKHP3/OverKill-Hill-FoundRy/blob/7d2d964/docs/handoffs/coop-pertition-2026-09-07/closeout-2026-09-08.md).
+[committed batch closeout](https://github.com/OKHP3/OverKill-Hill-FoundRy/blob/main/docs/handoffs/coop-pertition-2026-09-07/closeout-2026-09-08.md).
 Prototype/design and copy-proposal assignments are complete as their contracted
 artifacts. They do not imply every proposed feature or policy was adopted.
 
