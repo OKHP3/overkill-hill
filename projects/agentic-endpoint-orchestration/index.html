@@ -78,7 +78,7 @@
 <!-- OverKill Hill P³ fonts are loaded by the shared theme stylesheet. -->
 <link href="https://www.googletagmanager.com" rel="dns-prefetch"/>
 <script>!function(){var s=null;try{s=localStorage.getItem("okh-theme")}catch(e){s=null}document.documentElement.setAttribute("data-theme",s==="dark"||(s!=="light"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light")}();</script>
-<link href="/assets/css/theme.css?v=0c69b00d" rel="stylesheet"/>
+<link href="/assets/css/theme.css?v=9225b22a" rel="stylesheet"/>
 <script type="speculationrules">
     {
       "prefetch": [
@@ -301,6 +301,8 @@
 <div class="diagram-block">
 <h3>One conductor, separate computers</h3>
 <p>This is a drawing of a proposal. The arrows show what would be allowed to pass, not connections that exist today.</p>
+<p class="diagram-scroll-hint diagram-scroll-hint--narrow">Scroll sideways inside the diagram to see all of it.</p>
+<div aria-label="Proposed architecture, scrollable" class="mermaid-scroll-wrap mermaid-scroll-wrap--narrow" role="region" tabindex="0">
 <div aria-describedby="aeo-diagram-description" aria-label="Proposed architecture for Agentic Endpoint Orchestration" class="mermaid" role="img">
 %%{init: {"layout":"dagre","look":"classic",'theme': 'classic-dark', 'themeVariables': {'edgeLabelBackground': '#181f26'}}}%%
 flowchart BT
@@ -323,6 +325,7 @@ flowchart BT
   style MacBook fill:#2a2320,stroke:#c46a2c,color:#f5f0eb
   style Asus fill:#2a2320,stroke:#c46a2c,color:#f5f0eb
   linkStyle default stroke:#c46a2c
+</div>
 </div>
 <p id="aeo-diagram-description"><strong>The diagram in words:</strong> The operator, at the top, gives the conductor goals and limits. The conductor runs on the Mac Studio, where it reasons with a local model and follows written procedures. Two bridges, one attached to the MacBook Pro and one to the ASUS laptop, pass each computer's screen up to the conductor, while both computers keep their own applications and agents. The conductor writes every task to a list with its status and evidence, and only the items that need a decision go back to the operator.</p>
 <p>No arrow runs between the two computers, because one computer's information shouldn't travel to another just because the same person uses both. Another organization's agent isn't in the drawing, either. If that ever came later, it would sit behind a connector that the organization approved, receive a goal and return a status, and nothing more would cross.</p>
@@ -562,8 +565,8 @@ flowchart BT
 </div>
 </footer>
 
-    <script src="/assets/js/app.js?v=0fcdc353"></script>
-<script src="/assets/js/mermaid-init.js?v=69804abc" type="module"></script>
+    <script src="/assets/js/app.js?v=8b23d469"></script>
+<script src="/assets/js/mermaid-init.js?v=b918f06c" type="module"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

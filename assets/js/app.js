@@ -123,15 +123,21 @@ const BRAND_THEME_CONFIG = Object.freeze({
   diagrams.forEach((node, index) => {
     if (node.getAttribute("aria-label") || node.getAttribute("aria-describedby")) return;
     // Configuration, comments and styling directives are not diagram content.
-    const source = node.textContent
-      .replace(/^\s*---[\s\S]*?\n\s*---\s*$/m, "")
+    const copy = node.cloneNode(true);
+    copy.querySelectorAll("br").forEach((br) => br.replaceWith(" "));
+    const isClassDiagram = /^\s*classDiagram/m.test(copy.textContent);
+    const source = copy.textContent
+      .replace(/^\s*---[ \t]*\n[\s\S]*?\n[ \t]*---[ \t]*\n/, "")
       .replace(/%%\{[\s\S]*?\}%%/g, "")
-      .replace(/^\s*(?:%%|classDef\b|class\b|style\b|linkStyle\b|click\b).*$/gm, "")
-      .replace(/<br\s*\/?>/gi, " ")
+      .replace(/^\s*(?:%%|(?:classDef|style|linkStyle|click)\s).*$/gm, "")
+      .replace(isClassDiagram ? /$^/ : /^\s*class\s.*$/gm, "")
+      .replace(/<\/?[a-z][^>]*>/gi, " ")
       .replace(/\s+/g, " ")
       .trim();
-    const labels = [...source.matchAll(/["']([^"']{2,120})["']/g)]
-      .map((match) => match[1].replace(/\\n/g, " "))
+    // Quoted labels first, then plain ones such as A[Label] and -->|label|.
+    const labels = [...source.matchAll(/"([^"]*)"|[[({|]([^"[\](){}|]{2,160})[\])}|]/g)]
+      .map((match) => (match[1] || match[2]).replace(/\\n/g, " ").replace(/\s+/g, " ").trim())
+      .filter((label) => /[\p{L}\p{N}]/u.test(label))
       .filter((label, position, all) => all.indexOf(label) === position)
       .slice(0, 24);
     const heading = node.closest(".diagram-block, .diagram-card, figure")

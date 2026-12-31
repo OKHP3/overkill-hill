@@ -2038,7 +2038,7 @@ body:not(.askjamie-main):not(.glee-main) .mermaid foreignObject .edgeLabel :is(p
   margin: 0;
 }
 
-/* SECTION · PROMPT FORGE — /prompt-forge/ page components */
+/* SECTION · PROMPT FORGE: /prompt-forge/ page components */
 
 /* Defensive overflow: all PF card types must stay inside their grid column.
    min-width:0 overrides the default min-width:auto on grid/flex items so the
@@ -3476,7 +3476,12 @@ body:not(.askjamie-main):not(.glee-main) .diagram-block .mermaid:where(:not(svg)
 .mermaid-scroll-wrap > .mermaid:where(:not(svg)) { max-width: none; }
 .mermaid-scroll-wrap--wide > .mermaid:where(:not(svg)) { width: 1120px; }
 .mermaid-scroll-wrap--mid > .mermaid:where(:not(svg)) { width: 960px; }
+.mermaid-scroll-wrap--narrow > .mermaid:where(:not(svg)) { min-width: 720px; }
 .diagram-scroll-hint { font-size: 0.85rem; color: var(--color-muted); }
+@media (min-width: 860px) { .diagram-scroll-hint--narrow { display: none; } }
+/* Mermaid's mindmap branches are near black, so lift them off this surface. */
+.diagram-block .mermaid [class*="section-edge-"] { stroke: #94a3b8 !important; }
+.diagram-block .mermaid .mindmap-node :is(rect, path, circle, polygon) { stroke: #94a3b8 !important; stroke-width: 1px !important; }
 
 .mermaid-noscript {
   margin-top: 1rem;
@@ -6031,7 +6036,7 @@ html body .forge-masthead :focus-visible { outline: 3px solid #ffcf91; outline-o
 }
 
 /* SECTION · GLEE
-   glee-fully.tools — scoped via .glee-main */
+   glee-fully.tools: scoped via .glee-main */
 
 /* Glee-fully platform transition: static disclosure plus a native modal. */
 .glee-main:has(.glee-transition-dialog) .construction-overlay { display: none; }
@@ -7627,7 +7632,7 @@ html[data-color-scheme="dark"] .arcade-eyebrow {
 }
 
 /* SECTION · ASKJAMIE
-   askjamie.bot — scoped via .askjamie-main */
+   askjamie.bot: scoped via .askjamie-main */
 
 /* ── Light-mode brand surface tones ──────────────────────────────────────────
    AskJamie keeps the warm-paper spirit but uses its own slightly cooler paper

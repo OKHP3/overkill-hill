@@ -43,6 +43,7 @@ for (const file of pages) {
       try {
         await page.route(url => url.origin !== base, route => route.abort());
         await page.goto(`${base}/${file}`, { waitUntil: 'domcontentloaded' });
+        const sources = [...fs.readFileSync(path.join(root, file), 'utf8').matchAll(/<(div|pre)\b[^>]*class="(?:[^"]* )?mermaid(?: [^"]*)?"[^>]*>([\s\S]*?)<\/\1>/g)].map(match => match[2]);
         const diagrams = page.locator('.mermaid:not(svg)');
         const count = await diagrams.count();
         assert.ok(count > 0);
@@ -53,23 +54,49 @@ for (const file of pages) {
             const node = document.querySelectorAll('.mermaid:not(svg)')[i];
             return node.dataset.processed === 'true' && node.querySelector('svg');
           }, index, { timeout: 20000 });
-          const result = await diagram.evaluate(inspect);
+          const result = await diagram.evaluate(inspect, file.startsWith('projects/') ? 4.5 : 3);
           const where = `${file} diagram ${index + 1}`;
           assert.equal(result.error, false, `${where} shows a Mermaid error graphic`);
           assert.ok(result.labels > 0, `${where} has no readable labels`);
           assert.deepEqual(result.faint, [], `${where} has labels that disappear into their background`);
           assert.ok(result.faintestLine === null || result.faintestLine >= 2,
             `${where} has connecting lines at ${result.faintestLine?.toFixed(1)}:1`);
+          assert.ok(!/^\s*(?:flowchart|graph|mindmap)\b/m.test(sources[index]) || result.faintestLine !== null, `${where} has no lines to check`);
           assert.ok(result.name.length > 10, `${where} needs a text alternative`);
-          assert.doesNotMatch(result.name, /#[0-9a-f]{6}\b|themeVariables|classic-dark|Diagram source is available/i,
-            `${where} reads configuration aloud`);
+          assert.doesNotMatch(result.name, /#[0-9a-f]{6}\b|themeVariables|classic-dark|Diagram source is available|\bsubgraph\b|\bdirection [TBLR]{2}\b|-->|[\]}]\s*;/i,
+            `${where} reads configuration or syntax aloud`);
         }
       } finally { await page.close(); }
     });
   }
 }
 
-function inspect(node) {
+// Project diagrams keep their size on a phone and scroll instead of shrinking.
+for (const file of pages.filter(name => /class="diagram-block"/.test(fs.readFileSync(path.join(root, name), 'utf8')))) {
+  test(`${file} diagram text keeps a readable size on a phone`, { concurrency: false }, async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    try {
+      await page.route(url => url.origin !== base, route => route.abort());
+      await page.goto(`${base}/${file}`, { waitUntil: 'domcontentloaded' });
+      const diagrams = page.locator('.diagram-block .mermaid:not(svg)');
+      for (let index = 0; index < await diagrams.count(); index++) {
+        await diagrams.nth(index).scrollIntoViewIfNeeded();
+        await diagrams.nth(index).locator('svg .node, svg .mindmap-node').first().waitFor();
+        const size = await diagrams.nth(index).evaluate(node => {
+          const scale = node.querySelector('svg').getScreenCTM().a;
+          return Math.min(...[...node.querySelectorAll('svg .nodeLabel, svg text')]
+            .filter(label => label.textContent.trim())
+            .map(label => parseFloat(getComputedStyle(label).fontSize) * scale));
+        });
+        assert.ok(size >= 9, `${file} diagram ${index + 1} text is ${size.toFixed(1)}px`);
+      }
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${file} overflows the phone`);
+    } finally { await page.close(); }
+  });
+}
+
+// Contest entries keep their authors' colors, so they get the lower floor.
+function inspect(node, floor) {
   const svg = node.querySelector('svg');
   const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
   const rgba = color => {
@@ -118,10 +145,10 @@ function inspect(node) {
     const front = label.tagName === 'text' ? style.fill : style.color;
     const [low, high] = [luminance(front), luminance(behind)].sort((a, b) => a - b);
     const ratio = (high + 0.05) / (low + 0.05);
-    if (ratio < 3) faint.push(`${label.textContent.trim().slice(0, 40)} (${ratio.toFixed(1)}:1)`);
+    if (ratio < floor) faint.push(`${label.textContent.trim().slice(0, 40)} (${ratio.toFixed(1)}:1)`);
   }
   // Lines run across the open surface, where pale strokes vanish on a light page.
-  const lines = [...svg.querySelectorAll('g.flowchart-link > path:not(.marker)')]
+  const lines = [...svg.querySelectorAll('g.flowchart-link > path:not(.marker), path[class*="section-edge-"]')]
     .map(line => getComputedStyle(line).stroke).filter(solid)
     .map(stroke => [luminance(stroke), luminance(surface)].sort((a, b) => a - b))
     .map(([low, high]) => (high + 0.05) / (low + 0.05));

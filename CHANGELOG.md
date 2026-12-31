@@ -2,18 +2,20 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
-## 2026-12-31: Diagrams readable in both themes
+## 2026-12-31: Project diagrams readable in both themes and on phones
 
 - Redraw the Physical Architecture diagram on the Mac Studio Local AI Workbench page. Its labels were near-white on the
-  light page and about 6 pixels tall. The parts and connections are unchanged. Wide diagrams on that page now scroll
-  inside their own panel, and each has a text version.
+  light page and about 6 pixels tall. The parts and connections are unchanged, though five
+  services now share two boxes. Both wide diagrams have a text version.
 - Show the full "Retrieval, next phase" label on the Capability Map. The parentheses had hidden the first word.
-- Give project-page diagrams a dark surface, so pale connecting lines show in the light theme.
+- Give project-page diagrams a dark surface, so pale connecting lines show in the light theme. On a phone they scroll
+  inside their own panel instead of shrinking to 5 pixel text.
 - Stop the shared diagram colors from giving a label the same color as its box, which hid labels on three
   First Diagram comparison pages.
 - Build automatic diagram descriptions from the diagram text, not its color settings.
 - Keep the "On This Page" menu inside its own column. On two project pages it covered the closing panel.
-- Add `tests/diagram-legibility.test.mjs` to CI. It checks every published diagram in both themes.
+- Add `tests/diagram-legibility.test.mjs` to CI. It checks contrast and descriptions on every published diagram in
+  both themes, and text size on a phone for the project diagrams. The First Diagram comparison thumbnails stay small.
 
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 

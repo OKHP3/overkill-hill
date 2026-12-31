@@ -736,6 +736,8 @@
 </ul>
 <p>Either path can send the result to Notebook, GitHub, Notion, or the file system.</p>
 </details>
+<p class="diagram-scroll-hint diagram-scroll-hint--narrow">Scroll sideways inside the diagram to see all of it.</p>
+<div aria-label="Token routing, scrollable" class="mermaid-scroll-wrap mermaid-scroll-wrap--narrow" role="region" tabindex="0">
 <div class="mermaid" data-diagram-label="Token routing from four inputs through local or cloud models to shared output options">
 
 %%{init: {"layout":"dagre","look":"classic","theme":"classic-dark","themeVariables":{"edgeLabelBackground":"#181f26"}}}%%
@@ -775,6 +777,7 @@ flowchart TD
     style G fill:#2a2320,stroke:#c46a2c,color:#f5f0eb
 
                   </div>
+</div>
 </div>
 <div class="diagram-block">
 <h3>Capability Map: What the Workbench Can Do</h3>
@@ -840,8 +843,10 @@ mindmap
 <ul>
 <li><strong>On the Mac Studio.</strong> Claude Desktop connects to Larry. Larry connects to SearXNG and Ollama. VSCode with Continue.dev connects to Ollama. Open WebUI connects to Ollama and Qdrant.</li>
 <li><strong>In Docker.</strong> Open WebUI on port 3000, SearXNG on port 8888 and Qdrant 1.18.1 on port 6333.</li>
-<li><strong>On the external NVMe.</strong> The WD Black SN7100 holds the model weights that Ollama, LM Studio and mlx-lm share, plus the Qdrant vector index. It connects to the M4 Max SoC.</li>
+<li><strong>Models and agents.</strong> Ollama 0.23.1 on port 11434 with 6 models, LM Studio 0.4.12 on port 1234 with 22 models, and mlx-lm 0.31.3 at 139 tok/s. Larry (OpenClaw) runs on port 18789 with 28 skills. Claude Desktop has 11 MCP servers.</li>
+<li><strong>On the external NVMe.</strong> The WD Black SN7100 holds the model weights (about 272GB, 29 models) that Ollama, LM Studio and mlx-lm share, plus the Qdrant vector index. It connects to the M4 Max SoC, which has 36GB of unified memory.</li>
 <li><strong>In the cloud.</strong> Claude Pro connects to Claude Desktop. ChatGPT Plus and Notion Business connect to Replit Core. Perplexity Pro, Copilot Pro, GitHub Copilot, Gemini, Grok and Mistral stand alone.</li>
+<li><strong>Cloud roles.</strong> Claude Pro: memory and MCP hub. ChatGPT Plus: GitHub and ideation. Notion Business: working canon. Replit Core: build engine. GitHub Copilot: code review. Perplexity Pro: citation research. Copilot Pro: M365 ecosystem. Grok: real-time. Mistral: EU open weight.</li>
 </ul>
 </details>
 <p class="diagram-scroll-hint">Scroll sideways inside the diagram to see all of it.</p>

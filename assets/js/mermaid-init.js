@@ -228,8 +228,8 @@ function resolveThemeColors(source) {
     "--mermaid-edge-label-bg",
     "--color-muted",
   ].map((name) => token(name, "")).filter(Boolean));
-  const textPosition = /(?:^|[^A-Za-z-])(?:color|[A-Za-z]*TextColor|titleColor)["']?\s*:\s*["']?$/;
-  const boxPosition = /(?:^|[^A-Za-z-])(?:fill|background|[A-Za-z]*Bkg|edgeLabelBackground)["']?\s*:\s*["']?$/;
+  const textPosition = /(?:^|[^A-Za-z-])(?:color|[A-Za-z]*[tT]extColor|titleColor)["']?\s*:\s*["']?$/;
+  const boxPosition = /(?:^|[^A-Za-z-])(?:fill|background|[A-Za-z]*Bkg|[A-Za-z]*BkgColor|(?:primary|secondary|tertiary)Color|edgeLabelBackground|cScale\d+|pie\d+)["']?\s*:\s*["']?$/;
   return source.replace(/#[0-9A-Fa-f]{6}/g, (value, offset) => {
     const normalized = value.toUpperCase();
     const tokenName = pagePalette[normalized];
@@ -262,6 +262,7 @@ function loadMermaid() {
 }
 
 function addAccessibleAlternative(node, index) {
+  // Fallback for pages without app.js, which names diagrams first.
   // Mermaid replaces the source element with an SVG. Preserve a concise,
   // screen-reader-readable alternative before that happens. Authors can
   // provide a better label with data-diagram-label; otherwise the node labels
@@ -270,8 +271,9 @@ function addAccessibleAlternative(node, index) {
     return;
   }
   const source = node.textContent.replace(/\s+/g, " ").trim();
-  const labels = [...source.matchAll(/["']([^"']{2,120})["']/g)]
-    .map((match) => match[1].replace(/\\n/g, " "))
+  const labels = [...source.matchAll(/"([^"]*)"/g)]
+    .map((match) => match[1].replace(/\\n/g, " ").trim())
+    .filter(Boolean)
     .filter((label, position, all) => all.indexOf(label) === position)
     .slice(0, 24);
   const fallback = labels.length > 0

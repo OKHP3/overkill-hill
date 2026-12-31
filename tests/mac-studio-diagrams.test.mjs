@@ -93,7 +93,7 @@ async function checkRouting(reducedMotion) {
 
     const block = page.locator('#how-its-built .diagram-block').first();
     const routes = block.locator('details');
-    assert.equal(await block.locator('details + .mermaid').count(), 1, 'Routing text must precede the diagram');
+    assert.equal(await block.locator('details ~ .mermaid-scroll-wrap > .mermaid').count(), 1, 'Routing text must precede the diagram');
     assert.equal(await block.getByRole('img', {
       name: 'Token routing from four inputs through local or cloud models to shared output options',
       exact: true,
