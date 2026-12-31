@@ -2,10 +2,14 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
-## 2026-12-31: Discord in the footer
+## 2026-12-31: Agentic Endpoint Orchestration, corrections and a share card
 
-- Add the OverKill Hill P³ Discord invite to the Connect list in the shared footer, after YouTube, on every English page,
-  the page templates and the en-GB draft. The other language pages keep their shorter Connect lists.
+- Correct the introduction, which said that none of the named products had been tried. OpenClaw and Hermes Agent already
+  run on these computers, though not for this. Remove wording left over from before the first test.
+- Put the permission check into the diagram and the layer table, explain why nothing is installed, credit more of what
+  JetKVM and kvm-eye already do, and explain KVM, endpoint, conductor and MCP where they first appear.
+- Give the page its own share card, and say in the page description, the project card and `llms.txt` that the first test
+  failed.
 
 ## 2026-12-31: ReFolDec gets a project page
 
@@ -20,6 +24,11 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 
 - Point the license link on the FoundRy project page, and two links in dated notes, at the FoundRy's `main` branch
   instead of a fixed commit. The linked files are unchanged.
+
+## 2026-12-31: Discord in the footer
+
+- Add the OverKill Hill P³ Discord invite to the Connect list in the shared footer, after YouTube, on every English page,
+  the page templates and the en-GB draft. The other language pages keep their shorter Connect lists.
 
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
