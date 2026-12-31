@@ -2,6 +2,13 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-31: Contact page matches Ko-fi
+
+- Rewrite the Ko-fi section on `/contact/` to say what the Ko-fi page is for now: sharing what I learn, answering questions
+  in the comments, and tips as a thank-you. Say that Custom GPTs were retired for most accounts in December 2026.
+- Link Glee-fully's own Ko-fi page. The French, German and Spanish pages and both regional drafts carry the same change as AI
+  translations, with no native review.
+
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
 - Report the first made-up-screens test on `/projects/agentic-endpoint-orchestration/`: the watcher failed its preset stop
