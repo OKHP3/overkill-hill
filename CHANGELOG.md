@@ -33,6 +33,14 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   live-edge check's JavaScript import scan faster; its 112 tests drop from about 68 to 6 seconds.
 - Add `scripts/measure-quality.mjs`, a manual Lighthouse and axe-core measurement of a built release.
 
+## 2026-12-31: AGENTS.md matches the repositories it governs
+
+- State which `AGENTS.md` rules are universal and how each OKHP3 repository carries them. Four of the guides no longer copy
+  the sections, so the file no longer says they do.
+- Describe both web application layouts, flat and `app/`, with their real workflow and build paths.
+- Remove instructions that named archived scripts, a second `assets/downloads/` entry, and image counts that had gone stale.
+- Mark `docs/cross-site-sync-plan.md` as history and point to `scripts/sync-foundation-files.py`.
+
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
 - Report the first made-up-screens test on `/projects/agentic-endpoint-orchestration/`: the watcher failed its preset stop
