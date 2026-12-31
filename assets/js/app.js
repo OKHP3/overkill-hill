@@ -12,6 +12,7 @@
 })();
 
 let okhSearchReturn;
+let okhSearchRevision = 0;
 
 function okhFocusCandidate(target) {
   return target?.isConnected && target !== document.body && target !== document.documentElement &&
@@ -412,17 +413,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // Reveal clipped focus without moving Search returns.
-    const footerMail = document.querySelector('.site-footer a[href^="mailto:"]');
     function revealFocus({ target }) {
       if (target === okhSearchReturn) return;
+      const revision = okhSearchRevision;
       requestAnimationFrame(() => {
-        if (target === footerMail && !phone.matches) return;
+        if (revision !== okhSearchRevision) return;
         if (target !== document.activeElement || !target.matches(":focus-visible")) return;
         const top = Math.max(0, header.getBoundingClientRect().bottom) + gap;
         revealBox(target.getBoundingClientRect(), top);
       });
     }
-    footerMail?.addEventListener("focus", revealFocus);
+    document.querySelector(".site-footer")?.addEventListener("focusin", revealFocus);
     document.querySelector(".forge-masthead [data-project-status-disclosure]")
       ?.closest(".forge-masthead").addEventListener("focusin", revealFocus);
   }
@@ -1286,7 +1287,6 @@ document.addEventListener("DOMContentLoaded", () => {
     let openingHash = "";
     let previousOverflow = "";
     let previousScrollbarGutter = null;
-    let focusRevision = 0;
     let indexState     = "loading";
 
     function showLoading() {
@@ -1325,7 +1325,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // Pointer activation does not focus buttons in every browser.
       lastFocus = opener || document.activeElement;
       openingHash = location.hash;
-      focusRevision += 1;
+      okhSearchRevision += 1;
       previousOverflow = document.documentElement.style.overflow;
       previousScrollbarGutter = null;
       // Keep a classic scrollbar's layout space while search locks scrolling.
@@ -1364,7 +1364,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
     function close(restoreFocus = true, target = lastFocus) {
-      focusRevision += 1;
+      okhSearchRevision += 1;
       clearTimeout(focusTimer);
       overlay.dataset.open = "false";
       document.documentElement.style.overflow = previousOverflow;
@@ -1430,7 +1430,7 @@ document.addEventListener("DOMContentLoaded", () => {
           : okhLocaleText(" results found for ", " résultats trouvés pour ")) + q + ".";
     }
     window.addEventListener("popstate", () => {
-      focusRevision += 1;
+      okhSearchRevision += 1;
       if (overlay.dataset.open !== "true") return;
       if (location.hash === openingHash) { close(); return; }
       let target = null;
@@ -1444,11 +1444,11 @@ document.addEventListener("DOMContentLoaded", () => {
         if (heading?.matches('h1, h2, h3, h4, h5, h6')) target = heading;
       }
       close(false);
-      const revision = focusRevision;
+      const revision = okhSearchRevision;
       // Native history restores scroll after popstate. Only this dismissed search
       // may restore focus, and a newer open/close/history action cancels it.
       requestAnimationFrame(() => requestAnimationFrame(() => {
-        if (revision !== focusRevision || overlay.dataset.open === "true") return;
+        if (revision !== okhSearchRevision || overlay.dataset.open === "true") return;
         const active = document.activeElement;
         if (active && active !== document.body && active !== document.documentElement
             && !overlay.contains(active) && active !== target) return;
