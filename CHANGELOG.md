@@ -2,6 +2,11 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-31: Where BPMN for Mermaid came from
+
+- Name PathScrib-R and Flowpilot Scribbler on the BPMN for Mermaid page as the ancestors of the idea, not parts of the
+  project, and link the PathScrib-R page.
+
 ## 2026-12-31: Agentic Endpoint Orchestration, a research concept
 
 - Add `/projects/agentic-endpoint-orchestration/`, a project page for a research concept in the SHOAL family. It names no
