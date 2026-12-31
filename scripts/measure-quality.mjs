@@ -18,7 +18,7 @@ import { createServer } from 'node:http';
 import { existsSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { extname, join, resolve, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
 // One route for each page family. Every shipped route gets the axe pass.
@@ -87,7 +87,8 @@ function startServer(root) {
 
 async function runLighthouse(base, routes, trials, executablePath) {
   const { default: lighthouse } = await import('lighthouse');
-  const { launch } = await import(createRequire(import.meta.resolve('lighthouse')).resolve('chrome-launcher'));
+  const { launch } = await import(
+    pathToFileURL(createRequire(import.meta.resolve('lighthouse')).resolve('chrome-launcher')).href);
   const pages = [];
   for (const route of routes) {
     const samples = [];
