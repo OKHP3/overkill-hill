@@ -1,7 +1,7 @@
 {
   "site": "https://overkillhill.com",
   "generated": "static",
-  "count": 239,
+  "count": 241,
   "entries": [
     {
       "url": "/",
@@ -89,14 +89,14 @@
       "headings": [
         "The First Statement",
         "The Fires Were Already Burning",
-        "The MurderBird -- Origin of the Sigil",
+        "The MurderBird: Origin of the Sigil",
         "The Recursive Thinking Behind the Machine",
         "The Canon Ends. The Living Hill Begins.",
         "The Living OverKill Hill P³™ Manifesto",
-        "Ralph -- v0.0 (The Prototype)",
-        "Vyrle -- v1.0 (First Production Release)",
-        "Jamie -- v2.0 (Architectural Rewrite)",
-        "Kieran -- v3.0 (Next Generation)",
+        "Ralph: v0.0 (The Prototype)",
+        "Vyrle: v1.0 (First Production Release)",
+        "Jamie: v2.0 (Architectural Rewrite)",
+        "Kieran: v3.0 (Next Generation)",
         "How the Bird Was Built",
         "What the Image Actually Is",
         "The MurderBird Reads the Manifesto",
@@ -113,7 +113,7 @@
         "What OverKill Hill P³™ Actually Is",
         "The Line in the Concrete"
       ],
-      "body": "The Forge Manifesto of OKHP³™ If something is worth doing, it is worth overdoing. These are not talking points. They are the load-bearing walls. Built from three generations of not knowing when to stop, and a compulsion to ask: yeah, but what if we built it better? Read the origin Jump to the manifesto The MurderBird’s story #og-manifesto The First Statement This is the origin fragment. The text that came out first, unfiltered, at some unreasonable hour fueled by black coffee and the particular clarity that only arrives when everyone else has gone to sleep. It is locked. It will not be revised. Everything else on this page grew from here."
+      "body": "The Forge Manifesto of OKHP³™ If something is worth doing, it is worth overdoing. These are not talking points. They are the load-bearing walls. Built from three generations of not knowing when to stop, and a compulsion to ask: yeah, but what if we built it better? Read the origin Jump to the manifesto The MurderBird’s story #og-manifesto The First Statement This is the origin fragment. The text that came out first, unfiltered, at some unreasonable hour fueled by black coffee and the particular clarity that only arrives when everyone else has gone to sleep. It is locked. It will not be revised. Everything else on this page grew from here. Original statement. Version 1. Circa early 2025."
     },
     {
       "url": "/prompt-forge/",
@@ -129,6 +129,7 @@
         "From Raw Intent to Working Protocol",
         "The Prompt Vault",
         "Council of AIs: Critique Before Execution",
+        "The Terms, in Plain English",
         "What Gets Published, and What Does Not",
         "Related Paths",
         "Bring a Messy Prompt to the Forge",
@@ -194,9 +195,9 @@
       "url": "/prompt-forge/#gpt-audit",
       "title": "GPT Interrogation Agent GPT Audit Contract — Prompt Forge | OverKill Hill P³™",
       "category": "Brand",
-      "description": "GPT Interrogation Agent GPT Audit Contract Public-safe pattern Purpose: Forces Custom GPTs to disclose identity, capabilities, limits, modes, knowledge boundaries, routing, and guardrails.",
+      "description": "GPT Interrogation Agent GPT Audit Contract Public-safe pattern Purpose: Forces an AI assistant to disclose identity, capabilities, limits, modes, knowledge boundaries, routing, and guardrails.",
       "headings": [],
-      "body": "GPT Interrogation Agent GPT Audit Contract Public-safe pattern Purpose: Forces Custom GPTs to disclose identity, capabilities, limits, modes, knowledge boundaries, routing, and guardrails. Produces a self-reported description to compare with observed behavior and other evidence. Self-report alone does not establish how an assistant operates. Flips the normal relationship: instead of asking a GPT to perform, it asks the GPT to confess its operating envelope. Before trusting a Custom GPT: force it to state what it thinks it is, what it has access to, what it cannot do, and where the builder instructions are steering it. audit contract governance capability disclosure safe completions meta-prompt See the prompt vault →",
+      "body": "GPT Interrogation Agent GPT Audit Contract Public-safe pattern Purpose: Forces an AI assistant to disclose identity, capabilities, limits, modes, knowledge boundaries, routing, and guardrails. Produces a self-reported description to compare with observed behavior and other evidence. Self-report alone does not establish how an assistant operates. Flips the normal relationship: instead of asking an assistant to perform, it asks the assistant to confess its operating envelope. Before trusting an assistant: force it to state what it thinks it is, what it has access to, what it cannot do, and where the builder instructions are steering it. audit contract governance capability disclosure safe completions meta-prompt See the prompt vault →",
       "parent": "/prompt-forge/"
     },
     {
@@ -241,7 +242,7 @@
       "category": "Brand",
       "description": "The Thesis Prompts Are Not the Artifact A prompt is the interface layer between intent, context, constraints, tools, memory, and execution. Weak prompts ask for output.",
       "headings": [],
-      "body": "The Thesis Prompts Are Not the Artifact A prompt is the interface layer between intent, context, constraints, tools, memory, and execution. Weak prompts ask for output. Strong prompts define the operating conditions under which useful output can exist. OverKill Hill P³™ treats promptcraft as architecture: define the role, bind the context, declare the boundaries, shape the output, test the result, and route the artifact to the next system. Most prompts are disposable. OverKill Hill treats prompts as durable instruments. A strong prompt carries context, role, boundaries, test criteria, failure modes, output shape, and revision logic. The best prompts become protocols. The best protocols become systems. The best systems become reusable public methods. The best prompt is not clever.",
+      "body": "The Thesis Prompts Are Not the Artifact A prompt is the interface layer between intent, context, constraints, tools, memory, and execution. Weak prompts ask for output. Strong prompts define the operating conditions under which useful output can exist. OverKill Hill P³™ treats promptcraft as architecture: define the role, bind the context, declare the boundaries, shape the output, test the result, and route the artifact to the next system. New to the vocabulary? Read the terms in plain English . Most prompts are disposable. OverKill Hill treats prompts as durable instruments. A strong prompt carries context, role, boundaries, test criteria, failure modes, output shape, and revision logic. The best prompts become protocols. The best protocols become systems.",
       "parent": "/prompt-forge/"
     },
     {
@@ -680,7 +681,7 @@
       "category": "Field Guide",
       "description": "Three AI models responded to the same brief. These are their first-pass diagrams, before critique or revision. Inspect the field and pick the winner.",
       "headings": [],
-      "body": "OverKill Hill P³™ › Writings › The First Diagram Is Usually a Liar › V1 Heat B: Field Guide v0.3: Visual Edition | V1 Heat B | Field Guide V1 Heat B: First-Pass Field Guide Three AI models responded to the same brief. These are their first-pass diagrams, before critique or revision. Inspect the field and pick the winner. Polls closed May 7. The field is still live at full resolution. Pick one diagram that communicated best and drop a comment on the article with your reasoning. Inspect the full field → Copilot V1 Presentation-ready system thinking. Strong architecture, clear phases, deliverable feel."
+      "body": "OverKill Hill P³™ › Writings › The First Diagram Is Usually a Liar › V1 Heat B: Field Guide v0.3: Visual Edition | V1 Heat B | Field Guide V1 Heat B: First-Pass Field Guide Three AI models responded to the same brief. These are their first-pass diagrams, before critique or revision. Inspect the field and pick the winner. Polls closed May 7. The field is still live at full resolution. Pick one diagram that communicated best and drop a comment on the article with your reasoning. Inspect the full field → Copilot V1 Presentation-ready system thinking. Strong architecture, clear phases, deliverable feel. Open in Mermaid.ai ↗ View source ↗ Scroll sideways inside the diagram to see all of it."
     },
     {
       "url": "/writings/first-diagram-is-a-liar/v03/v2-heat-a/",
@@ -845,7 +846,7 @@
       "url": "/projects/agentic-endpoint-orchestration/",
       "title": "Agentic Endpoint Orchestration | OverKill Hill P³™",
       "category": "Project",
-      "description": "A research concept for one local agent that would tell me which of several computers needs me. No working system exists, and the first test failed.",
+      "description": "A research concept for one local agent that would tell me which of several computers needs me. No working system exists, only tests on made-up screens.",
       "headings": [
         "About this concept",
         "Which one of these needs me?",
@@ -855,7 +856,7 @@
         "How the pieces would fit",
         "A status is only worth its evidence",
         "Most of the parts already exist",
-        "The first test failed",
+        "The first watcher failed, and the rebuilt one passed",
         "The roadmap, with exits",
         "A new question for the reef",
         "Read the brief, or tell me what I missed",
@@ -864,17 +865,13 @@
         "Needs me",
         "Can't tell",
         "One conductor, separate computers",
-        "False finishes: 5 of 28",
-        "Visible problems raised: 14 of 21",
-        "False alarms: 11 of 27",
-        "My time spent checking: not measured",
         "What hasn't been shown",
         "SHOAL",
         "Mac Studio Workbench",
         "Infusing a Soul",
         "Skillz Forge"
       ],
-      "body": "Availability: Published research concept. Maturity: Research concept; no working system and no tested hardware. Evidence: The December 28, 2026 brief, revised December 30, records a proposal, prior art, an evaluation plan and a first test on made-up screens that failed; no system has been built. Delivery: unknown. overkillhill.com / projects / agentic-endpoint-orchestration Research concept · December 2026 Agentic Endpoint Orchestration Three computers are working and one of them needs me. I'd like the desk to tell me which one. Research concept; no working system and no tested hardware. Delivery unverified. Status and source Availability: Published research concept."
+      "body": "Availability: Published research concept. Maturity: Research concept; no working system and no tested hardware. Evidence: The December 28, 2026 brief, revised December 30, records a proposal, prior art, an evaluation plan and a first test on made-up screens that failed; a second test passed on December 31, after that revision. No system has been built. Delivery: unknown. overkillhill.com / projects / agentic-endpoint-orchestration Research concept · December 2026 Agentic Endpoint Orchestration Three computers are working and one of them needs me. I'd like the desk to tell me which one. Research concept; no working system and no tested hardware. Delivery unverified."
     },
     {
       "url": "/projects/agentic-endpoint-orchestration/#architecture",
@@ -882,7 +879,7 @@
       "category": "Project",
       "description": "Architecture · Proposed How the pieces would fit The Mac Studio would hold the conductor, the one agent that keeps the list. The MacBook and the ASUS would carry on with their own work, and I'd look at that list instead…",
       "headings": [],
-      "body": "Architecture · Proposed How the pieces would fit The Mac Studio would hold the conductor, the one agent that keeps the list. The MacBook and the ASUS would carry on with their own work, and I'd look at that list instead of their screens. One conductor, separate computers This is a drawing of a proposal. The arrows show what would be allowed to pass while the system only watches, not connections that exist today. %%{init: {\"layout\":\"dagre\",\"look\":\"classic\",'theme': 'classic-dark', 'themeVariables': {'edgeLabelBackground': '#181f26'}}}%% flowchart BT subgraph Desk[\"The computers being watched\"] direction BT MacBook[\"💻 MacBook Pro\\nown apps and agents\"] Asus[\"💻 ASUS laptop\\nown apps and agents\"] end Permission{{\"Permission check\\nbefore anything connects\"}} Conductor[[\"🪸 Conductor\\non the…",
+      "body": "Architecture · Proposed How the pieces would fit The Mac Studio would hold the conductor, the one agent that keeps the list. The MacBook and the ASUS would carry on with their own work, and I'd look at that list instead of their screens. One conductor, separate computers This is a drawing of a proposal. The arrows show what would be allowed to pass while the system only watches, not connections that exist today. Scroll sideways inside the diagram to see all of it. %%{init: {\"layout\":\"dagre\",\"look\":\"classic\",'theme': 'classic-dark', 'themeVariables': {'edgeLabelBackground': '#181f26'}}}%% flowchart BT subgraph Desk[\"The computers being watched\"] direction BT MacBook[\"💻 MacBook Pro\\nown apps and agents\"] Asus[\"💻 ASUS laptop\\nown apps and agents\"] end Permission{{\"Permission check\\nbefore…",
       "parent": "/projects/agentic-endpoint-orchestration/"
     },
     {
@@ -896,11 +893,11 @@
     },
     {
       "url": "/projects/agentic-endpoint-orchestration/#experiment",
-      "title": "The first test failed — Agentic Endpoint Orchestration | OverKill Hill P³™",
+      "title": "The first watcher failed, and the rebuilt one passed — Agentic Endpoint Orchestration | OverKill Hill P³™",
       "category": "Project",
-      "description": "The First Test The first test failed The first experiment only watched. On December 30, 2026, a simple watcher looked at 28 made-up sequences it had never seen, each with a known outcome and nothing private on screen.",
+      "description": "The Two Tests The first watcher failed, and the rebuilt one passed Both tests only watched. They used made-up screens with known outcomes and nothing private on them, and some were there to fool the watcher, including a…",
       "headings": [],
-      "body": "The First Test The first test failed The first experiment only watched. On December 30, 2026, a simple watcher looked at 28 made-up sequences it had never seen, each with a known outcome and nothing private on screen. Some were there to fool it, including a frozen clock, a black screen, and a finish notice that belonged to another job. The rule set beforehand was that a single false \"done\" meant stopping before any hardware, and there were five. 01 False finishes: 5 of 28 It called unfinished work done in five sequences. This is the number that matters most, and the limit was zero. 02 Visible problems raised: 14 of 21 A visible problem is a failure, a question for a person or a lost picture. It raised 67% of them, and the bar was 80%.",
+      "body": "The Two Tests The first watcher failed, and the rebuilt one passed Both tests only watched. They used made-up screens with known outcomes and nothing private on them, and some were there to fool the watcher, including a frozen clock, a black screen, and a finish notice that belonged to another job. The limits were set before either watcher saw a test screen. A single false \"done\" would stop the work before any hardware, and so would raising fewer than 80% of the visible problems, which are failures, questions for a person and lost pictures. A third limit compared checking time, but it used a simulated person, so I don't count it as evidence here.",
       "parent": "/projects/agentic-endpoint-orchestration/"
     },
     {
@@ -945,7 +942,7 @@
       "category": "Project",
       "description": "Planned, Not Promised The roadmap, with exits Each stage has to earn the next one, and any of them can end the project. Stopping because somebody else already solved it would count as a good result.",
       "headings": [],
-      "body": "Planned, Not Promised The roadmap, with exits Each stage has to earn the next one, and any of them can end the project. Stopping because somebody else already solved it would count as a good result. Stage What it should produce I'd stop if 1. Map the field A current list of existing work and the gaps in it. The first pass is in the brief, last revised December 30. An existing project already answers the question. 2. Made-up screens Counts of what a watcher gets right and wrong, with the misses included. The first watcher failed on December 30, so this stage runs again with a better one. A rebuilt watcher still can't tell the states apart, or it costs me more effort than checking for myself. Until one passes on new screens, nothing after this stage starts. 3.",
+      "body": "Planned, Not Promised The roadmap, with exits Each stage has to earn the next one, and any of them can end the project. Stopping because somebody else already solved it would count as a good result. Stage What it should produce I'd stop if 1. Map the field A current list of existing work and the gaps in it. The first pass is in the brief, and its sources were last checked December 30. An existing project already answers the question. 2. Made-up screens Counts of what a watcher gets right and wrong, with the misses included. The first watcher failed on December 30, and the rebuilt one passed on December 31. A watcher calls unfinished work done, raises fewer than 80% of the visible problems, or costs me more effort than checking for myself.",
       "parent": "/projects/agentic-endpoint-orchestration/"
     },
     {
@@ -972,20 +969,20 @@
       "category": "Project",
       "description": "Who Decides Who may authorize this? Before asking what an agent could do with another computer, the design has to ask who gets to say yes.",
       "headings": [],
-      "body": "Who Decides Who may authorize this? Before asking what an agent could do with another computer, the design has to ask who gets to say yes. Looking at a screen, photographing it and handing that picture to another piece of software are three different acts, and permission for the first one doesn't carry over to the other two. A valid password gets somebody signed in, and that's all it proves. It doesn't show that the computer's owner agreed to have an outside agent watching. Whose computer Who says yes Place in this research My own three I do, for the computer and my own information on it. Anyone else's information on the screen still needs their yes. The first real computers I'd use, with made-up tasks only. The December 30 test used no real computer.",
+      "body": "Who Decides Who may authorize this? Before asking what an agent could do with another computer, the design has to ask who gets to say yes. Looking at a screen, photographing it and handing that picture to another piece of software are three different acts, and permission for the first one doesn't carry over to the other two. A valid password gets somebody signed in, and that's all it proves. It doesn't show that the computer's owner agreed to have an outside agent watching. Whose computer Who says yes Place in this research My own three I do, for the computer and my own information on it. Anyone else's information on the screen still needs their yes. The first real computers I'd use, with made-up tasks only. Neither test so far used a real computer.",
       "parent": "/projects/agentic-endpoint-orchestration/"
     },
     {
       "url": "/projects/bfs-framing-intelligent-futures/",
       "title": "BFS Framing Intelligent Futures | OverKill Hill P³™",
       "category": "Project",
-      "description": "BFS Framing Intelligent Futures: an OverKill Hill P³™ incubator project exploring AI-assisted brand governance for enterprise scale.",
+      "description": "An independent, retired prototype built from public information about Builders FirstSource. Not affiliated with the company.",
       "headings": [
         "Capability transition",
         "About the project",
         "From OverKill Hill experiment to BrandGuard™ lens",
         "Why this matters for the next era of digital commerce",
-        "What the BFS project can do today",
+        "What the BFS prototype was built to do",
         "AskJamie™ BrandGuard™ & the OverKill Hill P³ universe",
         "Where this goes next",
         "What the project is",
@@ -994,17 +991,16 @@
         "From search results to model answers",
         "The semantic land rush",
         "Protecting public brand stories",
-        "Succession & acquisition crossroads",
-        "Safety & fleet accountability",
-        "New builder, clean break from old employer",
+        "Selling a family yard",
+        "Contact about a delivery truck",
+        "Opening a trade account",
         "“Who is BFS?” for homeowners and pros",
         "Field math: board‑feet, weight, and loads",
         "Prefab, READY‑FRAME®, and speed",
-        "Culture, reviews, and investor lens",
         "AskJamie™: the articulate lens maker",
         "BrandGuard™: protecting stories in the model era",
         "OverKill Hill P³™: People, Protocols, Prototypes",
-        "For Builders FirstSource & close partners",
+        "What the prototype showed",
         "For other brands staring at the same horizon"
       ],
       "body": "Availability: Published case study. Maturity: Independent prototype. Evidence: Source description only. Delivery: unknown. Capability transition OpenAI retired Custom GPTs on December 11, 2026 for most accounts and workspaces. This page records a legacy GPT prototype. Its replacement is not announced here. Read the transition plan → OverKill Hill P³ · Incubator Project · Evolved into AskJamie™ BrandGuard™ BFS Framing Intelligent Futures An independent prototype exploring how public Builders FirstSource knowledge can become a conversational reference. Independent prototype. Delivery unverified. Status and source Availability: Published case study. Maturity: Independent prototype."
@@ -1099,7 +1095,7 @@
       "category": "Project",
       "description": "Honest Scope What this is, and what it isn't This is a Mermaid plugin for a documented BPMN 2.0 descriptive subset. ✓ A readable text language for events, activities, gateways, data, flows, pools, and lanes.",
       "headings": [],
-      "body": "Honest Scope What this is, and what it isn't This is a Mermaid plugin for a documented BPMN 2.0 descriptive subset. ✓ A readable text language for events, activities, gateways, data, flows, pools, and lanes. ✓ Text-first, Git-native, works inside a Markdown code fence. ✓ AI-generatable: designed for LLM authoring, with output validation still required. ✓ The visual output layer of the business process documentation methodology described by BP-SKILL. ✓ BP-SKILL is a proposed domain extension to the Agent Skills open standard (agentskills.io). ✓ Compatible with Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, Cursor, VS Code, and all other Agent Skills-conformant platforms. ✗ Not executable BPMN: no process engine, no token simulation, no runtime semantics.",
+      "body": "Honest Scope What this is, and what it isn't This is a Mermaid plugin for a documented BPMN 2.0 descriptive subset. ✓ A readable text language for events, activities, gateways, data, flows, pools, and lanes. ✓ Text-first, Git-native, works inside a Markdown code fence. ✓ AI-generatable: designed for LLM authoring, with output validation still required. ✓ The visual output layer of the business process documentation methodology described by BP-SKILL. ✓ BP-SKILL is an independent suite in the open Agent Skills format (agentskills.io). It is not part of the standard. ✓ Compatible with Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, Cursor, VS Code, and all other Agent Skills-conformant platforms. ✗ Not executable BPMN: no process engine, no token simulation, no runtime semantics.",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
@@ -1133,9 +1129,9 @@
       "url": "/projects/bpmn-for-mermaid/#related-resources",
       "title": "Related Resources — BPMN for Mermaid | OverKill Hill P³™",
       "category": "Project",
-      "description": "Related Cookies at Every Level Two Cookies, One Kitchen Mermaid Theme Builder ↗ Diagram Truth ↗ Mermaid.js Theming Docs ↗ BPMN.org ↗ OMG BPMN 2.0 Spec ↗ Mermaid GitHub ↗ All OverKill Hill Projects",
+      "description": "Related Cookies at Every Level Two Cookies, One Kitchen PathScrib‑R, where it started Mermaid Theme Builder ↗ Diagram Truth ↗ Mermaid.js Theming Docs ↗ BPMN.org ↗ OMG BPMN 2.0 Spec ↗ Mermaid GitHub ↗ All OverKill Hill…",
       "headings": [],
-      "body": "Related Cookies at Every Level Two Cookies, One Kitchen Mermaid Theme Builder ↗ Diagram Truth ↗ Mermaid.js Theming Docs ↗ BPMN.org ↗ OMG BPMN 2.0 Spec ↗ Mermaid GitHub ↗ All OverKill Hill Projects",
+      "body": "Related Cookies at Every Level Two Cookies, One Kitchen PathScrib‑R, where it started Mermaid Theme Builder ↗ Diagram Truth ↗ Mermaid.js Theming Docs ↗ BPMN.org ↗ OMG BPMN 2.0 Spec ↗ Mermaid GitHub ↗ All OverKill Hill Projects",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
@@ -1501,27 +1497,28 @@
       "url": "/projects/found-ry/",
       "title": "Found‑Rᵧ | OverKill Hill P³™",
       "category": "Project",
-      "description": "A browser-only build workbench for production-grade Custom GPTs. Nine stations from build brief to ship gate, plus audit scoring and a full spec export.",
+      "description": "A browser workbench for portable AI capabilities. Build a new Agent Skill or recover the method in an existing GPT, in six stages, with nothing leaving your browser.",
       "headings": [
         "Capability transition",
         "About the project",
         "A good prototype is not a thing you can hand to anyone",
         "Ore, heat, anvil, quench",
         "Where this sits in the ecosystem",
+        "Six stages, from intent to handoff",
         "Nine stations, in this order, for a reason",
         "Three tools that run on the finished work",
         "A design workbench, not a hosting platform",
-        "The rules the workbench runs on.",
+        "The rules it was built on.",
         "The first five hundred pieces",
         "Where the build is going",
         "Bring something to the anvil",
-        "The builder UI rewards vagueness",
-        "The hard parts have no surface",
-        "The reasoning evaporates",
-        "There is no exit",
+        "The builder UI rewarded vagueness",
+        "The hard parts had no surface",
+        "The reasoning evaporated",
+        "There was no easy exit",
         "The ore is the prompt",
         "The heat is the pressure of specificity",
-        "The anvil is the nine stations",
+        "The anvil is the sequence",
         "The quench is where you find out",
         "The maker's mark is governance",
         "The shelf is where it becomes reusable",
@@ -1534,9 +1531,9 @@
         "The gate has to be able to say no",
         "The specification leaves with you",
         "Nothing leaves the browser",
-        "Need a Custom GPT that survives contact with real users?"
+        "Need an AI assistant that survives contact with real users?"
       ],
-      "body": "Availability: Published project. Maturity: Browser workbench; maturity unverified. Evidence: Source description only. Delivery: unknown. Capability transition OpenAI retired Custom GPTs on December 11, 2026 for most accounts and workspaces. This workbench retains GPT-era design material while its capability scope evolves. Read the transition plan → overkillhill.com / projects / found-ry Found‑Rᵧ A browser workbench for carrying a Custom GPT from its first brief to a reviewed, exportable specification. Browser workbench; maturity unverified. Operation unverified. Status and source Availability: Published project. Maturity: Browser workbench; maturity unverified."
+      "body": "Availability: Published project. Maturity: Browser workbench; maturity unverified. Evidence: Source description only. Delivery: unknown. Capability transition OpenAI retired Custom GPTs on December 11, 2026 for most accounts and workspaces. This workbench now helps you build portable Agent Skills. Its original Custom GPT studio is still available inside it. Read the transition plan → overkillhill.com / projects / found-ry Found‑Rᵧ A browser workbench for turning a useful AI method into a portable Agent Skill, or recovering the method from an old GPT. Browser workbench; maturity unverified. Operation unverified. Status and source Availability: Published project."
     },
     {
       "url": "/projects/found-ry/#ecosystem",
@@ -1544,7 +1541,7 @@
       "category": "Project",
       "description": "The Forge Path Where this sits in the ecosystem The same capability moves through four surfaces: design, packaging, discovery, and preservation. Each surface does one job and hands off. Found‑Rᵧ is the second.",
       "headings": [],
-      "body": "The Forge Path Where this sits in the ecosystem The same capability moves through four surfaces: design, packaging, discovery, and preservation. Each surface does one job and hands off. Found‑Rᵧ is the second. Stage 01 Prompt Forge Designs and hardens prompts, protocols, audit contracts, and reusable AI workflows. Where the ore is graded. Enter Prompt Forge → Stage 02: You are here Found‑Rᵧ Packages a reusable AI capability into a governed, inspectable artifact with a specification attached. Enter the Found‑Rᵧ ↗ Stage 03 Skillz Forge Helps visitors discover, understand, install, compose, share, and improve those capabilities. Browse Skillz Forge → Stage 04 GitHub Stores the source, history, issues, pull requests, discussions, and review record.",
+      "body": "The Forge Path Where this sits in the ecosystem The same capability moves through four surfaces: design, packaging, discovery, and preservation. Each surface does one job and hands off. Found‑Rᵧ is the second. Stage 01 Prompt Forge Designs and hardens prompts, protocols, audit contracts, and reusable AI workflows. Where the ore is graded. Enter Prompt Forge → Stage 02: You are here Found‑Rᵧ Packages a reusable AI capability into files someone else can inspect, test, and review: the contract, the source, and the evidence behind them. Enter the Found‑Rᵧ ↗ Stage 03 Skillz Forge Helps visitors discover, understand, install, compose, share, and improve those capabilities. Browse Skillz Forge → Stage 04 GitHub Stores the source, history, issues, pull requests, discussions, and review record.",
       "parent": "/projects/found-ry/"
     },
     {
@@ -1558,20 +1555,20 @@
     },
     {
       "url": "/projects/found-ry/#principles",
-      "title": "The rules the workbench runs on. — Found‑Rᵧ | OverKill Hill P³™",
+      "title": "The rules it was built on. — Found‑Rᵧ | OverKill Hill P³™",
       "category": "Project",
-      "description": "Principles The rules the workbench runs on. 1 If a prompt would do the job, do not build a GPT The workbench opens with this as its stated core principle.",
+      "description": "Principles The rules it was built on. 1 If a prompt would do the job, do not build a GPT The original studio opens with this as its stated core principle.",
       "headings": [],
-      "body": "Principles The rules the workbench runs on. 1 If a prompt would do the job, do not build a GPT The workbench opens with this as its stated core principle. A Custom GPT that cannot outperform a well-written one-off prompt does not deserve to exist, and the Build Brief is designed to surface that verdict early rather than after the build. 2 Non-goals are a first-class field Scope drift is the default failure mode of anything built for everyone. Explicit out-of-scope bounds are captured at station zero and carried forward, because what a tool refuses is as much a design decision as what it does. 3 Every capability carries a rationale Toggling a capability on is easy and reversible. Writing down why is neither, which is exactly the point.",
+      "body": "Principles The rules it was built on. 1 If a prompt would do the job, do not build a GPT The original studio opens with this as its stated core principle. A GPT that cannot outperform a well-written one-off prompt does not deserve to exist, and the Build Brief is designed to surface that verdict early rather than after the build. 2 Non-goals are a first-class field Scope drift is the default failure mode of anything built for everyone. Explicit out-of-scope bounds are captured at station zero and carried forward, because what a tool refuses is as much a design decision as what it does. 3 Every capability carries a rationale Toggling a capability on is easy and reversible. Writing down why is neither, which is exactly the point.",
       "parent": "/projects/found-ry/"
     },
     {
       "url": "/projects/found-ry/#problem",
       "title": "A good prototype is not a thing you can hand to anyone — Found‑Rᵧ | OverKill Hill P³™",
       "category": "Project",
-      "description": "The Problem A good prototype is not a thing you can hand to anyone ◑ The builder UI rewards vagueness Every Custom GPT builder opens with a chat box and an encouraging tone.",
+      "description": "The Problem A good prototype is not a thing you can hand to anyone ◑ The builder UI rewarded vagueness OpenAI’s GPT builder opened with a chat box and an encouraging tone.",
       "headings": [],
-      "body": "The Problem A good prototype is not a thing you can hand to anyone ◑ The builder UI rewards vagueness Every Custom GPT builder opens with a chat box and an encouraging tone. You describe what you want, it writes instructions for you, and you ship something that behaves fine in the demo and drifts the moment a real user arrives. Nothing in that flow ever asks what the GPT must refuse to do. ⊕ The hard parts have no surface Scope boundaries, catastrophic failure modes, knowledge retrieval routing, capability rationale, red-team cases, version ownership. These are the decisions that separate a working GPT from a demo, and no builder interface has a field for any of them.",
+      "body": "The Problem A good prototype is not a thing you can hand to anyone ◑ The builder UI rewarded vagueness OpenAI’s GPT builder opened with a chat box and an encouraging tone. You described what you wanted, it wrote instructions for you, and you shipped something that behaved fine in the demo and drifted the moment a real user arrived. Nothing in that flow ever asked what the GPT must refuse to do. ⊕ The hard parts had no surface Scope boundaries, catastrophic failure modes, knowledge retrieval routing, capability rationale, red-team cases, version ownership. These are the decisions that separate a working assistant from a demo, and the builder had no field for any of them.",
       "parent": "/projects/found-ry/"
     },
     {
@@ -1589,16 +1586,25 @@
       "category": "Project",
       "description": "Roadmap Where the build is going ✓ Nine-Station Build Pipeline Shipped All nine stations live with per-station local storage persistence, completeness meters, a sidebar pipeline with progress tracking, and light, dark,…",
       "headings": [],
-      "body": "Roadmap Where the build is going ✓ Nine-Station Build Pipeline Shipped All nine stations live with per-station local storage persistence, completeness meters, a sidebar pipeline with progress tracking, and light, dark, and system theme support resolved before first paint. ✓ Audit Mode, Platform Comparison, Export Package Shipped Ten-item scoring rubric with an enforced ship gate, a three-platform decision tree and feature matrix, and full Markdown specification export with an instructions-only view. ✓ Public Deployment Shipped Continuous deployment to GitHub Pages from the repository's main branch via GitHub Actions. Client-only build, no server, no secrets in the bundle. ▶ Project Page and Ecosystem Alignment Active This page.",
+      "body": "Roadmap Where the build is going ✓ Nine-Station Build Pipeline Shipped All nine stations live with per-station local storage persistence, completeness meters, a sidebar pipeline with progress tracking, and light, dark, and system theme support resolved before first paint. ✓ Audit Mode, Platform Comparison, Export Package Shipped Ten-item scoring rubric with an enforced ship gate, a three-platform decision tree and feature matrix, and full Markdown specification export with an instructions-only view. ✓ Public Deployment Shipped Continuous deployment to GitHub Pages from the repository's main branch via GitHub Actions. Client-only build, no server, no secrets in the bundle.",
+      "parent": "/projects/found-ry/"
+    },
+    {
+      "url": "/projects/found-ry/#stages",
+      "title": "Six stages, from intent to handoff — Found‑Rᵧ | OverKill Hill P³™",
+      "category": "Project",
+      "description": "The Workbench Today Six stages, from intent to handoff The current workbench starts from what you want the capability to do, not from the product that will run it. If you have an old GPT, bring it.",
+      "headings": [],
+      "body": "The Workbench Today Six stages, from intent to handoff The current workbench starts from what you want the capability to do, not from the product that will run it. If you have an old GPT, bring it. The second stage is where it goes. Step Name What it covers 01 Brief Purpose and audience 02 Convert and adapt What an existing GPT did, and how the result should be packaged for each host 03 Contract Inputs, outputs, and boundaries 04 Build The method and its components 05 Validate Evidence you have actually observed 06 Package Files someone else can review Exports are starter files. They don't publish or deploy anything, and plugin and connector exports are packaging plans, not installed integrations.",
       "parent": "/projects/found-ry/"
     },
     {
       "url": "/projects/found-ry/#stations",
       "title": "Nine stations, in this order, for a reason — Found‑Rᵧ | OverKill Hill P³™",
       "category": "Project",
-      "description": "The Build Pipeline Nine stations, in this order, for a reason Each station writes an artifact the next station consumes. You can skip ahead, and the tool will let you, but the instruction stack is much harder to write…",
+      "description": "The Original GPT Studio Nine stations, in this order, for a reason This is where Found‑Rᵧ began, and it still opens from inside the workbench, labeled as the legacy studio.",
       "headings": [],
-      "body": "The Build Pipeline Nine stations, in this order, for a reason Each station writes an artifact the next station consumes. You can skip ahead, and the tool will let you, but the instruction stack is much harder to write when the conversation contract is still blank. The sequence is the opinion. Station Name What you settle here 00 Build Brief The job, the users, primary outcomes, explicit non-goals, measurable acceptance criteria, allowed and disallowed data sources 01 Conversation Contract Inputs in, outputs out, the top tasks it must nail, and the catastrophic failure modes that would make it worse than nothing 02 Instruction Stack Eight ordered layers inside a hard character budget, so instruction weight lands where behavior actually changes 03 Knowledge Files The file manifest and the…",
+      "body": "The Original GPT Studio Nine stations, in this order, for a reason This is where Found‑Rᵧ began, and it still opens from inside the workbench, labeled as the legacy studio. Each station writes an artifact the next station consumes. You can skip ahead, and the tool will let you, but the instruction stack is much harder to write when the conversation contract is still blank. The sequence is the opinion. Station Name What you settle here 00 Build Brief The job, the users, primary outcomes, explicit non-goals, measurable acceptance criteria, allowed and disallowed data sources 01 Conversation Contract Inputs in, outputs out, the top tasks it must nail, and the catastrophic failure modes that would make it worse than nothing 02 Instruction Stack Eight ordered layers inside a hard character…",
       "parent": "/projects/found-ry/"
     },
     {
@@ -1614,18 +1620,18 @@
       "url": "/projects/found-ry/#tools",
       "title": "Three tools that run on the finished work — Found‑Rᵧ | OverKill Hill P³™",
       "category": "Project",
-      "description": "Beyond the Pipeline Three tools that run on the finished work Audit Mode Score it before you defend it A ten-item rubric scored zero to five, with a ship gate that requires an average at or above four and a safety score…",
+      "description": "Also in the Original Studio Three tools that run on the finished work Audit Mode Score it before you defend it A ten-item rubric scored zero to five, with a ship gate that requires an average at or above four and a…",
       "headings": [],
-      "body": "Beyond the Pipeline Three tools that run on the finished work Audit Mode Score it before you defend it A ten-item rubric scored zero to five, with a ship gate that requires an average at or above four and a safety score no lower than four. Audit Mode is designed to fail builds. A rubric that passes everything is a decoration, not a control. Platform Comparison Decide where it should live A decision tree and feature matrix across OpenAI Custom GPTs, Gemini Gems, and Microsoft Copilot declarative agents, plus a taxonomy and an evolution timeline. Because the right answer is sometimes a different platform, and sometimes it is a plain prompt.",
+      "body": "Also in the Original Studio Three tools that run on the finished work Audit Mode Score it before you defend it A ten-item rubric scored zero to five, with a ship gate that requires an average at or above four and a safety score no lower than four. Audit Mode is designed to fail builds. A rubric that passes everything is a decoration, not a control. Platform Comparison Decide where it should live A decision tree and feature matrix across OpenAI Custom GPTs, Gemini Gems, and Microsoft Copilot declarative agents, plus a taxonomy and an evolution timeline. Its Custom GPT column is mostly history now. The habit of asking where something belongs is not.",
       "parent": "/projects/found-ry/"
     },
     {
       "url": "/projects/found-ry/#what-it-is",
       "title": "A design workbench, not a hosting platform — Found‑Rᵧ | OverKill Hill P³™",
       "category": "Project",
-      "description": "Honest Scope A design workbench, not a hosting platform Found‑Rᵧ Is ◆ A structured workbench for designing a Custom GPT properly ◆ An audit surface with a rubric that can withhold a pass ◆ A platform comparison for GPT,…",
+      "description": "Honest Scope A design workbench, not a hosting platform Found‑Rᵧ Is ◆ A structured workbench for designing a portable AI capability properly ◆ An audit rubric, in the original studio, that can withhold a pass ◆ A way to…",
       "headings": [],
-      "body": "Honest Scope A design workbench, not a hosting platform Found‑Rᵧ Is ◆ A structured workbench for designing a Custom GPT properly ◆ An audit surface with a rubric that can withhold a pass ◆ A platform comparison for GPT, Gem, and Copilot agent ◆ A Markdown specification generator you can commit anywhere ◆ Browser-only, no login, local storage, free always ◆ The operational face of the okhp3-custom-gpt-builder method Found‑Rᵧ Is Not • Not a place to run or host a Custom GPT • Not connected to any vendor API or account • Not a prompt generator that writes the GPT for you • Not a guarantee that a scored build will behave in production • Not a replacement for testing against real users • Not a marketplace, a directory, or a social layer",
+      "body": "Honest Scope A design workbench, not a hosting platform Found‑Rᵧ Is ◆ A structured workbench for designing a portable AI capability properly ◆ An audit rubric, in the original studio, that can withhold a pass ◆ A way to recover the useful method inside an existing GPT ◆ An exporter of readable source and Markdown you can commit anywhere ◆ Browser-only, no login, local storage, free always ◆ Home of the original studio, built on the okhp3-custom-gpt-builder method Found‑Rᵧ Is Not • Not a place to run or host a Custom GPT • Not connected to any vendor API or account • Not a prompt generator that writes the GPT for you • Not a guarantee that a scored build will behave in production • Not a replacement for testing against real users • Not a marketplace, a directory, or a social layer",
       "parent": "/projects/found-ry/"
     },
     {
@@ -1804,7 +1810,7 @@
       "category": "Project",
       "description": "Architecture · September 2026 How it's built Two machines. One agent host. Every token stays in the house. Topology The laptop hosts Glee-fully's gateway and the queue. The Mac hosts the brain and Larry.",
       "headings": [],
-      "body": "Architecture · September 2026 How it's built Two machines. One agent host. Every token stays in the house. Topology The laptop hosts Glee-fully's gateway and the queue. The Mac hosts the brain and Larry. The tailnet connects them, and nothing else can see the Mac's models. %%{init: {\"layout\":\"dagre\",\"look\":\"classic\",'theme': 'classic-dark'}}%% flowchart TB subgraph Laptop[\"💻 ASUS laptop · daily driver · agent host\"] direction LR PS[\"PowerShell ns-* helpers\"] --> Gateway Companion[\"OpenClaw Windows Companion\"] --> Gateway[\"OpenClaw gateway\\nworkspace · Night Shift queue\"] Gateway -->|\"fallback + utility\"| Granite[\"Ollama · Granite 4.1 3B\\n100% GPU\"] end subgraph Mac[\"🖥️ Mac Studio · AI home server\"] direction LR Ollama[\"Ollama · gpt-oss 20B\\nTailscale Serve, tailnet only\"] LMS[\"LM Studio ·…",
+      "body": "Architecture · September 2026 How it's built Two machines. One agent host. Every token stays in the house. Topology The laptop hosts Glee-fully's gateway and the queue. The Mac hosts the brain and Larry. The tailnet connects them, and nothing else can see the Mac's models. Scroll sideways inside the diagram to see all of it. %%{init: {\"layout\":\"dagre\",\"look\":\"classic\",'theme': 'classic-dark'}}%% flowchart TB subgraph Laptop[\"💻 ASUS laptop · daily driver · agent host\"] direction LR PS[\"PowerShell ns-* helpers\"] --> Gateway Companion[\"OpenClaw Windows Companion\"] --> Gateway[\"OpenClaw gateway\\nworkspace · Night Shift queue\"] Gateway -->|\"fallback + utility\"| Granite[\"Ollama · Granite 4.1 3B\\n100% GPU\"] end subgraph Mac[\"🖥️ Mac Studio · AI home server\"] direction LR Ollama[\"Ollama · gpt-oss…",
       "parent": "/projects/infusing-a-soul/"
     },
     {
@@ -2122,8 +2128,8 @@
         "Guides for People and Agents",
         "98 sources analyzed",
         "Pain is real and documented",
-        "No existing tool fills the gap",
-        "Genuine ecosystem gap confirmed",
+        "Check it where it will live",
+        "Other tools do themes too",
         "React 19 + Vite 8",
         "Tailwind CSS v4",
         "Mermaid.js 13.0.0",
@@ -2208,7 +2214,7 @@
       "category": "Project",
       "description": "Research Validation Hypothesis Validated Built against a validated research hypothesis, not shipped on a hunch. ◉ 98 sources analyzed GitHub issues, Stack Overflow threads, enterprise documentation, and community…",
       "headings": [],
-      "body": "Research Validation Hypothesis Validated Built against a validated research hypothesis, not shipped on a hunch. ◉ 98 sources analyzed GitHub issues, Stack Overflow threads, enterprise documentation, and community forums, all pointing to the same gap in the Mermaid ecosystem. ◆ Pain is real and documented Users across every major LLM tool report the same struggle: Mermaid theming is inconsistent, renderer-dependent, and invisible to AI generation workflows. ⊕ No existing tool fills the gap Compare the preview with the target renderer and reuse the same theme in your next prompt or document. ◱ Genuine ecosystem gap confirmed The product fills a documented gap at the intersection of diagram-as-code and AI generation, not an incremental improvement on an existing tool category.",
+      "body": "Research Validation Hypothesis Validated Built against a validated research hypothesis, not shipped on a hunch. ◉ 98 sources analyzed GitHub issues, Stack Overflow threads, enterprise documentation, and community forums, all pointing to the same gap in the Mermaid ecosystem. ◆ Pain is real and documented Users across every major LLM tool report the same struggle: Mermaid theming is inconsistent, renderer-dependent, and invisible to AI generation workflows. ⊕ Check it where it will live Compare the preview with the target renderer and reuse the same theme in your next prompt or document. ◱ Other tools do themes too Some editors now save reusable Mermaid themes. This one is free, exports for each destination, and gives your agent the same theme.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -2553,6 +2559,7 @@
         "About the project",
         "Open canon, not open chaos",
         "GitHub stays backstage",
+        "What exists, and what still needs proof",
         "The rules the platform runs on",
         "Trust and momentum first, monetization last",
         "The stories and ideas already on the shelf",
@@ -2561,6 +2568,7 @@
         "Branches and alternate continuities",
         "A governed canon",
         "A provenance record",
+        "One scene, two good endings",
         "Start with the person, not the prose.",
         "Assist without taking authorship.",
         "Keep provenance visible.",
@@ -2570,7 +2578,16 @@
         "Magnus Progenitor Saga",
         "Biases as Constants"
       ],
-      "body": "Availability: Published project. Maturity: Static Author App prototype; service operations separate. Evidence: Source description only. Delivery: unknown. overkillhill.com / projects / telling-forward Telling Forward A voice-first storytelling prototype where authors open storyworlds and contributors build clearly attributed branches. Static Author App prototype; service operations separate. Operation unverified. Status and source Availability: Published project. Maturity: Static Author App prototype; service operations separate. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-09-07)."
+      "body": "Availability: Published project. Maturity: Author App preview; no service connected. Evidence: The October 23, 2026 deployment record shows no service address set for the public preview. Delivery: unknown. overkillhill.com / projects / telling-forward Telling Forward A voice-first storytelling prototype, built so authors can open storyworlds and contributors can add clearly attributed branches. Author App preview; no service connected. Operation unverified. Status and source Availability: Published project. Maturity: Author App preview; no service connected. Evidence: The October 23, 2026 deployment record shows no service address set for the public preview. Delivery: unknown."
+    },
+    {
+      "url": "/projects/telling-forward/#built-so-far",
+      "title": "What exists, and what still needs proof — Telling Forward | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Built So Far What exists, and what still needs proof Most of the pieces are in the repository. That isn't the same as a service people can use, so this table keeps the two apart.",
+      "headings": [],
+      "body": "Built So Far What exists, and what still needs proof Most of the pieces are in the repository. That isn't the same as a service people can use, so this table keeps the two apart. It follows the project's own records, read on December 31, 2026. Most of them date from August to October. Piece Where it stands Author App In the repository: a concept board, scene writing, submissions and steward review. A steward can accept a scene or return it with a question, but the app has no button yet for publishing an alternate path. Only the screens are public. Reader In the repository. No public address is recorded. Voice capture The mobile app's code can record speech, and the Author App's code can take an audio file. Turning an audio file into text needs the service.",
+      "parent": "/projects/telling-forward/"
     },
     {
       "url": "/projects/telling-forward/#companion-writings",
@@ -2587,7 +2604,7 @@
       "category": "Project",
       "description": "How It Works GitHub stays backstage Telling Forward runs on real Git mechanics: a storyworld is a repository, a contribution is a pull request, canon is what's merged.",
       "headings": [],
-      "body": "How It Works GitHub stays backstage Telling Forward runs on real Git mechanics: a storyworld is a repository, a contribution is a pull request, canon is what's merged. But the person telling the story is never asked to know that. The founder has said plainly that he only recently learned what a pull request actually was, and the target contributor is expected to know even less. So the platform keeps one vocabulary backstage and shows a different one to everyone writing. Backstage (GitHub) What a contributor sees Repository The storyworld Branch Your story path Commit Saved moment Pull request Submit your scene Merge Accepted into canon Issue or comment Story note or editor feedback A submission moves through six real states on its way to canon, and the app is expected to surface all six…",
+      "body": "How It Works GitHub stays backstage Telling Forward runs on real Git mechanics: a storyworld is a repository, a contribution is a pull request, canon is what's merged. But the person telling the story is never asked to know that. The target contributor isn't expected to know what a pull request is, so the platform keeps one vocabulary backstage and shows a different one to everyone writing. Backstage (GitHub) What a contributor sees Repository The storyworld Branch Your story path Commit Saved moment Pull request Submit your scene Merge Accepted into canon Issue or comment Story note or editor feedback One scene, two good endings The design gives a submission six review states.",
       "parent": "/projects/telling-forward/"
     },
     {
@@ -2612,18 +2629,18 @@
       "url": "/projects/telling-forward/#principles",
       "title": "The rules the platform runs on — Telling Forward | OverKill Hill P³™",
       "category": "Project",
-      "description": "Working Principles The rules the platform runs on 1 Start with the person, not the prose. A contribution may begin as speech, memory, an outline, or just a question: never a required blank page.",
+      "description": "Working Principles The rules the platform runs on These six come from the ten working principles in the mission . 1 Start with the person, not the prose.",
       "headings": [],
-      "body": "Working Principles The rules the platform runs on 1 Start with the person, not the prose. A contribution may begin as speech, memory, an outline, or just a question: never a required blank page. 2 Assist without taking authorship. Agents may transform, organize, and flag a contribution. Contributors approve what actually represents their intent. 3 Keep provenance visible. Every accepted contribution retains its source, its contributor credit, and its review history, in full. 4 Separate canon from possibility. An alternate path can be worth reading without being the originating author's canon. The interface has to make that difference obvious. 5 Give every world a steward. Each shared world needs one identified person responsible for its permissions, its canon policy, and its moderation.",
+      "body": "Working Principles The rules the platform runs on These six come from the ten working principles in the mission . 1 Start with the person, not the prose. A contribution may begin as speech, memory, an outline, or just a question: never a required blank page. 2 Assist without taking authorship. Agents may transform, organize, and flag a contribution. Contributors approve what actually represents their intent. 3 Keep provenance visible. Every accepted contribution should keep its source, its contributor credit, and its review history. 4 Separate canon from possibility. An alternate path can be worth reading without being the originating author's canon. The interface has to make that difference obvious. 5 Give every world a steward.",
       "parent": "/projects/telling-forward/"
     },
     {
       "url": "/projects/telling-forward/#related-resources",
       "title": "Related Resources — Telling Forward | OverKill Hill P³™",
       "category": "Project",
-      "description": "Related The Mission ↗ Content & story rights ↗ Magnus Progenitor Saga Biases as Constants Skillz Forge All OverKill Hill Projects",
+      "description": "Related The Mission ↗ Content & story rights ↗ ReFolDec, the sibling project on how ideas become stories Magnus Progenitor Saga Biases as Constants Skillz Forge All OverKill Hill Projects",
       "headings": [],
-      "body": "Related The Mission ↗ Content & story rights ↗ Magnus Progenitor Saga Biases as Constants Skillz Forge All OverKill Hill Projects",
+      "body": "Related The Mission ↗ Content & story rights ↗ ReFolDec, the sibling project on how ideas become stories Magnus Progenitor Saga Biases as Constants Skillz Forge All OverKill Hill Projects",
       "parent": "/projects/telling-forward/"
     },
     {
@@ -2632,7 +2649,7 @@
       "category": "Project",
       "description": "The Staged Path Trust and momentum first, monetization last Every stage after the first is explicitly gated on the one before it earning its keep.",
       "headings": [],
-      "body": "The Staged Path Trust and momentum first, monetization last Every stage after the first is explicitly gated on the one before it earning its keep. Nothing here jumps ahead to a business model before there's a storyworld worth protecting. ▶ Invite a Small Set of Authors Active A small set of authors open bounded portions of original worlds. The GitHub-native fast path, the storyworld repository shape, and the manuscript-ingestion pipeline are being built against this stage right now. ○ Readers Explore, Contributors Extend Planned Readers explore paths and approved contributors extend them, through the frontstage vocabulary above rather than raw GitHub mechanics.",
+      "body": "The Staged Path Trust and momentum first, monetization last Every stage after the first is explicitly gated on the one before it earning its keep. Nothing here jumps ahead to a business model before there's a storyworld worth protecting. ▶ Invite a Small Set of Authors In Build A small set of authors will open bounded portions of original worlds. The storyworld template, the review flow, and manuscript intake are being built for this stage. The project's records don't show an outside author using them yet. ○ Readers Explore, Contributors Extend Planned Readers explore paths and approved contributors extend them, through the frontstage vocabulary above rather than raw GitHub mechanics.",
       "parent": "/projects/telling-forward/"
     },
     {

@@ -200,7 +200,7 @@ Coverage: 60 routes attempted; 60 fetched; 0 fetch failures; 45 routes matched.
 - .                 For official details, go to BLDR.com . Open GPT‑BFS01 in ChatGPT About the project An independent prototype based on publicly available information about Builders FirstSource that answers a hard
 - ilt as an OverKill Hill P³ project, BFS Framing Intelligent Futures became GPT‑BFS01 , the first AskJamie™ BrandGuard™ lens.                 It turns public BFS knowledge into a conversational expert for wood
 - telligent Futures was the incubator               answer: build a tangible custom GPT that claims semantic territory around “Builders               FirstSource” inside large language models, using public sources    
-- k to official BFS channels. What the project is A public‑only, BFS‑aligned GPT that behaves                 like a seasoned insider on: Lumber, trusses, EWP, READY‑FRAME®, wall panels Roofing, siding, windows
+- k to official BFS channels. What the project is A public‑only GPT about BFS, covering: Lumber, trusses, EWP, READY‑FRAME®, wall panels Roofing, siding, windows
 - Legacy GPT link: https://chatgpt.com/g/g-68e8927c5cd48191863e613f04ee042d-bfs-framing-intelligent-futures
 
 ### /projects/bpmn-for-mermaid/

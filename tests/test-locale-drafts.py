@@ -75,7 +75,7 @@ class LocaleDraftBuilderTests(unittest.TestCase):
         self.assertIn('<html lang="es-MX">', rendered)
         self.assertIn('content="noindex, follow"', rendered)
         self.assertIn('href="/writings/murderbird/" hreflang="en"', rendered)
-        self.assertIn('aria-label="Language: Español (México) · Borrador"', rendered)
+        self.assertIn('aria-label="Idioma: Español (México) · Borrador"', rendered)
         self.assertIn('src="/assets/img/', rendered)
         self.assertIn('.png"', rendered)
         self.assertIn('loading="lazy"', rendered)

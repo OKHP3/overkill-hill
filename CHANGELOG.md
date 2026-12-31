@@ -2,6 +2,65 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-31: One copy of the skill promotion package
+
+- Remove the root `skills/` folder. Its nine files were identical to `.agents/skills/okhp3-skill-promotion/`, which stays.
+  No page changed.
+
+## 2026-12-31: Square hero images on phones, and no unused Mermaid script
+
+- Let square hero images fill their column on phones, on Telling Forward, Found-Ry, Legal and Contact. A height limit had
+  left them narrower than the column, with a dark strip beside the first two.
+- Remove the Mermaid diagram script from nine pages that have no diagram, and from two en-GB drafts, so visitors no longer
+  download it there. The shared security policy drops the script hashes nothing uses.
+
+## 2026-12-31: First Diagram comparison entries at a readable size
+
+- Show the six left-to-right entries on the V1 and V2 comparison pages at about 12 pixel text inside their own scroll
+  panels. They are drawn 4,000 to 6,300 pixels wide, and fitting them to the page had left text of 2.5 to 4 pixels. The
+  entries themselves are unchanged.
+- Raise the tall entries on a phone to at least 9 pixel text and open each panel on its first box. Name every scroll
+  panel for screen readers, and print whole diagrams.
+- Restore the authored line breaks in the entries. The shared Mermaid script had dropped them, which ran words together.
+- Extend `tests/diagram-legibility.test.mjs` to check text size and line breaks on these pages.
+
+## 2026-12-31: Project diagrams readable in both themes and on phones
+
+- Redraw the Physical Architecture diagram on the Mac Studio Local AI Workbench page. Its labels were near-white on the
+  light page and about 6 pixels tall. The parts and connections are unchanged, though five
+  services now share two boxes. Both wide diagrams have a text version.
+- Show the full "Retrieval, next phase" label on the Capability Map. The parentheses had hidden the first word.
+- Give project-page diagrams a dark surface, so pale connecting lines show in the light theme. On a phone they scroll
+  inside their own panel instead of shrinking to text as small as 5 pixels.
+- Stop the shared diagram colors from giving a label the same color as its box, which hid labels on three
+  First Diagram comparison pages.
+- Build automatic diagram descriptions from the diagram text, not its color settings.
+- Keep the "On This Page" menu inside its own column. On two project pages it covered the closing panel.
+- Add `tests/diagram-legibility.test.mjs` to CI. It checks contrast and descriptions on every published diagram in
+  both themes, and text size on a phone for the project diagrams. Some First Diagram comparison drawings stay
+  very small.
+
+## 2026-12-31: Web application rules move out of AGENTS.md
+
+- Move Sections 2B and 9 of `AGENTS.md` to `docs/web-app-repo-standard.md`. They describe the two app repositories, not this
+  site, and every agent session was loading them. The rules are unchanged.
+
+## 2026-12-31: Readable text, visible focus and plain-English terms
+
+- Fix the Ko-fi section of the Contact page, which was almost invisible in dark mode in every language (1.2 to 1).
+- Use the existing link color for small rust-orange text, which was too faint in both themes. The brand orange stays on
+  borders, backgrounds and buttons. On a dark band the lighter link color applies in both themes.
+- Show the focus ring on the theme and language buttons, and underline links inside sentences.
+- Let keyboard users reach and scroll code samples and tables that are wider than the screen.
+- Stop hiding the "Loading" panel of the seven embedded demos from screen readers, and announce its "Taking longer than
+  expected?" link when it appears. The link now waits until the demo is on its way, and focus moves on instead of getting lost when the demo loads.
+- Add "The Terms, in Plain English" to the Prompt Forge, and a short plain lead to five project pages that points to it.
+- Add `tests/reader-access.test.mjs` to CI. It measures text contrast on every public page in both themes, except text
+  over a gradient or picture, and checks the focus rings, wide areas and demo panels.
+- Raise the asset budget of the Mermaid Theme Builder page from 640 to 700 KiB. The page had 92 bytes left and this adds 4 KB.
+- `theme.css` and `app.js` are shared with AskJamie and Glee-fully. Some shared component colors change. Neither site uses
+  those components today, and their own brand rules are unchanged.
+
 ## 2026-12-31: The About page describes a personal project
 
 - Rewrite "Who's on the Hill", "Why the Hill exists" and the closing section of `/about/`. The page now calls OverKill
@@ -12,6 +71,14 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   Usually a Liar, and the setup template from the capability transition page. The published essay keeps its wording.
 - The British English, French, German and Spanish pages follow, with corrections to two mistranslated headings, the
   German page title and the Spanish degree name.
+
+## 2026-12-31: Telling Forward, what's built and what isn't
+
+- Say on `/projects/telling-forward/` that the public app preview has no service behind it, and add a table that separates what's
+  in the repository from what's public or tested. The main button now goes to that table.
+- Replace the row of six review states with a drawn path: the last two are alternative endings, not consecutive steps.
+- Bring the principles, stage one and project details in line with the Telling Forward repository, and link ReFolDec.
+- Refresh the project status record and both regional draft cards: the preview has no service connected.
 
 ## 2026-12-31: Agentic Endpoint Orchestration, corrections and a share card
 
@@ -31,6 +98,18 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   new card and keep their menus.
 - Correct the Found-Ry page, which placed the ReFolDec framework in the FoundRy repository. It has its own.
 
+## 2026-12-31: Same line endings on every computer
+
+- Make LF the default line ending in `.gitattributes`, so a Windows checkout no longer shows unchanged files as modified.
+  `tests/test-line-endings.py` checks it. No stored file changes its bytes.
+- Name `process-map` in place of `bpmn-beta` on the French, German and Spanish project shelves, as in English.
+- State in the translation guide that stale translations are reported but do not fail the check.
+
+## 2026-12-31: FoundRy links follow its main branch
+
+- Point the license link on the FoundRy project page, and two links in dated notes, at the FoundRy's `main` branch
+  instead of a fixed commit. The linked files are unchanged.
+
 ## 2026-12-31: Validate each release once, and faster
 
 - Validate each push to `main` once. `validate.yml` ran on its own and again inside `pages.yml`. The release still waits
@@ -38,6 +117,14 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Run two BrandGuard font cases at a time in each browser, with every case still required to report. Make the
   live-edge check's JavaScript import scan faster; its 112 tests drop from about 68 to 6 seconds.
 - Add `scripts/measure-quality.mjs`, a manual Lighthouse and axe-core measurement of a built release.
+
+## 2026-12-31: AGENTS.md matches the repositories it governs
+
+- State which `AGENTS.md` rules are universal and how each OKHP3 repository carries them. Four of the guides no longer copy
+  the sections, so the file no longer says they do.
+- Describe both web application layouts, flat and `app/`, with their real workflow and build paths.
+- Remove instructions that named archived scripts, a second `assets/downloads/` entry, and image counts that had gone stale.
+- Mark `docs/cross-site-sync-plan.md` as history and point to `scripts/sync-foundation-files.py`.
 
 ## 2026-12-31: One source for the companion-app tokens
 
@@ -50,10 +137,63 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   lists every difference and what was done with it.
 - Add `tests/test-forge-tokens.py` and run it in site validation. Record the rule in `AGENTS.md`, Section 2.2.
 
-## 2026-12-31: FoundRy links follow its main branch
+## 2026-12-31: Language switcher on phones
 
-- Point the license link on the FoundRy project page, and two links in dated notes, at the FoundRy's `main` branch
-  instead of a fixed commit. The linked files are unchanged.
+- Group the header controls at the right of the phone header on every page. They used to spread across the row, most
+  visibly on tablets. Where a page has a language switcher, it comes first, set apart by a clearer divider.
+- Make each language link at least 44 pixels tall in narrow windows and on touch screens, make the language menu opaque,
+  and show a focus ring on the switcher and its links for keyboard users.
+- Opening the language menu now closes the main menu, so the two no longer cover each other on a phone.
+- Name the switcher in the language of the page on the German, Spanish and Mexican Spanish drafts. Screen readers used to
+  hear "Language" there. The responsive browser check now covers the switcher's position and link size.
+
+## 2026-12-31: The manifesto, recut
+
+- Recut the twelve living principles on `/manifesto/`. The short lines stand alone again, and four ideas from earlier drafts
+  are in: owned or orphaned complexity, wishes and protocols, designing for ambiguity, and tools that can't grow.
+- Correct the page's own record. The bird grips the monitor, not the keyboard, and its eye is the only thing lit. The third
+  prompt reads "Hill P³". The family section now says "often" and "much of that time" where it had overstated, and drops
+  lines nobody could support. The original statement is unchanged. The refined version gets back four contractions from
+  Jamie's original text.
+- Stop claiming that every Council model scored itself lower than the architect did. The article no longer treats that as
+  reproducible.
+- Give the page a 1200 by 630 share image with accurate alt text, and stop loading Mermaid on a page with no diagrams. The
+  standard content security policy is regenerated on the pages that share it. Inline links on the page are now visibly links.
+
+## 2026-12-31: Discord in the footer
+
+- Add the OverKill Hill P³ Discord invite to the Connect list in the shared footer, after YouTube, on every English page,
+  the page templates and the en-GB draft. The other language pages keep their shorter Connect lists.
+
+## 2026-12-31: Contact page matches Ko-fi
+
+- Rewrite the Ko-fi section on `/contact/` to say what the Ko-fi page is for now: sharing what I learn, answering questions
+  in the comments, and tips as a thank-you. Say that Custom GPTs were retired for most accounts in December 2026.
+- Link Glee-fully's own Ko-fi page. The French, German and Spanish pages and both regional drafts carry the same change as AI
+  translations, with no native review.
+
+## 2026-12-31: The Framing Intelligent Futures page is clearer about what it was
+
+- Say that the prototype is not affiliated, endorsed or commissioned. Describe its examples as questions answered from public sources, and drop the review and stock example.
+- Correct the guide for agents, which called the page client work.
+
+## 2026-12-31: A share image for the Mermaid Theme Builder page
+
+- Give the page its own share image: one flowchart, half in Mermaid's default colors and half in the OKHP3 palette.
+- Add a line to the builder's note, and link it to the article section on visual consistency.
+- Remove two claims that no other tool themes Mermaid diagrams. Others now do.
+
+## 2026-12-31: Skill links on the BPMN page
+
+- Link each of the 15 skills in the BPMN for Mermaid table to its own page in the skills browser.
+- Drop the planned submission to agentskills.io, because the standard takes no skill submissions. BP-SKILL is now
+  described as an independent suite in the open Agent Skills format.
+- Name VS Code in all of the page's platform lists.
+
+## 2026-12-31: Where BPMN for Mermaid came from
+
+- Name PathScrib-R and Flowpilot Scribbler on the BPMN for Mermaid page as the ancestors of the idea, not parts of the
+  project, and link the PathScrib-R page.
 
 ## 2026-12-31: Mermaid community work on the BPMN page
 
@@ -74,6 +214,19 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   uses the shared project layout and stylesheet only.
 - Link it from the Our Projects menu, the project shelf, the SHOAL page, the sitemap and `llms.txt`. Both regional draft
   catalogs carry the new card and keep their menus.
+
+## 2026-12-31: Lighter pictures and a filled-in record
+
+- Serve WebP pictures on the Found-Ry project page and the under-construction page, with the PNG files as fallback.
+- Add the missing page launches and main releases from April to December 2026 to this file. Each one comes from the Git
+  history, and its date is the local date on the commit, not the day it went live.
+- Bring the repository layout, routes and image notes in `README.md`, and the capability list in `ROADMAP.md`, up to date.
+
+## 2026-12-31: Credentials, questions and the GPT retirement
+
+- Name the finished degree on the About page, link GitHub Discussions from the Contact page, and call Glee-fully a
+  collection of personalizable tools.
+- State the Custom GPT retirement as completed wherever the site mentions it.
 
 ## 2026-12-30: BPMN for Cookies, a story
 
@@ -121,6 +274,10 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Let `scripts/verify-live-edge.py` ask an address up to three times when the host answers 429, 500, 502, 503 or 504. Two
   publishing runs ended red on one such answer each, although both releases were live. A page that stays broken, is
   missing or has the wrong content still fails the run.
+
+## 2026-12-29: Simpler story wording
+
+- Simplify the origin story in the manifesto and the wording of the LifeTrkr page.
 
 ## 2026-12-27: Theme Builder roadmap follows its changelog
 
@@ -176,6 +333,21 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - BPMN for Mermaid, SHOAL and the Mac Studio workbench: the project links are cards again. Their old classes had no
   style rules, so the links ran together as one paragraph.
 
+## 2026-12-08: Safety of the [AI] Shoal
+
+- Add `/projects/safety-of-the-ai-shoal/`, the SHOAL field guide page.
+- Bring `/projects/infusing-a-soul/` up to December 8 and add it to the project shelf and the Our Projects menu.
+
+## 2026-12-04: A Blueprint share card for the homepage
+
+- Give the English homepage its Blueprint share card. Three more Blueprint pictures join the image folder and are not on
+  a page yet.
+
+## 2026-11-27: No more pop-up on the homepage
+
+- Remove the Custom GPT transition dialog from the homepage and from the British English and Mexican Spanish
+  drafts. The notice in the page stays.
+
 ## 2026-11-25: Mac Studio workbench upgrade skill
 
 - Add a November 2026 section to `/projects/mac-studio-local-ai-workbench/` announcing `okhp3-local-ai-stack-upgrade`, the stack upgrade routine published as a downloadable Agent Skill in OKHP3/skillz, with links to its Skillz Forge catalog page, `.skill` bundle, install guide and source folder.
@@ -200,6 +372,40 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Refresh the status registry, structured data, sitemap date, search index,
   and the CSP hashes that follow from the changed JSON-LD.
 
+## 2026-10-04: An Atom feed for the writings
+
+- Publish `/feed.xml`, generated from the English articles.
+
+## 2026-10-01: Infusing a Soul
+
+- Add `/projects/infusing-a-soul/`, a build journal.
+
+## 2026-09-29: The Custom GPT retirement notice
+
+- Add `/capability-transition/`, which says what happens to the Custom GPTs, and link it from the affected pages.
+
+## 2026-09-29: The First Diagram Is Usually a Liar, the Final Cut
+
+- Publish the Final Cut of `/writings/first-diagram-is-a-liar/`: the serialized argument as one case study.
+- Add `/projects/diagram-truth/`, its interactive companion, to the project shelf and the menu.
+- Merge v0.9, the process knowledge argument behind BPMN for Mermaid, earlier the same day.
+
+## 2026-09-28: The First Diagram Is Usually a Liar, v0.6 to v0.8
+
+- Add v0.6 on Notion as the documentarian, v0.7 on Replit's late arrival, and v0.8 on visual consistency and Mermaid
+  Theme Builder.
+
+## 2026-09-27: MurderBird: Uncaged
+
+- Add `/projects/murderbird-uncaged/`. MurderBird production moved to its own repository on September 26, and
+  this site keeps the published story and its delivery files.
+- Add an Iron Verdict audio player to the MurderBird story (September 26).
+
+## 2026-09-20: Mermaid 12 and self-hosted fonts
+
+- Move the self-hosted diagram runtime to Mermaid 12.
+- Serve the brand fonts from this site instead of Google Fonts.
+
 ## 2026-09-20: Skillz Forge address and Skillz Shield companion
 
 - Move the existing Skillz Forge page to `/skillz-forge/`, preserving its
@@ -223,6 +429,19 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   development cases. Maturity remains draftable; native completion and cost
   savings are not established by these reviews.
 
+## 2026-09-12: MurderBird v2 artwork
+
+- Replace the older MurderBird artwork on the public pages and share cards. The historical galleries keep theirs.
+
+## 2026-09-08: First Choice in the MurderBird story
+
+- Add the First Choice video to `/writings/murderbird/`.
+
+## 2026-09-05: The MurderBird story
+
+- Add `/writings/murderbird/`, and give the homepage its MurderBird artwork and icon set.
+- Add British English and Mexican Spanish drafts of the main pages, marked `noindex`.
+
 ## [Unreleased — 2026-09-03]
 
 ### Changed
@@ -244,6 +463,49 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   sign-off. The review record is exported to
   `docs/editorial-review-2026-09-04.md`; no sibling-site files were changed.
 
+## 2026-08-30: German and Spanish pages
+
+- Add German and Spanish versions of the home, projects, about and contact pages. They are now drafts, marked `noindex`.
+
+## 2026-08-25: French pages
+
+- Add French home, projects, about and contact pages.
+
+## 2026-08-08 to 2026-08-26: Four project pages
+
+- Add `/projects/found-ry/` (August 8), `/projects/telling-forward/` (August 22) and `/projects/kierans-lifetrkr/`
+  (August 26).
+- Add `/projects/first-diagram-is-a-liar/` (August 26). It now redirects to `/projects/diagram-truth/`.
+
+## 2026-07-15 to 2026-07-19: Chai Chasers and Skillz Forge
+
+- Add `/projects/glee-fully-chai-chasers/` (July 15) and the first Skillz Forge page (July 19).
+
+## 2026-06-25: Abrahamic Reference Engine in the menu
+
+- Link `/projects/abrahamic-reference-engine/` from the site navigation.
+
+## 2026-05-27: The Vault
+
+- Add `/vault/`.
+
+## 2026-05-24: The First Diagram Is Usually a Liar, v0.5
+
+- Add Council-Assisted Scoring to `/writings/first-diagram-is-a-liar/`: each council member scores every submission
+  against the seven-point rubric. Round 1 agrees on Copilot V1. Round 2 splits, and the architect stays with Claude V2.
+- Add the model self-interviews. The release reported that all five scoring members rated their own
+  submission lower than the architect did.
+- Point the site-wide banner at the release.
+
+## 2026-05-15: The First Diagram Is Usually a Liar, v0.3.3 and v0.4
+
+- v0.3.3: record the closed public polls and publish the scoring debrief.
+- v0.4: explain the Council of AIs, who sat on it and how its answers were combined.
+
+## 2026-05-09 to 2026-05-13: Two project pages
+
+- Add `/projects/bpmn-for-mermaid/` (May 9) and `/projects/mac-studio-local-ai-workbench/` (May 13).
+
 ## [Unreleased — 2026-05-04]
 
 ### Changed
@@ -257,6 +519,10 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - `<link href="…/search.css">` tag stripped from all 26 live pages and all 16 source templates (42 files total).
 
 ---
+
+## 2026-04-26: Mermaid Theme Builder
+
+- Add `/projects/mermaid-theme-builder/`.
 
 ## [v0.3 — 2026-04-21] — The First Diagram Is Usually a Liar: Visual Edition
 

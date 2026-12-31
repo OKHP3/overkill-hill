@@ -58,6 +58,7 @@ jobs:
           python3 tests/test-murderbird-review-boundary.py
           python3 tests/test-actions-summary.py
           python3 tests/test-ci-concurrency.py
+          python3 tests/test-line-endings.py
           python3 tests/test-foundation-pr-freshness.py
           python3 tests/test_verify_live_edge.py
           python3 tests/test-sync-foundation-files.py
@@ -65,6 +66,7 @@ jobs:
           python3 tests/test-locale-drafts.py
           python3 tests/test-cloudflare-header-proposal.py
           python3 tests/test-i18n-workflow.py
+          python3 tests/test-gpt-retirement-wording.py
           python3 tests/test-homepage-hero-parity.py
           python3 tests/test-murderbird-still-release.py
           python3 tests/test-murderbird-png-fallback.py

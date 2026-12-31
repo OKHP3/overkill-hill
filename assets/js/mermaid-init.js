@@ -216,12 +216,29 @@ function resolveThemeColors(source) {
     "#FAFBFC": "--mermaid-primary-color",
     "#FFFCF7": "--mermaid-secondary-color",
   };
-  return source.replace(/#[0-9A-Fa-f]{6}/g, (value) => {
+  // Authors use one hex for a fill in one rule and for text in another, so the
+  // palette alone can't tell which token fits. Text never takes a surface or
+  // muted token, and a box never takes the text token.
+  const text = token("--mermaid-primary-text-color", "#e5e7eb");
+  const surface = token("--mermaid-primary-color", "#111827");
+  const notForText = new Set([
+    "--mermaid-primary-color",
+    "--mermaid-secondary-color",
+    "--mermaid-tertiary-color",
+    "--mermaid-edge-label-bg",
+    "--color-muted",
+  ].map((name) => token(name, "")).filter(Boolean));
+  const textPosition = /(?:^|[^A-Za-z-])(?:color|[A-Za-z]*[tT]extColor|titleColor)["']?\s*:\s*["']?$/;
+  const boxPosition = /(?:^|[^A-Za-z-])(?:fill|background|[A-Za-z]*Bkg|[A-Za-z]*BkgColor|(?:primary|secondary|tertiary)Color|edgeLabelBackground|cScale\d+|pie\d+)["']?\s*:\s*["']?$/;
+  return source.replace(/#[0-9A-Fa-f]{6}/g, (value, offset) => {
     const normalized = value.toUpperCase();
-    const direct = colors[normalized] || colors[value];
-    if (direct) return direct;
     const tokenName = pagePalette[normalized];
-    return tokenName ? token(tokenName, value) : value;
+    const mapped = colors[normalized] || colors[value]
+      || (tokenName ? token(tokenName, value) : value);
+    const before = source.slice(Math.max(0, offset - 40), offset);
+    if (notForText.has(mapped) && textPosition.test(before)) return text;
+    if (mapped === text && boxPosition.test(before)) return surface;
+    return mapped;
   });
 }
 
@@ -245,6 +262,7 @@ function loadMermaid() {
 }
 
 function addAccessibleAlternative(node, index) {
+  // Fallback for pages without app.js, which names diagrams first.
   // Mermaid replaces the source element with an SVG. Preserve a concise,
   // screen-reader-readable alternative before that happens. Authors can
   // provide a better label with data-diagram-label; otherwise the node labels
@@ -253,8 +271,9 @@ function addAccessibleAlternative(node, index) {
     return;
   }
   const source = node.textContent.replace(/\s+/g, " ").trim();
-  const labels = [...source.matchAll(/["']([^"']{2,120})["']/g)]
-    .map((match) => match[1].replace(/\\n/g, " "))
+  const labels = [...source.matchAll(/"([^"]*)"/g)]
+    .map((match) => match[1].replace(/\\n/g, " ").trim())
+    .filter(Boolean)
     .filter((label, position, all) => all.indexOf(label) === position)
     .slice(0, 24);
   const fallback = labels.length > 0
@@ -304,6 +323,9 @@ function renderOne(node) {
   if (node.dataset.mermaidRendered === "1") return;
   node.dataset.mermaidRendered = "1";
   addAccessibleAlternative(node, diagrams.indexOf(node));
+  // The browser parses a <br/> in the source, and textContent drops it, which
+  // joins the words on both sides. Put it back as text for Mermaid.
+  node.querySelectorAll("br").forEach((br) => br.replaceWith("<br/>"));
   if (usesClickableLinks) {
     node.textContent = sanitizeClickableLinks(node.textContent);
   }
@@ -316,11 +338,29 @@ function renderOne(node) {
       mermaidRenderQueue = rendering.catch(() => {});
       return rendering;
     })
-    .then(() => enhanceMermaidLinks(node))
+    .then(() => {
+      enhanceMermaidLinks(node);
+      showFirstNode(node);
+    })
     .catch((err) => {
       showUniverseRenderFailure(node);
       console.warn("[mermaid-init] render error:", err);
     });
+}
+
+// A top-down diagram starts in the middle, so a narrow scroll panel would open
+// on empty space. Start it at the topmost box unless the reader has moved it.
+function showFirstNode(node) {
+  const panel = node.closest?.(".diagram-embed-wrap, .mermaid-scroll-wrap");
+  const svg = panel && node.querySelector("svg");
+  if (!svg || panel.scrollLeft || panel.scrollWidth <= panel.clientWidth) return;
+  if (svg.clientHeight < svg.clientWidth) return;
+  const [first] = [...svg.querySelectorAll("g.node")]
+    .map((shape) => shape.getBoundingClientRect())
+    .sort((one, two) => one.top - two.top);
+  if (!first) return;
+  const middle = first.left + first.width / 2 - panel.getBoundingClientRect().left;
+  panel.scrollLeft = middle - panel.clientWidth / 2;
 }
 
 function scheduleRender(node) {

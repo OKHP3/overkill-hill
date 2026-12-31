@@ -2,7 +2,7 @@
 
 **Precision · Protocol · Promptcraft**
 
-The public site and source materials for **OverKill Hill P³™** — the digital forge behind protocol-driven promptcraft, custom GPT architecture, AI system design, and structured visual communication.
+The public site and source materials for **OverKill Hill P³™** — the digital forge behind protocol-driven promptcraft, AI assistant architecture, AI system design, and structured visual communication.
 
 - **Live site:** <https://overkillhill.com>
 - **Status:** Active build zone (forge mode, not museum mode)
@@ -136,57 +136,46 @@ because host-controlled security and cache headers remained blocked. See
 
 ## Repository layout
 
+The main folders and files:
+
 ```
 .
-├── index.html                       Homepage
-├── 404.html                         Brand-styled 404
-├── under-construction.html          Forge-in-progress shell
-├── about/                           About OverKill Hill
-├── contact/                         Contact + social
-├── legal/                           Legal notice + usage disclaimer
-├── manifesto/                       The manifesto (canonical declaration)
-├── universe/                        Ecosystem map (parent/child relationships)
-├── search/                          Client-side site search
-├── prompt-forge/                    The Prompt Forge tool entry
-├── found-ry/                        Found-Rᵧ meta-framework page
-├── projects/
-│   ├── index.html                   Projects hub
-│   ├── mermaid-theme-builder/       Live tool + landing
-│   ├── bfs-framing-intelligent-futures/
-│   ├── abrahamic-reference-engine/
-│   ├── hometools/                   Homestead-R
-│   ├── pathscrib-r/                 Origin record, leads to BPMN for Mermaid
-│   └── un-nocked-truth/             Inclusive archery program
-├── writings/
-│   ├── index.html                   Writings hub
-│   ├── first-diagram-is-a-liar/     Featured essay (v0.3 Visual Edition)
-│   │   └── v03/                     v1/v2 heat pages (poll bracket)
-│   ├── bpmn-for-cookies/            Story behind the cookie process examples
-│   ├── 3-years-with-chatgpt/        Archived LinkedIn series, with its source files
-│   ├── biases-as-constants/
-│   └── magnus-saga/                 Speculative fiction series
-├── assets/
-│   ├── css/theme.css                Single stylesheet, token-driven
-│   ├── js/app.js                    Mobile nav + year setter + search
-│   ├── img/                         Logos, hero images, favicons
-│   ├── data/search-index.json       Generated search index
-│   ├── templates/                   10 production HTML scaffolds
-├── scripts/                         All dev + CI maintenance scripts
-├── sitemap.xml                      All canonical public URLs
-├── robots.txt                       Crawler policy + AI-bot opt-ins
-├── site.webmanifest                 PWA manifest
+├── index.html, 404.html, ...        Published pages, generated from site-src/
+├── about/ contact/ legal/ manifesto/ universe/ search/ vault/
+├── capability-transition/           What replaced the retired Custom GPTs
+├── prompt-forge/                    The Prompt Forge
+├── found-ry/                        Notice that the page moved to /projects/found-ry/
+├── skillz-forge/                    Skillz Forge, with skillz-shield/ inside
+├── projects/                        Projects hub and one folder per project
+├── writings/                        Writings hub and one folder per piece
+├── fr/                              French pages
+├── de/ es/ en-gb/ es-mx/            Regional drafts, marked noindex
+├── site-src/                        English authoring sources. Edit here.
+├── i18n/                            Translation records and sync state
+├── assets/                          Stylesheet, scripts, fonts, images, vendored Mermaid
+├── scripts/                         Build, check and QA tools (see scripts/README.md)
+├── tests/                           Python and Node regression tests
+├── config/                          CSP policy and theme contract data
+├── docs/                            Decisions, maintenance map, publishing guide
+├── context/                         Preserved source threads (not deployed)
+├── .agents/skills/                  Agent Skills used in this repo (not deployed)
+├── sitemap.xml                      Every indexable address
+├── feed.xml                         Atom feed of the writings
+├── llms.txt                         Site guide for language models
 ├── server.py                        Dev preview server
-├── CNAME                            overkillhill.com
-└── _replit/                         Workspace-internal previews (not deployed)
+└── CNAME                            overkillhill.com
 ```
 
-## Major routes
+`docs/site-maintenance-map.md` says which file owns which output.
 
-Brand: `/`, `/about/`, `/manifesto/`, `/universe/`, `/contact/`, `/legal/`
-Projects: `/projects/`, `/projects/mermaid-theme-builder/`, `/projects/bfs-framing-intelligent-futures/`, `/projects/abrahamic-reference-engine/`, `/projects/hometools/`, `/projects/pathscrib-r/`, `/projects/un-nocked-truth/`
-Tools: `/prompt-forge/`, `/found-ry/`, `/search/`
-Writings: `/writings/`, `/writings/first-diagram-is-a-liar/` (+ four `v03/v1-heat-*` and `v03/v2-heat-*` subpages), `/writings/bpmn-for-cookies/`, `/writings/3-years-with-chatgpt/`, `/writings/biases-as-constants/`, `/writings/magnus-saga/`
-Utility: `/404.html`, `/under-construction.html`
+## Routes
+
+`sitemap.xml` is the list of indexable pages, and `scripts/check-links.py` fails
+when it drifts from the published HTML. Pages marked `noindex` stay live but
+out of the sitemap: the regional drafts, `/search/`, the old `/found-ry/`,
+`/projects/skillz/` and `/projects/first-diagram-is-a-liar/` addresses, and a few project and writing pages that are
+drafts or kept for the record. The same check reports each of these. The 404 and
+under-construction pages are also `noindex`, and the check does not list them.
 
 ## Validation
 
@@ -244,7 +233,7 @@ Retired one-shot scripts live in `scripts/archive/` and are not part of any pipe
 | `validate-site.py` | Editorial + structural validator (run before every commit) |
 | `cache-bust.py` | Appends `?v=<sha256[:8]>` to local CSS/JS refs in HTML |
 | `build-search-index.py` | Refreshes `/assets/data/search-index.json` from live HTML. `--check` compares the expected index in memory and exits non-zero when stale without writing the JSON. |
-| `check-stack-conformance.py` | Asserts the ADR-0007 canonical OKHP3 stack; `--fix` repairs mechanical items only |
+| `check-stack-conformance.py` | Asserts the canonical OKHP3 stack from [ADR 0007](https://github.com/OKHP3/glee-fullytools/blob/main/docs/adr/0007-canonical-okhp3-site-stack.md), which is kept in the Glee-fully repository; `--fix` repairs mechanical items only |
 
 Templates under `/assets/templates/` are **scaffolds, not pages** — they're disallowed in `robots.txt` and skipped by `validate-site.py`. The script that derived them is archived and is not re-run.
 
@@ -359,7 +348,10 @@ The [ReFolDec family map](https://github.com/OKHP3/refoldec/blob/main/ECOSYSTEM.
 
 ## Known limitations
 
-- Image-format optimization is **not currently running**. The PNG-to-WebP and picture-upgrade scripts are in `scripts/archive/`, and `assets/img/` still holds PNGs above 1 MB with no WebP sibling. Restore the scripts to `scripts/` and run them, or drop the optimization claim.
+- Image-format optimization is a manual step, not a pipeline. The bulk
+  PNG-to-WebP scripts are retired in `scripts/archive/`. When a page gets a
+  PNG above 200 KB, add a WebP copy and a `<picture>` element by hand. The
+  large PNGs that still have no WebP copy are source art, icons and share cards.
 - The September 3, 2026 live-edge check recorded direct GitHub Pages and a
   **PARTIAL** result. Route and artifact checks passed, but host-controlled
   security and cache headers remained blocked; the check observed

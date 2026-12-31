@@ -9,7 +9,7 @@ import { chromium } from 'playwright';
 const root = path.resolve(import.meta.dirname, '..');
 const revision = process.env.FOUNDRY_BASELINE_REVISION;
 const baseline = revision && execFileSync('git', ['show', `${revision}:projects/found-ry/index.html`], { cwd: root });
-const expectedNodes = ['Raw prompt the ore', 'Prompt Forge heat and pressure', 'Found-Ry nine stations on the anvil', 'Test matrix and audit the quench', "Ship and govern the maker's mark", 'Skillz Forge the shelf', 'GitHub the record'];
+const expectedNodes = ['Raw prompt the ore', 'Prompt Forge heat and pressure', 'Found-Ry brief to build', 'Validate the quench', "Package the maker's mark", 'Skillz Forge the shelf', 'GitHub the record'];
 const observations = [];
 
 test('FoundRy diagram remains readable and meaningfully described', async () => {
@@ -46,8 +46,8 @@ test('FoundRy diagram remains readable and meaningfully described', async () => 
           if (fault === 'clipped') label.closest('g.node').querySelector('rect').setAttribute('height', '1');
           if (fault === 'hidden-return') diagram.querySelector('.flowchart-link[data-id="L_D_C_0"]').style.display = 'none';
           if (fault === 'swapped') {
-            diagram.querySelector('.edgeLabel[data-id="L_D_C_0"] text').textContent = 'passes the gate';
-            diagram.querySelector('.edgeLabel[data-id="L_D_E_0"] text').textContent = 'fails the gate';
+            diagram.querySelector('.edgeLabel[data-id="L_D_C_0"] text').textContent = 'evidence recorded';
+            diagram.querySelector('.edgeLabel[data-id="L_D_E_0"] text').textContent = 'gaps found';
           }
         }, process.env.FOUNDRY_DIAGRAM_FAULT);
         const inspect = () => page.locator('#ecosystem .mermaid:not(svg)').evaluate(diagram => {
@@ -103,10 +103,10 @@ test('FoundRy diagram remains readable and meaningfully described', async () => 
           const expectedEdges = ['A_B', 'B_C', 'C_D', 'D_C', 'D_E', 'E_F', 'F_G'];
           check(result.edges.length === 7 && expectedEdges.every(edge => result.edges.some(value => value.id.includes(edge))), `${width}/${theme}/${phase}: directed path and failure return preserved: ${JSON.stringify(result.edges)}`);
           check(result.edges.every(edge => edge.visible && edge.markerVisible && edge.length > 0 && edge.direction === (edge.id.includes('D_C') ? 'up' : 'down')), `${width}/${theme}/${phase}: visible connectors and arrowheads retain forward and return direction: ${JSON.stringify(result.edges)}`);
-          check(result.labels.some(label => label.text === 'fails the gate') && result.labels.some(label => label.text === 'passes the gate'), 'both gate outcomes preserved');
-          check(result.labels.some(label => label.edge === 'L_D_C_0' && label.text === 'fails the gate') && result.labels.some(label => label.edge === 'L_D_E_0' && label.text === 'passes the gate'), 'gate labels attached to the correct return and delivery edges');
+          check(result.labels.some(label => label.text === 'gaps found') && result.labels.some(label => label.text === 'evidence recorded'), 'both gate outcomes preserved');
+          check(result.labels.some(label => label.edge === 'L_D_C_0' && label.text === 'gaps found') && result.labels.some(label => label.edge === 'L_D_E_0' && label.text === 'evidence recorded'), 'gate labels attached to the correct return and delivery edges');
           check(result.role === 'img' && result.name === 'The Forge Path', `${width}/${theme}/${phase}: authored image name`);
-          check(/fails[\s\S]*Found-Ry/.test(result.description) && /passes[\s\S]*Ship and govern[\s\S]*Skillz Forge[\s\S]*GitHub/.test(result.description), `${width}/${theme}/${phase}: meaningful return and delivery description`);
+          check(/gaps[\s\S]*goes back/.test(result.description) && /evidence is recorded[\s\S]*Package[\s\S]*Skillz Forge[\s\S]*GitHub/.test(result.description), `${width}/${theme}/${phase}: meaningful return and delivery description`);
           check(!/themeVariables|#[0-9a-f]{6}|-->|%%\{|\] E/.test(`${result.name} ${result.description}`), 'description excludes configuration and source fragments');
           check(result.overflow <= 1, `${width}/${theme}/${phase}: no document overflow`);
           const session = await page.context().newCDPSession(page);
@@ -127,8 +127,8 @@ test('FoundRy diagram remains readable and meaningfully described', async () => 
       const alternative = page.locator('#forge-path-description');
       check(await alternative.count() === 1 && await alternative.isVisible(), `${mode}: visible text alternative`);
       const text = await alternative.count() ? await alternative.textContent() : '';
-      for (const stage of ['Raw prompt', 'Prompt Forge', 'Found-Ry', 'Test matrix and audit', 'Ship and govern', 'Skillz Forge', 'GitHub']) check(text.includes(stage), `${mode}: ${stage} in alternative`);
-      check(/fails[\s\S]*Found-Ry/.test(text) && /passes/.test(text), `${mode}: both gate outcomes in alternative`);
+      for (const stage of ['Raw prompt', 'Prompt Forge', 'Found-Ry', 'Validate', 'Package', 'Skillz Forge', 'GitHub']) check(text.includes(stage), `${mode}: ${stage} in alternative`);
+      check(/gaps[\s\S]*goes back/.test(text) && /evidence is recorded/.test(text), `${mode}: both gate outcomes in alternative`);
       observations.push({ mode, text });
       await context.close();
     }
