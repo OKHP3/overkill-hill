@@ -112,6 +112,19 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Name the switcher in the language of the page on the German, Spanish and Mexican Spanish drafts. Screen readers used to
   hear "Language" there. The responsive browser check now covers the switcher's position and link size.
 
+## 2026-12-31: The manifesto, recut
+
+- Recut the twelve living principles on `/manifesto/`. The short lines stand alone again, and four ideas from earlier drafts
+  are in: owned or orphaned complexity, wishes and protocols, designing for ambiguity, and tools that can't grow.
+- Correct the page's own record. The bird grips the monitor, not the keyboard, and its eye is the only thing lit. The third
+  prompt reads "Hill P³". The family section now says "often" and "much of that time" where it had overstated, and drops
+  lines nobody could support. The original statement is unchanged. The refined version gets back four contractions from
+  Jamie's original text.
+- Stop claiming that every Council model scored itself lower than the architect did. The article no longer treats that as
+  reproducible.
+- Give the page a 1200 by 630 share image with accurate alt text, and stop loading Mermaid on a page with no diagrams. The
+  standard content security policy is regenerated on the pages that share it. Inline links on the page are now visibly links.
+
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
 - Report the first made-up-screens test on `/projects/agentic-endpoint-orchestration/`: the watcher failed its preset stop
