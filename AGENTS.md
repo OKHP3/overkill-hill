@@ -666,7 +666,7 @@ stale within days; list the directory instead.
 | `assets/templates/` | 10 HTML templates plus `index.md` | Article, hub, project-detail, form, and utility types |
 | `dist/` | Not present in this checkout | Ignored. The archived `cross-site-sync.py` staged files here; no current script does |
 | `docs/` | Publishing, policy, boundary, audit, and cross-site planning docs plus subdirectories | Start with `site-maintenance-map.md` and `publishing.md` |
-| `docs/archive/` | 11 archived sprint, audit, and proposal docs | Historical records from 2026 |
+| `docs/archive/` | 10 archived sprint, audit, and proposal docs | Historical records from 2026 |
 | `scripts/` | Active tools plus archived historical tools | See `scripts/README.md` for the current classification |
 
 **OKH-specific sub-folders under `assets/img/`:**
