@@ -826,10 +826,11 @@ OverKill Hill P³ Forge motif declared values:
 - Fredoka or Baloo 2 headings (those are Glee-fully and AskJamie)
 - Any font outside Alfa Slab One / DM Sans / JetBrains Mono
 
-**Note on BFS content:** The site hosts a legitimate client project page at
+**Note on BFS content:** The site hosts an independent prototype page at
 `/projects/bfs-framing-intelligent-futures/`. BFS brand colors, images, and
 copy on that page are intentional content, not violations. The prohibition above
-applies to OverKill Hill's own design system, not to documented client work.
+applies to OverKill Hill's own design system, not to that page. It is not
+client work, so keep it to public information.
 
 ---
 

@@ -145,6 +145,11 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Link Glee-fully's own Ko-fi page. The French, German and Spanish pages and both regional drafts carry the same change as AI
   translations, with no native review.
 
+## 2026-12-31: The Framing Intelligent Futures page is clearer about what it was
+
+- Say that the prototype is not affiliated, endorsed or commissioned. Describe its examples as questions answered from public sources, and drop the review and stock example.
+- Correct the guide for agents, which called the page client work.
+
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
 - Report the first made-up-screens test on `/projects/agentic-endpoint-orchestration/`: the watcher failed its preset stop
