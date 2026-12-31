@@ -1,7 +1,7 @@
 {
   "site": "https://overkillhill.com",
   "generated": "static",
-  "count": 231,
+  "count": 232,
   "entries": [
     {
       "url": "/",
@@ -2464,6 +2464,7 @@
         "About the project",
         "Open canon, not open chaos",
         "GitHub stays backstage",
+        "What exists, and what still needs proof",
         "The rules the platform runs on",
         "Trust and momentum first, monetization last",
         "The stories and ideas already on the shelf",
@@ -2472,6 +2473,7 @@
         "Branches and alternate continuities",
         "A governed canon",
         "A provenance record",
+        "One scene, two good endings",
         "Start with the person, not the prose.",
         "Assist without taking authorship.",
         "Keep provenance visible.",
@@ -2482,6 +2484,15 @@
         "Biases as Constants"
       ],
       "body": "Availability: Published project. Maturity: Static Author App prototype; service operations separate. Evidence: Source description only. Delivery: unknown. overkillhill.com / projects / telling-forward Telling Forward A voice-first storytelling prototype where authors open storyworlds and contributors build clearly attributed branches. Static Author App prototype; service operations separate. Operation unverified. Status and source Availability: Published project. Maturity: Static Author App prototype; service operations separate. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-09-07)."
+    },
+    {
+      "url": "/projects/telling-forward/#built-so-far",
+      "title": "What exists, and what still needs proof — Telling Forward | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Built So Far What exists, and what still needs proof Most of the pieces are in the repository. That isn't the same as a service people can use, so this table keeps the two apart.",
+      "headings": [],
+      "body": "Built So Far What exists, and what still needs proof Most of the pieces are in the repository. That isn't the same as a service people can use, so this table keeps the two apart. It follows the project's own records as of December 31, 2026. Piece Where it stands Author App In the repository: a concept board, scene writing, submissions and steward review. Only the screens are public. Reader In the repository. No public address is recorded. Voice capture Recording and transcription are in the code. They need the service to run. GitHub connection Passed a read and write check against a private test storyworld in August 2026. Steward review Tried in August 2026 with a made-up change. GitHub blocked the merge until a steward reviewed it.",
+      "parent": "/projects/telling-forward/"
     },
     {
       "url": "/projects/telling-forward/#companion-writings",
@@ -2498,7 +2509,7 @@
       "category": "Project",
       "description": "How It Works GitHub stays backstage Telling Forward runs on real Git mechanics: a storyworld is a repository, a contribution is a pull request, canon is what's merged.",
       "headings": [],
-      "body": "How It Works GitHub stays backstage Telling Forward runs on real Git mechanics: a storyworld is a repository, a contribution is a pull request, canon is what's merged. But the person telling the story is never asked to know that. The founder has said plainly that he only recently learned what a pull request actually was, and the target contributor is expected to know even less. So the platform keeps one vocabulary backstage and shows a different one to everyone writing. Backstage (GitHub) What a contributor sees Repository The storyworld Branch Your story path Commit Saved moment Pull request Submit your scene Merge Accepted into canon Issue or comment Story note or editor feedback A submission moves through six real states on its way to canon, and the app is expected to surface all six…",
+      "body": "How It Works GitHub stays backstage Telling Forward runs on real Git mechanics: a storyworld is a repository, a contribution is a pull request, canon is what's merged. But the person telling the story is never asked to know that. The target contributor isn't expected to know what a pull request is, so the platform keeps one vocabulary backstage and shows a different one to everyone writing. Backstage (GitHub) What a contributor sees Repository The storyworld Branch Your story path Commit Saved moment Pull request Submit your scene Merge Accepted into canon Issue or comment Story note or editor feedback One scene, two good endings Every submission has one of six review states.",
       "parent": "/projects/telling-forward/"
     },
     {
@@ -2523,18 +2534,18 @@
       "url": "/projects/telling-forward/#principles",
       "title": "The rules the platform runs on — Telling Forward | OverKill Hill P³™",
       "category": "Project",
-      "description": "Working Principles The rules the platform runs on 1 Start with the person, not the prose. A contribution may begin as speech, memory, an outline, or just a question: never a required blank page.",
+      "description": "Working Principles The rules the platform runs on These six come from the ten working principles in the mission . 1 Start with the person, not the prose.",
       "headings": [],
-      "body": "Working Principles The rules the platform runs on 1 Start with the person, not the prose. A contribution may begin as speech, memory, an outline, or just a question: never a required blank page. 2 Assist without taking authorship. Agents may transform, organize, and flag a contribution. Contributors approve what actually represents their intent. 3 Keep provenance visible. Every accepted contribution retains its source, its contributor credit, and its review history, in full. 4 Separate canon from possibility. An alternate path can be worth reading without being the originating author's canon. The interface has to make that difference obvious. 5 Give every world a steward. Each shared world needs one identified person responsible for its permissions, its canon policy, and its moderation.",
+      "body": "Working Principles The rules the platform runs on These six come from the ten working principles in the mission . 1 Start with the person, not the prose. A contribution may begin as speech, memory, an outline, or just a question: never a required blank page. 2 Assist without taking authorship. Agents may transform, organize, and flag a contribution. Contributors approve what actually represents their intent. 3 Keep provenance visible. Every accepted contribution should keep its source, its contributor credit, and its review history. 4 Separate canon from possibility. An alternate path can be worth reading without being the originating author's canon. The interface has to make that difference obvious. 5 Give every world a steward.",
       "parent": "/projects/telling-forward/"
     },
     {
       "url": "/projects/telling-forward/#related-resources",
       "title": "Related Resources — Telling Forward | OverKill Hill P³™",
       "category": "Project",
-      "description": "Related The Mission ↗ Content & story rights ↗ Magnus Progenitor Saga Biases as Constants Skillz Forge All OverKill Hill Projects",
+      "description": "Related The Mission ↗ Content & story rights ↗ ReFolDec, the sibling project on how ideas become stories ↗ Magnus Progenitor Saga Biases as Constants Skillz Forge All OverKill Hill Projects",
       "headings": [],
-      "body": "Related The Mission ↗ Content & story rights ↗ Magnus Progenitor Saga Biases as Constants Skillz Forge All OverKill Hill Projects",
+      "body": "Related The Mission ↗ Content & story rights ↗ ReFolDec, the sibling project on how ideas become stories ↗ Magnus Progenitor Saga Biases as Constants Skillz Forge All OverKill Hill Projects",
       "parent": "/projects/telling-forward/"
     },
     {
@@ -2543,7 +2554,7 @@
       "category": "Project",
       "description": "The Staged Path Trust and momentum first, monetization last Every stage after the first is explicitly gated on the one before it earning its keep.",
       "headings": [],
-      "body": "The Staged Path Trust and momentum first, monetization last Every stage after the first is explicitly gated on the one before it earning its keep. Nothing here jumps ahead to a business model before there's a storyworld worth protecting. ▶ Invite a Small Set of Authors Active A small set of authors open bounded portions of original worlds. The GitHub-native fast path, the storyworld repository shape, and the manuscript-ingestion pipeline are being built against this stage right now. ○ Readers Explore, Contributors Extend Planned Readers explore paths and approved contributors extend them, through the frontstage vocabulary above rather than raw GitHub mechanics.",
+      "body": "The Staged Path Trust and momentum first, monetization last Every stage after the first is explicitly gated on the one before it earning its keep. Nothing here jumps ahead to a business model before there's a storyworld worth protecting. ▶ Invite a Small Set of Authors In Build A small set of authors will open bounded portions of original worlds. The storyworld template, the review flow, and manuscript intake are being built for this stage. The project's records don't show an outside author using them yet. ○ Readers Explore, Contributors Extend Planned Readers explore paths and approved contributors extend them, through the frontstage vocabulary above rather than raw GitHub mechanics.",
       "parent": "/projects/telling-forward/"
     },
     {
