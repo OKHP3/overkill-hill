@@ -13,7 +13,7 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Stop claiming that every Council model scored itself lower than the architect did. The article no longer treats that as
   reproducible.
 - Give the page a 1200 by 630 share image with accurate alt text, and stop loading Mermaid on a page with no diagrams. The
-  shared content security policy is regenerated on every page as a result.
+  standard content security policy is regenerated on the pages that share it. Inline links on the page are now visibly links.
 
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
