@@ -8465,20 +8465,27 @@ html[data-responsive-qa-text-spacing="true"]
     max-width: 7.5rem;
   }
 
-  .askjamie-main.askjamie-brandguard-page .askjamie-breadcrumb .breadcrumb-label {
+  :where(.askjamie-main).askjamie-brandguard-page .askjamie-breadcrumb .breadcrumb-label {
+    min-width: 15.25rem;
+  }
+
+  :where(html:not([data-brandguard-fonts="google"])) .askjamie-main.askjamie-brandguard-page .askjamie-breadcrumb .breadcrumb-label {
     min-width: min(15.25rem, 100%);
   }
 
   /* Enlarged text can outgrow the hero even above the compact layout. */
-  .askjamie-main.askjamie-brandguard-page .askjamie-breadcrumb .breadcrumb-label,
-  .askjamie-main:has(.brandguard-demo-notice) .askjamie-breadcrumb .breadcrumb-label {
+  :where(html:not([data-brandguard-fonts="google"])) .askjamie-main.askjamie-brandguard-page .askjamie-breadcrumb .breadcrumb-label,
+  :where(html:not([data-brandguard-fonts="google"])) .askjamie-main:has(.brandguard-demo-notice) .askjamie-breadcrumb .breadcrumb-label {
     max-width: 100%;
     white-space: normal;
     overflow-wrap: anywhere;
   }
 }
 
-/* BrandGuard pages on narrow phones: full-width actions and visible focus. */
+/* AskJamie's current pages load Google Fonts and say so with
+   <html data-brandguard-fonts="google">. The rules below hold their line counts
+   steady while those fonts arrive. Without that attribute, the local font policy
+   near the end of this file applies and cancels them. */
 @media (max-width: 340px) {
   .askjamie-main:is(.askjamie-brandguard-page, .brandguard-lvmh-page, .brandguard-bfs-page)
     .site-header.nav-open .primary-nav a[href]:focus-visible {
@@ -8502,6 +8509,8 @@ html[data-responsive-qa-text-spacing="true"]
     justify-content: center;
     width: 100%;
     max-width: 100%;
+    height: 6.5rem;
+    min-height: 6.5rem;
     padding: 0.7rem 1.4rem;
     font-size: 0.95rem;
     font-weight: 600;
@@ -8519,6 +8528,20 @@ html[data-responsive-qa-text-spacing="true"]
     position: relative;
     z-index: 1;
   }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-breadcrumb .breadcrumb-label,
+  .askjamie-main:has(.brandguard-demo-notice) .askjamie-breadcrumb .breadcrumb-label {
+    flex: 1 1 100%;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-breadcrumb .breadcrumb-separator,
+  .askjamie-main:has(.brandguard-demo-notice) .askjamie-breadcrumb .breadcrumb-separator {
+    display: none;
+  }
+
 }
 
 @media (forced-colors: active) and (max-width: 340px) {
@@ -8531,6 +8554,26 @@ html[data-responsive-qa-text-spacing="true"]
 }
 
 @media (min-width: 341px) and (max-width: 370px) {
+  /* Reserve the fallback breadcrumb's extra line so font loading cannot move the hero. */
+  .askjamie-main.askjamie-brandguard-page .askjamie-breadcrumb,
+  .askjamie-main:has(.brandguard-demo-notice) .askjamie-breadcrumb {
+    min-height: 14.6rem;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-breadcrumb .breadcrumb-label,
+  .askjamie-main:has(.brandguard-demo-notice) .askjamie-breadcrumb .breadcrumb-label {
+    flex: 1 1 100%;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-breadcrumb .breadcrumb-separator,
+  .askjamie-main:has(.brandguard-demo-notice) .askjamie-breadcrumb .breadcrumb-separator {
+    display: none;
+  }
+
   .askjamie-main[class*="brandguard"] .askjamie-breadcrumb a:focus-visible,
   .askjamie-main:has(.brandguard-demo-notice) .askjamie-breadcrumb a:focus-visible {
     outline: 3px solid var(--color-accent, #2d6f7e);
@@ -8541,16 +8584,519 @@ html[data-responsive-qa-text-spacing="true"]
   }
 }
 
+/* Keep longer BrandGuard breadcrumb labels inside the viewport at the
+   400px/401px edges when only system fallback fonts are available. */
+@media (min-width: 400px) and (max-width: 401px) {
+  .askjamie-main[class*="brandguard"] .askjamie-breadcrumb {
+    min-height: 14.54rem;
+  }
+
+  .askjamie-main[class*="brandguard"] .askjamie-breadcrumb .breadcrumb-label {
+    flex: 1 1 100%;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .askjamie-main[class*="brandguard"] .askjamie-breadcrumb .breadcrumb-separator {
+    display: none;
+  }
+}
+
+/* At 360px, keep fallback and deferred BrandGuard text on the same line counts
+   without applying the 390px-specific tracking across narrower phone widths. */
+@media (min-width: 350px) and (max-width: 370px) {
+  /* Reserve the loaded font's line counts across narrower system fallbacks. */
+  .askjamie-main.askjamie-brandguard-page .capability-transition > p:nth-of-type(2) {
+    min-height: 9.6rem;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .capability-transition > p:last-of-type {
+    min-height: 3.2rem;
+  }
+
+  .askjamie-main.brandguard-lvmh-page .capability-transition > p:last-of-type {
+    min-height: 3.2rem;
+  }
+
+  .askjamie-main.brandguard-lvmh-page .askjamie-hero-copy .hero-tagline {
+    min-height: 4.8rem;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .capability-transition h2 {
+    letter-spacing: -0.05em;
+  }
+
+  .askjamie-main:has(.brandguard-demo-notice) .capability-transition h2 {
+    letter-spacing: -0.05em;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy h1 {
+    letter-spacing: -0.08em;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy .hero-subtitle {
+    font-size: 1rem;
+    letter-spacing: -1.25px;
+  }
+
+  .askjamie-main:has(.brandguard-demo-notice) .askjamie-hero-copy h1 {
+    font-size: 1.75rem;
+    letter-spacing: 0.5px;
+  }
+
+  .askjamie-main:has(.brandguard-demo-notice) .askjamie-hero-copy .hero-subtitle {
+    font-size: 0.97rem;
+    letter-spacing: -1.1px;
+  }
+
+  /* Reserve the taller BFS line counts across system and branded fonts. */
+  .askjamie-main.brandguard-bfs-page .capability-transition > p:last-of-type {
+    min-height: 2lh;
+  }
+
+  .askjamie-main.brandguard-bfs-page .askjamie-hero-copy .hero-subtitle,
+  .askjamie-main.brandguard-bfs-page .askjamie-hero-copy .hero-tagline {
+    min-height: 5lh;
+  }
+
+  /* Reserve only line counts that the 360px browser measurements showed
+     changing between system fallbacks and the loaded BrandGuard fonts. */
+  .askjamie-main:has(.brandguard-demo-notice) .capability-transition > p:last-of-type {
+    min-height: 2lh;
+  }
+
+  .askjamie-main.brandguard-case-costco .site-header {
+    min-height: 11.37rem;
+  }
+
+  .askjamie-main.brandguard-case-lego .askjamie-hero-copy .hero-tagline {
+    min-height: 4lh;
+  }
+
+  .askjamie-main.coke-brandguard .askjamie-hero-copy .hero-tagline,
+  .askjamie-main.brandguard-case-discount-tire .askjamie-hero-copy .hero-tagline {
+    min-height: 5lh;
+  }
+
+  .askjamie-main.brandguard-case-ping .askjamie-hero-copy .hero-tagline,
+  .askjamie-main.brandguard-case-dollar-general .askjamie-hero-copy .hero-tagline {
+    min-height: 7lh;
+  }
+
+  .askjamie-main.brandguard-case-dollar-general .askjamie-hero-copy .hero-subtitle {
+    min-height: 2lh;
+  }
+
+  .askjamie-main.brandguard-case-lego .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-case-hershey .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-case-discount-tire .askjamie-hero-copy h1 {
+    min-height: 3lh;
+  }
+
+  .askjamie-main.brandguard-starbucks .askjamie-hero-copy h1,
+  .askjamie-main.coke-brandguard .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-case-costco .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-case-scheels .askjamie-hero-copy h1 {
+    min-height: 2lh;
+  }
+
+  .askjamie-main.brandguard-case-lego .askjamie-hero-copy .hero-subtitle,
+  .askjamie-main.brandguard-starbucks .askjamie-hero-copy .hero-subtitle,
+  .askjamie-main.coke-brandguard .askjamie-hero-copy .hero-subtitle {
+    min-height: 6lh;
+  }
+
+  .askjamie-main.brandguard-case-hershey .askjamie-hero-copy .hero-subtitle {
+    min-height: 8lh;
+  }
+
+  .askjamie-main.brandguard-case-mathews-archery .askjamie-hero-copy .hero-subtitle,
+  .askjamie-main.brandguard-case-scheels .askjamie-hero-copy .hero-subtitle {
+    min-height: 7lh;
+  }
+
+  .askjamie-main.brandguard-case-brooks-running .askjamie-hero-copy .hero-tagline {
+    min-height: 8lh;
+  }
+
+  .askjamie-main.brandguard-case-costco .askjamie-hero-copy .hero-tagline {
+    min-height: 7lh;
+  }
+
+  /* The Coca-Cola quotation loses one fallback line when Kalam loads. */
+  .askjamie-main.coke-brandguard .manifesto-blockquote {
+    min-height: 3lh;
+  }
+}
+
+/* Reserve the tallest fallback line counts at 390px so deferred font loading
+   cannot change the measured BrandGuard hero geometry. */
+@media (min-width: 381px) and (max-width: 400px) {
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy .hero-subtitle {
+    min-height: 6lh;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .capability-transition > p:nth-of-type(2) {
+    letter-spacing: -0.005em;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy h1 {
+    letter-spacing: -0.03em;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy .hero-subtitle {
+    letter-spacing: -0.04em;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy .hero-tagline,
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy .askjamie-hero-tagline {
+    letter-spacing: -0.04em;
+  }
+
+  .askjamie-main.coke-brandguard .site-header,
+  .askjamie-main.brandguard-case-dollar-general .site-header,
+  .askjamie-main.brandguard-case-costco .site-header {
+    min-height: 11.37rem;
+  }
+
+  .askjamie-main.brandguard-case-lego .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-case-discount-tire .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-case-hershey .askjamie-hero-copy h1 {
+    min-height: 3lh;
+  }
+
+  .askjamie-main.brandguard-starbucks .askjamie-hero-copy h1,
+  .askjamie-main.coke-brandguard .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-case-costco .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-case-scheels .askjamie-hero-copy h1 {
+    min-height: 2lh;
+  }
+
+  .askjamie-main.brandguard-case-lego .askjamie-hero-copy .hero-subtitle,
+  .askjamie-main.brandguard-starbucks .askjamie-hero-copy .hero-subtitle,
+  .askjamie-main.coke-brandguard .askjamie-hero-copy .hero-subtitle {
+    min-height: 6lh;
+  }
+
+  .askjamie-main.brandguard-case-mathews-archery .askjamie-hero-copy .hero-subtitle,
+  .askjamie-main.brandguard-case-scheels .askjamie-hero-copy .hero-subtitle {
+    min-height: 7lh;
+  }
+
+  .askjamie-main.brandguard-case-costco .askjamie-hero-copy .hero-subtitle {
+    min-height: 2lh;
+  }
+
+  /* Preserve fallback wraps that change after Kalam loads at 400px. */
+  .askjamie-main.brandguard-case-costco .askjamie-hero-copy .hero-tagline {
+    min-height: 6lh;
+  }
+
+  .askjamie-main.brandguard-case-dollar-general .askjamie-hero-copy .hero-subtitle {
+    min-height: 2lh;
+  }
+
+  .askjamie-main.brandguard-case-dollar-general .askjamie-hero-copy .hero-tagline {
+    min-height: 6lh;
+  }
+
+  .askjamie-main.brandguard-case-hershey .askjamie-hero-copy .hero-subtitle {
+    min-height: 8lh;
+  }
+
+  .askjamie-main.brandguard-case-hershey .askjamie-hero-copy .hero-tagline {
+    min-height: 5lh;
+  }
+
+  .askjamie-main.brandguard-case-brooks-running .askjamie-hero-copy .hero-tagline,
+  .askjamie-main.brandguard-case-ping .askjamie-hero-copy .hero-tagline {
+    min-height: 6lh;
+  }
+
+  .askjamie-main.brandguard-case-mathews-archery .askjamie-hero-copy .hero-tagline {
+    min-height: 3lh;
+  }
+
+  .askjamie-main.coke-brandguard .manifesto-blockquote {
+    min-height: 3lh;
+  }
+}
+
+/* Preserve the two fallback subtitle lines measured at 350px. */
+@media (min-width: 350px) and (max-width: 350px) {
+  .askjamie-main.brandguard-case-costco .askjamie-hero-copy .hero-subtitle {
+    min-height: 2lh;
+  }
+}
+
+/* Reserve only the line counts measured at the 350px edge. */
+@media (min-width: 350px) and (max-width: 355px) {
+  .askjamie-main.brandguard-bfs-page .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-lvmh-page .capability-transition > p:nth-of-type(2) {
+    min-height: 7lh;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-bfs-page .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-case-lego .askjamie-hero-copy h1 {
+    min-height: 4lh;
+  }
+
+  .askjamie-main.brandguard-starbucks .askjamie-hero-copy .hero-tagline {
+    min-height: 8lh;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy .hero-subtitle {
+    min-height: 6lh;
+  }
+
+  .askjamie-main.brandguard-lvmh-page .askjamie-hero-copy h1 {
+    min-height: 2lh;
+  }
+}
+
+/* The first width outside the 350–355px reservations exposed two fallback
+   wraps: the hub subtitle and BFS heading. Keep those measured blocks steady. */
+@media (min-width: 356px) and (max-width: 356px) {
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy .hero-subtitle {
+    min-height: 6lh;
+  }
+}
+
+/* The BFS heading keeps its four-line fallback reservation through 359px. */
+@media (min-width: 356px) and (max-width: 359px) {
+  .askjamie-main.brandguard-bfs-page .askjamie-hero-copy h1 {
+    min-height: 4lh;
+  }
+}
+
+/* LVMH and BFS transition copy loses one fallback line at 364px. */
+@media (min-width: 364px) and (max-width: 364px) {
+  .askjamie-main.brandguard-bfs-page .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-lvmh-page .capability-transition > p:nth-of-type(2) {
+    min-height: 7lh;
+  }
+}
+
+/* Keep the measured seven-line fallback transition copy and BFS headline
+   from shortening when branded fonts load at the 370px edge. */
+@media (min-width: 365px) and (max-width: 370px) {
+  .askjamie-main.brandguard-bfs-page .askjamie-hero-copy h1 {
+    min-height: 3lh;
+  }
+
+  .askjamie-main.brandguard-bfs-page .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-lvmh-page .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-case-lego .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-starbucks .capability-transition > p:nth-of-type(2),
+  .askjamie-main.coke-brandguard .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-case-brooks-running .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-case-costco .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-case-discount-tire .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-case-dollar-general .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-case-hershey .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-case-mathews-archery .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-case-ping .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-case-scheels .capability-transition > p:nth-of-type(2) {
+    min-height: 7lh;
+  }
+}
+
+/* Reserve only fallback wraps measured on the outer 349px edge. */
+@media (min-width: 349px) and (max-width: 349px) {
+  .askjamie-main.askjamie-brandguard-page .capability-transition > h2,
+  .askjamie-main.brandguard-lvmh-page .capability-transition > h2,
+  .askjamie-main.brandguard-bfs-page .capability-transition > h2 {
+    min-height: 2lh;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy h1 {
+    min-height: 4lh;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy .hero-subtitle {
+    min-height: 7lh;
+  }
+
+  .askjamie-main.brandguard-lvmh-page .askjamie-hero-copy h1 {
+    min-height: 2lh;
+  }
+}
+
+/* Keep the transition panel and measured hero wraps stable at 371px. */
+@media (min-width: 371px) and (max-width: 371px) {
+  .askjamie-main.askjamie-brandguard-page .capability-transition > h2,
+  .askjamie-main.brandguard-lvmh-page .capability-transition > h2,
+  .askjamie-main.brandguard-bfs-page .capability-transition > h2 {
+    min-height: 2lh;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .capability-transition > p:nth-of-type(2) {
+    min-height: 6lh;
+  }
+
+  .askjamie-main.brandguard-lvmh-page .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-bfs-page .capability-transition > p:nth-of-type(2) {
+    min-height: 7lh;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .capability-transition > p:nth-of-type(3),
+  .askjamie-main.brandguard-lvmh-page .capability-transition > p:nth-of-type(3),
+  .askjamie-main.brandguard-bfs-page .capability-transition > p:nth-of-type(3) {
+    min-height: 2lh;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-bfs-page .askjamie-hero-copy h1 {
+    min-height: 4lh;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy .hero-subtitle {
+    min-height: 6lh;
+  }
+
+  .askjamie-main.brandguard-bfs-page .askjamie-hero-copy .hero-subtitle {
+    min-height: 3lh;
+  }
+
+  .askjamie-main.brandguard-lvmh-page .askjamie-hero-copy h1 {
+    min-height: 2lh;
+  }
+
+  .askjamie-main.brandguard-lvmh-page .askjamie-hero-copy .hero-tagline {
+    min-height: 3lh;
+  }
+}
+
+/* Case-study copy uses an active Google Fonts stylesheet. Match fallback line
+   counts before those faces load so each measured hero keeps its geometry. */
+@media (min-width: 381px) and (max-width: 400px) {
+  .askjamie-main:has(.brandguard-demo-notice) .askjamie-hero-copy h1 {
+    font-size: 2.125rem;
+    letter-spacing: -0.04em;
+  }
+
+  /* Preserve the BFS fallback heading's three lines when Baloo 2 loads. */
+  .askjamie-main.brandguard-bfs-page .askjamie-hero-copy h1 {
+    min-height: 3lh;
+  }
+
+  .askjamie-main:has(.brandguard-demo-notice) .askjamie-hero-copy .hero-subtitle {
+    font-size: 1rem;
+    letter-spacing: -0.04em;
+  }
+
+  .askjamie-main:has(.brandguard-demo-notice) .askjamie-hero-copy .hero-tagline {
+    letter-spacing: -0.04em;
+  }
+}
+
+/* The 401px layout leaves the 390px tracking band; reserve only the measured
+   fallback wraps at this edge so the loaded BrandGuard fonts do not move copy. */
+@media (min-width: 401px) and (max-width: 401px) {
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy .hero-subtitle {
+    min-height: 6lh;
+  }
+
+  .askjamie-main.brandguard-bfs-page .askjamie-hero-copy h1 {
+    min-height: 4lh;
+  }
+
+  .askjamie-main.brandguard-case-lego .askjamie-hero-copy h1 {
+    min-height: 4lh;
+  }
+
+  .askjamie-main.brandguard-bfs-page .askjamie-hero-copy .hero-subtitle {
+    min-height: 3lh;
+  }
+
+  .askjamie-main.brandguard-starbucks .askjamie-hero-copy .hero-subtitle {
+    min-height: 6lh;
+  }
+
+  .askjamie-main.brandguard-starbucks .askjamie-hero-copy .hero-tagline,
+  .askjamie-main.brandguard-case-brooks-running .askjamie-hero-copy .hero-tagline {
+    min-height: 7lh;
+  }
+
+  .askjamie-main.coke-brandguard .site-header,
+  .askjamie-main.brandguard-case-dollar-general .site-header {
+    min-height: 11.37rem;
+  }
+
+  .askjamie-main.coke-brandguard .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-case-costco .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-case-scheels .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-lvmh-page .askjamie-hero-copy h1 {
+    min-height: 2lh;
+  }
+
+  .askjamie-main.coke-brandguard .askjamie-hero-copy .hero-subtitle {
+    min-height: 7lh;
+  }
+
+  .askjamie-main.coke-brandguard .askjamie-hero-copy .hero-tagline {
+    min-height: 4lh;
+  }
+
+  .askjamie-main.brandguard-case-costco .askjamie-hero-copy .hero-tagline,
+  .askjamie-main.brandguard-case-dollar-general .askjamie-hero-copy .hero-tagline {
+    min-height: 6lh;
+  }
+
+  .askjamie-main.brandguard-case-discount-tire .askjamie-hero-copy h1 {
+    min-height: 3lh;
+  }
+
+  .askjamie-main.brandguard-case-discount-tire .askjamie-hero-copy .hero-tagline {
+    min-height: 5lh;
+  }
+
+  .askjamie-main.brandguard-case-hershey .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-case-mathews-archery .askjamie-hero-copy h1 {
+    min-height: 3lh;
+  }
+
+  .askjamie-main.brandguard-case-hershey .askjamie-hero-copy .hero-subtitle {
+    min-height: 8lh;
+  }
+
+  .askjamie-main.brandguard-case-hershey .askjamie-hero-copy .hero-tagline {
+    min-height: 5lh;
+  }
+
+  .askjamie-main.brandguard-case-mathews-archery .askjamie-hero-copy .hero-subtitle {
+    min-height: 7lh;
+  }
+
+  .askjamie-main.brandguard-case-mathews-archery .askjamie-hero-copy .hero-tagline {
+    min-height: 3lh;
+  }
+
+  .askjamie-main.brandguard-case-scheels .askjamie-hero-copy .hero-subtitle {
+    min-height: 7lh;
+  }
+
+  .askjamie-main.brandguard-lvmh-page .askjamie-hero-copy .hero-subtitle {
+    min-height: 4lh;
+  }
+
+  .askjamie-main.brandguard-lvmh-page .askjamie-hero-copy .hero-tagline {
+    min-height: 3lh;
+  }
+}
+
 /* Give long BrandGuard labels their own line across compact phone widths. */
 @media (max-width: 401px) {
-  .askjamie-main.askjamie-brandguard-page .askjamie-breadcrumb .breadcrumb-label,
-  .askjamie-main:has(.brandguard-demo-notice) .askjamie-breadcrumb .breadcrumb-label {
+  :where(html:not([data-brandguard-fonts="google"])) .askjamie-main.askjamie-brandguard-page .askjamie-breadcrumb .breadcrumb-label,
+  :where(html:not([data-brandguard-fonts="google"])) .askjamie-main:has(.brandguard-demo-notice) .askjamie-breadcrumb .breadcrumb-label {
     flex: 1 1 100%;
     min-width: 0;
   }
 
-  .askjamie-main.askjamie-brandguard-page .askjamie-breadcrumb .breadcrumb-separator,
-  .askjamie-main:has(.brandguard-demo-notice) .askjamie-breadcrumb .breadcrumb-separator {
+  :where(html:not([data-brandguard-fonts="google"])) .askjamie-main.askjamie-brandguard-page .askjamie-breadcrumb .breadcrumb-separator,
+  :where(html:not([data-brandguard-fonts="google"])) .askjamie-main:has(.brandguard-demo-notice) .askjamie-breadcrumb .breadcrumb-separator {
     display: none;
   }
 }
@@ -9148,6 +9694,62 @@ html .capability-transition-dialog .hero-eyebrow { color: var(--color-muted); }
   }
 }
 
+/* Reserve the line counts measured in the Mac tablet and 320px font review. */
+@media (max-width: 320px) {
+  .askjamie-main.brandguard-case-dollar-general .askjamie-hero-copy .hero-tagline,
+  .askjamie-main.brandguard-case-ping .askjamie-hero-copy .hero-tagline {
+    min-height: 8lh;
+  }
+
+  .askjamie-main.brandguard-case-mathews-archery .askjamie-hero-copy .hero-tagline {
+    min-height: 4lh;
+  }
+}
+
+@media (min-width: 356px) and (max-width: 375px) {
+  .askjamie-main.brandguard-case-costco .askjamie-hero-copy .hero-subtitle {
+    min-height: 2lh;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 899px) {
+  .askjamie-main.brandguard-case-scheels .askjamie-hero-copy .hero-tagline {
+    min-height: 2lh;
+  }
+}
+/* Preserve line counts observed in the October 22 Mac font review. */
+@media (min-width: 355px) and (max-width: 358px) {
+  .askjamie-main[class*="brandguard"] .capability-transition > p:nth-of-type(2) {
+    min-height: 7lh;
+  }
+}
+@media (min-width: 355px) and (max-width: 355px) {
+  .askjamie-main.brandguard-case-costco .askjamie-hero-copy .hero-subtitle {
+    min-height: 2lh;
+  }
+}
+@media (min-width: 361px) and (max-width: 364px) {
+  .askjamie-main.brandguard-bfs-page .askjamie-hero-copy h1 {
+    min-height: 3lh;
+  }
+}
+@media (min-width: 371px) and (max-width: 371px) {
+  .askjamie-main.brandguard-bfs-page .askjamie-hero-copy .hero-tagline {
+    min-height: 5lh;
+  }
+}
+@media (min-width: 900px) and (max-width: 900px) {
+  .askjamie-main.coke-brandguard .askjamie-hero-copy .hero-tagline {
+    min-height: 4lh;
+  }
+}
+@media (min-width: 356px) and (max-width: 356px),
+       (min-width: 401px) and (max-width: 401px) {
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy .hero-subtitle {
+    min-height: 6lh;
+  }
+}
+
 /* Let enlarged AskJamie text reflow instead of sizing grids to long words. */
 .askjamie-main .brandguard-case-card { display: block; height: 100%; color: inherit; text-decoration: none; }
 .askjamie-main .brandguard-case-card:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
@@ -9187,6 +9789,7 @@ html[data-theme="light"] .askjamie-main .site-footer h4 { color: var(--color-fg)
 }
 
 /* Keep BrandGuard fallback visible when local fonts miss the first frame. */
+:where(html:not([data-brandguard-fonts="google"]))
 .askjamie-main:is(.askjamie-brandguard-page, .brandguard-bfs-page,
   .brandguard-lvmh-page, :has(.brandguard-demo-notice)) {
   --brandguard-system: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -9225,13 +9828,22 @@ html[data-theme="light"] .askjamie-main .site-footer h4 { color: var(--color-fg)
     letter-spacing: 0.01em;
   }
 
-  & :is(.hero-tagline, .askjamie-hero-tagline, .capability-transition h2) {
+  & :is(.hero-tagline, .askjamie-hero-tagline, .capability-transition h2),
+  & .askjamie-hero-copy :is(.hero-tagline, .askjamie-hero-tagline),
+  & .capability-transition > p:nth-of-type(n) {
     letter-spacing: normal;
   }
 
   & .askjamie-hero-copy :is(h1, .hero-subtitle, .hero-tagline),
-  & .capability-transition > p {
+  & .capability-transition > :is(h2, p:nth-of-type(n)),
+  & .askjamie-breadcrumb,
+  & .manifesto-blockquote {
     min-height: 0;
+  }
+
+  & .askjamie-hero-copy .hero-actions > a {
+    height: auto;
+    min-height: 44px;
   }
 
   & .site-header {
