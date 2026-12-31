@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "record": "bpmn-keyword-correction",
+  "date": "2026-12-31",
+  "source_locale": "en-US",
+  "source_path": "projects/index.html",
+  "source_sha256": "794f6cbd0040364af30abbec501d6a4931cdd45325e04436d00e819ccac61baa",
+  "scope": "Replace the retired diagram keyword bpmn-beta with process-map on the BPMN for Mermaid card. English and the two regional drafts changed on December 30, 2026; these three pages were missed. The Spanish sentence also takes the formal address, like the rest of that page. No other wording changed.",
+  "review": {
+    "method": "Keyword compared with the English card. A code identifier is not translated.",
+    "native_or_human": false,
+    "baseline_adopted": false
+  },
+  "pages": [
+    {
+      "locale": "fr",
+      "target_path": "fr/projects/index.html",
+      "target_sha256": "2292b33ab99e0c04eb3bf2840abec6ba8aa5ac26321b3689d5d8a7f5ba27fa13",
+      "unit": "Décrivez un processus en <code>process-map</code>"
+    },
+    {
+      "locale": "de",
+      "target_path": "de/projects/index.html",
+      "target_sha256": "47630036ee170b5339578f91d580d429c9347f1ab5a6742e8acfd6bc06e08b18",
+      "unit": "Beschreiben Sie einen Prozess in <code>process-map</code>"
+    },
+    {
+      "locale": "es",
+      "target_path": "es/projects/index.html",
+      "target_sha256": "9d91fb32fd2c4d85924c5d57559fb310653631587609d4235a1a8f134b410b71",
+      "unit": "Escriba un proceso en <code>process-map</code> y previsualícelo"
+    }
+  ]
+}

@@ -115,6 +115,43 @@ const BRAND_THEME_CONFIG = Object.freeze({
   );
 })();
 
+// 1a. Keyboard access to areas that scroll sideways
+// Some browsers skip these in the tab order unless they are focusable. The stop
+// exists only while there is something to scroll. Universe maps are left out:
+// their links already take focus and scroll the map.
+(function () {
+  if (!("ResizeObserver" in window)) return;
+  const areas = document.querySelectorAll(
+    'main pre:not(.universe-diagram), main .diagram-embed-wrap, main div[style*="overflow-x"]'
+  );
+  const names = new Map();
+  const nameFor = (target) => {
+    const heading = target.closest("section, details, .diagram-card, .content-block")
+      ?.querySelector("h2, h3, h4, summary")?.textContent.replace(/[▾▸▼►]/g, "").replace(/\s+/g, " ").trim();
+    const kind = target.matches("pre") ? okhLocaleText("code sample", "exemple de code")
+      : target.querySelector("table") ? okhLocaleText("table", "tableau") : okhLocaleText("diagram", "diagramme");
+    const name = heading ? `${heading}: ${kind}` : kind;
+    const count = (names.get(name) || 0) + 1;
+    names.set(name, count);
+    return `${name}${count > 1 ? ` ${count}` : ""}, ${okhLocaleText("scrollable", "défilement horizontal")}`;
+  };
+  const labels = new WeakMap();
+  const observer = new ResizeObserver((entries) => entries.forEach(({ target }) => {
+    const scrolls = target.scrollWidth > target.clientWidth + 1;
+    const added = target.dataset.scrollStop === "true";
+    if (scrolls && !added && !target.hasAttribute("tabindex") && !target.hasAttribute("role")) {
+      if (!labels.has(target)) labels.set(target, nameFor(target));
+      target.dataset.scrollStop = "true";
+      target.tabIndex = 0;
+      target.setAttribute("role", "group");
+      target.setAttribute("aria-label", labels.get(target));
+    } else if (!scrolls && added && document.activeElement !== target) {
+      ["data-scroll-stop", "tabindex", "role", "aria-label"].forEach((name) => target.removeAttribute(name));
+    }
+  }));
+  areas.forEach((area) => observer.observe(area));
+})();
+
 // 1b. Mermaid text alternatives
 // This runs before deferred Mermaid modules on pages that use inline Mermaid
 // setup, and also covers pages using the shared mermaid-init module.
@@ -122,17 +159,31 @@ const BRAND_THEME_CONFIG = Object.freeze({
   const diagrams = document.querySelectorAll(".mermaid");
   diagrams.forEach((node, index) => {
     if (node.getAttribute("aria-label") || node.getAttribute("aria-describedby")) return;
-    const source = node.textContent.replace(/\s+/g, " ").trim();
-    const labels = [...source.matchAll(/["']([^"']{2,120})["']/g)]
-      .map((match) => match[1].replace(/\\n/g, " "))
+    // Configuration, comments and styling directives are not diagram content.
+    const copy = node.cloneNode(true);
+    copy.querySelectorAll("br").forEach((br) => br.replaceWith(" "));
+    const isClassDiagram = /^\s*classDiagram/m.test(copy.textContent);
+    const source = copy.textContent
+      .replace(/^\s*---[ \t]*\n[\s\S]*?\n[ \t]*---[ \t]*\n/, "")
+      .replace(/%%\{[\s\S]*?\}%%/g, "")
+      .replace(/^\s*(?:%%|(?:classDef|style|linkStyle|click)\s).*$/gm, "")
+      .replace(isClassDiagram ? /$^/ : /^\s*class\s.*$/gm, "")
+      .replace(/<\/?[a-z][^>]*>/gi, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    // Quoted labels first, then plain ones such as A[Label] and -->|label|.
+    const labels = [...source.matchAll(/"([^"]*)"|[[({|]([^"[\](){}|]{2,160})[\])}|]/g)]
+      .map((match) => (match[1] || match[2]).replace(/\\n/g, " ").replace(/\s+/g, " ").trim())
+      .filter((label) => /[\p{L}\p{N}]/u.test(label))
       .filter((label, position, all) => all.indexOf(label) === position)
       .slice(0, 24);
+    const heading = node.closest(".diagram-block, .diagram-card, figure")
+      ?.querySelector("h2, h3, h4, figcaption")?.textContent.trim();
+    const name = [`Diagram ${index + 1}`, heading].filter(Boolean).join(", ");
     node.setAttribute(
       "aria-label",
       node.dataset.diagramLabel
-        || `Diagram ${index + 1}: ${
-          labels.join("; ") || "Diagram source is available in the page markup."
-        }`,
+        || (labels.length ? `${name}: ${labels.join("; ")}` : name),
     );
     node.setAttribute("role", "img");
   });
@@ -302,14 +353,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Leave room for focused links when the Forge announcement wraps at large text sizes.
+  // Keep focus clear of the Forge header.
   if (forgeAnnouncement) {
     const phone = window.matchMedia("(max-width: 599px)");
     const root = document.documentElement;
     const announcement = header.querySelector(".site-specials--okh .site-specials-link");
     const gap = 8; // Focus ring and rounding.
     const updateHeader = () => {
-      // WebKit can move focus to the body between pressing and releasing a link.
+      // WebKit can focus body during a press.
       const keepPosition = window.scrollY > 0 &&
         (root.classList.contains("forge-tall-header") || header.contains(document.activeElement) ||
          (document.activeElement === body && header.querySelector(".nav-open .primary-nav a[href]:active")) ||
@@ -318,7 +369,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const tooTall = header.getBoundingClientRect().height > window.innerHeight / 2;
         root.classList.toggle("forge-tall-header", tooTall);
       }
-      // Measure relative to the header so a prior shift does not affect a second resize.
+      // Ignore any shift from the last resize.
       if (announcement && !root.classList.contains("forge-tall-header")) {
         const box = announcement.getBoundingClientRect();
         const bottom = box.bottom - header.getBoundingClientRect().top;
@@ -332,7 +383,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     updateHeader();
     window.addEventListener("resize", updateHeader);
-    // Use the panel's actual height loss. Window and menu resizes can arrive separately.
+    // Menu and window resizes can arrive separately.
     if (typeof ResizeObserver === "function") {
       for (const menu of header.querySelectorAll(".primary-nav .submenu")) {
         let previousHeight = 0;
@@ -349,7 +400,7 @@ document.addEventListener("DOMContentLoaded", () => {
           const box = item.getBoundingClientRect();
           const ring = 5; // 2px outline and 3px offset
           const overflow = box.bottom + ring - bottom;
-          // Respect intentional scrolling and never move the page.
+          // Preserve manual scrolling.
           if (overflow > 0 && overflow <= lost && box.height + 2 * ring <= bottom - Math.max(0, top)) {
             menu.scrollTop += Math.ceil(overflow);
           }
@@ -359,12 +410,12 @@ document.addEventListener("DOMContentLoaded", () => {
     document.addEventListener("focusin", ({ target }) => {
       if (!header.classList.contains("nav-open") || !target.closest(".site-specials--okh, main")) return;
       dismissMenu?.();
-      // After a canceled press, focus can enter the page without a header focusout.
+      // A canceled press can skip focusout.
       if (target.closest("main") && window.scrollY > 0) updateHeader();
     });
     header.addEventListener("focusout", (event) => {
       if (header.contains(event.relatedTarget)) return;
-      // Switch to the short-window padding before the browser scrolls to the first content link.
+      // Update padding before native scrolling.
       if (event.target === announcement && event.relatedTarget?.closest?.("main")) updateHeader();
       else requestAnimationFrame(updateHeader);
     });
@@ -373,17 +424,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     if (typeof ResizeObserver === "function") new ResizeObserver(updateHeader).observe(header);
 
-    function revealBox(box, top) {
-      const bottom = window.innerHeight - gap;
-      if (box.bottom <= 0 || box.top >= window.innerHeight || box.height > bottom - top) return;
+    function revealBox(box, top, bottom = window.innerHeight - gap, scroller = window) {
+      if (box.height > bottom - top) return;
+      if (scroller === window && (box.bottom <= 0 || box.top >= window.innerHeight)) return;
       if (box.top < top || box.bottom > bottom) {
         const delta = box.top < top ? Math.floor(box.top - top) : Math.ceil(box.bottom - bottom);
-        window.scrollBy({ top: delta, behavior: "instant" });
+        scroller.scrollBy({ top: delta, behavior: "instant" });
       }
     }
 
-    // Reveal the focused announcement before a rapid search shortcut locks scrolling.
-    // After Escape the next Tab can arrive before the header's scroll event.
+    // Tab after Escape can beat the header scroll event.
     announcement?.addEventListener("focus", (event) => {
       updateHeader();
       if (event.relatedTarget?.closest?.(".okh-search-overlay")) return;
@@ -393,22 +443,20 @@ document.addEventListener("DOMContentLoaded", () => {
       revealBox(announcement.getBoundingClientRect(), gap);
     });
 
-    // Tab can leave the second line of a wrapped link below the open menu.
+    // Tab can clip wrapped links.
     const menu = header.querySelector(".primary-nav");
     menu?.addEventListener("focusin", ({ target }) => {
       requestAnimationFrame(() => {
         if (!phone.matches || !header.classList.contains("nav-open") ||
             document.activeElement !== target || !target.matches("a:focus-visible")) return;
-        // WebKit can report the link box a page scroll away from its rendered text.
+        // WebKit can offset the link box from its text.
         const box = target.getBoundingClientRect();
         const range = document.createRange();
         range.selectNodeContents(target);
         const text = range.getBoundingClientRect();
         const link = text.height && (box.top > text.bottom || box.bottom < text.top) ? text : box;
         const panel = menu.getBoundingClientRect();
-        if (link.height + 2 * gap > panel.height) return;
-        if (link.top < panel.top + gap) menu.scrollTop -= Math.ceil(panel.top + gap - link.top);
-        else if (link.bottom > panel.bottom - gap) menu.scrollTop += Math.ceil(link.bottom - panel.bottom + gap);
+        revealBox(link, panel.top + gap, panel.bottom - gap, menu);
       });
     });
 
@@ -417,13 +465,18 @@ document.addEventListener("DOMContentLoaded", () => {
       if (target === okhSearchReturn) return;
       const revision = okhSearchRevision;
       requestAnimationFrame(() => {
-        if (revision !== okhSearchRevision) return;
-        if (target !== document.activeElement || !target.matches(":focus-visible")) return;
-        const top = Math.max(0, header.getBoundingClientRect().bottom) + gap;
-        revealBox(target.getBoundingClientRect(), top);
+        if (revision !== okhSearchRevision || target !== document.activeElement || !target.matches(":focus-visible")) return;
+        const box = target.getBoundingClientRect();
+        const top = Math.max(0, header.getBoundingClientRect().bottom);
+        const toc = target.closest("#toc-widget.toc-follow-active");
+        if (!toc || toc.scrollHeight <= toc.clientHeight) return revealBox(box, top + gap);
+        // Scroll within the visible sidebar, allowing for the focus ring and rounding.
+        const edge = toc.getBoundingClientRect().top + toc.clientTop;
+        revealBox(box, Math.max(top, edge) + 6, Math.min(window.innerHeight, edge + toc.clientHeight) - 6, toc);
       });
     }
     document.querySelector(".site-footer")?.addEventListener("focusin", revealFocus);
+    document.querySelector(".article-sidebar .toc-list")?.addEventListener("focusin", revealFocus);
     document.querySelector(".forge-masthead [data-project-status-disclosure]")
       ?.closest(".forge-masthead").addEventListener("focusin", revealFocus);
   }
@@ -633,13 +686,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Language switcher dropdown (i18n pilot pages only -- the markup only
-  // exists on the four pilot routes and their /fr/, /de/, /es/
-  // equivalents, so this is a no-op everywhere else). Same disclosure
-  // shape as the theme toggle above: a small button shows the current
-  // state (here, the active page's language flag) and a click reveals
-  // the other options. Unlike the theme toggle this doesn't hold its own
-  // state -- each option is a real link to a different page.
+  // Language switcher: a button that reveals links to the same page in other
+  // languages. Only the four translated routes and their locale copies have it.
   document.querySelectorAll(".lang-switch").forEach((wrap) => {
     const toggle = wrap.querySelector(".lang-switch-toggle");
     const menu = wrap.querySelector(".lang-switch-menu");
@@ -650,6 +698,8 @@ document.addEventListener("DOMContentLoaded", () => {
       toggle.setAttribute("aria-expanded", "false");
     };
     const openMenu = () => {
+      // Two open panels would cover each other on a phone.
+      if (header?.classList.contains("nav-open")) dismissMenu?.();
       menu.hidden = false;
       toggle.setAttribute("aria-expanded", "true");
     };
@@ -848,6 +898,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const wide = window.matchMedia("(min-width: 1024px)");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const rail = toc.closest(".sidebar-rail, .manifesto-sidebar");
+  const column = toc.closest(
+    ".mac-body-with-sidebar, .pf-body-with-sidebar, .project-layout, .article-layout, .manifesto-layout"
+  );
   const header = document.querySelector(".site-header");
   const stopBefore = toc.dataset.tocStopBefore
     ? document.getElementById(toc.dataset.tocStopBefore)
@@ -885,7 +938,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const stopMaximum = stopBefore
       ? stopBefore.getBoundingClientRect().top + window.scrollY - 30 - naturalTop - box.height
       : maximum;
-    const upperBound = Math.min(maximum, stopMaximum);
+    // Full-width panels can follow the sidebar's own column, so stay inside it.
+    const columnMaximum = column
+      ? Math.max(0, column.getBoundingClientRect().bottom + window.scrollY - naturalTop - box.height)
+      : maximum;
+    const upperBound = Math.min(maximum, stopMaximum, columnMaximum);
     const target = Math.min(Math.max(0, window.scrollY + centered - naturalTop), upperBound);
     // Preserve the Mac Studio 8%-per-frame feel at 60 Hz on faster displays too.
     const elapsed = previousTime ? Math.min(64, time - previousTime) : 1000 / 60;
@@ -1503,13 +1560,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const btn      = document.createElement("button");
     btn.type       = "button";
     btn.className  = "okh-search-trigger";
-    btn.setAttribute("aria-label", okhLocaleText("Open search (", "Ouvrir la recherche (") + shortcut + ")");
+    btn.setAttribute("aria-label", okhLocaleText("Search ", "Rechercher ") + shortcut);
     btn.innerHTML = (
       '<svg class="okh-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" ' +
         'stroke="currentColor" stroke-width="2" aria-hidden="true">' +
         '<circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />' +
       "</svg>" +
-      '<span class="okh-search-label">' + okhLocaleText("Search", "Rechercher") + '</span>' +
+      '<span class="okh-search-label">' + okhLocaleText("Search", "Rechercher") + '</span> ' +
       '<kbd>' + shortcut + '</kbd>'
     );
     btn.addEventListener("click", (e) => { e.preventDefault(); openFn(btn); });

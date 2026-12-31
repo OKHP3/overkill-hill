@@ -13,14 +13,14 @@
 <span class="tag">Proprietary</span>
 <span class="tag">GitHub-Native</span>
 </div>
-<h1 id="page-title">Telling Forward</h1><p class="hero-sub">A voice-first storytelling prototype where authors open storyworlds and contributors build clearly attributed branches.</p>
+<h1 id="page-title">Telling Forward</h1><p class="hero-sub">A voice-first storytelling prototype, built so authors can open storyworlds and contributors can add clearly attributed branches.</p>
 
 
 
 <div class="hero-ctas">
-<a class="btn btn-primary" href="https://okhp3.github.io/telling-forward/" rel="noopener noreferrer" target="_blank">Visit the Prototype</a>
+<a class="btn btn-primary" href="#built-so-far">See What's Built</a>
+<a class="btn btn-quiet" href="https://okhp3.github.io/telling-forward/" rel="noopener noreferrer" target="_blank">Open the App Preview</a>
 <a class="btn btn-quiet" href="https://github.com/OKHP3/telling-forward" rel="noopener noreferrer" target="_blank">View on GitHub</a>
-<a class="btn btn-quiet" href="https://github.com/OKHP3/telling-forward/blob/main/docs/MISSION.md" rel="noopener noreferrer" target="_blank">Read the Mission</a>
 </div>
 </div>
 <div class="hero-side">
@@ -40,8 +40,11 @@
             GitHub holds the manuscript, the review history, and the provenance record. A custom app is being built so
             that none of it feels like GitHub.
           </p><p>
-            The public prototype is a static Author App deployment. The API, database, authenticated writes,
-            and GitHub-backed service operations are separate surfaces while the invite-only pilot is being built.
+            The public preview is the Author App's screens with no service behind them. Its last recorded update was in
+            August 2026, so it can trail the repository. When checked on
+            December 31, 2026, it opened and then reported that it couldn't load any storyworlds. The service
+            that supplies the stories, sign-in and submissions isn't connected to the preview, and the
+            invite-only pilot is still being built.
           </p></section>
 
 
@@ -87,7 +90,7 @@
 <div aria-hidden="true" class="feature-icon">▤</div>
 <div>
 <h3>A provenance record</h3>
-<p>Every accepted contribution keeps its source, its contributor, and its review history attached, subject to the world's approved rights and restriction policy.</p>
+<p>Every accepted contribution should keep its source, its contributor, and its review history attached, subject to the world's approved rights and restriction policy.</p>
 </div>
 </div>
 </div>
@@ -99,15 +102,15 @@
 <p>
                 Telling Forward runs on real Git mechanics: a storyworld is a repository, a contribution is a
                 pull request, canon is what's merged. But the person telling the story is never asked to know that.
-                The founder has said plainly that he only recently learned what a pull request actually was, and the target contributor is expected to know even less. So the platform keeps one vocabulary
-                backstage and shows a different one to everyone writing.
+                The target contributor isn't expected to know what a pull request is, so the platform keeps one
+                vocabulary backstage and shows a different one to everyone writing.
               </p>
 <div style="overflow-x:auto;">
 <table class="scope-table">
 <thead>
 <tr>
-<th>Backstage (GitHub)</th>
-<th>What a contributor sees</th>
+<th scope="col">Backstage (GitHub)</th>
+<th scope="col">What a contributor sees</th>
 </tr>
 </thead>
 <tbody>
@@ -138,23 +141,112 @@
 </tbody>
 </table>
 </div>
-<p style="margin-top:1.25rem;">
-                A submission moves through six real states on its way to canon, and the app is expected to
-                surface all six rather than a simplified summary:
+<h3 style="margin-top:1.25rem;">One scene, two good endings</h3>
+<p>
+                The design gives a submission six review states. The last two are different endings, not steps in a
+                row: a steward accepts the scene into canon, or publishes it as its own path beside the canon.
               </p>
-<div class="tag-row">
-<span class="tag">Draft</span>
-<span class="tag">Submitted</span>
-<span class="tag">Under review</span>
-<span class="tag">Returned with notes</span>
-<span class="tag tag--accent">Accepted into canon</span>
-<span class="tag tag--accent">Published as alternate path</span>
+<svg aria-describedby="submission-path-description" aria-label="The path of a submitted scene" fill="none" height="340" role="img" viewbox="0 0 300 306" width="100%">
+<g stroke="currentColor" stroke-width="1.5">
+<rect height="36" rx="6" width="130" x="162" y="4"></rect>
+<rect height="36" rx="6" width="130" x="162" y="68"></rect>
+<rect height="48" rx="6" width="130" x="162" y="132"></rect>
+<rect height="48" rx="6" width="92" x="4" y="132"></rect>
+</g>
+<g stroke="var(--color-accent)" stroke-width="2">
+<path d="M227 41v23M222 58l5 6 5-6"></path>
+<path d="M227 105v23M222 122l5 6 5-6"></path>
+<path d="M161 149h-61M106 144l-6 5 6 5"></path>
+<path d="M97 163h61M152 158l6 5-6 5"></path>
+<path d="M207 181C207 230 70 204 70 242M65 236l5 6 5-6"></path>
+<path d="M232 181v61M227 236l5 6 5-6"></path>
+<rect height="54" rx="27" width="132" x="4" y="246"></rect>
+<rect height="54" rx="27" stroke-dasharray="6 4" width="140" x="156" y="246"></rect>
+</g>
+<g fill="currentColor" font-size="14" text-anchor="middle">
+<text x="227" y="27">Draft</text>
+<text x="227" y="91">Submitted</text>
+<text x="227" y="161">Under review</text>
+<text x="50" y="152">Returned</text>
+<text x="50" y="169">with notes</text>
+<text x="70" y="269">Accepted</text>
+<text x="70" y="287">into canon</text>
+<text x="226" y="269">Published as an</text>
+<text x="226" y="287">alternate path</text>
+<text font-size="13" x="129" y="140">question</text>
+<text font-size="13" x="129" y="181">answer</text>
+</g>
+</svg>
+<p id="submission-path-description">A writer submits a draft, and a steward reviews it. If the steward has a question, the scene goes back with notes, and the writer's answer returns it to review. The review ends one of two ways: the scene joins the canon, or it becomes a published alternate path.</p>
+<p>
+                Withdrawing a scene, or restricting or archiving it, is handled separately. Those aren't review
+                results, and the writer sees different wording for them.
+              </p>
 </div>
+<!-- WHAT IS BUILT ────────────────────────────────────── -->
+<div class="content-block card" data-search-index="" id="built-so-far">
+<div class="section-label">Built So Far</div>
+<h2>What exists, and what still needs proof</h2>
+<p>
+                Most of the pieces are in the repository. That isn't the same as a service people can use, so this
+                table keeps the two apart. It follows the project's own records, read on December 31, 2026. Most of them date from August to October.
+              </p>
+<div style="overflow-x:auto;">
+<table class="scope-table">
+<thead>
+<tr>
+<th scope="col">Piece</th>
+<th scope="col">Where it stands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Author App</td>
+<td>In the repository: a concept board, scene writing, submissions and steward review. A steward can accept a scene or return it with a question, but the app has no button yet for publishing an alternate path. Only the screens are public.</td>
+</tr>
+<tr>
+<td>Reader</td>
+<td>In the repository. No public address is recorded.</td>
+</tr>
+<tr>
+<td>Voice capture</td>
+<td>The mobile app's code can record speech, and the Author App's code can take an audio file. Turning an audio file into text needs the service.</td>
+</tr>
+<tr>
+<td>GitHub connection</td>
+<td>In August 2026 it reached a private test storyworld, then created and deleted an empty branch. No story text was written. A stricter check was still waiting on a GitHub permission in September.</td>
+</tr>
+<tr>
+<td>Steward review</td>
+<td>Tried directly on GitHub, not through the app, in August and September 2026 with made-up changes. In the September run, GitHub cleared the change only after its check passed and a steward approved it. Neither change was merged.</td>
+</tr>
+<tr>
+<td>Manuscript intake</td>
+<td>Ran in August 2026 on a made-up manuscript. It drafted story notes for a person to review.</td>
+</tr>
+<tr>
+<td>Mobile app</td>
+<td>An early version is in the repository. What it's for, and when, is still open.</td>
+</tr>
+<tr>
+<td>Held back on purpose</td>
+<td>Open public contribution, payments, and any canon decision made without a person.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="margin-top:1rem;">
+                Still missing: a hosted service connected to the app, and one outside author taking a scene from first idea to published path.
+              </p>
 </div>
 <!-- WORKING PRINCIPLES ───────────────────────────────── -->
 <div class="content-block card" data-search-index="" id="principles">
 <div class="section-label">Working Principles</div>
 <h2>The rules the platform runs on</h2>
+<p>
+                These six come from the ten working principles in
+                <a href="https://github.com/OKHP3/telling-forward/blob/main/docs/MISSION.md" rel="noopener noreferrer" target="_blank">the mission</a>.
+              </p>
 <div class="feature-grid">
 <div class="feature-item">
 <div aria-hidden="true" class="feature-icon">1</div>
@@ -174,7 +266,7 @@
 <div aria-hidden="true" class="feature-icon">3</div>
 <div>
 <h3>Keep provenance visible.</h3>
-<p>Every accepted contribution retains its source, its contributor credit, and its review history, in full.</p>
+<p>Every accepted contribution should keep its source, its contributor credit, and its review history.</p>
 </div>
 </div>
 <div class="feature-item">
@@ -188,7 +280,7 @@
 <div aria-hidden="true" class="feature-icon">5</div>
 <div>
 <h3>Give every world a steward.</h3>
-<p>Each shared world needs one identified person responsible for its permissions, its canon policy, and its moderation.</p>
+<p>Each shared world needs an identified person or organization responsible for its permissions, its canon policy, and its moderation.</p>
 </div>
 </div>
 <div class="feature-item">
@@ -214,9 +306,9 @@
 <div class="progress-phase-content">
 <div class="progress-phase-title">
                       Invite a Small Set of Authors
-                      <span class="phase-pill phase-pill--active">Active</span>
+                      <span class="phase-pill phase-pill--active">In Build</span>
 </div>
-<p class="progress-phase-desc">A small set of authors open bounded portions of original worlds. The GitHub-native fast path, the storyworld repository shape, and the manuscript-ingestion pipeline are being built against this stage right now.</p>
+<p class="progress-phase-desc">A small set of authors will open bounded portions of original worlds. The storyworld template, the review flow, and manuscript intake are being built for this stage. The project's records don't show an outside author using them yet.</p>
 </div>
 </li>
 <li class="progress-phase">
@@ -236,7 +328,7 @@
                       Attribution, Permissions, Lineage
                       <span class="phase-pill phase-pill--planned">Planned</span>
 </div>
-<p class="progress-phase-desc">Attribution, permissions, lineage, and canon decisions get recorded from the beginning, not retrofitted once a world has grown large enough to need them.</p>
+<p class="progress-phase-desc">Attribution, permissions, lineage, and canon decisions are meant to be recorded from the beginning, not retrofitted once a world has grown large enough to need them.</p>
 </div>
 </li>
 <li class="progress-phase">
@@ -330,7 +422,7 @@
 <details class="project-record"><summary>Project details</summary><div class="meta-row">
 <div class="meta-item">
 <span class="meta-key">Status</span>
-<span class="meta-val"><span class="status-dot"></span>Early concept &amp; prototype, actively building</span>
+<span class="meta-val"><span class="status-dot"></span>Prototype in the repository; no public service yet</span>
 </div>
 <div class="meta-item">
 <span class="meta-key">Type</span>
@@ -342,7 +434,7 @@
 </div>
 <div class="meta-item">
 <span class="meta-key">Hosting</span>
-<span class="meta-val">Static Author App on GitHub Pages; service surfaces remain separate</span>
+<span class="meta-val">Author App preview on GitHub Pages; the service isn't connected</span>
 </div>
 <div class="meta-item">
 <span class="meta-key">License</span>
@@ -357,7 +449,7 @@
 <span class="meta-val"><a href="https://github.com/OKHP3/telling-forward" rel="noopener noreferrer" target="_blank">OKHP3/telling-forward ↗</a></span>
 </div>
 <div class="meta-item">
-<span class="meta-key">Live URL</span>
+<span class="meta-key">Preview</span>
 <span class="meta-val"><a href="https://okhp3.github.io/telling-forward/" rel="noopener noreferrer" target="_blank">okhp3.github.io/telling-forward ↗</a></span>
 </div>
 <div class="meta-item">
@@ -368,7 +460,7 @@
 
 <div class="sidebar-links">
 <a class="sidebar-link" href="https://okhp3.github.io/telling-forward/" rel="noopener noreferrer" target="_blank">
-                  ▶ Visit the Prototype
+                  ▶ Open the App Preview
                 </a>
 <a class="sidebar-link" href="https://github.com/OKHP3/telling-forward" rel="noopener noreferrer" target="_blank">
                   ◻ GitHub Repo
@@ -384,6 +476,7 @@
 <ul>
 <li><a href="https://github.com/OKHP3/telling-forward/blob/main/docs/MISSION.md" rel="noopener noreferrer" target="_blank">The Mission ↗</a></li>
 <li><a href="https://github.com/OKHP3/telling-forward/blob/main/CONTENT-LICENSE.md" rel="noopener noreferrer" target="_blank">Content &amp; story rights ↗</a></li>
+<li><a href="/projects/refoldec/">ReFolDec, the sibling project on how ideas become stories</a></li>
 <li><a href="/writings/magnus-saga/">Magnus Progenitor Saga</a></li>
 <li><a href="/writings/biases-as-constants/">Biases as Constants</a></li>
 <li><a href="/skillz-forge/">Skillz Forge</a></li>
@@ -396,6 +489,7 @@
 <ul class="toc-list">
 <li><a href="#premise">The Premise</a></li>
 <li><a href="#mechanics">How It Works</a></li>
+<li><a href="#built-so-far">Built So Far</a></li>
 <li><a href="#principles">Working Principles</a></li>
 <li><a href="#staged-path">The Staged Path</a></li>
 <li><a href="#companion-writings">Companion Writings</a></li>
