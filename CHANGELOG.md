@@ -2,6 +2,14 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-31: Validate each release once, and faster
+
+- Validate each push to `main` once. `validate.yml` ran on its own and again inside `pages.yml`. The release still waits
+  for the same checks, and pull requests, the schedule and manual runs are unchanged.
+- Run two BrandGuard font cases at a time in each browser, with every case still required to report. Make the
+  live-edge check's JavaScript import scan faster; its 112 tests drop from about 68 to 6 seconds.
+- Add `scripts/measure-quality.mjs`, a manual Lighthouse and axe-core measurement of a built release.
+
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
 - Report the first made-up-screens test on `/projects/agentic-endpoint-orchestration/`: the watcher failed its preset stop

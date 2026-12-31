@@ -251,11 +251,12 @@ Templates under `/assets/templates/` are **scaffolds, not pages** — they're di
 ### Continuous integration
 
 `.github/workflows/validate.yml` runs `validate-site.py` and the non-mutating
-`build-search-index.py --check` on every push and pull request to `main`. It
+`build-search-index.py --check` on every pull request to `main`, and
+`pages.yml` calls the same workflow once for every push to `main`. It
 also runs the comprehensive static audit, internal-link/sitemap check, shared
 asset fingerprint check, phone browser QA, and contrast audit. On a push to
-`main`, it deploys the checked-out commit only after that validation job
-succeeds.
+`main`, `pages.yml` deploys the checked-out commit only after that validation
+job succeeds.
 
 ### Accessibility QA coverage
 
