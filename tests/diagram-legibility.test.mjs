@@ -91,6 +91,17 @@ for (const file of pages.filter(name => /class="diagram-block"/.test(fs.readFile
         assert.ok(size >= 9, `${file} diagram ${index + 1} text is ${size.toFixed(1)}px`);
       }
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${file} overflows the phone`);
+      const mismatched = () => page.locator('.mermaid-scroll-wrap').evaluateAll(wraps => wraps
+        .filter(wrap => (wrap.scrollWidth > wrap.clientWidth + 1) !== (getComputedStyle(wrap.previousElementSibling).display !== 'none'))
+        .map(wrap => `${wrap.getAttribute('aria-label')}: ${wrap.scrollWidth} in ${wrap.clientWidth}`));
+      for (const width of [390, 700, 859, 1023, 1024, 1100, 1440]) {
+        await page.setViewportSize({ width, height: 844 });
+        assert.deepEqual(await mismatched(), [], `${file} at ${width}px: a hint shows exactly when its panel scrolls`);
+      }
+      await page.setViewportSize({ width: 700, height: 900 });
+      await page.emulateMedia({ media: 'print' });
+      assert.deepEqual(await page.locator('.mermaid-scroll-wrap').evaluateAll(wraps => wraps
+        .filter(wrap => wrap.scrollWidth > wrap.clientWidth + 1).map(wrap => wrap.getAttribute('aria-label'))), [], `${file} cuts diagrams off in print`);
     } finally { await page.close(); }
   });
 }

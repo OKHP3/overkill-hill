@@ -9,13 +9,14 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   services now share two boxes. Both wide diagrams have a text version.
 - Show the full "Retrieval, next phase" label on the Capability Map. The parentheses had hidden the first word.
 - Give project-page diagrams a dark surface, so pale connecting lines show in the light theme. On a phone they scroll
-  inside their own panel instead of shrinking to 5 pixel text.
+  inside their own panel instead of shrinking to text as small as 5 pixels.
 - Stop the shared diagram colors from giving a label the same color as its box, which hid labels on three
   First Diagram comparison pages.
 - Build automatic diagram descriptions from the diagram text, not its color settings.
 - Keep the "On This Page" menu inside its own column. On two project pages it covered the closing panel.
 - Add `tests/diagram-legibility.test.mjs` to CI. It checks contrast and descriptions on every published diagram in
-  both themes, and text size on a phone for the project diagrams. The First Diagram comparison thumbnails stay small.
+  both themes, and text size on a phone for the project diagrams. Some First Diagram comparison drawings stay
+  very small.
 
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
