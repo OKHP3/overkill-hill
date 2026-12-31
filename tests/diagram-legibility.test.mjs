@@ -62,6 +62,7 @@ for (const file of pages) {
           assert.ok(result.faintestLine === null || result.faintestLine >= 2,
             `${where} has connecting lines at ${result.faintestLine?.toFixed(1)}:1`);
           assert.ok(!/^\s*(?:flowchart|graph|mindmap)\b/m.test(sources[index]) || result.faintestLine !== null, `${where} has no lines to check`);
+          assert.ok(!/<br/.test(sources[index]) || result.breaks !== 0, `${where} lost its authored line breaks`);
           assert.ok(result.name.length > 10, `${where} needs a text alternative`);
           assert.doesNotMatch(result.name, /#[0-9a-f]{6}\b|themeVariables|classic-dark|Diagram source is available|\bsubgraph\b|\bdirection [TBLR]{2}\b|-->|[\]}]\s*;/i,
             `${where} reads configuration or syntax aloud`);
@@ -71,16 +72,18 @@ for (const file of pages) {
   }
 }
 
-// Project diagrams keep their size on a phone and scroll instead of shrinking.
-for (const file of pages.filter(name => /class="diagram-block"/.test(fs.readFileSync(path.join(root, name), 'utf8')))) {
+// Diagrams keep their size on a phone and scroll instead of shrinking. Every
+// contest entry does too, including the ones drawn thousands of pixels wide.
+for (const file of pages.filter(name => /class="(?:diagram-block|diagram-embed-wrap)"/.test(fs.readFileSync(path.join(root, name), 'utf8')))) {
   test(`${file} diagram text keeps a readable size on a phone`, { concurrency: false }, async () => {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
     try {
       await page.route(url => url.origin !== base, route => route.abort());
       await page.goto(`${base}/${file}`, { waitUntil: 'domcontentloaded' });
-      const diagrams = page.locator('.diagram-block .mermaid:not(svg)');
+      const diagrams = page.locator('.diagram-block .mermaid:not(svg), .diagram-embed-wrap .mermaid:not(svg)');
       for (let index = 0; index < await diagrams.count(); index++) {
-        await diagrams.nth(index).scrollIntoViewIfNeeded();
+        // Vertical only: Playwright's own helper would also move the panel sideways.
+        await diagrams.nth(index).evaluate(node => window.scrollTo(0, node.getBoundingClientRect().top + scrollY - 120));
         await diagrams.nth(index).locator('svg .node, svg .mindmap-node').first().waitFor();
         const size = await diagrams.nth(index).evaluate(node => {
           const scale = node.querySelector('svg').getScreenCTM().a;
@@ -88,10 +91,19 @@ for (const file of pages.filter(name => /class="diagram-block"/.test(fs.readFile
             .filter(label => label.textContent.trim())
             .map(label => parseFloat(getComputedStyle(label).fontSize) * scale));
         });
+        if (await diagrams.nth(index).evaluate(node => Boolean(node.closest('.diagram-embed-wrap')))) {
+          await page.waitForFunction(i => {
+            const node = document.querySelectorAll('.diagram-block .mermaid:not(svg), .diagram-embed-wrap .mermaid:not(svg)')[i];
+            const panel = node.closest('.diagram-embed-wrap').getBoundingClientRect();
+            const boxes = [...node.querySelectorAll('g.node .nodeLabel')].map(label => label.getBoundingClientRect());
+            const first = Math.min(...boxes.map(box => box.top));
+            return boxes.some(box => box.top < first + 300 && box.left >= panel.left && box.right <= panel.right + 1);
+          }, index, { timeout: 5000 }).catch(() => assert.fail(`${file} diagram ${index + 1} opens on empty space`));
+        }
         assert.ok(size >= 9, `${file} diagram ${index + 1} text is ${size.toFixed(1)}px`);
       }
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${file} overflows the phone`);
-      const mismatched = () => page.locator('.mermaid-scroll-wrap').evaluateAll(wraps => wraps
+      const mismatched = () => page.locator('.mermaid-scroll-wrap, .diagram-embed-wrap').evaluateAll(wraps => wraps
         .filter(wrap => (wrap.scrollWidth > wrap.clientWidth + 1) !== (getComputedStyle(wrap.previousElementSibling).display !== 'none'))
         .map(wrap => `${wrap.getAttribute('aria-label')}: ${wrap.scrollWidth} in ${wrap.clientWidth}`));
       for (const width of [390, 700, 859, 1023, 1024, 1100, 1440]) {
@@ -100,7 +112,7 @@ for (const file of pages.filter(name => /class="diagram-block"/.test(fs.readFile
       }
       await page.setViewportSize({ width: 700, height: 900 });
       await page.emulateMedia({ media: 'print' });
-      assert.deepEqual(await page.locator('.mermaid-scroll-wrap').evaluateAll(wraps => wraps
+      assert.deepEqual(await page.locator('.mermaid-scroll-wrap, .diagram-embed-wrap').evaluateAll(wraps => wraps
         .filter(wrap => wrap.scrollWidth > wrap.clientWidth + 1).map(wrap => wrap.getAttribute('aria-label'))), [], `${file} cuts diagrams off in print`);
     } finally { await page.close(); }
   });
@@ -165,5 +177,7 @@ function inspect(node, floor) {
     .map(([low, high]) => (high + 0.05) / (low + 0.05));
   const faintestLine = lines.length ? Math.min(...lines) : null;
   return { error: /Syntax error in/.test(svg.textContent) || Boolean(svg.querySelector('.error-text')),
-    labels, faint, faintestLine, name: node.getAttribute('aria-label') || '' };
+    labels, faint, faintestLine,
+    breaks: svg.querySelector('foreignObject') ? svg.querySelectorAll('foreignObject br').length : null,
+    name: node.getAttribute('aria-label') || '' };
 }
