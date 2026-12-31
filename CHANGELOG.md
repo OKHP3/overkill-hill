@@ -8,7 +8,13 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Add a line to the builder's note, and link it to the article section on visual consistency.
 - Remove two claims that no other tool themes Mermaid diagrams. Others now do.
 
-## 2026-12-31: Agentic Endpoint Orchestration, a research concept
+## 2026-12-30: Agentic Endpoint Orchestration, first test results
+
+- Report the first made-up-screens test on `/projects/agentic-endpoint-orchestration/`: the watcher failed its preset stop
+  rule, with a false "done" in 5 of 28 sequences. The project record and both regional draft cards say so too, and point to the
+  December 30 revision of the SHOAL brief.
+
+## 2026-12-30: Agentic Endpoint Orchestration, a research concept
 
 - Add `/projects/agentic-endpoint-orchestration/`, a project page for a research concept in the SHOAL family. It names no
   working system, tested hardware or measured result, and credits the products that already cover parts of the idea. It
