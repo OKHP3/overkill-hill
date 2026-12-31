@@ -16,9 +16,9 @@
     {
       "locale": "es-mx",
       "path": "es-mx/projects/index.html",
-      "sha256": "ba8edd1900cd5d55941d30e83c9ce38efbc6644cbf223f2952c09c0c25fbec7b",
+      "sha256": "f6c656a41d1fe1cd919cb606f38edbfc97cdd982dbb5304e1d6de37fc45a318e",
       "reviewed_input": "i18n/pilot/es-mx/reviewed/projects-index.html",
-      "reviewed_input_sha256": "cbde200549c51dc19130786c3e7da5659253a264dd5506e06ea6b4b9daae6fa7"
+      "reviewed_input_sha256": "0c684e88f2243b0fdf2d0c9f1cb94b8b05f632228e0174b57d838acf7c082d19"
     }
   ]
 }

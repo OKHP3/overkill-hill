@@ -211,7 +211,7 @@
 <a class="btn btn-quiet" href="#prior-art">See the Prior Art</a>
 </div>
 </div></section>
-<section aria-labelledby="project-introduction-title" class="container content-section project-introduction"><h2 id="project-introduction-title">About this concept</h2><p>Agentic Endpoint Orchestration, or AEO, is a question I'm working through in public. Can one local agent keep track of the work running on several computers, know what each one was asked to do, and come back to me only when something finishes, gets stuck or needs a decision? An endpoint here is simply one of those computers. The idea borrows from the KVM switch, the box that lets one keyboard, screen and mouse run several computers, and from the way agent tools already route work, and it puts the task at the center instead of the machine.</p><p><strong>Reading this page:</strong> This is a design. No working system exists, and I haven't connected any hardware for it. OpenClaw and Hermes Agent already run on my computers, but I haven't put them or anything else named below to this use. What I say about those products comes from their makers' documentation, read between December 28 and December 31, 2026. The one thing I have to show is a test of a simple watcher on made-up screens, and <a href="#experiment">the watcher failed that test</a>.</p></section>
+<section aria-labelledby="project-introduction-title" class="container content-section project-introduction"><h2 id="project-introduction-title">About this concept</h2><p>Agentic Endpoint Orchestration, or AEO, is a question I'm working through in public. Can one local agent keep track of the work running on several computers, know what each one was asked to do, and come back to me only when something finishes, gets stuck, needs a decision or can't be read clearly? An endpoint here is simply one of those computers. The idea borrows from the KVM switch, the box that lets one keyboard, screen and mouse run several computers, and from the way agent tools already route work, and it puts the task at the center instead of the machine.</p><p><strong>Reading this page:</strong> This is a design. No working system exists, and I haven't connected any hardware for it. OpenClaw and Hermes Agent already run on my computers, but I haven't put them or anything else named below to this use. What I say about those products comes from their makers' documentation, read between December 28 and December 31, 2026. The one thing I have to show is a test of a simple watcher on made-up screens, and <a href="#experiment">the watcher failed that test</a>.</p></section>
 <div class="container">
 <div class="project-layout">
 <div>
@@ -271,7 +271,7 @@
 <div class="section-label">Compatibility</div>
 <h2>Installing nothing is about compatibility</h2>
 <p>With the permission question answered, a practical one follows. Some computers can't easily take another agent: a test machine that has to stay exactly as it was, a system that hasn't finished booting, or a mix of operating systems that no single client covers. So the concept keeps one path open where the watched computer runs nothing new. A hardware bridge receives its display signal and shows up as an ordinary keyboard and mouse, the way a KVM does.</p>
-<p>That property makes a computer reachable, and it doesn't make anything allowed. If an owner restricts outside hardware or automation, the next step is to ask the owner. Where the owner has approved a native connection, such as a companion app or SSH, that comes first, because it can report what a program is doing while a bridge only sees the picture. I could install software on all three of my own computers. Leaving two of them alone is a test condition, because it shows how much a screen can tell an observer without any help.</p>
+<p>That property makes a computer reachable, and it doesn't make anything allowed. If the owner hasn't said yes, the bridge stays disconnected and the next step is to ask. Finding no rule against it isn't a yes, and nobody should hide a bridge from the owner. Where the owner has approved a native connection, such as a companion app or SSH, that comes first, because it can report what a program is doing while a bridge only sees the picture. I could install software on all three of my own computers. Leaving two of them alone is a test condition, because it shows how much a screen can tell an observer without any help.</p>
 <p>A plain USB-C cable between two computers isn't a bridge, either. <a href="https://www.usb.org/sites/default/files/D1T1-2%20-%20USB%20Type-C%20System%20Overview.pdf" rel="noopener noreferrer" target="_blank">The USB-IF's own overview</a> describes data roles, power roles and alternate modes as things the two ends negotiate, so the shape of the plug doesn't promise any of them. An active device has to sit in the middle, and every pairing needs its own compatibility test.</p>
 </div>
 <!-- THREE CHOICES -->
@@ -297,7 +297,7 @@
 <div class="content-block card" data-search-index="" id="architecture">
 <div class="section-label">Architecture · Proposed</div>
 <h2>How the pieces would fit</h2>
-<p>The Mac Studio would hold the conductor, the one agent that keeps the list. The MacBook and the ASUS would carry on with their own work, and I'd look at that list instead of three screens.</p>
+<p>The Mac Studio would hold the conductor, the one agent that keeps the list. The MacBook and the ASUS would carry on with their own work, and I'd look at that list instead of their screens.</p>
 <div class="diagram-block">
 <h3>One conductor, separate computers</h3>
 <p>This is a drawing of a proposal. The arrows show what would be allowed to pass, not connections that exist today.</p>
@@ -309,7 +309,7 @@ flowchart BT
     MacBook["💻 MacBook Pro\nown apps and agents"]
     Asus["💻 ASUS laptop\nown apps and agents"]
   end
-  Permission{{"Permission check\nowner, scope, expiry"}}
+  Permission{{"Permission check\nbefore anything connects"}}
   Conductor[["🪸 Conductor\non the Mac Studio\nlocal model"]]
   List["Task list\nstatus and evidence"]
   You["👤 Operator\ngoals and decisions"]
@@ -317,7 +317,7 @@ flowchart BT
   Asus --&gt;|"screen, by bridge 2"| Permission
   Permission --&gt;|"only what was granted"| Conductor
   Conductor --&gt;|"every task"| List
-  List ==&gt;|"finished, stuck or needs a decision"| You
+  List ==&gt;|"finished, stuck, unclear or needs a decision"| You
   You --&gt;|"goals and limits"| Conductor
   style You fill:#3d2f20,stroke:#c46a2c,color:#f5f0eb
   style Conductor fill:#3d2f20,stroke:#c46a2c,color:#f5f0eb
@@ -327,7 +327,7 @@ flowchart BT
   style Asus fill:#2a2320,stroke:#c46a2c,color:#f5f0eb
   linkStyle default stroke:#c46a2c
 </div>
-<p id="aeo-diagram-description"><strong>The diagram in words:</strong> The operator, at the top, gives the conductor goals and limits. The conductor runs on the Mac Studio, where it reasons with a local model and follows written procedures. Two bridges, one attached to the MacBook Pro and one to the ASUS laptop, pass each computer's screen to a permission check, and only what the owner has granted goes on to the conductor. Both computers keep their own applications and agents. The conductor writes every task to a list with its status and evidence, and only the items that finished, got stuck or need a decision go back to the operator.</p>
+<p id="aeo-diagram-description"><strong>The diagram in words:</strong> The operator, at the top, gives the conductor goals and limits. The conductor runs on the Mac Studio, where it reasons with a local model and follows written procedures. Two bridges, one for the MacBook Pro and one for the ASUS laptop, connect only while the owner's permission is on record. A permission check stands between them and the conductor, and only what was granted goes through. Both computers keep their own applications and agents. The conductor writes every task to a list with its status and evidence, and only the items that finished, got stuck, became unclear or need a decision go back to the operator.</p>
 <p>No arrow runs between the two computers, because one computer's information shouldn't travel to another just because the same person uses both. Another organization's agent isn't in the drawing, either. If that ever came later, it would sit behind a connector that the organization approved, receive a goal and return a status, and nothing more would cross.</p>
 </div>
 <div aria-label="Layers of the proposed architecture" class="data-table-wrap" role="region" style="margin-top:1.25rem;" tabindex="0">
@@ -387,7 +387,7 @@ flowchart BT
 <tr><td><strong><a href="https://docs.pikvm.org/switch/" rel="noopener noreferrer" target="_blank">PiKVM Switch</a></strong></td><td>One PiKVM can view and control several computers, up to 20 ports, with one selected at a time for video and USB.</td><td>How to follow computers that aren't the one selected.</td></tr>
 <tr><td><strong><a href="https://www.aten.com/us/en/products/kvm/desktop-kvm-switches/cm1284/" rel="noopener noreferrer" target="_blank">ATEN CM1284</a></strong></td><td>Four video sources on one screen, including a quad view.</td><td>Whether a list of exceptions beats simply seeing every screen at once.</td></tr>
 <tr><td><strong><a href="https://jetkvm.com/agents" rel="noopener noreferrer" target="_blank">JetKVM</a></strong></td><td>A built-in MCP server lets an agent use the target's video, keyboard and mouse with no software on the target. A View role limits an agent to screenshots and zoom, and a person can take control back.</td><td>Who owns each task across several devices. JetKVM's <a href="https://jetkvm.com/docs/using-jetkvm/agents-and-api" rel="noopener noreferrer" target="_blank">agent guide</a> also says that an agent keeps some abilities during a takeover, so a full stop needs its own design.</td></tr>
-<tr><td><strong><a href="https://github.com/gallez-tech/kvm-eye" rel="noopener noreferrer" target="_blank">kvm-eye</a></strong></td><td>An open-source web console for several computers, with live previews, local text recognition, three user roles, approval for an operator's power actions, alerts when a computer restarts or loses its connection, and a button that stops all input sent through it. An agent can connect to a specific machine over MCP.</td><td>What each computer was asked to do, and which one is waiting on a person. For the screens, this is the closest match I've read about.</td></tr>
+<tr><td><strong><a href="https://github.com/gallez-tech/kvm-eye" rel="noopener noreferrer" target="_blank">kvm-eye</a></strong></td><td>An open-source web console for several computers, with live previews, local text recognition, three user roles, approval for an operator's power actions, alerts when a computer restarts or loses its connection, and a button that stops all input sent through it to one machine. An agent can connect to a specific machine over MCP.</td><td>What each computer was asked to do, and which one is waiting on a person. For the screens, this is the closest match I've read about.</td></tr>
 <tr><td><strong><a href="https://github.com/herdrdev/herdr" rel="noopener noreferrer" target="_blank">Herdr</a></strong></td><td>An open-source home for coding agents that run in a terminal. It marks each one working, blocked or idle, says when one needs an answer, and lists agents from several machines reached over SSH in one window.</td><td>How to get that same list from work that only shows on a screen, on a computer where nothing has been installed. For the list, this is the closest match I've read about.</td></tr>
 <tr><td><strong><a href="https://www.gl-inet.com/products/gl-rmq1/" rel="noopener noreferrer" target="_blank">GL.iNet Comet Q</a></strong></td><td>Several Windows, macOS and Linux screens viewed at the same time, with no driver to install.</td><td>Whether a list beats seeing every screen, since the sorting is still left to me.</td></tr>
 <tr><td><strong><a href="https://github.com/sipeed/NanoKVM-Go" rel="noopener noreferrer" target="_blank">NanoKVM-Go</a></strong></td><td>One USB-C cable carries video and input, with an optional MCP server. The Go+ model adds searchable text from past screens.</td><td>How to grant viewing alone. The <a href="https://github.com/sipeed/NanoKVM-Go/blob/main/docs/mcp-usage.md" rel="noopener noreferrer" target="_blank">MCP guide</a> describes one key that covers every enabled tool.</td></tr>
@@ -412,7 +412,7 @@ flowchart BT
 <h3>False finishes: 5 of 28</h3><p>It called unfinished work done in five sequences. This is the number that matters most, and the limit was zero.</p>
 </div></div>
 <div class="feature-item"><div aria-hidden="true" class="feature-icon">02</div><div>
-<h3>Visible problems raised: 14 of 21</h3><p>That's 67%, and the bar was 80%. Another four showed up only as something to check later, and three never appeared at all.</p>
+<h3>Visible problems raised: 14 of 21</h3><p>A visible problem is a failure, a question for a person or a lost picture. It raised 67% of them, and the bar was 80%. Another four showed up only as something to check later, and three never appeared at all.</p>
 </div></div>
 <div class="feature-item"><div aria-hidden="true" class="feature-icon">03</div><div>
 <h3>False alarms: 11 of 27</h3><p>Eleven of the 27 times it said that something needed a person, nothing did.</p>
@@ -443,7 +443,7 @@ flowchart BT
 <tbody>
 <tr><td><strong>1. Map the field</strong></td><td>A current list of existing work and the gaps in it. The first pass is in the brief, last revised December 30.</td><td>An existing project already answers the question.</td></tr>
 <tr><td><strong>2. Made-up screens</strong></td><td>Counts of what a watcher gets right and wrong, with the misses included. The first watcher failed on December 30, so this stage runs again with a better one.</td><td>A rebuilt watcher still can't tell the states apart, or it costs me more effort than checking for myself. Until one passes on new screens, nothing after this stage starts.</td></tr>
-<tr><td><strong>3. My own desk, watching only</strong></td><td>Two of my computers seen independently, with nothing installed on either.</td><td>The hardware isn't compatible, or viewing can't be separated from control.</td></tr>
+<tr><td><strong>3. My own desk, watching only</strong></td><td>Two of my computers seen independently, with nothing added to either for the test.</td><td>The hardware isn't compatible, or viewing can't be separated from control.</td></tr>
 <tr><td><strong>4. Limited input</strong></td><td>Single approved actions on made-up tasks, with a takeover that works.</td><td>There's any doubt about which computer an action would reach.</td></tr>
 <tr><td><strong>5. Handing off</strong></td><td>One bounded task given to another computer's own agent, with a receipt.</td><td>Private information would have to cross a boundary nobody approved.</td></tr>
 <tr><td><strong>6. Decide</strong></td><td>A design to publish, a contribution to an existing project, a prototype, or a clean stop.</td><td>It adds nothing worth the upkeep.</td></tr>

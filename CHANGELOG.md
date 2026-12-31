@@ -5,10 +5,11 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 ## 2026-12-31: Agentic Endpoint Orchestration, corrections and a share card
 
 - Correct the introduction, which said that none of the named products had been tried. OpenClaw and Hermes Agent already
-  run on two of these computers, though not for this. Remove wording left over from before the first test.
+  run on these computers, though not for this. Remove wording left over from before the first test.
 - Put the permission check into the diagram and the layer table, explain why nothing is installed, credit more of what
   JetKVM and kvm-eye already do, and explain KVM, endpoint, conductor and MCP where they first appear.
-- Give the page its own share card, and say in every summary that the first test failed.
+- Give the page its own share card, and say in the page description, the project card and `llms.txt` that the first test
+  failed.
 
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
