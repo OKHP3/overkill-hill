@@ -15,7 +15,7 @@ This record names the exact commits that `validate.yml` compares. It replaces
   },
   "site_revisions": {
     "overkill-hill": "b0108fe938146285734b7018fee8e1a5190f1f90",
-    "glee-fullytools": "322ef9e7c4b451429ce2d50571d92575839860f4",
+    "glee-fullytools": "edd0daf7021d6e9059260461f68eae67727005c9",
     "askjamie": "99722f27c4c240ae3c747bef0502acfc8cf50750"
   }
 }
@@ -26,7 +26,7 @@ This record names the exact commits that `validate.yml` compares. It replaces
 | Site | Previous pin | New pin | Status on 2026-12-31 |
 | --- | --- | --- | --- |
 | OverKill Hill | `0ee6bc8` | `b0108fe` | On `main` |
-| Glee-fully Tools | `f5689fe` | `322ef9e` | Head of [pull request 170](https://github.com/OKHP3/Glee-fullyTools/pull/170), not merged yet |
+| Glee-fully Tools | `f5689fe` | `edd0daf` | Head of [pull request 170](https://github.com/OKHP3/Glee-fullyTools/pull/170), not merged yet |
 | AskJamie | `e800d4a` | `99722f2` | On `main` |
 
 Merge the Glee-fully pull request first. If its head commit changes before the merge, update the pin here and in

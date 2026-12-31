@@ -29,7 +29,7 @@ jobs:
     # push/dispatch run IDs keep retries from canceling another release.
     env:
       THEME_CONTROL_OKH_REVISION: b0108fe938146285734b7018fee8e1a5190f1f90
-      THEME_CONTROL_GLEE_REVISION: 322ef9e7c4b451429ce2d50571d92575839860f4
+      THEME_CONTROL_GLEE_REVISION: edd0daf7021d6e9059260461f68eae67727005c9
       THEME_CONTROL_ASKJAMIE_REVISION: 99722f27c4c240ae3c747bef0502acfc8cf50750
       THEME_CONTROL_CONTRACT_REVISION: 1817cc0498f5c64401c75a1f140f6dd382d137c9
     concurrency:
@@ -534,7 +534,7 @@ jobs:
         env:
           THEME_CONTROL_SITES: >-
             [{"name":"OKH","root":".","revision":"b0108fe938146285734b7018fee8e1a5190f1f90"},
-            {"name":"Glee","root":".ci/theme-sites/glee-fullytools","revision":"322ef9e7c4b451429ce2d50571d92575839860f4"},
+            {"name":"Glee","root":".ci/theme-sites/glee-fullytools","revision":"edd0daf7021d6e9059260461f68eae67727005c9"},
             {"name":"AskJamie","root":".ci/theme-sites/askjamie","revision":"99722f27c4c240ae3c747bef0502acfc8cf50750"}]
         run: |
           git fetch --no-tags --depth=1 origin "$THEME_CONTROL_CONTRACT_REVISION"
