@@ -604,6 +604,73 @@ async function checkNavCollapse(page) {
   }
 }
 
+async function checkFooterNavigation(page) {
+  await page.setViewportSize({ width: 844, height: 847 });
+  await page.goto('https://footer.test/writings/');
+  await page.evaluate(async () => {
+    document.documentElement.style.fontSize = '32px';
+    void document.body.offsetHeight;
+    await document.fonts.ready;
+  });
+  await settleLayout(page);
+  const manifesto = page.locator('footer a[href="/manifesto/"]');
+  await manifesto.focus();
+  await settleLayout(page);
+  // Put the preceding link behind the sticky header without hiding the current link.
+  const universe = page.locator('footer a[href="/universe/"]');
+  await universe.evaluate(link => {
+    const header = document.querySelector('.site-header').getBoundingClientRect();
+    window.scrollBy({ top: link.getBoundingClientRect().bottom - header.bottom + 1, behavior: 'instant' });
+  });
+  await settleLayout(page);
+  await checkFocus(page, '/manifesto/');
+  assert.ok(await universe.evaluate(link =>
+    link.getBoundingClientRect().bottom <= document.querySelector('.site-header').getBoundingClientRect().bottom));
+  await page.keyboard.press('Shift+Tab');
+  await settleLayout(page);
+  await checkFocus(page, '/universe/');
+
+  const revealed = await page.evaluate(() => scrollY);
+  await page.keyboard.press('Tab');
+  await settleLayout(page);
+  await checkFocus(page, '/manifesto/');
+  assert.equal(await page.evaluate(() => scrollY), revealed, 'Do not scroll a clear link');
+
+  // A wider viewport can still clip the address when the reader enlarges text.
+  await page.locator('footer a[href="/legal/"]').focus();
+  await settleLayout(page);
+  const mail = page.locator('footer a[href^="mailto:"]');
+  await mail.evaluate(link => {
+    window.scrollBy({ top: link.getBoundingClientRect().bottom - innerHeight - 2, behavior: 'instant' });
+  });
+  await settleLayout(page);
+  await checkFocus(page, '/legal/');
+  assert.ok(await mail.evaluate(link => link.getBoundingClientRect().bottom > innerHeight));
+  await page.keyboard.press('Tab');
+  await settleLayout(page);
+  await checkFocus(page, 'mailto:contact@overkillhill.com');
+
+  // Search can open and close before the pending footer reveal runs.
+  const before = await universe.evaluate(link => {
+    const header = document.querySelector('.site-header').getBoundingClientRect();
+    window.scrollBy({ top: link.getBoundingClientRect().top - header.bottom + 8, behavior: 'instant' });
+    const y = scrollY;
+    link.focus({ preventScroll: true });
+    for (const key of ['/', 'Escape']) {
+      link.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+      const open = document.querySelector('.okh-search-overlay').dataset.open;
+      if (open !== String(key === '/')) throw new Error('Unexpected Search state after ' + key);
+    }
+    return y;
+  });
+  await settleLayout(page);
+  assert.ok(await universe.evaluate(link => link.matches(':focus-visible')));
+  assert.equal(await page.evaluate(() => scrollY), before, 'Cancel pending scroll on Search return');
+  await page.keyboard.press('Tab');
+  await settleLayout(page);
+  await checkFocus(page, '/manifesto/');
+}
+
 async function checkPageHeader() {
   const page = await browser.newPage({ viewport: { width: 360, height: 720 }, reducedMotion: 'reduce' });
   try {
@@ -676,6 +743,7 @@ async function checkPageHeader() {
     await checkLandscapeResize(page);
     await checkMenuPress(page);
     await checkNavCollapse(page);
+    await checkFooterNavigation(page);
   } finally { await page.close(); }
 }
 
