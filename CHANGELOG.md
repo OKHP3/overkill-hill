@@ -10,6 +10,11 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   live-edge check's JavaScript import scan faster; its 112 tests drop from about 68 to 6 seconds.
 - Add `scripts/measure-quality.mjs`, a manual Lighthouse and axe-core measurement of a built release.
 
+## 2026-12-31: FoundRy links follow its main branch
+
+- Point the license link on the FoundRy project page, and two links in dated notes, at the FoundRy's `main` branch
+  instead of a fixed commit. The linked files are unchanged.
+
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
 - Report the first made-up-screens test on `/projects/agentic-endpoint-orchestration/`: the watcher failed its preset stop
