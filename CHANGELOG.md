@@ -2,17 +2,26 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-31: ReFolDec gets a project page
+
+- Add `/projects/refoldec/`, a project page for the framework behind the diagramming and the writing projects: what the
+  name means, the three engine pairs, one small worked example with a diagram, and a table of what exists and what
+  doesn't. It uses the shared project layout, stylesheet and brand share image only.
+- Link it from the Our Projects menu, the project shelf, the sitemap and `llms.txt`. Both regional draft catalogs carry the
+  new card and keep their menus.
+- Correct the Found-Ry page, which placed the ReFolDec framework in the FoundRy repository. It has its own.
+
+## 2026-12-31: FoundRy links follow its main branch
+
+- Point the license link on the FoundRy project page, and two links in dated notes, at the FoundRy's `main` branch
+  instead of a fixed commit. The linked files are unchanged.
+
 ## 2026-12-31: Same line endings on every computer
 
 - Make LF the default line ending in `.gitattributes`, so a Windows checkout no longer shows unchanged files as modified.
   `tests/test-line-endings.py` checks it. No stored file changes its bytes.
 - Name `process-map` in place of `bpmn-beta` on the French, German and Spanish project shelves, as in English.
 - State in the translation guide that stale translations are reported but do not fail the check.
-
-## 2026-12-31: FoundRy links follow its main branch
-
-- Point the license link on the FoundRy project page, and two links in dated notes, at the FoundRy's `main` branch
-  instead of a fixed commit. The linked files are unchanged.
 
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
