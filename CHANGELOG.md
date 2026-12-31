@@ -22,6 +22,13 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Give the page its own share card, and say in the page description, the project card and `llms.txt` that the first test
   failed.
 
+## 2026-12-31: Contact page matches Ko-fi
+
+- Rewrite the Ko-fi section on `/contact/` to say what the Ko-fi page is for now: sharing what I learn, answering questions
+  in the comments, and tips as a thank-you. Say that Custom GPTs were retired for most accounts in December 2026.
+- Link Glee-fully's own Ko-fi page. The French, German and Spanish pages and both regional drafts carry the same change as AI
+  translations, with no native review.
+
 ## 2026-12-31: ReFolDec gets a project page
 
 - Add `/projects/refoldec/`, a project page for the framework behind the diagramming and the writing projects: what the
@@ -36,12 +43,11 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Point the license link on the FoundRy project page, and two links in dated notes, at the FoundRy's `main` branch
   instead of a fixed commit. The linked files are unchanged.
 
-## 2026-12-31: Contact page matches Ko-fi
+## 2026-12-31: Mermaid community work on the BPMN page
 
-- Rewrite the Ko-fi section on `/contact/` to say what the Ko-fi page is for now: sharing what I learn, answering questions
-  in the comments, and tips as a thank-you. Say that Custom GPTs were retired for most accounts in December 2026.
-- Link Glee-fully's own Ko-fi page. The French, German and Spanish pages and both regional drafts carry the same change as AI
-  translations, with no native review.
+- Add a Mermaid Community section to the BPMN for Mermaid page: five public contributions, each with a link and its status
+  on December 31, 2026. It says that the project is independent and that the click-to-open code is another contributor's.
+  It uses the shared stylesheet only.
 
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
