@@ -2,6 +2,13 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-31: Skill links on the BPMN page
+
+- Link each of the 15 skills in the BPMN for Mermaid table to its own page in the skills browser.
+- Drop the planned submission to agentskills.io, because the standard takes no skill submissions. BP-SKILL is now
+  described as an independent suite in the open Agent Skills format.
+- Name VS Code in all of the page's platform lists.
+
 ## 2026-12-31: Agentic Endpoint Orchestration, a research concept
 
 - Add `/projects/agentic-endpoint-orchestration/`, a project page for a research concept in the SHOAL family. It names no
