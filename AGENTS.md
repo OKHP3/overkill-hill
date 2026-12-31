@@ -452,7 +452,7 @@ Audit output and documentation do not belong here.
 Files offered for direct download by site visitors -- PDFs, ZIPs, exportable
 templates, printable guides, prompt protocols. Keep this minimal and intentional.
 
-Expected file types: `.pdf`, `.zip`, `.md` (printable reference docs), `.csv`.
+Expected file types: `.pdf`, `.zip`, `.md` (printable reference docs), `.txt` (fill-in templates), `.csv`.
 Naming convention: kebab-case with a version slug or date where relevant, e.g.
 `okh-prompt-protocol-v1.md`, `brand-guide-2026.pdf`.
 
@@ -673,7 +673,7 @@ baseline -- update it here when the inventory changes materially.
 | `assets/css/` | `theme.css` (about 270 KB) | Single canonical stylesheet |
 | `assets/fonts/` | Twenty-eight self-hosted WOFF2 subsets, six upstream OFL license texts, provenance metadata | Canonical OKH: Alfa Slab One, DM Sans and JetBrains Mono. Seventeen additional subsets serve BrandGuard-only Baloo 2, Open Sans and Kalam aliases. Release includes font and license files; see `assets/fonts/font-provenance.md`. |
 | `assets/data/` | Generated search and runtime data | Rebuild with the owning script and verify with its `--check` mode |
-| `assets/downloads/` | `okh-prompt-protocol-template.md` | User-facing prompt protocol download |
+| `assets/downloads/` | `okh-prompt-protocol-template.md`, `save-your-ai-setup.txt`, `three-questions-for-any-diagram.pdf` | User-facing downloads: prompt protocol, AI setup template and one-page diagram check |
 | `assets/docs/` | About 100 audit, acceptance, and closeout records | Mostly dated evidence; check the date before treating a record as current |
 | `assets/img/` | 24 direct image files plus subdirectories | Includes Sentinel, BirdPatrol, MurderBird, and blueprint assets |
 | `assets/img/favicons/` | 17 PNG, one ICO, provenance metadata, and subdirectories | Default set plus the MurderBird v2 icon set |
