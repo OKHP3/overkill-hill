@@ -8,6 +8,11 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Add a line to the builder's note, and link it to the article section on visual consistency.
 - Remove two claims that no other tool themes Mermaid diagrams. Others now do.
 
+## 2026-12-31: FoundRy links follow its main branch
+
+- Point the license link on the FoundRy project page, and two links in dated notes, at the FoundRy's `main` branch
+  instead of a fixed commit. The linked files are unchanged.
+
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
 - Report the first made-up-screens test on `/projects/agentic-endpoint-orchestration/`: the watcher failed its preset stop
