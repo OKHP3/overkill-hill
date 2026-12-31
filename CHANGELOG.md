@@ -31,6 +31,14 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   new card and keep their menus.
 - Correct the Found-Ry page, which placed the ReFolDec framework in the FoundRy repository. It has its own.
 
+## 2026-12-31: Validate each release once, and faster
+
+- Validate each push to `main` once. `validate.yml` ran on its own and again inside `pages.yml`. The release still waits
+  for the same checks, and pull requests, the schedule and manual runs are unchanged.
+- Run two BrandGuard font cases at a time in each browser, with every case still required to report. Make the
+  live-edge check's JavaScript import scan faster; its 112 tests drop from about 68 to 6 seconds.
+- Add `scripts/measure-quality.mjs`, a manual Lighthouse and axe-core measurement of a built release.
+
 ## 2026-12-31: One source for the companion-app tokens
 
 - Add the design tokens of Mermaid Theme Builder and BPMN for Mermaid to `assets/css/theme.css`, as one block between
