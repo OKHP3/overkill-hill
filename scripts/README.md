@@ -170,10 +170,10 @@ reviewed recovery. `--no-hooks` is an explicit exceptional mode, not a default.
 
 The browser-level theme synchronization check is opt-in because sibling
 checkouts are not guaranteed to be mounted in every workspace. CI retains the
-accepted full-SHA foundation pins in `validate.yml`. The historical foundation
-audit remains unchanged evidence. Optional release-record support requires a
-separately reviewed current record before activation; it does not establish
-approval for new source or sibling revisions. The browser check reads each configured
+accepted full-SHA foundation pins in `validate.yml`. The current release record
+is `docs/audit/foundation-release-2026-12-31.md`, and it must name the same
+commits. Older records stay as history. New source or sibling revisions need a
+new record and the owner's approval. The browser check reads each configured
 checkout's actual `index.html`, `assets/css/theme.css`, and `assets/js/app.js`,
 compares the foundation bytes, and reports the site and revision for every
 drift:
