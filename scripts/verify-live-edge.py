@@ -31,7 +31,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
-from functools import cache
+from functools import cache, lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, NamedTuple
@@ -701,42 +701,45 @@ class _JavaScriptToken(NamedTuple):
     start: int
 
 
+# Order matters: an operator comes before any shorter one it starts with.
+_JAVASCRIPT_OPERATORS = (
+    ">>>=",
+    "===",
+    "!==",
+    "**=",
+    "&&=",
+    "||=",
+    "??=",
+    ">>>",
+    "...",
+    "=>",
+    "==",
+    "!=",
+    "<=",
+    ">=",
+    "++",
+    "--",
+    "&&",
+    "||",
+    "??",
+    "?.",
+    "**",
+    "+=",
+    "-=",
+    "*=",
+    "/=",
+    "%=",
+    "&=",
+    "|=",
+    "^=",
+    "<<",
+    ">>",
+)
+_JAVASCRIPT_OPERATOR = re.compile("|".join(map(re.escape, _JAVASCRIPT_OPERATORS)))
+
+
 def _javascript_tokens(source: str):
     """Yield code tokens, including template expressions but not template text."""
-    operators = (
-        ">>>=",
-        "===",
-        "!==",
-        "**=",
-        "&&=",
-        "||=",
-        "??=",
-        ">>>",
-        "...",
-        "=>",
-        "==",
-        "!=",
-        "<=",
-        ">=",
-        "++",
-        "--",
-        "&&",
-        "||",
-        "??",
-        "?.",
-        "**",
-        "+=",
-        "-=",
-        "*=",
-        "/=",
-        "%=",
-        "&=",
-        "|=",
-        "^=",
-        "<<",
-        ">>",
-    )
-
     control_keywords = {"catch", "for", "if", "switch", "while", "with"}
 
     def scan_code(index: int, template_expression: bool, nesting: int):
@@ -810,14 +813,8 @@ def _javascript_tokens(source: str):
                 token = ("other", None)
                 index = end
             else:
-                operator = next(
-                    (
-                        candidate
-                        for candidate in operators
-                        if source.startswith(candidate, index)
-                    ),
-                    char,
-                )
+                matched = _JAVASCRIPT_OPERATOR.match(source, index)
+                operator = matched[0] if matched else char
                 token = ("punctuation", operator)
                 index += len(operator)
 
@@ -1005,6 +1002,24 @@ def extract_javascript_imports(
 ) -> tuple[list[str], str | None]:
     """Find literal imports and the shared site's brand selection without running JS."""
     brand = resolve_brand_loader(source, foundation_pages) if foundation_pages else None
+    # A scan depends only on these arguments, and the same large vendored modules
+    # come back unchanged, so each distinct source is scanned once per process.
+    imports, issue = _scan_javascript_imports(
+        source,
+        max_imports,
+        (brand[0], tuple(brand[1])) if brand else None,
+        mermaid_vendor,
+    )
+    return list(imports), issue
+
+
+@lru_cache(maxsize=256)
+def _scan_javascript_imports(
+    source: str,
+    max_imports: int,
+    brand: tuple[int, tuple[str, ...]] | None,
+    mermaid_vendor: bool,
+) -> tuple[tuple[str, ...], str | None]:
     tokens = _JavaScriptTokenStream(source)
     imports: list[str] = []
     seen: set[str] = set()
@@ -1144,7 +1159,7 @@ def extract_javascript_imports(
     except _JavaScriptLexError as exc:
         scan_issue = scan_issue or str(exc)
 
-    return imports, scan_issue
+    return tuple(imports), scan_issue
 
 
 def javascript_source_for_import_scan(body: bytes) -> tuple[str | None, str | None]:

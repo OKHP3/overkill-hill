@@ -37,6 +37,14 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   new card and keep their menus.
 - Correct the Found-Ry page, which placed the ReFolDec framework in the FoundRy repository. It has its own.
 
+## 2026-12-31: Validate each release once, and faster
+
+- Validate each push to `main` once. `validate.yml` ran on its own and again inside `pages.yml`. The release still waits
+  for the same checks, and pull requests, the schedule and manual runs are unchanged.
+- Run two BrandGuard font cases at a time in each browser, with every case still required to report. Make the
+  live-edge check's JavaScript import scan faster; its 112 tests drop from about 68 to 6 seconds.
+- Add `scripts/measure-quality.mjs`, a manual Lighthouse and axe-core measurement of a built release.
+
 ## 2026-12-31: FoundRy links follow its main branch
 
 - Point the license link on the FoundRy project page, and two links in dated notes, at the FoundRy's `main` branch
