@@ -323,6 +323,9 @@ function renderOne(node) {
   if (node.dataset.mermaidRendered === "1") return;
   node.dataset.mermaidRendered = "1";
   addAccessibleAlternative(node, diagrams.indexOf(node));
+  // The browser parses a <br/> in the source, and textContent drops it, which
+  // joins the words on both sides. Put it back as text for Mermaid.
+  node.querySelectorAll("br").forEach((br) => br.replaceWith("<br/>"));
   if (usesClickableLinks) {
     node.textContent = sanitizeClickableLinks(node.textContent);
   }

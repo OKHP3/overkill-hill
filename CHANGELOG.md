@@ -2,6 +2,16 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-31: First Diagram comparison entries at a readable size
+
+- Show the six left-to-right entries on the V1 and V2 comparison pages at about 12 pixel text inside their own scroll
+  panels. They are drawn 4,000 to 6,300 pixels wide, and fitting them to the page had left text of 2.5 to 4 pixels. The
+  entries themselves are unchanged.
+- Raise the tall entries on a phone to at least 9 pixel text, name every scroll panel for screen readers, and print whole
+  diagrams.
+- Restore the authored line breaks in the entries. The shared Mermaid script had dropped them, which ran words together.
+- Extend `tests/diagram-legibility.test.mjs` to check text size and line breaks on these pages.
+
 ## 2026-12-31: Project diagrams readable in both themes and on phones
 
 - Redraw the Physical Architecture diagram on the Mac Studio Local AI Workbench page. Its labels were near-white on the
