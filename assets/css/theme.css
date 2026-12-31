@@ -3469,6 +3469,19 @@ html[data-theme="light"] .pf-boundary-label--private    { color: #475569; }
   -webkit-overflow-scrolling: touch;
 }
 
+/* These diagrams use dark-theme tokens in both page themes, so their lines
+   and bare labels need a dark surface of their own. */
+body:not(.askjamie-main):not(.glee-main) .diagram-block .mermaid:where(:not(svg)) {
+  padding: 1rem;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--mermaid-cluster-bg);
+}
+.mermaid-scroll-wrap > .mermaid:where(:not(svg)) { max-width: none; }
+.mermaid-scroll-wrap--wide > .mermaid:where(:not(svg)) { width: 1120px; }
+.mermaid-scroll-wrap--mid > .mermaid:where(:not(svg)) { width: 960px; }
+.diagram-scroll-hint { font-size: 0.85rem; color: var(--color-muted); }
+
 .mermaid-noscript {
   margin-top: 1rem;
   padding: 1rem 1.25rem;

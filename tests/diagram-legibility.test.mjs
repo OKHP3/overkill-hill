@@ -1,0 +1,131 @@
+// Every published diagram must render, read clearly in both page themes, and
+// carry a text alternative made of content rather than configuration.
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { after, before, test } from 'node:test';
+import { chromium } from 'playwright';
+
+const root = path.resolve(import.meta.dirname, '..');
+const inventory = 'import runpy,json;from pathlib import Path;m=runpy.run_path("scripts/build-release.py");print(json.dumps([p.as_posix() for p in m["load_public_pages"](Path.cwd())]))';
+const pages = JSON.parse(execFileSync(process.platform === 'win32' ? 'py' : 'python3', ['-c', inventory], { cwd: root, encoding: 'utf8' }))
+  .filter(file => /<(?:div|pre)\b[^>]*class="(?:[^"]* )?mermaid(?: [^"]*)?"/.test(fs.readFileSync(path.join(root, file), 'utf8')));
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+let server;
+let browser;
+let base;
+
+before(async () => {
+  server = http.createServer((request, response) => {
+    let file = path.resolve(root, '.' + decodeURIComponent(new URL(request.url, 'http://localhost').pathname));
+    if (file !== root && !file.startsWith(root + path.sep)) { response.writeHead(403).end(); return; }
+    if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+    response.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
+    try { response.end(fs.readFileSync(file)); } catch { response.writeHead(404).end(); }
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  base = `http://127.0.0.1:${server.address().port}`;
+  browser = await chromium.launch();
+});
+after(async () => {
+  await browser?.close();
+  await new Promise(resolve => server.close(resolve));
+});
+
+test('the release contains diagram pages', () => assert.ok(pages.length > 0));
+
+for (const file of pages) {
+  for (const theme of ['light', 'dark']) {
+    test(`${file} diagrams are legible in ${theme}`, { concurrency: false }, async () => {
+      const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, colorScheme: theme, reducedMotion: 'reduce' });
+      try {
+        await page.route(url => url.origin !== base, route => route.abort());
+        await page.goto(`${base}/${file}`, { waitUntil: 'domcontentloaded' });
+        const diagrams = page.locator('.mermaid:not(svg)');
+        const count = await diagrams.count();
+        assert.ok(count > 0);
+        for (let index = 0; index < count; index++) {
+          const diagram = diagrams.nth(index);
+          await diagram.scrollIntoViewIfNeeded();
+          await page.waitForFunction(i => {
+            const node = document.querySelectorAll('.mermaid:not(svg)')[i];
+            return node.dataset.processed === 'true' && node.querySelector('svg');
+          }, index, { timeout: 20000 });
+          const result = await diagram.evaluate(inspect);
+          const where = `${file} diagram ${index + 1}`;
+          assert.equal(result.error, false, `${where} shows a Mermaid error graphic`);
+          assert.ok(result.labels > 0, `${where} has no readable labels`);
+          assert.deepEqual(result.faint, [], `${where} has labels that disappear into their background`);
+          assert.ok(result.faintestLine === null || result.faintestLine >= 2,
+            `${where} has connecting lines at ${result.faintestLine?.toFixed(1)}:1`);
+          assert.ok(result.name.length > 10, `${where} needs a text alternative`);
+          assert.doesNotMatch(result.name, /#[0-9a-f]{6}\b|themeVariables|classic-dark|Diagram source is available/i,
+            `${where} reads configuration aloud`);
+        }
+      } finally { await page.close(); }
+    });
+  }
+}
+
+function inspect(node) {
+  const svg = node.querySelector('svg');
+  const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const rgba = color => {
+    context.clearRect(0, 0, 1, 1);
+    context.fillStyle = color;
+    context.fillRect(0, 0, 1, 1);
+    return [...context.getImageData(0, 0, 1, 1).data];
+  };
+  const solid = color => Boolean(color) && color !== 'none' && rgba(color)[3] > 127;
+  const luminance = color => rgba(color).slice(0, 3)
+    .map(value => (value /= 255) <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
+    .reduce((sum, value, i) => sum + value * [0.2126, 0.7152, 0.0722][i], 0);
+  // Pages paint their base with a gradient, so fall back to the page token.
+  const probe = document.body.appendChild(document.createElement('i'));
+  probe.style.color = 'var(--color-bg)';
+  let surface = getComputedStyle(probe).color;
+  probe.remove();
+  for (let element = node; element && element !== document.body; element = element.parentElement) {
+    const { backgroundColor } = getComputedStyle(element);
+    if (solid(backgroundColor)) { surface = backgroundColor; break; }
+  }
+  // Only closed boxes can sit behind a label. Edges, arrowheads and icons can't.
+  const shapes = [...svg.querySelectorAll('rect, circle, ellipse, polygon, .node path, .mindmap-node path')]
+    .filter(shape => solid(getComputedStyle(shape).fill))
+    .map(shape => ({ shape, box: shape.getBoundingClientRect() }));
+  const faint = [];
+  let labels = 0;
+  for (const label of svg.querySelectorAll('text, foreignObject div, foreignObject p, foreignObject span')) {
+    // Innermost text carriers only, so each label counts once.
+    if (![...label.childNodes].some(child => child.nodeType === 3 && child.textContent.trim())
+      && !(label.tagName === 'text' && label.textContent.trim())) continue;
+    const box = label.getBoundingClientRect();
+    if (!box.width) continue;
+    labels++;
+    const x = box.x + box.width / 2;
+    const y = box.y + box.height / 2;
+    let behind = surface;
+    for (const { shape, box: area } of shapes) {
+      if (x >= area.left && x <= area.right && y >= area.top && y <= area.bottom) behind = getComputedStyle(shape).fill;
+    }
+    for (let element = label; element && element !== svg; element = element.parentElement) {
+      const { backgroundColor } = getComputedStyle(element);
+      if (solid(backgroundColor)) { behind = backgroundColor; break; }
+    }
+    const style = getComputedStyle(label.tagName === 'text' ? label.querySelector('tspan') || label : label);
+    const front = label.tagName === 'text' ? style.fill : style.color;
+    const [low, high] = [luminance(front), luminance(behind)].sort((a, b) => a - b);
+    const ratio = (high + 0.05) / (low + 0.05);
+    if (ratio < 3) faint.push(`${label.textContent.trim().slice(0, 40)} (${ratio.toFixed(1)}:1)`);
+  }
+  // Lines run across the open surface, where pale strokes vanish on a light page.
+  const lines = [...svg.querySelectorAll('g.flowchart-link > path:not(.marker)')]
+    .map(line => getComputedStyle(line).stroke).filter(solid)
+    .map(stroke => [luminance(stroke), luminance(surface)].sort((a, b) => a - b))
+    .map(([low, high]) => (high + 0.05) / (low + 0.05));
+  const faintestLine = lines.length ? Math.min(...lines) : null;
+  return { error: /Syntax error in/.test(svg.textContent) || Boolean(svg.querySelector('.error-text')),
+    labels, faint, faintestLine, name: node.getAttribute('aria-label') || '' };
+}

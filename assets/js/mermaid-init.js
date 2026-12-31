@@ -216,12 +216,29 @@ function resolveThemeColors(source) {
     "#FAFBFC": "--mermaid-primary-color",
     "#FFFCF7": "--mermaid-secondary-color",
   };
-  return source.replace(/#[0-9A-Fa-f]{6}/g, (value) => {
+  // Authors use one hex for a fill in one rule and for text in another, so the
+  // palette alone can't tell which token fits. Text never takes a surface or
+  // muted token, and a box never takes the text token.
+  const text = token("--mermaid-primary-text-color", "#e5e7eb");
+  const surface = token("--mermaid-primary-color", "#111827");
+  const notForText = new Set([
+    "--mermaid-primary-color",
+    "--mermaid-secondary-color",
+    "--mermaid-tertiary-color",
+    "--mermaid-edge-label-bg",
+    "--color-muted",
+  ].map((name) => token(name, "")).filter(Boolean));
+  const textPosition = /(?:^|[^A-Za-z-])(?:color|[A-Za-z]*TextColor|titleColor)["']?\s*:\s*["']?$/;
+  const boxPosition = /(?:^|[^A-Za-z-])(?:fill|background|[A-Za-z]*Bkg|edgeLabelBackground)["']?\s*:\s*["']?$/;
+  return source.replace(/#[0-9A-Fa-f]{6}/g, (value, offset) => {
     const normalized = value.toUpperCase();
-    const direct = colors[normalized] || colors[value];
-    if (direct) return direct;
     const tokenName = pagePalette[normalized];
-    return tokenName ? token(tokenName, value) : value;
+    const mapped = colors[normalized] || colors[value]
+      || (tokenName ? token(tokenName, value) : value);
+    const before = source.slice(Math.max(0, offset - 40), offset);
+    if (notForText.has(mapped) && textPosition.test(before)) return text;
+    if (mapped === text && boxPosition.test(before)) return surface;
+    return mapped;
   });
 }
 
