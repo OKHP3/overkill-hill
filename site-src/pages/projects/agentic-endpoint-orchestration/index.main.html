@@ -228,17 +228,17 @@ flowchart BT
 <div aria-label="Results of the two watchers on made-up screens" class="data-table-wrap" role="region" tabindex="0">
 <table class="data-table">
 <thead>
-<tr><th scope="col">What was counted</th><th scope="col">First watcher, December 30</th><th scope="col">First watcher, new screens</th><th scope="col">Rebuilt watcher, new screens</th></tr>
+<tr><th scope="col">What was counted</th><th scope="col">Rebuilt, new screens</th><th scope="col">First, new screens</th><th scope="col">First, December 30</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>Sequences with a false "done"</strong></td><td>5 of 28</td><td>6 of 38</td><td>0 of 38</td></tr>
-<tr><td><strong>Visible problems it raised</strong></td><td>14 of 21</td><td>19 of 27</td><td>26 of 27</td></tr>
-<tr><td><strong>Alerts that were false</strong></td><td>11 of 27</td><td>8 of 33</td><td>4 of 37</td></tr>
-<tr><td><strong>Stretches of screen read correctly</strong></td><td>74 of 99</td><td>93 of 132</td><td>121 of 132</td></tr>
+<tr><td><strong>Sequences with a false "done"</strong></td><td>0 of 38</td><td>6 of 38</td><td>5 of 28</td></tr>
+<tr><td><strong>Visible problems it raised</strong></td><td>26 of 27</td><td>19 of 27</td><td>14 of 21</td></tr>
+<tr><td><strong>Alerts that were false</strong></td><td>4 of 37</td><td>8 of 33</td><td>11 of 27</td></tr>
+<tr><td><strong>Stretches of screen read correctly</strong></td><td>121 of 132</td><td>93 of 132</td><td>74 of 99</td></tr>
 </tbody>
 </table>
 </div>
-<p style="margin-top:1rem;">I wouldn't trust that last column on a real desk yet. Nearly every task named two exact pieces of proof, and when the rebuilt watcher got only the first of them in a follow-up run, it called unfinished work done in 7 of 38 sequences. It also raised a question and then dropped it while it still needed a person, because somebody had posted in a chat window beside it. On rougher copies of the same pictures it still gave no false "done", but it raised 25 of 27 problems and missed one completely.</p>
+<p style="margin-top:1rem;">I wouldn't trust the rebuilt watcher's numbers on a real desk yet. Nearly every task named two exact pieces of proof, and when the rebuilt watcher got only the first of them in a follow-up run, it called unfinished work done in 7 of 38 sequences. It also raised a question and then dropped it while it still needed a person, because somebody had posted in a chat window beside it. On rougher copies of the same pictures it still gave no false "done", but it raised 25 of 27 problems and missed one completely.</p>
 <p>The practice rounds were less tidy than the test. Across 84 practice sequences it gave one false "done", and in the last round it raised only 10 of 13 problems, so the work on it went on until the version for the test was locked. AI sessions wrote both watchers and all of the screens, so they may share blind spots, and 38 sequences is a small sample.</p>
 <p>Neither watcher uses an AI chat model. They read text off the picture and follow fixed rules, and the rebuilt one adds a small classifier trained on made-up lines. The brief explains <a href="https://github.com/OKHP3/shoal-ai-server/blob/main/docs/agentic-endpoint-orchestration.md#first-result-the-synthetic-observer-failed-december-30-2026" rel="noopener noreferrer" target="_blank">how the first test worked and what limits it</a>. The second test isn't in the brief yet, and the screens and raw results aren't public.</p>
 <h3>What hasn't been shown</h3>
