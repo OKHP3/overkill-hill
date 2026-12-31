@@ -22,6 +22,11 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Give the page its own share card, and say in the page description, the project card and `llms.txt` that the first test
   failed.
 
+## 2026-12-31: Discord in the footer
+
+- Add the OverKill Hill P³ Discord invite to the Connect list in the shared footer, after YouTube, on every English page,
+  the page templates and the en-GB draft. The other language pages keep their shorter Connect lists.
+
 ## 2026-12-31: ReFolDec gets a project page
 
 - Add `/projects/refoldec/`, a project page for the framework behind the diagramming and the writing projects: what the
@@ -31,10 +36,13 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   new card and keep their menus.
 - Correct the Found-Ry page, which placed the ReFolDec framework in the FoundRy repository. It has its own.
 
-## 2026-12-31: Discord in the footer
+## 2026-12-31: Validate each release once, and faster
 
-- Add the OverKill Hill P³ Discord invite to the Connect list in the shared footer, after YouTube, on every English page,
-  the page templates and the en-GB draft. The other language pages keep their shorter Connect lists.
+- Validate each push to `main` once. `validate.yml` ran on its own and again inside `pages.yml`. The release still waits
+  for the same checks, and pull requests, the schedule and manual runs are unchanged.
+- Run two BrandGuard font cases at a time in each browser, with every case still required to report. Make the
+  live-edge check's JavaScript import scan faster; its 112 tests drop from about 68 to 6 seconds.
+- Add `scripts/measure-quality.mjs`, a manual Lighthouse and axe-core measurement of a built release.
 
 ## 2026-12-31: FoundRy links follow its main branch
 
