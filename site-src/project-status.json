@@ -243,11 +243,11 @@
       "shelf_exception": null,
       "evidence": {
         "tier": "source-described",
-        "summary": "The December 28, 2026 brief records a proposal, prior art and an evaluation plan; nothing has been built or measured.",
+        "summary": "The December 28, 2026 brief, revised December 30, records a proposal, prior art, an evaluation plan and a first test on made-up screens that failed; no system has been built.",
         "source": "site-src/pages/projects/agentic-endpoint-orchestration/index.main.html",
         "delivery": "unknown",
-        "revision": "df432d038e9543fef72ca15910dcb3e6dc71a7d4",
-        "url": "https://github.com/OKHP3/shoal-ai-server/blob/df432d038e9543fef72ca15910dcb3e6dc71a7d4/docs/agentic-endpoint-orchestration.md"
+        "revision": "5e8c66919062b88b12e4b420cec55930ef455cf9",
+        "url": "https://github.com/OKHP3/shoal-ai-server/blob/5e8c66919062b88b12e4b420cec55930ef455cf9/docs/agentic-endpoint-orchestration.md"
       }
     },
     {
@@ -332,17 +332,17 @@
       "route": "/projects/telling-forward/",
       "kind": "detail",
       "availability": "Published project",
-      "maturity": "Static Author App prototype; service operations separate",
-      "reviewed": "2026-09-07",
+      "maturity": "Author App preview; no service connected",
+      "reviewed": "2026-12-31",
       "shelf": true,
       "shelf_exception": null,
       "evidence": {
         "tier": "source-described",
-        "summary": "Source description only.",
+        "summary": "The October 23, 2026 deployment record shows no service address set for the public preview.",
         "source": "site-src/pages/projects/telling-forward/index.main.html",
         "delivery": "unknown",
-        "revision": "98922aebf71d90b2b18ecc34c8b00a041fff51c7",
-        "url": "https://github.com/OKHP3/OverKill-Hill/blob/98922aebf71d90b2b18ecc34c8b00a041fff51c7/projects/telling-forward/index.html"
+        "revision": "ff9deed81128920d6a0d2ec6ddf0e14c3ffccd6a",
+        "url": "https://github.com/OKHP3/telling-forward/blob/ff9deed81128920d6a0d2ec6ddf0e14c3ffccd6a/docs/reviews/2026-08-26-api-deployment-record.md"
       }
     },
     {
