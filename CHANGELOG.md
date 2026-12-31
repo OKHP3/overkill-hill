@@ -7,8 +7,8 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Show the six left-to-right entries on the V1 and V2 comparison pages at about 12 pixel text inside their own scroll
   panels. They are drawn 4,000 to 6,300 pixels wide, and fitting them to the page had left text of 2.5 to 4 pixels. The
   entries themselves are unchanged.
-- Raise the tall entries on a phone to at least 9 pixel text, name every scroll panel for screen readers, and print whole
-  diagrams.
+- Raise the tall entries on a phone to at least 9 pixel text and open each panel on its first box. Name every scroll
+  panel for screen readers, and print whole diagrams.
 - Restore the authored line breaks in the entries. The shared Mermaid script had dropped them, which ran words together.
 - Extend `tests/diagram-legibility.test.mjs` to check text size and line breaks on these pages.
 

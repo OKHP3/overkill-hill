@@ -5536,7 +5536,7 @@ sentinel artwork used on this error page, we override two rules:
   min-width: var(--diagram-min, 560px);
 }
 .diagram-card--embed { container-type: inline-size; }
-@container (min-width: 594px) { .diagram-scroll-hint--tall { display: none; } }
+@container (min-width: 593px) { .diagram-scroll-hint--tall { display: none; } }
 @media print {
   .diagram-embed-wrap { overflow: visible; }
   .diagram-embed-wrap .mermaid:where(:not(svg)) { min-width: 0; }

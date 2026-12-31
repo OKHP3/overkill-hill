@@ -82,7 +82,8 @@ for (const file of pages.filter(name => /class="(?:diagram-block|diagram-embed-w
       await page.goto(`${base}/${file}`, { waitUntil: 'domcontentloaded' });
       const diagrams = page.locator('.diagram-block .mermaid:not(svg), .diagram-embed-wrap .mermaid:not(svg)');
       for (let index = 0; index < await diagrams.count(); index++) {
-        await diagrams.nth(index).scrollIntoViewIfNeeded();
+        // Vertical only: Playwright's own helper would also move the panel sideways.
+        await diagrams.nth(index).evaluate(node => window.scrollTo(0, node.getBoundingClientRect().top + scrollY - 120));
         await diagrams.nth(index).locator('svg .node, svg .mindmap-node').first().waitFor();
         const size = await diagrams.nth(index).evaluate(node => {
           const scale = node.querySelector('svg').getScreenCTM().a;
@@ -90,6 +91,15 @@ for (const file of pages.filter(name => /class="(?:diagram-block|diagram-embed-w
             .filter(label => label.textContent.trim())
             .map(label => parseFloat(getComputedStyle(label).fontSize) * scale));
         });
+        if (await diagrams.nth(index).evaluate(node => Boolean(node.closest('.diagram-embed-wrap')))) {
+          await page.waitForFunction(i => {
+            const node = document.querySelectorAll('.diagram-block .mermaid:not(svg), .diagram-embed-wrap .mermaid:not(svg)')[i];
+            const panel = node.closest('.diagram-embed-wrap').getBoundingClientRect();
+            const boxes = [...node.querySelectorAll('g.node .nodeLabel')].map(label => label.getBoundingClientRect());
+            const first = Math.min(...boxes.map(box => box.top));
+            return boxes.some(box => box.top < first + 300 && box.left >= panel.left && box.right <= panel.right + 1);
+          }, index, { timeout: 5000 }).catch(() => assert.fail(`${file} diagram ${index + 1} opens on empty space`));
+        }
         assert.ok(size >= 9, `${file} diagram ${index + 1} text is ${size.toFixed(1)}px`);
       }
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${file} overflows the phone`);
