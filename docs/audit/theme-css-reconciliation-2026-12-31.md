@@ -27,18 +27,19 @@ specificity, so the rule ranks exactly as the plain selector would.
 | Reveal on scroll | Animates on `.is-visible` | Glee-fully animates on `.is-reveal-animate` | Both already scoped |
 | Glee-fully transition link | Not present | `.glee-transition-link` | Added, Glee-fully scope |
 | AskJamie Universe page | Not present | High-contrast (forced colors) map, stable button and list sizes | Added, AskJamie scope |
-| AskJamie BrandGuard focus, touch and text-spacing rules | Not present | Focus rings, 44 px targets, full-width actions at 340 px and below | Added, AskJamie scope. The fixed 6.5 rem button height was left out |
-| AskJamie BrandGuard line-count reservations | Replaced by the local font policy | About 100 `min-height` and letter-spacing rules for single widths | OverKill Hill's policy. See below |
+| AskJamie BrandGuard focus, touch and text-spacing rules | Not present | Focus rings, 44 px targets, full-width actions at 340 px and below | Added, AskJamie scope |
+| AskJamie BrandGuard line-count reservations | Replaced by the local font policy | About 100 `min-height` and letter-spacing rules for single widths | Both kept. The page's `<html>` tag picks one. See below |
 | MurderBird story hero | Short version | Older, longer version | OverKill Hill's. The siblings have no such page |
 
-## BrandGuard pages on AskJamie will look different
+## BrandGuard pages on AskJamie keep their look
 
-OverKill Hill's stylesheet already carried a new font policy for these pages, and its CI tests it on real AskJamie
-markup. The page shows the system font unless the local brand fonts are ready before the first paint, so text never
-jumps. In practice most first visits show the system font instead of Baloo 2, Open Sans and Kalam. The page header also
-scrolls away instead of staying in view.
+OverKill Hill's stylesheet already carried a new font policy for these 14 pages: show the system font unless the local
+brand fonts are ready before the first paint. AskJamie's pages load Google Fonts, and AskJamie has a test that says no
+local font files are published there. The two policies can't both apply to one page.
 
-AskJamie needs `assets/js/brandguard-fonts.js`, the loader at the top of `app.js`, and the font files for this policy.
+A page that loads Google Fonts now says so with `<html data-brandguard-fonts="google">`, and the font policy skips it.
+AskJamie sets this on its BrandGuard pages, so they look the same as before. To move a page to the local font policy
+later, remove the attribute and add `assets/js/brandguard-fonts.js`, its loader in `app.js` and the font files.
 
 ## Checks
 
@@ -46,7 +47,10 @@ AskJamie needs `assets/js/brandguard-fonts.js`, the loader at the top of `app.js
   AskJamie pages. Only the menu height limit changed.
 - Open dropdowns at 769, 900 and 1280 px and open mobile menus at 320 and 390 px look identical on both sites. At 768 px
   they differ as listed above.
-- `tests/test-brandguard-font-browser.mjs` passes for all 14 BrandGuard pages in Chromium. WebKit runs in CI.
+- `tests/test-brandguard-font-browser.mjs` passes for all 14 BrandGuard pages without the attribute, in Chromium.
+  WebKit runs in CI.
+- With the attribute, the hub and three case pages were compared at 320, 350, 360, 390, 400 and 900 px in light mode. Only
+  the menu height limit and the wrapping of long menu items changed.
 - `tests/test-ask-reflow-browser.mjs` now checks that each site keeps its own navigation style.
 
 ## Bringing a site up to date

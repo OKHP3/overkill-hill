@@ -4,6 +4,6 @@
   "routes": [
     {"route": "/", "document": "index.html", "max_bytes": 7630014},
     {"route": "/writings/first-diagram-is-a-liar/", "document": "writings/first-diagram-is-a-liar/index.html", "max_bytes": 4194304},
-    {"route": "/projects/mermaid-theme-builder/", "document": "projects/mermaid-theme-builder/index.html", "max_bytes": 696320}
+    {"route": "/projects/mermaid-theme-builder/", "document": "projects/mermaid-theme-builder/index.html", "max_bytes": 716800}
   ]
 }
