@@ -2,6 +2,13 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-31: Square hero images on phones, and no unused Mermaid script
+
+- Let square hero images fill their column on phones, on Telling Forward, Found-Ry, Legal and Contact. A height limit had
+  left them narrower than the column, with a dark strip beside the first two.
+- Remove the Mermaid diagram script from nine pages that have no diagram, and from two en-GB drafts, so visitors no longer
+  download it there. The shared security policy drops the script hashes nothing uses.
+
 ## 2026-12-31: First Diagram comparison entries at a readable size
 
 - Show the six left-to-right entries on the V1 and V2 comparison pages at about 12 pixel text inside their own scroll
