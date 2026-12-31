@@ -11,12 +11,12 @@
     {
       "locale": "en-gb",
       "path": "en-gb/projects/index.html",
-      "sha256": "5c45e543faac05331092aeedbbbbfa45cfed3b4de20ed4ed0ec8f3753ce5c86d"
+      "sha256": "124dc7ab839cfd0b666d03210e8c1f08859b50611de49e27214595671a501972"
     },
     {
       "locale": "es-mx",
       "path": "es-mx/projects/index.html",
-      "sha256": "2fc65d96dd2b09bd64739c54f7c0b8715c264c381b7e60a19228eb539ab12426",
+      "sha256": "008413c331741370f0231e2db1426e3a14c2d48c8480c53a1802d58e34c1d9f9",
       "reviewed_input": "i18n/pilot/es-mx/reviewed/projects-index.html",
       "reviewed_input_sha256": "cc6e092e65d3f0b6109c41316cb0a8254341bf5f5154b5141fec85582b872601"
     }
