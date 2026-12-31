@@ -163,6 +163,11 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   described as an independent suite in the open Agent Skills format.
 - Name VS Code in all of the page's platform lists.
 
+## 2026-12-31: Where BPMN for Mermaid came from
+
+- Name PathScrib-R and Flowpilot Scribbler on the BPMN for Mermaid page as the ancestors of the idea, not parts of the
+  project, and link the PathScrib-R page.
+
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
 - Report the first made-up-screens test on `/projects/agentic-endpoint-orchestration/`: the watcher failed its preset stop
