@@ -45,6 +45,14 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - The British English, French, German and Spanish pages follow, with corrections to two mistranslated headings, the
   German page title and the Spanish degree name.
 
+## 2026-12-31: Telling Forward, what's built and what isn't
+
+- Say on `/projects/telling-forward/` that the public app preview has no service behind it, and add a table that separates what's
+  in the repository from what's public or tested. The main button now goes to that table.
+- Replace the row of six review states with a drawn path: the last two are alternative endings, not consecutive steps.
+- Bring the principles, stage one and project details in line with the Telling Forward repository, and link ReFolDec.
+- Refresh the project status record and both regional draft cards: the preview has no service connected.
+
 ## 2026-12-31: Agentic Endpoint Orchestration, corrections and a share card
 
 - Correct the introduction, which said that none of the named products had been tried. OpenClaw and Hermes Agent already
