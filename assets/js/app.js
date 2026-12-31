@@ -302,14 +302,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Leave room for focused links when the Forge announcement wraps at large text sizes.
+  // Keep focus clear of the Forge header.
   if (forgeAnnouncement) {
     const phone = window.matchMedia("(max-width: 599px)");
     const root = document.documentElement;
     const announcement = header.querySelector(".site-specials--okh .site-specials-link");
     const gap = 8; // Focus ring and rounding.
     const updateHeader = () => {
-      // WebKit can move focus to the body between pressing and releasing a link.
+      // WebKit can focus body during a press.
       const keepPosition = window.scrollY > 0 &&
         (root.classList.contains("forge-tall-header") || header.contains(document.activeElement) ||
          (document.activeElement === body && header.querySelector(".nav-open .primary-nav a[href]:active")) ||
@@ -318,7 +318,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const tooTall = header.getBoundingClientRect().height > window.innerHeight / 2;
         root.classList.toggle("forge-tall-header", tooTall);
       }
-      // Measure relative to the header so a prior shift does not affect a second resize.
+      // Ignore any shift from the last resize.
       if (announcement && !root.classList.contains("forge-tall-header")) {
         const box = announcement.getBoundingClientRect();
         const bottom = box.bottom - header.getBoundingClientRect().top;
@@ -332,7 +332,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     updateHeader();
     window.addEventListener("resize", updateHeader);
-    // Use the panel's actual height loss. Window and menu resizes can arrive separately.
+    // Menu and window resizes can arrive separately.
     if (typeof ResizeObserver === "function") {
       for (const menu of header.querySelectorAll(".primary-nav .submenu")) {
         let previousHeight = 0;
@@ -349,7 +349,7 @@ document.addEventListener("DOMContentLoaded", () => {
           const box = item.getBoundingClientRect();
           const ring = 5; // 2px outline and 3px offset
           const overflow = box.bottom + ring - bottom;
-          // Respect intentional scrolling and never move the page.
+          // Preserve manual scrolling.
           if (overflow > 0 && overflow <= lost && box.height + 2 * ring <= bottom - Math.max(0, top)) {
             menu.scrollTop += Math.ceil(overflow);
           }
@@ -359,12 +359,12 @@ document.addEventListener("DOMContentLoaded", () => {
     document.addEventListener("focusin", ({ target }) => {
       if (!header.classList.contains("nav-open") || !target.closest(".site-specials--okh, main")) return;
       dismissMenu?.();
-      // After a canceled press, focus can enter the page without a header focusout.
+      // A canceled press can skip focusout.
       if (target.closest("main") && window.scrollY > 0) updateHeader();
     });
     header.addEventListener("focusout", (event) => {
       if (header.contains(event.relatedTarget)) return;
-      // Switch to the short-window padding before the browser scrolls to the first content link.
+      // Update padding before native scrolling.
       if (event.target === announcement && event.relatedTarget?.closest?.("main")) updateHeader();
       else requestAnimationFrame(updateHeader);
     });
@@ -373,17 +373,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     if (typeof ResizeObserver === "function") new ResizeObserver(updateHeader).observe(header);
 
-    function revealBox(box, top) {
-      const bottom = window.innerHeight - gap;
-      if (box.bottom <= 0 || box.top >= window.innerHeight || box.height > bottom - top) return;
+    function revealBox(box, top, bottom = window.innerHeight - gap, scroller = window) {
+      if (box.height > bottom - top) return;
+      if (scroller === window && (box.bottom <= 0 || box.top >= window.innerHeight)) return;
       if (box.top < top || box.bottom > bottom) {
         const delta = box.top < top ? Math.floor(box.top - top) : Math.ceil(box.bottom - bottom);
-        window.scrollBy({ top: delta, behavior: "instant" });
+        scroller.scrollBy({ top: delta, behavior: "instant" });
       }
     }
 
-    // Reveal the focused announcement before a rapid search shortcut locks scrolling.
-    // After Escape the next Tab can arrive before the header's scroll event.
+    // Tab after Escape can beat the header scroll event.
     announcement?.addEventListener("focus", (event) => {
       updateHeader();
       if (event.relatedTarget?.closest?.(".okh-search-overlay")) return;
@@ -393,22 +392,20 @@ document.addEventListener("DOMContentLoaded", () => {
       revealBox(announcement.getBoundingClientRect(), gap);
     });
 
-    // Tab can leave the second line of a wrapped link below the open menu.
+    // Tab can clip wrapped links.
     const menu = header.querySelector(".primary-nav");
     menu?.addEventListener("focusin", ({ target }) => {
       requestAnimationFrame(() => {
         if (!phone.matches || !header.classList.contains("nav-open") ||
             document.activeElement !== target || !target.matches("a:focus-visible")) return;
-        // WebKit can report the link box a page scroll away from its rendered text.
+        // WebKit can offset the link box from its text.
         const box = target.getBoundingClientRect();
         const range = document.createRange();
         range.selectNodeContents(target);
         const text = range.getBoundingClientRect();
         const link = text.height && (box.top > text.bottom || box.bottom < text.top) ? text : box;
         const panel = menu.getBoundingClientRect();
-        if (link.height + 2 * gap > panel.height) return;
-        if (link.top < panel.top + gap) menu.scrollTop -= Math.ceil(panel.top + gap - link.top);
-        else if (link.bottom > panel.bottom - gap) menu.scrollTop += Math.ceil(link.bottom - panel.bottom + gap);
+        revealBox(link, panel.top + gap, panel.bottom - gap, menu);
       });
     });
 
@@ -417,13 +414,18 @@ document.addEventListener("DOMContentLoaded", () => {
       if (target === okhSearchReturn) return;
       const revision = okhSearchRevision;
       requestAnimationFrame(() => {
-        if (revision !== okhSearchRevision) return;
-        if (target !== document.activeElement || !target.matches(":focus-visible")) return;
-        const top = Math.max(0, header.getBoundingClientRect().bottom) + gap;
-        revealBox(target.getBoundingClientRect(), top);
+        if (revision !== okhSearchRevision || target !== document.activeElement || !target.matches(":focus-visible")) return;
+        const box = target.getBoundingClientRect();
+        const top = Math.max(0, header.getBoundingClientRect().bottom);
+        const toc = target.closest("#toc-widget.toc-follow-active");
+        if (!toc || toc.scrollHeight <= toc.clientHeight) return revealBox(box, top + gap);
+        // Scroll within the visible sidebar, allowing for the focus ring and rounding.
+        const edge = toc.getBoundingClientRect().top + toc.clientTop;
+        revealBox(box, Math.max(top, edge) + 6, Math.min(window.innerHeight, edge + toc.clientHeight) - 6, toc);
       });
     }
     document.querySelector(".site-footer")?.addEventListener("focusin", revealFocus);
+    document.querySelector(".article-sidebar .toc-list")?.addEventListener("focusin", revealFocus);
     document.querySelector(".forge-masthead [data-project-status-disclosure]")
       ?.closest(".forge-masthead").addEventListener("focusin", revealFocus);
   }
