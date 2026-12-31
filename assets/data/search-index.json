@@ -1,7 +1,7 @@
 {
   "site": "https://overkillhill.com",
   "generated": "static",
-  "count": 231,
+  "count": 238,
   "entries": [
     {
       "url": "/",
@@ -725,6 +725,7 @@
         "Glee-fully Chai Chasers",
         "Abrahamic Reference Engine",
         "Diagram Truth",
+        "ReFolDec",
         "Kieran's LifeTrkr",
         "Telling Forward",
         "Glee-fully Personalizable Tools",
@@ -2353,6 +2354,84 @@
       "headings": [],
       "body": "What carried forward The useful part was learning to direct the next attempt. Each stage demanded a more precise vocabulary. Images required anatomy, materials, and lighting. Video required timing and weight. Music required arrangement and phrasing. A 3D display required parts that could move and still belong to the same body. The skills growing through this project are practical: writing better visual briefs, maintaining continuity, diagnosing a failed generation, composing and arranging with AI, and carrying an idea between tools without losing its identity. The historical evaluation scorecard preserves 52 distinct criteria across 122 rows, each with an acceptance target and required evidence. All 122 rows are marked “NOT EVALUATED,” with scores and evaluation evidence left blank.",
       "parent": "/projects/murderbird-uncaged/"
+    },
+    {
+      "url": "/projects/refoldec/",
+      "title": "ReFolDec: The Recursively Folding Codec | OverKill Hill P³™",
+      "category": "Project",
+      "description": "A framework for growing a rough idea into finished work and opening finished work back up into parts you can reuse, across writing, processes and diagrams.",
+      "headings": [
+        "About the framework",
+        "A codec for ideas",
+        "Three pairs, two directions",
+        "One page for the dog sitter",
+        "One theory over two families",
+        "What exists today, and what doesn't",
+        "Where to go next",
+        "Reading the letters",
+        "Folding it up",
+        "Unfolding it again",
+        "Once around the loop",
+        "The rule underneath",
+        "Diagramming and process capture",
+        "Writing and plot management",
+        "Shared by both"
+      ],
+      "body": "Availability: Published framework page. Maturity: Written method and rules; no software to run. Evidence: The repository holds a framework paper, a fold contract and two made-up processes folded and unfolded by hand; the paper's tests have not been run. Delivery: unknown. overkillhill.com / projects / refoldec ReFolDec The line that runs through all of my ideas: rough thoughts fold up into finished work, and finished work unfolds into parts you can use again. Written method and rules; no software to run. Delivery unverified. Status and source Availability: Published framework page. Maturity: Written method and rules; no software to run."
+    },
+    {
+      "url": "/projects/refoldec/#engines",
+      "title": "Three pairs, two directions — ReFolDec: The Recursively Folding Codec | OverKill Hill P³™",
+      "category": "Project",
+      "description": "The Engines Three pairs, two directions I call each direction an engine, though what's in the repository today is a written method and not machinery.",
+      "headings": [],
+      "body": "The Engines Three pairs, two directions I call each direction an engine, though what's in the repository today is a written method and not machinery. The engines come in pairs, and what changes from one pair to the next is the material you feed them. Writing came first, ideas came right behind it, and the last pair is the general case. Material Fold: maturation Unfold: inversion An idea or concept cME grows a loose idea into a concept with some structure to it. cIE takes a concept apart, or turns it over to make a new one. Prose pME grows rough writing into finished text, one level at a time. pIE breaks finished text back into raw material. Anything xME folds raw material of any kind into finished work. xIE unfolds finished work into parts you can use again.",
+      "parent": "/projects/refoldec/"
+    },
+    {
+      "url": "/projects/refoldec/#example",
+      "title": "One page for the dog sitter — ReFolDec: The Recursively Folding Codec | OverKill Hill P³™",
+      "category": "Project",
+      "description": "A Small Example One page for the dog sitter I made this one up, because the two moves are easier to see on something ordinary. Say I'm going away for the weekend and I have four loose notes: the dog eats twice a day, he…",
+      "headings": [],
+      "body": "A Small Example One page for the dog sitter I made this one up, because the two moves are easier to see on something ordinary. Say I'm going away for the weekend and I have four loose notes: the dog eats twice a day, he takes a pill with breakfast, he hides under the bed when it storms, and the recycling goes out on Friday. Folding it up The loose idea is that somebody else could look after him. The concept engine (cME) grows that into something I can build on, which is one page that works for a person who has never met him. Then the prose engine (pME) turns my notes into sentences, in the order the day happens. Three of them make it onto the page. The recycling belongs on a different list, so I set it aside and keep it.",
+      "parent": "/projects/refoldec/"
+    },
+    {
+      "url": "/projects/refoldec/#families",
+      "title": "One theory over two families — ReFolDec: The Recursively Folding Codec | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Where It Sits One theory over two families ReFolDec is the theory, and two families of projects put it to use. One captures and draws how work gets done, and the other tells stories.",
+      "headings": [],
+      "body": "Where It Sits One theory over two families ReFolDec is the theory, and two families of projects put it to use. One captures and draws how work gets done, and the other tells stories. They belong together because writing down a business process is a form of writing too. It has people, an order of events, decisions and an ending. Diagramming and process capture BPMN for Mermaid turns a conversation about work into a written record and a process diagram. Mermaid Theme Builder takes care of how a diagram looks and whether you can read it. Diagram Truth and its essay, The First Diagram Is Usually a Liar , ask whether you should believe the diagram. PathScrib‑R is the 2025 agent that came before them, kept as a record.",
+      "parent": "/projects/refoldec/"
+    },
+    {
+      "url": "/projects/refoldec/#read-more",
+      "title": "Where to go next — ReFolDec: The Recursively Folding Codec | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Read More Where to go next Start with Maturation and Inversion if you want the method. It carries a story, a single fact and a business process through both directions, and it credits the people who got to several of…",
+      "headings": [],
+      "body": "Read More Where to go next Start with Maturation and Inversion if you want the method. It carries a story, a single fact and a business process through both directions, and it credits the people who got to several of these ideas before I did. The glossary helps if the vocabulary gets thick. The framework is free to use, change and build on, with credit, under Creative Commons Attribution 4.0 . The code is under the MIT License, and each agent skill names its own. If you try it and it breaks, tell me where .",
+      "parent": "/projects/refoldec/"
+    },
+    {
+      "url": "/projects/refoldec/#the-name",
+      "title": "A codec for ideas — ReFolDec: The Recursively Folding Codec | OverKill Hill P³™",
+      "category": "Project",
+      "description": "The Name A codec for ideas ReFolDec is short for Recursively Folding Codec. A codec is a matched pair of instructions, one that packs something up and one that opens it again, and most of them handle sound or video.",
+      "headings": [],
+      "body": "The Name A codec for ideas ReFolDec is short for Recursively Folding Codec. A codec is a matched pair of instructions, one that packs something up and one that opens it again, and most of them handle sound or video. This one handles ideas. Folding builds something finished out of rough material, and unfolding opens a finished piece so you can get at what's inside. The recursive part means that the parts from one round can start the next. My other words for the two directions are maturation and inversion, because an idea grows up in one direction and gets turned inside out in the other. Both came out of my writing. In June 2025 I had a tool for growing a plot line into chapters, and I asked what I'd have if I flipped it on its head and fed it finished prose.",
+      "parent": "/projects/refoldec/"
+    },
+    {
+      "url": "/projects/refoldec/#what-exists",
+      "title": "What exists today, and what doesn't — ReFolDec: The Recursively Folding Codec | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Honest Status What exists today, and what doesn't I built this on my own projects and I use it there, which counts as experience and not as proof. The table follows the repository as it stood on December 31, 2026.",
+      "headings": [],
+      "body": "Honest Status What exists today, and what doesn't I built this on my own projects and I use it there, which counts as experience and not as proof. The table follows the repository as it stood on December 31, 2026. Piece Where it stands The method Written down. The paper is at version 2.0, with steps, examples and prompts you can paste into an AI tool. The strict rules Written for one kind of material. The fold contract says what has to survive when a process moves between a diagram, its code, its documentation and its agent instructions. A worked proof Two small made-up processes , folded, unfolded and compared by hand. The names, roles, connections, branches and governance tags matched in both. Agent skills In the repository.",
+      "parent": "/projects/refoldec/"
     },
     {
       "url": "/projects/safety-of-the-ai-shoal/",
