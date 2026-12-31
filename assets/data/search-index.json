@@ -2122,8 +2122,8 @@
         "Guides for People and Agents",
         "98 sources analyzed",
         "Pain is real and documented",
-        "No existing tool fills the gap",
-        "Genuine ecosystem gap confirmed",
+        "Check it where it will live",
+        "Other tools do themes too",
         "React 19 + Vite 8",
         "Tailwind CSS v4",
         "Mermaid.js 13.0.0",
@@ -2208,7 +2208,7 @@
       "category": "Project",
       "description": "Research Validation Hypothesis Validated Built against a validated research hypothesis, not shipped on a hunch. ◉ 98 sources analyzed GitHub issues, Stack Overflow threads, enterprise documentation, and community…",
       "headings": [],
-      "body": "Research Validation Hypothesis Validated Built against a validated research hypothesis, not shipped on a hunch. ◉ 98 sources analyzed GitHub issues, Stack Overflow threads, enterprise documentation, and community forums, all pointing to the same gap in the Mermaid ecosystem. ◆ Pain is real and documented Users across every major LLM tool report the same struggle: Mermaid theming is inconsistent, renderer-dependent, and invisible to AI generation workflows. ⊕ No existing tool fills the gap Compare the preview with the target renderer and reuse the same theme in your next prompt or document. ◱ Genuine ecosystem gap confirmed The product fills a documented gap at the intersection of diagram-as-code and AI generation, not an incremental improvement on an existing tool category.",
+      "body": "Research Validation Hypothesis Validated Built against a validated research hypothesis, not shipped on a hunch. ◉ 98 sources analyzed GitHub issues, Stack Overflow threads, enterprise documentation, and community forums, all pointing to the same gap in the Mermaid ecosystem. ◆ Pain is real and documented Users across every major LLM tool report the same struggle: Mermaid theming is inconsistent, renderer-dependent, and invisible to AI generation workflows. ⊕ Check it where it will live Compare the preview with the target renderer and reuse the same theme in your next prompt or document. ◱ Other tools do themes too Some editors now save reusable Mermaid themes. This one is free, exports for each destination, and gives your agent the same theme.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {

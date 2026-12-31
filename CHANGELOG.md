@@ -150,6 +150,12 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Say that the prototype is not affiliated, endorsed or commissioned. Describe its examples as questions answered from public sources, and drop the review and stock example.
 - Correct the guide for agents, which called the page client work.
 
+## 2026-12-31: A share image for the Mermaid Theme Builder page
+
+- Give the page its own share image: one flowchart, half in Mermaid's default colors and half in the OKHP3 palette.
+- Add a line to the builder's note, and link it to the article section on visual consistency.
+- Remove two claims that no other tool themes Mermaid diagrams. Others now do.
+
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
 - Report the first made-up-screens test on `/projects/agentic-endpoint-orchestration/`: the watcher failed its preset stop
