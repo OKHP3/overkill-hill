@@ -2,6 +2,11 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-31: Discord in the footer
+
+- Add the OverKill Hill P³ Discord invite to the Connect list in the shared footer, after YouTube, on every English page,
+  the page templates and the en-GB draft. The other language pages keep their shorter Connect lists.
+
 ## 2026-12-31: Agentic Endpoint Orchestration, a research concept
 
 - Add `/projects/agentic-endpoint-orchestration/`, a project page for a research concept in the SHOAL family. It names no
