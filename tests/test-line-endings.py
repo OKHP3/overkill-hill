@@ -28,7 +28,7 @@ def git(cwd, *args):
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
     result = subprocess.run(
-        ["git", "-c", "user.name=test", "-c", "user.email=test@example.invalid", *args],
+        ["git", "-c", "safe.directory=*", "-c", "user.name=test", "-c", "user.email=test@example.invalid", *args],
         cwd=cwd, env=env, capture_output=True, text=True,
     )
     if result.returncode:

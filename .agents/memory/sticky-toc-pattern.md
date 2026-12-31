@@ -42,4 +42,4 @@ No per-page JS needed. The container element needs `id="toc-widget"` and the lis
 
 - Scrollspy added in app.js Section 4b (backward-compatible - activates only when `#toc-widget` exists).
 - `app.js` change propagated to `dist/sync/glee/` and `dist/sync/askjamie/` drops (zip: `dist/okh-cross-repo-sync-2026-06-10.zip`).
-- `.gitattributes` keeps text files LF on every host. About 80 older files, mostly in `scripts/archive/`, are still stored with CRLF or mixed endings: `git ls-files --eol | grep -E '^i/(crlf|mixed)'` lists them. Keep their endings when you edit them.
+- `.gitattributes` makes Git check text files out with LF on every host. A Windows clone made before that rule (December 31, 2026) can still have CRLF on disk, so normalize `\r\n` before byte-level Python edits there. About 80 older files, mostly in `scripts/archive/`, are still stored with CRLF or mixed endings: `git ls-files --eol | grep -E '^i/(crlf|mixed)'` lists them. Keep their endings when you edit them: `.editorconfig` asks for LF, so an editor may convert the whole file on save. Check the diff.

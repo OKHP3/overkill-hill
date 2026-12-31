@@ -45,10 +45,10 @@ python3 scripts/check-i18n-release.py --mode check --format json
 The release wrapper is the site policy boundary. Its report and check modes
 are read-only. Report returns blocking and advisory findings. Check exits 1 only
 for findings in a locale that `blocking_locales` names. That list is empty, so
-check exits 0 even when French, German, or Spain Spanish pages are stale: read
-its `stale` and `target_changed` lists, not only the exit code. Configuration or
-malformed policy inputs exit 2. Neither mode drafts prose, records a baseline,
-or publishes pages.
+check exits 0 even when French, German, or Spain Spanish pages are missing or
+stale. Read its `missing`, `stale`, `needs_baseline`, and `target_changed`
+lists, not only the exit code. Configuration or malformed policy inputs exit 2.
+Neither mode drafts prose, records a baseline, or publishes pages.
 
 If generation is stale, the build and index commands without `--check` are
 write operations. Coordinate generated-output reconciliation with the release

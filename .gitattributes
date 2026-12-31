@@ -1,6 +1,7 @@
-# Default for every text file: LF on disk on every host, whatever core.autocrlf says.
-# Keep this rule first. Later rules override it.
-# Files already stored with CRLF or mixed endings keep their bytes (tests/test-line-endings.py).
+# Default for text files: Git checks them out with LF on every host, whatever core.autocrlf says.
+# Keep this rule first. Later rules override it. tests/test-line-endings.py checks it.
+# Files already stored with CRLF or mixed endings keep them on checkout and ordinary edits.
+# `git add --renormalize .` would convert those files. Do not run it by accident.
 * text=auto eol=lf
 
 scripts/post-merge.sh text eol=lf
