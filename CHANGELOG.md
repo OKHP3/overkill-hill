@@ -2,6 +2,40 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-31: The About page describes a personal project
+
+- Rewrite "Who's on the Hill", "Why the Hill exists" and the closing section of `/about/`. The page now calls OverKill
+  Hill a hobby and continuing education in practical AI, as the LinkedIn page does, and no longer speaks of clients.
+  Fiverr stays linked for paid work. The credentials are unchanged.
+- Replace the two service pitches on the homepage, and drop "internal client work" from the introduction to `/projects/`.
+- Link the two free downloads from the About page, the diagram sheet from the resource list of The First Diagram Is
+  Usually a Liar, and the setup template from the capability transition page. The published essay keeps its wording.
+- The British English, French, German and Spanish pages follow, with corrections to two mistranslated headings, the
+  German page title and the Spanish degree name.
+
+## 2026-12-31: Agentic Endpoint Orchestration, corrections and a share card
+
+- Correct the introduction, which said that none of the named products had been tried. OpenClaw and Hermes Agent already
+  run on these computers, though not for this. Remove wording left over from before the first test.
+- Put the permission check into the diagram and the layer table, explain why nothing is installed, credit more of what
+  JetKVM and kvm-eye already do, and explain KVM, endpoint, conductor and MCP where they first appear.
+- Give the page its own share card, and say in the page description, the project card and `llms.txt` that the first test
+  failed.
+
+## 2026-12-31: ReFolDec gets a project page
+
+- Add `/projects/refoldec/`, a project page for the framework behind the diagramming and the writing projects: what the
+  name means, the three engine pairs, one small worked example with a diagram, and a table of what exists and what
+  doesn't. It uses the shared project layout, stylesheet and brand share image only.
+- Link it from the Our Projects menu, the project shelf, the sitemap and `llms.txt`. Both regional draft catalogs carry the
+  new card and keep their menus.
+- Correct the Found-Ry page, which placed the ReFolDec framework in the FoundRy repository. It has its own.
+
+## 2026-12-31: FoundRy links follow its main branch
+
+- Point the license link on the FoundRy project page, and two links in dated notes, at the FoundRy's `main` branch
+  instead of a fixed commit. The linked files are unchanged.
+
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
 - Report the first made-up-screens test on `/projects/agentic-endpoint-orchestration/`: the watcher failed its preset stop

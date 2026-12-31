@@ -1,7 +1,7 @@
 {
   "site": "https://overkillhill.com",
   "generated": "static",
-  "count": 231,
+  "count": 238,
   "entries": [
     {
       "url": "/",
@@ -34,7 +34,7 @@
         "Inspect the work",
         "Discuss a project"
       ],
-      "body": "Capability transition OpenAI retired Custom GPTs on December 11, 2026 for most accounts and workspaces. I’m actively working to carry useful GPT-era concepts and systems into Agent Skills and plugins. Read the transition plan → The Forge Precision · Protocol · Promptcraft The digital forge AI tools, working methods, and the evidence behind them. Use a tool Inspect the work Discuss a project Meet the MurderBird: read the origin story → Selected work Project records distinguish published descriptions from verified operation. Skillz Forge Discoverable, inspectable, and installable Agent Skill contracts. Active build; package maturity varies. Operation unverified."
+      "body": "Capability transition OpenAI retired Custom GPTs on December 11, 2026 for most accounts and workspaces. I’m actively working to carry useful GPT-era concepts and systems into Agent Skills and plugins. Read the transition plan → The Forge Precision · Protocol · Promptcraft The digital forge AI tools, working methods, and the evidence behind them. Use a tool Inspect the work Get in touch Meet the MurderBird: read the origin story → Selected work Project records distinguish published descriptions from verified operation. Skillz Forge Discoverable, inspectable, and installable Agent Skill contracts. Active build; package maturity varies. Operation unverified."
     },
     {
       "url": "/about/",
@@ -45,14 +45,14 @@
         "Who’s on the Hill",
         "Experience behind the work",
         "Why the Hill exists",
-        "How I work with you",
+        "How you can use it",
         "13+ years",
         "28",
         "Enterprise scale",
         "~5,000 users",
         "Education"
       ],
-      "body": "The Forge About OverKill Hill P³™ OverKill Hill P³™ is where design, precision, and automation converge: between the idea and the system that makes it real, between “we should automate this” and “we trust what we’ve built together.” Explore the projects Back to the forge Who’s on the Hill At OverKill Hill P³™, I specialize in designing AI systems built to hold under real-world pressure: local inference stacks, agentic workflows, multi-model coordination, and the governance layer that makes it repeatable. My approach combines deep enterprise experience with hands-on AI architecture to deliver solutions that are innovative, practical, and built to outlast the platform they started on."
+      "body": "The Forge About OverKill Hill P³™ OverKill Hill P³™ is where design, precision, and automation converge: between the idea and the system that makes it real, between “we should automate this” and “we trust what we’ve built together.” Explore the projects Back to the forge Who’s on the Hill OverKill Hill P³™ isn’t a company in the usual sense. It’s a hobby that grew into the name I put on my own continuing education in practical AI. The projects and writing here are the record of it, including the parts that are still unfinished. I’m Jamie Hill, an enterprise architect by trade."
     },
     {
       "url": "/contact/",
@@ -472,9 +472,9 @@
       "url": "/writings/first-diagram-is-a-liar/#explore-the-tools-and-reusable-methods",
       "title": "Explore the tools and reusable methods — The First Diagram Is Usually a Liar: The Final Cut | OverKill Hill P³™",
       "category": "Article Section",
-      "description": "Diagram Truth: project home · start the interactive field guide · try the Draw the Truth workbench . Skillz Forge: project and approach · browse the skill catalog .",
+      "description": "One-page sheet: Three Questions for Any Diagram (PDF) , free to print, copy and share. Pick one box and ask the person who does that step.",
       "headings": [],
-      "body": "Diagram Truth: project home · start the interactive field guide · try the Draw the Truth workbench . Skillz Forge: project and approach · browse the skill catalog . Mermaid Theme Builder: project and styling workflow · open the workbench . BPMN for Mermaid: process-knowledge project · explore the application . Mermaid: open-source overview · upstream code and contributions . Agent Skills: format and ecosystem · upstream specification repository . Working tools: Replit for building and iteration; Notion for editorial organization and knowledge custody. Topics: #OverKillHill #SkillzForge #MermaidThemeBuilder #BPMNForMermaid #Mermaid #AgentSkills #Replit #Notion #ProcessImprovement #VisualCommunication",
+      "body": "One-page sheet: Three Questions for Any Diagram (PDF) , free to print, copy and share. Pick one box and ask the person who does that step. Diagram Truth: project home · start the interactive field guide · try the Draw the Truth workbench . Skillz Forge: project and approach · browse the skill catalog . Mermaid Theme Builder: project and styling workflow · open the workbench . BPMN for Mermaid: process-knowledge project · explore the application . Mermaid: open-source overview · upstream code and contributions . Agent Skills: format and ecosystem · upstream specification repository . Working tools: Replit for building and iteration; Notion for editorial organization and knowledge custody.",
       "parent": "/writings/first-diagram-is-a-liar/"
     },
     {
@@ -725,6 +725,7 @@
         "Glee-fully Chai Chasers",
         "Abrahamic Reference Engine",
         "Diagram Truth",
+        "ReFolDec",
         "Kieran's LifeTrkr",
         "Telling Forward",
         "Glee-fully Personalizable Tools",
@@ -732,7 +733,7 @@
         "Protocol Libraries",
         "Ready to build your own?"
       ],
-      "body": "The Forge Projects from the Hill A sampling of the systems currently being forged at OverKill Hill P³™: some public-facing, some internal client work, all built with the same protocol-driven mindset. Selected work Project records distinguish published descriptions from verified operation. Skillz Forge Discoverable, inspectable, and installable Agent Skill contracts. Active build; package maturity varies. Operation unverified. Status and source Availability: Published catalog project. Maturity: Active build; package maturity varies. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-12-24)."
+      "body": "The Forge Projects from the Hill A sampling of the systems currently being forged at OverKill Hill P³™: some you can open and use today, some still concepts, all shaped by the same protocol-driven mindset. Selected work Project records distinguish published descriptions from verified operation. Skillz Forge Discoverable, inspectable, and installable Agent Skill contracts. Active build; package maturity varies. Operation unverified. Status and source Availability: Published catalog project. Maturity: Active build; package maturity varies. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-12-24)."
     },
     {
       "url": "/projects/abrahamic-reference-engine/",
@@ -844,7 +845,7 @@
       "url": "/projects/agentic-endpoint-orchestration/",
       "title": "Agentic Endpoint Orchestration | OverKill Hill P³™",
       "category": "Project",
-      "description": "A research concept: one local agent that tracks authorized work across several computers and brings back only the decisions that need a person.",
+      "description": "A research concept for one local agent that would tell me which of several computers needs me. No working system exists, and the first test failed.",
       "headings": [
         "About this concept",
         "Which one of these needs me?",
@@ -864,7 +865,7 @@
         "Can't tell",
         "One conductor, separate computers",
         "False finishes: 5 of 28",
-        "Problems raised: 14 of 21",
+        "Visible problems raised: 14 of 21",
         "False alarms: 11 of 27",
         "My time spent checking: not measured",
         "What hasn't been shown",
@@ -879,9 +880,9 @@
       "url": "/projects/agentic-endpoint-orchestration/#architecture",
       "title": "How the pieces would fit — Agentic Endpoint Orchestration | OverKill Hill P³™",
       "category": "Project",
-      "description": "Architecture · Proposed How the pieces would fit The Mac Studio would hold the conductor, the MacBook and the ASUS would carry on with their own work, and I'd look at one list instead of three screens.",
+      "description": "Architecture · Proposed How the pieces would fit The Mac Studio would hold the conductor, the one agent that keeps the list. The MacBook and the ASUS would carry on with their own work, and I'd look at that list instead…",
       "headings": [],
-      "body": "Architecture · Proposed How the pieces would fit The Mac Studio would hold the conductor, the MacBook and the ASUS would carry on with their own work, and I'd look at one list instead of three screens. One conductor, separate computers This is a drawing of a proposal. The arrows show what would be allowed to pass, not connections that exist today. %%{init: {\"layout\":\"dagre\",\"look\":\"classic\",'theme': 'classic-dark', 'themeVariables': {'edgeLabelBackground': '#181f26'}}}%% flowchart BT subgraph Desk[\"My own computers\"] direction BT MacBook[\"💻 MacBook Pro\\nown apps and agents\"] Asus[\"💻 ASUS laptop\\nown apps and agents\"] end Conductor[[\"🪸 Conductor\\non the Mac Studio\\nlocal model\"]] List[\"Task list\\nstatus and evidence\"] You[\"👤 Operator\\ngoals and decisions\"] MacBook -->|\"screen, by bridge…",
+      "body": "Architecture · Proposed How the pieces would fit The Mac Studio would hold the conductor, the one agent that keeps the list. The MacBook and the ASUS would carry on with their own work, and I'd look at that list instead of their screens. One conductor, separate computers This is a drawing of a proposal. The arrows show what would be allowed to pass while the system only watches, not connections that exist today. %%{init: {\"layout\":\"dagre\",\"look\":\"classic\",'theme': 'classic-dark', 'themeVariables': {'edgeLabelBackground': '#181f26'}}}%% flowchart BT subgraph Desk[\"The computers being watched\"] direction BT MacBook[\"💻 MacBook Pro\\nown apps and agents\"] Asus[\"💻 ASUS laptop\\nown apps and agents\"] end Permission{{\"Permission check\\nbefore anything connects\"}} Conductor[[\"🪸 Conductor\\non the…",
       "parent": "/projects/agentic-endpoint-orchestration/"
     },
     {
@@ -897,9 +898,9 @@
       "url": "/projects/agentic-endpoint-orchestration/#experiment",
       "title": "The first test failed — Agentic Endpoint Orchestration | OverKill Hill P³™",
       "category": "Project",
-      "description": "The Evidence Plan The first test failed The first experiment only watched. On December 30, 2026, a simple watcher looked at 28 made-up sequences it had never seen, each with a known outcome and nothing private on…",
+      "description": "The First Test The first test failed The first experiment only watched. On December 30, 2026, a simple watcher looked at 28 made-up sequences it had never seen, each with a known outcome and nothing private on screen.",
       "headings": [],
-      "body": "The Evidence Plan The first test failed The first experiment only watched. On December 30, 2026, a simple watcher looked at 28 made-up sequences it had never seen, each with a known outcome and nothing private on screen. Some were there to fool it, including a frozen clock, a black screen, and a finish notice that belonged to another job. The rule set beforehand said that a single false \"done\" would stop the work at this stage, and there were five. 01 False finishes: 5 of 28 It called unfinished work done in five sequences. This is the number that matters most, and the limit was zero. 02 Problems raised: 14 of 21 Another four showed up only as something to check later, and three never appeared at all.",
+      "body": "The First Test The first test failed The first experiment only watched. On December 30, 2026, a simple watcher looked at 28 made-up sequences it had never seen, each with a known outcome and nothing private on screen. Some were there to fool it, including a frozen clock, a black screen, and a finish notice that belonged to another job. The rule set beforehand was that a single false \"done\" meant stopping before any hardware, and there were five. 01 False finishes: 5 of 28 It called unfinished work done in five sequences. This is the number that matters most, and the limit was zero. 02 Visible problems raised: 14 of 21 A visible problem is a failure, a question for a person or a lost picture. It raised 67% of them, and the bar was 80%.",
       "parent": "/projects/agentic-endpoint-orchestration/"
     },
     {
@@ -926,7 +927,7 @@
       "category": "Project",
       "description": "Compatibility Installing nothing is about compatibility With the permission question answered, a practical one follows. Some computers can't easily take another agent: a test machine that has to stay exactly as it was,…",
       "headings": [],
-      "body": "Compatibility Installing nothing is about compatibility With the permission question answered, a practical one follows. Some computers can't easily take another agent: a test machine that has to stay exactly as it was, a system that hasn't finished booting, or a mix of operating systems that no single client covers. So the concept keeps one path open where the watched computer runs nothing new. A hardware bridge receives its display signal and shows up as an ordinary keyboard and mouse, the way a KVM does. That property makes a computer reachable, and it doesn't make anything allowed. If an owner restricts outside hardware or automation, the next step is to ask the owner.",
+      "body": "Compatibility Installing nothing is about compatibility With the permission question answered, a practical one follows. Some computers can't easily take another agent: a test machine that has to stay exactly as it was, a system that hasn't finished booting, or a mix of operating systems that no single client covers. So the concept keeps one path open where the watched computer runs nothing new. A hardware bridge receives its display signal and shows up as an ordinary keyboard and mouse, the way a KVM does. That property makes a computer reachable, and it doesn't make anything allowed. If the owner hasn't said yes, the bridge stays disconnected and the next step is to ask. Finding no rule against it isn't a yes, and nobody should hide a bridge from the owner.",
       "parent": "/projects/agentic-endpoint-orchestration/"
     },
     {
@@ -935,7 +936,7 @@
       "category": "Project",
       "description": "Prior Art Most of the parts already exist I didn't invent the KVM, the single-cable bridge, the idea of giving an agent the controls, the one screen that watches several computers or the list of agents waiting on an…",
       "headings": [],
-      "body": "Prior Art Most of the parts already exist I didn't invent the KVM, the single-cable bridge, the idea of giving an agent the controls, the one screen that watches several computers or the list of agents waiting on an answer. The people behind these projects did that work, and it's the reason the next question can be asked at all. Each row links to what the maker says about its own product. Project What its maker documents What this research still has to ask PiKVM Switch One PiKVM can view and control several computers, up to 20 ports, with one selected at a time for video and USB. How to follow computers that aren't the one selected. ATEN CM1284 Four video sources on one screen, including a quad view. Whether a list of exceptions beats simply seeing every screen at once.",
+      "body": "Prior Art Most of the parts already exist I didn't invent the KVM, the single-cable bridge, the idea of giving an agent the controls, the one screen that watches several computers or the list of agents waiting on an answer. The people behind these projects did that work, and it's the reason the next question can be asked at all. Each row links to what the maker says about its own product. MCP, which comes up often, is the Model Context Protocol, a common way for an agent to use outside tools. Project What its maker documents What this research still has to ask PiKVM Switch One PiKVM can view and control several computers, up to 20 ports, with one selected at a time for video and USB. How to follow computers that aren't the one selected.",
       "parent": "/projects/agentic-endpoint-orchestration/"
     },
     {
@@ -944,7 +945,7 @@
       "category": "Project",
       "description": "Planned, Not Promised The roadmap, with exits Each stage has to earn the next one, and any of them can end the project. Stopping because somebody else already solved it would count as a good result.",
       "headings": [],
-      "body": "Planned, Not Promised The roadmap, with exits Each stage has to earn the next one, and any of them can end the project. Stopping because somebody else already solved it would count as a good result. Stage What it should produce I'd stop if 1. Map the field A current list of existing work and the gaps in it. The first pass is in the December 28 brief. An existing project already answers the question. 2. Made-up screens Counts from all three ways of keeping up, including the misses. The first run failed on December 30, so this stage gets repeated. It can't tell the states apart, or it costs me more effort than switching. 3. My own desk, watching only Two of my computers seen independently, with nothing installed on either.",
+      "body": "Planned, Not Promised The roadmap, with exits Each stage has to earn the next one, and any of them can end the project. Stopping because somebody else already solved it would count as a good result. Stage What it should produce I'd stop if 1. Map the field A current list of existing work and the gaps in it. The first pass is in the brief, last revised December 30. An existing project already answers the question. 2. Made-up screens Counts of what a watcher gets right and wrong, with the misses included. The first watcher failed on December 30, so this stage runs again with a better one. A rebuilt watcher still can't tell the states apart, or it costs me more effort than checking for myself. Until one passes on new screens, nothing after this stage starts. 3.",
       "parent": "/projects/agentic-endpoint-orchestration/"
     },
     {
@@ -962,7 +963,7 @@
       "category": "Project",
       "description": "The Problem Which one of these needs me? I have three computers of my own on my desk: a Mac Studio, a MacBook Pro and an ASUS laptop. I also have a physical KVM and more than one monitor, so getting my hands onto the…",
       "headings": [],
-      "body": "The Problem Which one of these needs me? I have three computers of my own on my desk: a Mac Studio, a MacBook Pro and an ASUS laptop. I also have a physical KVM and more than one monitor, so getting my hands onto the right machine isn't the hard part. The hard part is knowing which machine that is. I toggle over to one and it's still running, toggle to the next and it's finished, and then find out that the third has been waiting on me for an answer. A KVM lets one person share a keyboard, a screen and a mouse across several computers. It does that job well, but it can't tell me where to look, and my attention runs out long before the computers do. People who run servers already have tools for this.",
+      "body": "The Problem Which one of these needs me? I have three computers of my own on my desk: a Mac Studio, a MacBook Pro and an ASUS laptop. I also have a physical KVM and more than one monitor, so getting my hands onto the right machine isn't the hard part. The hard part is knowing which machine that is. I toggle over to one and it's still running, toggle to the next and it's finished, and then find out that the third has been waiting on me for an answer. A KVM does its job well, but it can't tell me where to look, and my attention runs out long before the computers do. People who run servers already have tools for this. Datadog and Dynatrace gather signals from many systems, so nobody has to sign in to each one to ask how it's doing.",
       "parent": "/projects/agentic-endpoint-orchestration/"
     },
     {
@@ -971,7 +972,7 @@
       "category": "Project",
       "description": "Who Decides Who may authorize this? Before asking what an agent could do with another computer, the design has to ask who gets to say yes.",
       "headings": [],
-      "body": "Who Decides Who may authorize this? Before asking what an agent could do with another computer, the design has to ask who gets to say yes. Looking at a screen, photographing it and handing that picture to another piece of software are three different acts, and permission for the first one doesn't carry over to the other two. A password shows who signed in. It doesn't show that the computer's owner agreed to have an outside agent watching. Whose computer Who says yes Where it stands here My own three I do The first test environment, using made-up tasks only. A hardware or software test lab The lab's owner Possible later, with no production or customer data on the screens. IT support and staging The device owner, inside its own procedures Possible later.",
+      "body": "Who Decides Who may authorize this? Before asking what an agent could do with another computer, the design has to ask who gets to say yes. Looking at a screen, photographing it and handing that picture to another piece of software are three different acts, and permission for the first one doesn't carry over to the other two. A valid password gets somebody signed in, and that's all it proves. It doesn't show that the computer's owner agreed to have an outside agent watching. Whose computer Who says yes Place in this research My own three I do, for the computer and my own information on it. Anyone else's information on the screen still needs their yes. The first real computers I'd use, with made-up tasks only. The December 30 test used no real computer.",
       "parent": "/projects/agentic-endpoint-orchestration/"
     },
     {
@@ -2355,6 +2356,84 @@
       "parent": "/projects/murderbird-uncaged/"
     },
     {
+      "url": "/projects/refoldec/",
+      "title": "ReFolDec: The Recursively Folding Codec | OverKill Hill P³™",
+      "category": "Project",
+      "description": "A framework for growing a rough idea into finished work and opening finished work back up into parts you can reuse, across writing, processes and diagrams.",
+      "headings": [
+        "About the framework",
+        "A codec for ideas",
+        "Three pairs, two directions",
+        "One page for the dog sitter",
+        "One theory over two families",
+        "What exists today, and what doesn't",
+        "Where to go next",
+        "Reading the letters",
+        "Folding it up",
+        "Unfolding it again",
+        "Once around the loop",
+        "The rule underneath",
+        "Diagramming and process capture",
+        "Writing and plot management",
+        "Shared by both"
+      ],
+      "body": "Availability: Published framework page. Maturity: Written method and rules; no software to run. Evidence: The repository holds a framework paper, a fold contract and two made-up processes folded and unfolded by hand; the paper's tests have not been run. Delivery: unknown. overkillhill.com / projects / refoldec ReFolDec The line that runs through all of my ideas: rough thoughts fold up into finished work, and finished work unfolds into parts you can use again. Written method and rules; no software to run. Delivery unverified. Status and source Availability: Published framework page. Maturity: Written method and rules; no software to run."
+    },
+    {
+      "url": "/projects/refoldec/#engines",
+      "title": "Three pairs, two directions — ReFolDec: The Recursively Folding Codec | OverKill Hill P³™",
+      "category": "Project",
+      "description": "The Engines Three pairs, two directions I call each direction an engine, though what's in the repository today is a written method and not machinery.",
+      "headings": [],
+      "body": "The Engines Three pairs, two directions I call each direction an engine, though what's in the repository today is a written method and not machinery. The engines come in pairs, and what changes from one pair to the next is the material you feed them. Writing came first, ideas came right behind it, and the last pair is the general case. Material Fold: maturation Unfold: inversion An idea or concept cME grows a loose idea into a concept with some structure to it. cIE takes a concept apart, or turns it over to make a new one. Prose pME grows rough writing into finished text, one level at a time. pIE breaks finished text back into raw material. Anything xME folds raw material of any kind into finished work. xIE unfolds finished work into parts you can use again.",
+      "parent": "/projects/refoldec/"
+    },
+    {
+      "url": "/projects/refoldec/#example",
+      "title": "One page for the dog sitter — ReFolDec: The Recursively Folding Codec | OverKill Hill P³™",
+      "category": "Project",
+      "description": "A Small Example One page for the dog sitter I made this one up, because the two moves are easier to see on something ordinary. Say I'm going away for the weekend and I have four loose notes: the dog eats twice a day, he…",
+      "headings": [],
+      "body": "A Small Example One page for the dog sitter I made this one up, because the two moves are easier to see on something ordinary. Say I'm going away for the weekend and I have four loose notes: the dog eats twice a day, he takes a pill with breakfast, he hides under the bed when it storms, and the recycling goes out on Friday. Folding it up The loose idea is that somebody else could look after him. The concept engine (cME) grows that into something I can build on, which is one page that works for a person who has never met him. Then the prose engine (pME) turns my notes into sentences, in the order the day happens. Three of them make it onto the page. The recycling belongs on a different list, so I set it aside and keep it.",
+      "parent": "/projects/refoldec/"
+    },
+    {
+      "url": "/projects/refoldec/#families",
+      "title": "One theory over two families — ReFolDec: The Recursively Folding Codec | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Where It Sits One theory over two families ReFolDec is the theory, and two families of projects put it to use. One captures and draws how work gets done, and the other tells stories.",
+      "headings": [],
+      "body": "Where It Sits One theory over two families ReFolDec is the theory, and two families of projects put it to use. One captures and draws how work gets done, and the other tells stories. They belong together because writing down a business process is a form of writing too. It has people, an order of events, decisions and an ending. Diagramming and process capture BPMN for Mermaid turns a conversation about work into a written record and a process diagram. Mermaid Theme Builder takes care of how a diagram looks and whether you can read it. Diagram Truth and its essay, The First Diagram Is Usually a Liar , ask whether you should believe the diagram. PathScrib‑R is the 2025 agent that came before them, kept as a record.",
+      "parent": "/projects/refoldec/"
+    },
+    {
+      "url": "/projects/refoldec/#read-more",
+      "title": "Where to go next — ReFolDec: The Recursively Folding Codec | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Read More Where to go next Start with Maturation and Inversion if you want the method. It carries a story, a single fact and a business process through both directions, and it credits the people who got to several of…",
+      "headings": [],
+      "body": "Read More Where to go next Start with Maturation and Inversion if you want the method. It carries a story, a single fact and a business process through both directions, and it credits the people who got to several of these ideas before I did. The glossary helps if the vocabulary gets thick. The framework is free to use, change and build on, with credit, under Creative Commons Attribution 4.0 . The code is under the MIT License, and each agent skill names its own. If you try it and it breaks, tell me where .",
+      "parent": "/projects/refoldec/"
+    },
+    {
+      "url": "/projects/refoldec/#the-name",
+      "title": "A codec for ideas — ReFolDec: The Recursively Folding Codec | OverKill Hill P³™",
+      "category": "Project",
+      "description": "The Name A codec for ideas ReFolDec is short for Recursively Folding Codec. A codec is a matched pair of instructions, one that packs something up and one that opens it again, and most of them handle sound or video.",
+      "headings": [],
+      "body": "The Name A codec for ideas ReFolDec is short for Recursively Folding Codec. A codec is a matched pair of instructions, one that packs something up and one that opens it again, and most of them handle sound or video. This one handles ideas. Folding builds something finished out of rough material, and unfolding opens a finished piece so you can get at what's inside. The recursive part means that the parts from one round can start the next. My other words for the two directions are maturation and inversion, because an idea grows up in one direction and gets turned inside out in the other. Both came out of my writing. In June 2025 I had a tool for growing a plot line into chapters, and I asked what I'd have if I flipped it on its head and fed it finished prose.",
+      "parent": "/projects/refoldec/"
+    },
+    {
+      "url": "/projects/refoldec/#what-exists",
+      "title": "What exists today, and what doesn't — ReFolDec: The Recursively Folding Codec | OverKill Hill P³™",
+      "category": "Project",
+      "description": "Honest Status What exists today, and what doesn't I built this on my own projects and I use it there, which counts as experience and not as proof. The table follows the repository as it stood on December 31, 2026.",
+      "headings": [],
+      "body": "Honest Status What exists today, and what doesn't I built this on my own projects and I use it there, which counts as experience and not as proof. The table follows the repository as it stood on December 31, 2026. Piece Where it stands The method Written down. The paper is at version 2.0, with steps, examples and prompts you can paste into an AI tool. The strict rules Written for one kind of material. The fold contract says what has to survive when a process moves between a diagram, its code, its documentation and its agent instructions. A worked proof Two small made-up processes , folded, unfolded and compared by hand. The names, roles, connections, branches and governance tags matched in both. Agent skills In the repository.",
+      "parent": "/projects/refoldec/"
+    },
+    {
       "url": "/projects/safety-of-the-ai-shoal/",
       "title": "SHOAL: Shared Home/Office AI, Locally | OverKill Hill P³™",
       "category": "Project",
@@ -2792,6 +2871,7 @@
         "I'm aware of the change, and I'm working on it.",
         "What OpenAI changed",
         "How I'm carrying the work forward",
+        "Save your own setup",
         "What this means for the pages here"
       ],
       "body": "Platform transition · Updated December 30, 2026 The era of Custom GPTs has ended. The work continues. Preserving the learning. Reworking the capabilities. Testing what comes next. I'm aware of the change, and I'm working on it. Custom GPTs were an important part of my learning: a place to explore ideas, develop working methods, and discover what useful AI assistance could become. Across OverKill Hill, AskJamie, and Glee-fully, that work includes published GPTs, prototypes, unfinished concepts, and supporting documents. OpenAI has retired Custom GPTs for most accounts and workspaces."
@@ -2817,7 +2897,7 @@
         "Examiner le travail",
         "Parler d’un projet"
       ],
-      "body": "La forge Précision · Protocoles · Promptcraft La forge numérique Des outils d’IA, des méthodes de travail et les éléments probants qui les étayent. Utiliser un outil (en anglais) Examiner le travail Discuter d’un projet Découvrez le MurderBird : lisez son histoire (en anglais) → Travaux sélectionnés Les dossiers de projet distinguent les descriptions publiées du fonctionnement vérifié. Skillz Forge Construction active ; maturité variable selon les packages. Fonctionnement réel : non vérifié. État et source Disponibilité : Projet de catalogue publié. Maturité : Construction active ; maturité variable selon les packages. Éléments probants : Description dans la source uniquement."
+      "body": "La forge Précision · Protocoles · Promptcraft La forge numérique Des outils d’IA, des méthodes de travail et les éléments probants qui les étayent. Utiliser un outil (en anglais) Examiner le travail Me contacter Découvrez le MurderBird : lisez son histoire (en anglais) → Travaux sélectionnés Les dossiers de projet distinguent les descriptions publiées du fonctionnement vérifié. Skillz Forge Construction active ; maturité variable selon les packages. Fonctionnement réel : non vérifié. État et source Disponibilité : Projet de catalogue publié. Maturité : Construction active ; maturité variable selon les packages. Éléments probants : Description dans la source uniquement."
     },
     {
       "url": "/fr/about/",
@@ -2828,14 +2908,14 @@
         "Qui travaille sur la colline",
         "L’expérience derrière le travail",
         "Pourquoi la colline existe",
-        "Comment je travaille avec vous",
+        "Ce que vous pouvez en faire",
         "13+ ans",
         "28",
         "À l’échelle de l’entreprise",
         "~5 000 utilisateurs",
         "Formation"
       ],
-      "body": "La forge À propos d’OverKill Hill P³™ OverKill Hill P³™ est le point de rencontre du design, de la précision et de l’automatisation : entre l’idée et le système qui la rend concrète, entre « il faudrait automatiser ça » et « nous faisons confiance à ce que nous avons construit ensemble ». Explorer les projets Retour à la forge Qui travaille sur la colline Chez OverKill Hill P³™, je conçois des systèmes d’IA capables de tenir sous la pression du monde réel : piles d’inférence locale, flux de travail agentiques, coordination multimodèle et couche de gouvernance qui rend le tout reproductible."
+      "body": "La forge À propos d’OverKill Hill P³™ OverKill Hill P³™ est le point de rencontre du design, de la précision et de l’automatisation : entre l’idée et le système qui la rend concrète, entre « il faudrait automatiser ça » et « nous faisons confiance à ce que nous avons construit ensemble ». Explorer les projets Retour à la forge Qui travaille sur la colline OverKill Hill P³™ n’est pas une entreprise au sens habituel. C’est un loisir qui a fini par donner son nom à ma propre formation continue en IA pratique. Les projets et les textes réunis ici en gardent la trace, y compris ce qui n’est pas encore terminé. Je suis Jamie Hill, architecte d’entreprise de métier."
     },
     {
       "url": "/fr/contact/",
@@ -2872,7 +2952,7 @@
         "Bibliothèques de protocoles",
         "Prêt à construire le vôtre ?"
       ],
-      "body": "Les projets de la colline Un aperçu des systèmes actuellement forgés chez OverKill Hill P³™ : certains sont publics, d’autres réalisés pour des clients, tous construits avec la même approche guidée par les protocoles. Forgés sur la colline Des outils, des prototypes, des compléments aux écrits et des réalisations documentées. Chaque dossier distingue la disponibilité de la page, la maturité et les éléments probants sur le fonctionnement réel. Skillz Forge Construction active ; maturité variable selon les packages. Fonctionnement réel : non vérifié. État et source Disponibilité : Projet de catalogue publié. Maturité : Construction active ; maturité variable selon les packages."
+      "body": "Les projets de la colline Un aperçu des systèmes actuellement forgés chez OverKill Hill P³™ : certains peuvent déjà être ouverts et utilisés, d’autres sont encore en chantier, tous guidés par la même approche fondée sur les protocoles. Forgés sur la colline Des outils, des prototypes, des compléments aux écrits et des réalisations documentées. Chaque dossier distingue la disponibilité de la page, la maturité et les éléments probants sur le fonctionnement réel. Skillz Forge Construction active ; maturité variable selon les packages. Fonctionnement réel : non vérifié. État et source Disponibilité : Projet de catalogue publié."
     }
   ]
 }

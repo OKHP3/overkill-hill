@@ -11,7 +11,7 @@ linkable, and safe to summarize or quote with attribution.
 ## Brand
 
 - [Manifesto](https://overkillhill.com/manifesto/): Why the Hill exists and how it operates
-- [About](https://overkillhill.com/about/): Who's on the Hill and how to work with us
+- [About](https://overkillhill.com/about/): Who's on the Hill and how to use what's here
 - [Universe](https://overkillhill.com/universe/): The wider OverKill Hill ecosystem (Glee-fully, AskJamie, etc.)
 - [Found-Ry](https://overkillhill.com/projects/found-ry/): Browser-only build workbench for production-grade Custom GPTs
 - [Contact](https://overkillhill.com/contact/): How to reach the team
@@ -28,12 +28,13 @@ linkable, and safe to summarize or quote with attribution.
 ## Projects (custom GPTs and tools)
 
 - [The Hub](https://overkillhill.com/projects/): All projects
+- [ReFolDec](https://overkillhill.com/projects/refoldec/): Framework for growing rough ideas into finished work and opening finished work back up into reusable parts; a written method, not software
 - [Mermaid Theme Builder](https://overkillhill.com/projects/mermaid-theme-builder/): Theming utility for Mermaid diagrams
 - [BPMN for Mermaid](https://overkillhill.com/projects/bpmn-for-mermaid/): Open-source Mermaid plugin and agent skills for capturing and drawing business processes
 - [Cookies at Every Level](https://overkillhill.com/projects/bpmn-for-mermaid/cookies-at-every-level/): Worked example that explains business process levels 1 to 4 with one process
 - [Two Cookies, One Kitchen](https://overkillhill.com/projects/bpmn-for-mermaid/two-cookies-one-kitchen/): Worked example that compares two processes step by step and combines them
 - [Diagram Truth](https://overkillhill.com/projects/diagram-truth/): Interactive guide to checking whether a diagram is honest, companion to The First Diagram Is Usually a Liar
-- [Agentic Endpoint Orchestration](https://overkillhill.com/projects/agentic-endpoint-orchestration/): Research concept for tracking authorized work across several computers; no working system
+- [Agentic Endpoint Orchestration](https://overkillhill.com/projects/agentic-endpoint-orchestration/): Research concept for one agent that tells its owner which of several computers needs them; no working system, and the first test on made-up screens failed
 - [BFS Framing Intelligent Futures](https://overkillhill.com/projects/bfs-framing-intelligent-futures/): Forecasting GPT
 - [Abrahamic Reference Engine](https://overkillhill.com/projects/abrahamic-reference-engine/): Cross-tradition reference GPT
 - [Hometools](https://overkillhill.com/projects/hometools/): Domestic operations GPT
