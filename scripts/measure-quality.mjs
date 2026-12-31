@@ -15,7 +15,7 @@
  * Options: --only=lighthouse|axe, --routes=/,/about/, --trials=3, --browser=/path/to/chromium
  */
 import { createServer } from 'node:http';
-import { existsSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -49,6 +49,12 @@ export function resolveFile(root, pathname) {
   const file = resolve(root, `.${decoded.endsWith('/') ? `${decoded}index.html` : decoded}`);
   if (!file.startsWith(root + sep) || !existsSync(file) || !statSync(file).isFile()) return null;
   return realpathSync(file).startsWith(root + sep) ? file : null;
+}
+
+/** List the page routes a release holds, so an older release is measured by its own pages. */
+export function releaseRoutes(root) {
+  return readdirSync(root, { recursive: true }).map(file => file.split(sep).join('/')).filter(file => file.endsWith('.html'))
+    .map(file => `/${file === 'index.html' || file.endsWith('/index.html') ? file.slice(0, -'index.html'.length) : file}`).sort();
 }
 
 /** Group axe results by theme, rule and element, and keep every page that shows each one. */
@@ -141,7 +147,8 @@ async function runAxe(base, routes, executablePath) {
       try {
         const page = await context.newPage();
         await page.route('**/*', route => (route.request().url().startsWith(`${base}/`) ? route.continue() : route.abort()));
-        await page.goto(base + next.route, { waitUntil: 'load' });
+        const response = await page.goto(base + next.route, { waitUntil: 'load' });
+        if (!response.ok()) throw new Error(`${next.route} returned ${response.status()}`);
         // Scroll once so reveal effects, lazy images and diagrams finish first.
         await page.evaluate(async () => {
           for (let y = 0; y < document.body.scrollHeight; y += 700) { scrollTo(0, y); await new Promise(done => setTimeout(done, 20)); }
@@ -190,10 +197,7 @@ async function main() {
   const report = { schema: 'quality-measurement/v1', measuredAt: new Date().toISOString(), commit: manifest.commit };
   try {
     if (only !== 'axe') report.lighthouse = await runLighthouse(base, chosen ?? TEMPLATE_ROUTES, trials, executablePath);
-    if (only !== 'lighthouse') {
-      const { loadFunctionalPaths } = await import('./release-qa-inventory.mjs');
-      report.axe = await runAxe(base, chosen ?? loadFunctionalPaths(), executablePath);
-    }
+    if (only !== 'lighthouse') report.axe = await runAxe(base, chosen ?? releaseRoutes(root), executablePath);
   } finally { server.close(); server.closeAllConnections(); }
   if (option('output')) writeFileSync(option('output'), `${JSON.stringify(report, null, 2)}\n`);
 }

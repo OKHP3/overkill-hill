@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { groupFindings, median, resolveFile } from '../scripts/measure-quality.mjs';
+import { groupFindings, median, releaseRoutes, resolveFile } from '../scripts/measure-quality.mjs';
 
 test('median handles odd and even sample counts without reordering the input', () => {
   const samples = [9, 1, 5];
@@ -38,4 +38,12 @@ test('the measurement server serves only files inside the release', t => {
     symlinkSync(join(parent, 'secret.txt'), join(root, 'link.txt'));
     assert.equal(resolveFile(root, '/link.txt'), null);
   }
+});
+
+test('routes come from the release that is measured', t => {
+  const root = mkdtempSync(join(tmpdir(), 'measure-quality-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  mkdirSync(join(root, 'about'));
+  for (const file of ['index.html', '404.html', 'about/index.html', 'robots.txt']) writeFileSync(join(root, file), '');
+  assert.deepEqual(releaseRoutes(root), ['/', '/404.html', '/about/']);
 });
