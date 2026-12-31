@@ -1,11 +1,11 @@
 # OverKill Hill P³™
 
-> Precision · Protocol · Promptcraft. A working forge for custom GPT systems,
-> long-form writing on prompt engineering, and the protocols that hold both
+> Precision · Protocol · Promptcraft. A working forge for AI assistants and Agent Skills,
+> long-form writing on prompt engineering, and the protocols that hold it all
 > together. Forge mode, not museum mode.
 
-OverKill Hill is a static brand and editorial site. There is no API, no
-authenticated surface, no user data collection. Everything below is public,
+OverKill Hill is a static brand and editorial site. There is no API and no
+authenticated surface. Everything below is public,
 linkable, and safe to summarize or quote with attribution.
 
 ## Brand
@@ -13,7 +13,7 @@ linkable, and safe to summarize or quote with attribution.
 - [Manifesto](https://overkillhill.com/manifesto/): Why the Hill exists and how it operates
 - [About](https://overkillhill.com/about/): Who's on the Hill and how to use what's here
 - [Universe](https://overkillhill.com/universe/): The wider OverKill Hill ecosystem (Glee-fully, AskJamie, etc.)
-- [Found-Ry](https://overkillhill.com/projects/found-ry/): Browser-only build workbench for production-grade Custom GPTs
+- [Found-Ry](https://overkillhill.com/projects/found-ry/): Browser-only workbench for building portable Agent Skills and recovering the method in existing GPTs
 - [Contact](https://overkillhill.com/contact/): How to reach the team
 
 ## Writings (long-form)
@@ -25,7 +25,7 @@ linkable, and safe to summarize or quote with attribution.
 - [Biases as Constants](https://overkillhill.com/writings/biases-as-constants/): Treating cognitive biases as system constants when designing prompt protocols
 - [The Magnus Saga](https://overkillhill.com/writings/magnus-saga/): A field narrative on protocol-driven engineering
 
-## Projects (custom GPTs and tools)
+## Projects
 
 - [The Hub](https://overkillhill.com/projects/): All projects
 - [ReFolDec](https://overkillhill.com/projects/refoldec/): Framework for growing rough ideas into finished work and opening finished work back up into reusable parts; a written method, not software
@@ -35,14 +35,15 @@ linkable, and safe to summarize or quote with attribution.
 - [Two Cookies, One Kitchen](https://overkillhill.com/projects/bpmn-for-mermaid/two-cookies-one-kitchen/): Worked example that compares two processes step by step and combines them
 - [Diagram Truth](https://overkillhill.com/projects/diagram-truth/): Interactive guide to checking whether a diagram is honest, companion to The First Diagram Is Usually a Liar
 - [Agentic Endpoint Orchestration](https://overkillhill.com/projects/agentic-endpoint-orchestration/): Research concept for one agent that tells its owner which of several computers needs them; no working system, and the first test on made-up screens failed
-- [BFS Framing Intelligent Futures](https://overkillhill.com/projects/bfs-framing-intelligent-futures/): Forecasting GPT
-- [Abrahamic Reference Engine](https://overkillhill.com/projects/abrahamic-reference-engine/): Cross-tradition reference GPT
-- [Hometools](https://overkillhill.com/projects/hometools/): Domestic operations GPT
+- [BFS Framing Intelligent Futures](https://overkillhill.com/projects/bfs-framing-intelligent-futures/): Record of a retired 2025 GPT prototype built on public Builders FirstSource information
+- [Abrahamic Reference Engine](https://overkillhill.com/projects/abrahamic-reference-engine/): Citation-first scripture reference tool across Judaism, Christianity and Islam
+- [Hometools](https://overkillhill.com/projects/hometools/): Concept page for homestead planning assistants, not a working tool
 - [PathScrib-R](https://overkillhill.com/projects/pathscrib-r/): Origin record of the 2025 process diagram GPT that led to BPMN for Mermaid
-- [Un-Nocked Truth](https://overkillhill.com/projects/un-nocked-truth/): Bow-and-arrow domain GPT
+- [Un-Nocked Truth](https://overkillhill.com/projects/un-nocked-truth/): Concept page for archery assistants, not a working tool
 
 ## Other
 
+- [Capability Transition](https://overkillhill.com/capability-transition/): What happened to the Custom GPTs and what comes next
 - [Prompt Forge](https://overkillhill.com/prompt-forge/): Public protocol resource page
 - [Search](https://overkillhill.com/search/): Site search
 - [Legal](https://overkillhill.com/legal/): Terms and privacy
