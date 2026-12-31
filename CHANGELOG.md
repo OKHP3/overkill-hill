@@ -7,6 +7,11 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Add the OverKill Hill P³ Discord invite to the Connect list in the shared footer, after YouTube, on every English page,
   the page templates and the en-GB draft. The other language pages keep their shorter Connect lists.
 
+## 2026-12-31: FoundRy links follow its main branch
+
+- Point the license link on the FoundRy project page, and two links in dated notes, at the FoundRy's `main` branch
+  instead of a fixed commit. The linked files are unchanged.
+
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
 - Report the first made-up-screens test on `/projects/agentic-endpoint-orchestration/`: the watcher failed its preset stop
