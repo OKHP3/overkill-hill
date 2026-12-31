@@ -2483,7 +2483,7 @@
         "Magnus Progenitor Saga",
         "Biases as Constants"
       ],
-      "body": "Availability: Published project. Maturity: Static Author App prototype; service operations separate. Evidence: Source description only. Delivery: unknown. overkillhill.com / projects / telling-forward Telling Forward A voice-first storytelling prototype where authors open storyworlds and contributors build clearly attributed branches. Static Author App prototype; service operations separate. Operation unverified. Status and source Availability: Published project. Maturity: Static Author App prototype; service operations separate. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-09-07)."
+      "body": "Availability: Published project. Maturity: Static Author App prototype; service operations separate. Evidence: Source description only. Delivery: unknown. overkillhill.com / projects / telling-forward Telling Forward A voice-first storytelling prototype, built so authors can open storyworlds and contributors can add clearly attributed branches. Static Author App prototype; service operations separate. Operation unverified. Status and source Availability: Published project. Maturity: Static Author App prototype; service operations separate. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-09-07)."
     },
     {
       "url": "/projects/telling-forward/#built-so-far",
@@ -2491,7 +2491,7 @@
       "category": "Project",
       "description": "Built So Far What exists, and what still needs proof Most of the pieces are in the repository. That isn't the same as a service people can use, so this table keeps the two apart.",
       "headings": [],
-      "body": "Built So Far What exists, and what still needs proof Most of the pieces are in the repository. That isn't the same as a service people can use, so this table keeps the two apart. It follows the project's own records as of December 31, 2026. Piece Where it stands Author App In the repository: a concept board, scene writing, submissions and steward review. Only the screens are public. Reader In the repository. No public address is recorded. Voice capture Recording and transcription are in the code. They need the service to run. GitHub connection Passed a read and write check against a private test storyworld in August 2026. Steward review Tried in August 2026 with a made-up change. GitHub blocked the merge until a steward reviewed it.",
+      "body": "Built So Far What exists, and what still needs proof Most of the pieces are in the repository. That isn't the same as a service people can use, so this table keeps the two apart. It follows the project's own records, read on December 31, 2026. Most of them date from August to October. Piece Where it stands Author App In the repository: a concept board, scene writing, submissions and steward review. A steward can accept a scene or return it with a question, but the app has no button yet for publishing an alternate path. Only the screens are public. Reader In the repository. No public address is recorded. Voice capture Recording and transcription are in the code. They need the service to run.",
       "parent": "/projects/telling-forward/"
     },
     {
@@ -2509,7 +2509,7 @@
       "category": "Project",
       "description": "How It Works GitHub stays backstage Telling Forward runs on real Git mechanics: a storyworld is a repository, a contribution is a pull request, canon is what's merged.",
       "headings": [],
-      "body": "How It Works GitHub stays backstage Telling Forward runs on real Git mechanics: a storyworld is a repository, a contribution is a pull request, canon is what's merged. But the person telling the story is never asked to know that. The target contributor isn't expected to know what a pull request is, so the platform keeps one vocabulary backstage and shows a different one to everyone writing. Backstage (GitHub) What a contributor sees Repository The storyworld Branch Your story path Commit Saved moment Pull request Submit your scene Merge Accepted into canon Issue or comment Story note or editor feedback One scene, two good endings Every submission has one of six review states.",
+      "body": "How It Works GitHub stays backstage Telling Forward runs on real Git mechanics: a storyworld is a repository, a contribution is a pull request, canon is what's merged. But the person telling the story is never asked to know that. The target contributor isn't expected to know what a pull request is, so the platform keeps one vocabulary backstage and shows a different one to everyone writing. Backstage (GitHub) What a contributor sees Repository The storyworld Branch Your story path Commit Saved moment Pull request Submit your scene Merge Accepted into canon Issue or comment Story note or editor feedback One scene, two good endings The design gives a submission six review states.",
       "parent": "/projects/telling-forward/"
     },
     {

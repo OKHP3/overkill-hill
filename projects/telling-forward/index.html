@@ -201,7 +201,7 @@
 <a href="/projects/">projects</a><span>/</span>
 <span>telling-forward</span>
 </nav>
-<h1 id="page-title">Telling Forward</h1><p class="hero-sub">A voice-first storytelling prototype where authors open storyworlds and contributors build clearly attributed branches.</p><div data-project-status-disclosure="telling-forward"><p data-project-status-brief="">Static Author App prototype; service operations separate. Operation unverified.</p><details><summary>Status and source</summary><!-- AUTOGEN:PROJECT-STATUS --><p data-project-status="telling-forward"><span data-project-status-text="">Availability: Published project. Maturity: Static Author App prototype; service operations separate. Evidence: Source description only. Delivery: unknown.</span> <a href="https://github.com/OKHP3/OverKill-Hill/blob/98922aebf71d90b2b18ecc34c8b00a041fff51c7/projects/telling-forward/index.html">Source record</a> (reviewed 2026-09-07).</p><!-- /AUTOGEN:PROJECT-STATUS --><div class="tag-row" data-project-labels="">
+<h1 id="page-title">Telling Forward</h1><p class="hero-sub">A voice-first storytelling prototype, built so authors can open storyworlds and contributors can add clearly attributed branches.</p><div data-project-status-disclosure="telling-forward"><p data-project-status-brief="">Static Author App prototype; service operations separate. Operation unverified.</p><details><summary>Status and source</summary><!-- AUTOGEN:PROJECT-STATUS --><p data-project-status="telling-forward"><span data-project-status-text="">Availability: Published project. Maturity: Static Author App prototype; service operations separate. Evidence: Source description only. Delivery: unknown.</span> <a href="https://github.com/OKHP3/OverKill-Hill/blob/98922aebf71d90b2b18ecc34c8b00a041fff51c7/projects/telling-forward/index.html">Source record</a> (reviewed 2026-09-07).</p><!-- /AUTOGEN:PROJECT-STATUS --><div class="tag-row" data-project-labels="">
 <span class="tag">Proprietary</span>
 <span class="tag">GitHub-Native</span>
 </div></details></div>
@@ -228,7 +228,8 @@
             GitHub holds the manuscript, the review history, and the provenance record. A custom app is being built so
             that none of it feels like GitHub.
           </p><p>
-            The public preview is the Author App's screens with no service behind them. When checked on
+            The public preview is the Author App's screens with no service behind them. Its last recorded update was in
+            August 2026, so it can trail the repository. When checked on
             December 31, 2026, it opened and then reported that it couldn't load any storyworlds. The service
             that supplies the stories, sign-in and submissions isn't connected to the preview, and the
             invite-only pilot is still being built.
@@ -275,7 +276,7 @@
 <div aria-hidden="true" class="feature-icon">▤</div>
 <div>
 <h3>A provenance record</h3>
-<p>Every accepted contribution keeps its source, its contributor, and its review history attached, subject to the world's approved rights and restriction policy.</p>
+<p>Every accepted contribution should keep its source, its contributor, and its review history attached, subject to the world's approved rights and restriction policy.</p>
 </div>
 </div>
 </div>
@@ -294,8 +295,8 @@
 <table class="scope-table">
 <thead>
 <tr>
-<th>Backstage (GitHub)</th>
-<th>What a contributor sees</th>
+<th scope="col">Backstage (GitHub)</th>
+<th scope="col">What a contributor sees</th>
 </tr>
 </thead>
 <tbody>
@@ -328,7 +329,7 @@
 </div>
 <h3 style="margin-top:1.25rem;">One scene, two good endings</h3>
 <p>
-                Every submission has one of six review states. The last two are different endings, not steps in a
+                The design gives a submission six review states. The last two are different endings, not steps in a
                 row: a steward accepts the scene into canon, or publishes it as its own path beside the canon.
               </p>
 <svg aria-describedby="submission-path-description" aria-label="The path of a submitted scene" fill="none" height="340" role="img" viewbox="0 0 300 306" width="100%">
@@ -362,7 +363,7 @@
 <text font-size="13" x="129" y="181">answer</text>
 </g>
 </svg>
-<p id="submission-path-description">A draft is submitted and goes under review. If the steward has a question, the scene is returned with notes, and it goes back under review once the writer answers. The review ends with the scene accepted into canon or published as an alternate path.</p>
+<p id="submission-path-description">A writer submits a draft, and a steward reviews it. If the steward has a question, the scene goes back with notes, and the writer's answer returns it to review. The review ends one of two ways: the scene joins the canon, or it becomes a published alternate path.</p>
 <p>
                 Withdrawing a scene, or restricting or archiving it, is handled separately. Those aren't review
                 results, and the writer sees different wording for them.
@@ -374,20 +375,20 @@
 <h2>What exists, and what still needs proof</h2>
 <p>
                 Most of the pieces are in the repository. That isn't the same as a service people can use, so this
-                table keeps the two apart. It follows the project's own records as of December 31, 2026.
+                table keeps the two apart. It follows the project's own records, read on December 31, 2026. Most of them date from August to October.
               </p>
 <div style="overflow-x:auto;">
 <table class="scope-table">
 <thead>
 <tr>
-<th>Piece</th>
-<th>Where it stands</th>
+<th scope="col">Piece</th>
+<th scope="col">Where it stands</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Author App</td>
-<td>In the repository: a concept board, scene writing, submissions and steward review. Only the screens are public.</td>
+<td>In the repository: a concept board, scene writing, submissions and steward review. A steward can accept a scene or return it with a question, but the app has no button yet for publishing an alternate path. Only the screens are public.</td>
 </tr>
 <tr>
 <td>Reader</td>
@@ -399,11 +400,11 @@
 </tr>
 <tr>
 <td>GitHub connection</td>
-<td>Passed a read and write check against a private test storyworld in August 2026.</td>
+<td>In August 2026 it reached a private test storyworld, then created and deleted an empty branch. No story text was written. A stricter check was still waiting on a GitHub permission in September.</td>
 </tr>
 <tr>
 <td>Steward review</td>
-<td>Tried in August 2026 with a made-up change. GitHub blocked the merge until a steward reviewed it.</td>
+<td>Tried in August and September 2026 with made-up changes. In the September run, GitHub cleared the change only after its check passed and a steward approved it. Neither change was merged.</td>
 </tr>
 <tr>
 <td>Manuscript intake</td>
@@ -513,7 +514,7 @@
                       Attribution, Permissions, Lineage
                       <span class="phase-pill phase-pill--planned">Planned</span>
 </div>
-<p class="progress-phase-desc">Attribution, permissions, lineage, and canon decisions get recorded from the beginning, not retrofitted once a world has grown large enough to need them.</p>
+<p class="progress-phase-desc">Attribution, permissions, lineage, and canon decisions are meant to be recorded from the beginning, not retrofitted once a world has grown large enough to need them.</p>
 </div>
 </li>
 <li class="progress-phase">
