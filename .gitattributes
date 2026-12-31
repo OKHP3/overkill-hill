@@ -1,3 +1,8 @@
+# Default for every text file: LF on disk on every host, whatever core.autocrlf says.
+# Keep this rule first. Later rules override it.
+# Files already stored with CRLF or mixed endings keep their bytes (tests/test-line-endings.py).
+* text=auto eol=lf
+
 scripts/post-merge.sh text eol=lf
 assets/audit/universe-map/** text=auto eol=lf
 

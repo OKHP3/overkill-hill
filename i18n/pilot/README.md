@@ -13,7 +13,7 @@ the detector and regional generator.
 
 | Locale root | Exact-pair skill suffix | Current boundary | Ledger/checker |
 | --- | --- | --- | --- |
-| `fr/` (`fr-FR`) | `fr-fr` | Released, indexable, in sitemap | `manifest.json`; localized page metadata; freshness failures block |
+| `fr/` (`fr-FR`) | `fr-fr` | Released, indexable, in sitemap | `manifest.json`; localized page metadata; source drift advisory |
 | `de/` (`de-DE`) | `de-de` | Draft, noindex, outside sitemap | `manifest.json`; localized page metadata; source drift advisory |
 | `es/` (`es-ES`) | `es-es` | Draft, noindex, outside sitemap | `manifest.json`; localized page metadata; source drift advisory |
 | `en-gb/` (`en-GB`) | `en-uk` | Regional draft, noindex, outside sitemap | `regional-drafts-manifest.json`; regional checker |
@@ -25,9 +25,10 @@ five packages live under `.agents/skills/`. Draft pages are publicly served;
 `noindex` is a search directive, not access control.
 
 `i18n/sync.config.json` configures `fr`, `de`, and `es` for the portable
-detector, with French as the blocking locale. `i18n/sync-state.json` records
-those source/target baselines. Regional drafts use their own manifest and
-source-hash checks; they are not additional configured detector locales.
+detector. Its `blocking_locales` list has been empty since September 11, 2026,
+so drift in all three locales is advisory. `i18n/sync-state.json` records those
+source/target baselines. Regional drafts use their own manifest and source-hash
+checks; they are not additional configured detector locales.
 
 ## 1. Prepare source inputs and detect drift
 
@@ -42,11 +43,12 @@ python3 scripts/check-i18n-release.py --mode check --format json
 ```
 
 The release wrapper is the site policy boundary. Its report and check modes
-are read-only. Report returns blocking and advisory findings; check exits 1
-when French has `missing`, `stale`, or `needs_baseline` findings. German and
-Spain Spanish findings remain advisory. Configuration or malformed policy
-inputs exit 2. Neither mode drafts prose, records a baseline, or publishes
-pages.
+are read-only. Report returns blocking and advisory findings. Check exits 1 only
+for findings in a locale that `blocking_locales` names. That list is empty, so
+check exits 0 even when French, German, or Spain Spanish pages are stale: read
+its `stale` and `target_changed` lists, not only the exit code. Configuration or
+malformed policy inputs exit 2. Neither mode drafts prose, records a baseline,
+or publishes pages.
 
 If generation is stale, the build and index commands without `--check` are
 write operations. Coordinate generated-output reconciliation with the release

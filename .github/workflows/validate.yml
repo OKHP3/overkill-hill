@@ -268,6 +268,9 @@ jobs:
           python3 tests/test-ci-concurrency.py
           python3 tests/test-foundation-pr-freshness.py
 
+      - name: Keep checkouts free of line-ending noise
+        run: python3 tests/test-line-endings.py
+
       - name: Run live-edge asset, image/font MIME, and data-feed regression tests
         run: python3 -m unittest tests/test_verify_live_edge.py
 

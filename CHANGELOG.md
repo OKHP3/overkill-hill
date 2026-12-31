@@ -2,6 +2,13 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-31: Same line endings on every computer
+
+- Make LF the default line ending in `.gitattributes`, so a Windows checkout no longer shows unchanged files as modified.
+  `tests/test-line-endings.py` checks it. No stored file changes its bytes.
+- Name `process-map` in place of `bpmn-beta` on the French, German and Spanish project shelves, as in English.
+- State in the translation guide that stale translations are reported but do not fail the check.
+
 ## 2026-12-31: Agentic Endpoint Orchestration, a research concept
 
 - Add `/projects/agentic-endpoint-orchestration/`, a project page for a research concept in the SHOAL family. It names no
