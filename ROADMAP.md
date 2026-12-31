@@ -1,11 +1,11 @@
 # Roadmap
 
 This roadmap separates verified repository capabilities from proposed future
-work. Current assessment priorities and worker acceptance criteria are in the
-[September 7 website advancement plan](assets/docs/website-advancement-plan-2026-09-07.md).
-That plan records recommendations, not new delivery commitments.
+work. The [September 7 website advancement plan](assets/docs/website-advancement-plan-2026-09-07.md)
+is the dated assessment behind the proposals. It records recommendations, not
+delivery commitments. [CHANGELOG.md](CHANGELOG.md) is the record of what shipped.
 
-## Current capabilities verified September 7, 2026
+## Current capabilities verified December 31, 2026
 
 - Generated HTML, search index, universe navigation, cache fingerprints, locale
   boundaries and structural checks run through `.github/workflows/validate.yml`.
@@ -22,8 +22,9 @@ That plan records recommendations, not new delivery commitments.
 
 ## Proposed priorities
 
-Use the linked advancement plan for current evidence, sequencing, dependencies,
-and acceptance. Evaluate these remaining possibilities against that evidence:
+The linked advancement plan holds the September evidence, sequencing, dependencies
+and acceptance. Check it against the current site first, then evaluate these
+remaining possibilities:
 
 - Measure social-card coverage and actual page performance before replacing
   images or changing font delivery.
@@ -34,7 +35,10 @@ and acceptance. Evaluate these remaining possibilities against that evidence:
 - Reassess future response-header enforcement separately from the accepted
   direct GitHub Pages hosting limitations.
 
-## Shipped
+## Earlier releases
+
+The last two numbered releases. Later work is in [CHANGELOG.md](CHANGELOG.md) by date.
+
 - **v1.0 (2026-05-29)** — Scripts superset sync: all general-purpose tooling
   distributed across all three OKHP3 repos. AGENTS.md unified v2.0.
 - **v0.9 (2026-05-26)** — `app.js` and `theme.css` consolidated, analytics
