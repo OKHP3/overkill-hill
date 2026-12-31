@@ -2,6 +2,14 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-31: One source for the companion-app tokens
+
+- Add the design tokens of Mermaid Theme Builder and BPMN for Mermaid to `assets/css/theme.css`, as one block between
+  `@forge-tokens` markers. Both apps copy the block, so a token is edited here once. No page looks different.
+- Raise the asset budget of the Mermaid Theme Builder page from 640 to 660 KiB. The block adds 14 KB to the stylesheet, or
+  3 KB compressed, and the page had 92 bytes left.
+- Add `tests/test-forge-tokens.py` and run it in site validation. Record the rule in `AGENTS.md`, Section 2.2.
+
 ## 2026-12-31: Agentic Endpoint Orchestration, a research concept
 
 - Add `/projects/agentic-endpoint-orchestration/`, a project page for a research concept in the SHOAL family. It names no

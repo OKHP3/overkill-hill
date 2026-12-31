@@ -414,7 +414,14 @@ that drives all three brand tiers (GLOBAL, OVERKILL, GLEE, ASKJAMIE) via
 scoped selectors. The CSS Scope Map in `replit.md` documents which line ranges
 belong to which scope.
 
-- `theme.css` -- the only file that should normally live here
+- `theme.css` -- the only file that should normally live here. It is also the only
+  place where the design tokens shared with the companion apps are edited. They sit
+  between the lines `@forge-tokens:start` and `@forge-tokens:end` in the GLOBAL
+  section. `tests/test-forge-tokens.py` checks the block.
+- In each companion app, `forge-tokens.css` is a derived copy of that block. The
+  app's own `.github/workflows/sync-forge-tokens.yml` opens a pull request when the
+  block changes. Never edit the copy by hand. Mermaid Theme Builder keeps it at
+  `src/styles/forge-tokens.css`, BPMN for Mermaid at `app/src/styles/forge-tokens.css`.
 - `theme.css.bak-*` -- pre-reorg safety backups; delete after verifying the
   reorg succeeded (or gitignore them)
 
@@ -939,7 +946,8 @@ is driven by a CI workflow rather than committed HTML files.
 |   |-- lib/                  pure logic modules (kebab-case filenames)
 |   |-- pages/                top-level route components (PascalCase)
 |   |   +-- tabs/             tab-level route sub-components
-|   |-- styles/               CSS files including forge-tokens.css
+|   |-- styles/               CSS files including forge-tokens.css (derived from
+|   |                         theme.css; see Section 2.2, never hand-edit)
 |   |-- App.tsx               root shell component
 |   |-- index.css             global Tailwind directives and CSS custom properties
 |   |-- main.tsx              Vite entry point (React root mount)
