@@ -2,6 +2,14 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-31: Agentic Endpoint Orchestration, a research concept
+
+- Add `/projects/agentic-endpoint-orchestration/`, a project page for a research concept in the SHOAL family. It names no
+  working system, tested hardware or measured result, and credits the products that already cover parts of the idea. It
+  uses the shared project layout and stylesheet only.
+- Link it from the Our Projects menu, the project shelf, the SHOAL page, the sitemap and `llms.txt`. Both regional draft
+  catalogs carry the new card and keep their menus.
+
 ## 2026-12-30: BPMN for Cookies, a story
 
 - Add `/writings/bpmn-for-cookies/`, the story behind the cookie examples, with four of their pictures. It uses the shared

@@ -232,6 +232,25 @@
       }
     },
     {
+      "id": "agentic-endpoint-orchestration",
+      "title": "Agentic Endpoint Orchestration",
+      "route": "/projects/agentic-endpoint-orchestration/",
+      "kind": "detail",
+      "availability": "Published research concept",
+      "maturity": "Research concept; no working system and no tested hardware",
+      "reviewed": "2026-12-31",
+      "shelf": true,
+      "shelf_exception": null,
+      "evidence": {
+        "tier": "source-described",
+        "summary": "The December 28, 2026 brief records a proposal, prior art and an evaluation plan; nothing has been built or measured.",
+        "source": "site-src/pages/projects/agentic-endpoint-orchestration/index.main.html",
+        "delivery": "unknown",
+        "revision": "df432d038e9543fef72ca15910dcb3e6dc71a7d4",
+        "url": "https://github.com/OKHP3/shoal-ai-server/blob/df432d038e9543fef72ca15910dcb3e6dc71a7d4/docs/agentic-endpoint-orchestration.md"
+      }
+    },
+    {
       "id": "safety-of-the-ai-shoal",
       "title": "SHOAL",
       "route": "/projects/safety-of-the-ai-shoal/",
