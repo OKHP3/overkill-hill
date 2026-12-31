@@ -10,6 +10,11 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Remove instructions that named archived scripts, a second `assets/downloads/` entry, and image counts that had gone stale.
 - Mark `docs/cross-site-sync-plan.md` as history and point to `scripts/sync-foundation-files.py`.
 
+## 2026-12-31: FoundRy links follow its main branch
+
+- Point the license link on the FoundRy project page, and two links in dated notes, at the FoundRy's `main` branch
+  instead of a fixed commit. The linked files are unchanged.
+
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
 - Report the first made-up-screens test on `/projects/agentic-endpoint-orchestration/`: the watcher failed its preset stop
