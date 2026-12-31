@@ -26,11 +26,10 @@ This record names the exact commits that `validate.yml` compares. It replaces
 | Site | Previous pin | New pin | Status on 2026-12-31 |
 | --- | --- | --- | --- |
 | OverKill Hill | `0ee6bc8` | `b0108fe` | On `main` |
-| Glee-fully Tools | `f5689fe` | `edd0daf` | Head of [pull request 170](https://github.com/OKHP3/Glee-fullyTools/pull/170), not merged yet |
+| Glee-fully Tools | `f5689fe` | `edd0daf` | On `main`, through [pull request 170](https://github.com/OKHP3/Glee-fullyTools/pull/170) |
 | AskJamie | `e800d4a` | `99722f2` | On `main` |
 
-Merge the Glee-fully pull request first. If its head commit changes before the merge, update the pin here and in
-`validate.yml`. The brand contract pin (`THEME_CONTROL_CONTRACT_REVISION`) is unchanged.
+The brand contract pin (`THEME_CONTROL_CONTRACT_REVISION`) is unchanged.
 
 ## File fingerprints
 
