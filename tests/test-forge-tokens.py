@@ -30,6 +30,9 @@ class ForgeTokenBlock(unittest.TestCase):
         self.assertLess(CSS.index(START), CSS.index(END))
         self.block = CSS[CSS.index(START) + len(START):CSS.index(END)]
 
+    def test_the_end_line_of_the_file_is_last(self):
+        self.assertTrue(CSS.endswith("\n/* @shared-theme:end */\n"))
+
     def test_block_holds_tokens_only(self):
         code = without_comments(self.block)
         rules = re.findall(r"([^{}]+)\{([^{}]*)\}", code)

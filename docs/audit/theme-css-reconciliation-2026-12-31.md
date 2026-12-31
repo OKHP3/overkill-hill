@@ -44,7 +44,7 @@ later, remove the attribute and add `assets/js/brandguard-fonts.js`, its loader 
 ## Checks
 
 - Computed styles of every element, before and after, in light and dark at 390 and 1280 px: 8 Glee-fully pages and 7
-  AskJamie pages. Only the menu height limit changed.
+  AskJamie pages. The menu height limit changed, and on AskJamie at 390 px long menu items can now wrap.
 - Open dropdowns at 769, 900 and 1280 px and open mobile menus at 320 and 390 px look identical on both sites. At 768 px
   they differ as listed above.
 - `tests/test-brandguard-font-browser.mjs` passes for all 14 BrandGuard pages without the attribute, in Chromium.
@@ -55,5 +55,7 @@ later, remove the attribute and add `assets/js/brandguard-fonts.js`, its loader 
 
 ## Bringing a site up to date
 
-`scripts/sync-foundation-files.py` copies from an exact reviewed commit. Glee-fully Tools and AskJamie also carry
-`scripts/sync-theme-css.py` and a weekly workflow that opens a pull request when this file changes.
+Glee-fully Tools and AskJamie carry `scripts/sync-theme-css.py`. It copies this file from one exact commit and records
+which one. A weekly workflow runs it and opens a pull request when the file changed. Don't use
+`scripts/sync-foundation-files.py` for `theme.css` on those sites, because it doesn't write that record. The last line of
+`theme.css` must stay last. The script uses it to notice a file that was cut short.
