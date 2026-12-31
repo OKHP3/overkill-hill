@@ -137,6 +137,7 @@ for (const colorScheme of ["light", "dark"]) {
       while (queue.length) {
         const path = queue.shift();
         await page.goto(`${base}${path}`, { waitUntil: "load" });
+        await page.evaluate(() => document.querySelectorAll("details").forEach((item) => { item.open = true; }));
         const result = await page.evaluate(measureContrast);
         measured += result.measured;
         problems.push(...result.failures.map((failure) => `${path} ${failure}`));
@@ -180,8 +181,12 @@ test("an area that scrolls sideways can be reached and named", async () => {
   assert.ok(found.length > 0, "fixture page no longer has a wide code sample");
   for (const area of found) {
     assert.equal(area.tab, 0);
-    assert.ok(area.name?.length > 3);
+    assert.match(area.name, /code sample.*, scrollable$/);
   }
+  assert.equal(new Set(found.map((area) => area.name)).size, found.length, "names repeat");
+  await page.goto(`${base}/universe/`, { waitUntil: "load" });
+  await page.waitForTimeout(500);
+  assert.equal(await page.locator(".universe-diagram[data-scroll-stop]").count(), 0);
   await context.close();
 });
 
@@ -190,6 +195,9 @@ const DEMOS = [
   "/projects/glee-fully-chai-chasers/", "/projects/found-ry/",
   "/projects/bpmn-for-mermaid/", "/skillz-forge/", "/skillz-forge/skillz-shield/",
 ];
+
+// The BPMN playground sits close enough to the top to load straight away.
+const FAR_DEMOS = new Set(DEMOS.filter((path) => path !== "/projects/bpmn-for-mermaid/"));
 
 test("a slow live demo offers its link, then gets out of the way", async () => {
   await Promise.all(DEMOS.map(async (path) => {
@@ -203,6 +211,9 @@ test("a slow live demo offers its link, then gets out of the way", async () => {
     const overlay = page.locator(".iframe-loading-overlay").first();
     const link = overlay.locator("a");
     assert.equal(await overlay.getAttribute("aria-hidden"), null, `${path} hides its status`);
+    assert.equal(await overlay.getAttribute("role"), "status", `${path} does not announce its status`);
+    await page.clock.runFor(9000);
+    if (FAR_DEMOS.has(path)) assert.equal(await link.isVisible(), false, `${path} timer ran before the demo was near`);
     await overlay.scrollIntoViewIfNeeded();
     await page.waitForTimeout(300);
     await page.clock.runFor(9000);
@@ -216,6 +227,10 @@ test("a slow live demo offers its link, then gets out of the way", async () => {
     ));
     await page.clock.runFor(1000);
     await link.waitFor({ state: "hidden", timeout: 5000 });
+    await page.waitForFunction(() => (
+      getComputedStyle(document.querySelector(".iframe-loading-overlay")).visibility === "hidden"
+    ), null, { timeout: 5000 });
+    assert.ok(await page.evaluate(() => document.activeElement !== document.body), `${path} drops focus`);
     await context.close();
   }));
 });

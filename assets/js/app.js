@@ -117,23 +117,34 @@ const BRAND_THEME_CONFIG = Object.freeze({
 
 // 1a. Keyboard access to areas that scroll sideways
 // Some browsers skip these in the tab order unless they are focusable. The stop
-// exists only while there is something to scroll.
+// exists only while there is something to scroll. Universe maps are left out:
+// their links already take focus and scroll the map.
 (function () {
   if (!("ResizeObserver" in window)) return;
   const areas = document.querySelectorAll(
-    'main pre, main .diagram-embed-wrap, main div[style*="overflow-x"]'
+    'main pre:not(.universe-diagram), main .diagram-embed-wrap, main div[style*="overflow-x"]'
   );
+  const names = new Map();
+  const nameFor = (target) => {
+    const heading = target.closest("section, details, .diagram-card, .content-block")
+      ?.querySelector("h2, h3, h4, summary")?.textContent.replace(/[▾▸▼►]/g, "").replace(/\s+/g, " ").trim();
+    const kind = target.matches("pre") ? okhLocaleText("code sample", "exemple de code")
+      : target.querySelector("table") ? okhLocaleText("table", "tableau") : okhLocaleText("diagram", "diagramme");
+    const name = heading ? `${heading}: ${kind}` : kind;
+    const count = (names.get(name) || 0) + 1;
+    names.set(name, count);
+    return `${name}${count > 1 ? ` ${count}` : ""}, ${okhLocaleText("scrollable", "défilement horizontal")}`;
+  };
+  const labels = new WeakMap();
   const observer = new ResizeObserver((entries) => entries.forEach(({ target }) => {
     const scrolls = target.scrollWidth > target.clientWidth + 1;
     const added = target.dataset.scrollStop === "true";
     if (scrolls && !added && !target.hasAttribute("tabindex") && !target.hasAttribute("role")) {
-      const heading = target.closest("section, details, .diagram-card")
-        ?.querySelector("h2, h3, h4, summary")?.textContent.replace(/\s+/g, " ").trim();
-      const note = okhLocaleText("scrollable", "défilement horizontal");
+      if (!labels.has(target)) labels.set(target, nameFor(target));
       target.dataset.scrollStop = "true";
       target.tabIndex = 0;
       target.setAttribute("role", "group");
-      target.setAttribute("aria-label", heading ? `${heading}, ${note}` : note);
+      target.setAttribute("aria-label", labels.get(target));
     } else if (!scrolls && added && document.activeElement !== target) {
       ["data-scroll-stop", "tabindex", "role", "aria-label"].forEach((name) => target.removeAttribute(name));
     }

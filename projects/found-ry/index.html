@@ -6,7 +6,7 @@
        ======================================== -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="strict-origin-when-cross-origin" name="referrer"/><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-3Cackdtp7Do2OrDkhZ8HQxibdFsvQhw0sUCB/9aSLkI=' 'sha256-bQeG3wkgT3Z17xF+L0egnr+92D4uADxrE7UZvPoCz/E=' 'sha256-nmPyrUEGM5zj2mRmNAJTX3UFvtgYdzO1+HU1hJObnTs=' 'sha256-sdwyZHRqE+fhQNLHz15izJXmyapmsIaxKnbX3exyeZQ=' 'sha256-uH8MtSiF/h0fM04cWoSyV2KPDwS69cYz6TA0ylq6yEM=' 'sha256-vMipR6Pj+J1+uzPBaR4tLBFZWq18gxHQrsF4Yl9osVQ=' 'sha256-z+kbhAfYnais1UUyDCDwulWuXH8+RLiV94ugXlzKRl8='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; style-src-attr 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://overkillhill.com https://*.github.io https://avatars.githubusercontent.com https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://okhp3.github.io; frame-src 'self' https://okhp3.github.io; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests" /><meta content="English" name="language"/>
+<meta content="strict-origin-when-cross-origin" name="referrer"/><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-3Cackdtp7Do2OrDkhZ8HQxibdFsvQhw0sUCB/9aSLkI=' 'sha256-a0Ro2XNZpvddDVe5RaBJ8k8bW3QYWdHIWYv+5g6tUJU=' 'sha256-bQeG3wkgT3Z17xF+L0egnr+92D4uADxrE7UZvPoCz/E=' 'sha256-sdwyZHRqE+fhQNLHz15izJXmyapmsIaxKnbX3exyeZQ=' 'sha256-uH8MtSiF/h0fM04cWoSyV2KPDwS69cYz6TA0ylq6yEM=' 'sha256-vMipR6Pj+J1+uzPBaR4tLBFZWq18gxHQrsF4Yl9osVQ=' 'sha256-z+kbhAfYnais1UUyDCDwulWuXH8+RLiV94ugXlzKRl8='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; style-src-attr 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://overkillhill.com https://*.github.io https://avatars.githubusercontent.com https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://okhp3.github.io; frame-src 'self' https://okhp3.github.io; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests" /><meta content="English" name="language"/>
 <!-- ========================================
        METADATA: Primary Title & Description
        ======================================== -->
@@ -78,7 +78,7 @@
 <!-- OverKill Hill P³ fonts are loaded by the shared theme stylesheet. -->
 <link href="https://www.googletagmanager.com" rel="dns-prefetch"/>
 <script>!function(){var s=null;try{s=localStorage.getItem("okh-theme")}catch(e){s=null}document.documentElement.setAttribute("data-theme",s==="dark"||(s!=="light"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light")}();</script>
-<link href="/assets/css/theme.css?v=9ac3b94b" rel="stylesheet"/>
+<link href="/assets/css/theme.css?v=39617905" rel="stylesheet"/>
 <script type="speculationrules">
     {
       "prefetch": [
@@ -350,7 +350,7 @@
                 outside this site’s trust boundary.
               </p>
 <div class="embed-frame-wrapper">
-<div class="iframe-loading-overlay" id="foundry-iframe-overlay">
+<div class="iframe-loading-overlay" id="foundry-iframe-overlay" role="status">
 <div aria-hidden="true" class="iframe-spinner"></div>
 <span class="iframe-loading-text">Loading the Found‑Rᵧ…</span>
 <div class="iframe-slow-fallback" id="foundry-iframe-fallback">
@@ -994,7 +994,7 @@ flowchart TB
 </div>
 </footer>
 
-    <script src="/assets/js/app.js?v=e059d7e2"></script>
+    <script src="/assets/js/app.js?v=966d1e09"></script>
 <script>
       (function () {
         var btn = document.getElementById('foundry-reload-btn');
@@ -1020,6 +1020,8 @@ flowchart TB
         }
 
         function hideLoading() {
+          // Keep the keyboard position when the link with focus goes away.
+          if (fallback && fallback.contains(document.activeElement)) (btn || iframe).focus();
           loaded = true;
           clearTimeout(slowTimer);
           if (overlay) overlay.classList.add('loaded');

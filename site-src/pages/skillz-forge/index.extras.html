@@ -66,6 +66,8 @@
         }
 
         function hideLoading() {
+          // Keep the keyboard position when the link with focus goes away.
+          if (fallback && fallback.contains(document.activeElement)) (btn || iframe).focus();
           loaded = true;
           clearTimeout(slowTimer);
           if (overlay) overlay.classList.add('loaded');

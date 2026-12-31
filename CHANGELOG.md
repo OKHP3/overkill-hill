@@ -10,12 +10,13 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Show the focus ring on the theme and language buttons, and underline links inside sentences.
 - Let keyboard users reach and scroll code samples and tables that are wider than the screen.
 - Announce the "Loading" panel of the seven embedded demos to screen readers. Its "Taking longer than expected?" link now
-  waits until the demo is on its way, and leaves the tab order once the demo has loaded.
+  waits until the demo is on its way, and focus moves on instead of getting lost when the demo loads.
 - Add "The Terms, in Plain English" to the Prompt Forge, and a short plain lead to five project pages that points to it.
 - Add `tests/reader-access.test.mjs` to CI. It measures text contrast on every public page in both themes, except text
   over a gradient or picture, and checks the focus rings, wide areas and demo panels.
 - Raise the asset budget of the Mermaid Theme Builder page from 640 to 700 KiB. The page had 92 bytes left and this adds 4 KB.
-- `theme.css` and `app.js` are shared with AskJamie and Glee-fully. Their own color rules are unchanged.
+- `theme.css` and `app.js` are shared with AskJamie and Glee-fully. Some shared component colors change. Neither site uses
+  those components today, and their own brand rules are unchanged.
 
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 

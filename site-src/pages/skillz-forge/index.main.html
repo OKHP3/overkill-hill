@@ -179,7 +179,7 @@
                 outside this site’s trust boundary.
               </p>
 <div class="embed-frame-wrapper">
-<div class="iframe-loading-overlay" id="iframe-overlay">
+<div class="iframe-loading-overlay" role="status" id="iframe-overlay">
 <div aria-hidden="true" class="iframe-spinner"></div>
 <span class="iframe-loading-text">Loading Skillz Forge…</span>
 <div class="iframe-slow-fallback" id="iframe-fallback">
@@ -657,7 +657,7 @@
 <strong>Install for your client without overwriting</strong>
 <p>For <a href="https://code.claude.com/docs/en/skills#where-skills-live" rel="noopener noreferrer" target="_blank">Claude Code</a>, use <code>.claude/skills/okhp3-universe-map/</code>. For <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills" rel="noopener noreferrer" target="_blank">GitHub Copilot in VS Code agent mode</a>, use <code>.github/skills/okhp3-universe-map/</code>. Choose one destination below. Other clients need their own documented discovery setup.</p>
 <p>Save this as <code>install-skill.py</code> in the project root. Run <code>py -3 install-skill.py</code> on Windows or <code>python3 install-skill.py</code> on macOS/Linux from that same directory. No Python packages are needed.</p>
-<pre id="skillz-install-python" style="background:rgba(0,0,0,0.3);border:1px solid var(--color-border-subtle);border-radius:6px;padding:0.75rem 1rem;font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--color-muted);overflow-x:auto;margin:0.4rem 0 0.9rem;">from pathlib import Path
+<pre id="skillz-install-python" style="background:rgba(0,0,0,0.1);border:1px solid var(--color-border-subtle);border-radius:6px;padding:0.75rem 1rem;font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--color-muted);overflow-x:auto;margin:0.4rem 0 0.9rem;">from pathlib import Path
 import shutil
 
 revision = "1a8686ce386928cccef04b53ac6bb98e0ab40b61"
