@@ -2,6 +2,13 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-31: Square hero images on phones, and no unused Mermaid script
+
+- Let square hero images fill their column on phones. A height limit had left a dark strip beside them on the Telling
+  Forward, Found-Ry and Legal pages.
+- Remove the Mermaid diagram script from nine pages that have no diagram, and from two en-GB drafts, so visitors no longer
+  download it there. The shared security policy drops the script hashes nothing uses.
+
 ## 2026-12-31: Project diagrams readable in both themes and on phones
 
 - Redraw the Physical Architecture diagram on the Mac Studio Local AI Workbench page. Its labels were near-white on the
