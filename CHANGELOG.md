@@ -13,9 +13,15 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 ## 2026-12-31: Lighter pictures and a filled-in record
 
 - Serve WebP pictures on the Found-Ry project page and the under-construction page, with the PNG files as fallback.
-- Fill the gaps in this file from April to December 2026. Each added entry comes from the Git history, and its date is
-  the day the change was committed or merged, not the day it went live.
+- Add the missing page launches and main releases from April to December 2026 to this file. Each one comes from the Git
+  history, and its date is the local date on the commit, not the day it went live.
 - Bring the repository layout, routes and image notes in `README.md`, and the capability list in `ROADMAP.md`, up to date.
+
+## 2026-12-31: Credentials, questions and the GPT retirement
+
+- Name the finished degree on the About page, link GitHub Discussions from the Contact page, and call Glee-fully a
+  collection of personalizable tools.
+- State the Custom GPT retirement as completed wherever the site mentions it.
 
 ## 2026-12-30: BPMN for Cookies, a story
 
@@ -63,6 +69,10 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Let `scripts/verify-live-edge.py` ask an address up to three times when the host answers 429, 500, 502, 503 or 504. Two
   publishing runs ended red on one such answer each, although both releases were live. A page that stays broken, is
   missing or has the wrong content still fails the run.
+
+## 2026-12-29: Simpler story wording
+
+- Simplify the origin story in the manifesto and the wording of the LifeTrkr page.
 
 ## 2026-12-27: Theme Builder roadmap follows its changelog
 
@@ -123,14 +133,15 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Add `/projects/safety-of-the-ai-shoal/`, the SHOAL field guide page.
 - Bring `/projects/infusing-a-soul/` up to December 8 and add it to the project shelf and the Our Projects menu.
 
-## 2026-12-05: A Blueprint share card for the homepage
+## 2026-12-04: A Blueprint share card for the homepage
 
 - Give the English homepage its Blueprint share card. Three more Blueprint pictures join the image folder and are not on
   a page yet.
 
-## 2026-11-28: No more pop-up on the homepage
+## 2026-11-27: No more pop-up on the homepage
 
-- Remove the Custom GPT transition dialog from the homepage and the regional drafts. The notice in the page stays.
+- Remove the Custom GPT transition dialog from the homepage and from the British English and Mexican Spanish
+  drafts. The notice in the page stays.
 
 ## 2026-11-25: Mac Studio workbench upgrade skill
 
@@ -164,7 +175,7 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 
 - Add `/projects/infusing-a-soul/`, a build journal.
 
-## 2026-09-30: The Custom GPT retirement notice
+## 2026-09-29: The Custom GPT retirement notice
 
 - Add `/capability-transition/`, which says what happens to the Custom GPTs, and link it from the affected pages.
 
@@ -181,8 +192,9 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 
 ## 2026-09-27: MurderBird: Uncaged
 
-- Add `/projects/murderbird-uncaged/`. MurderBird production moves to its own repository, and this site keeps the
-  published story and its delivery files.
+- Add `/projects/murderbird-uncaged/`. MurderBird production moved to its own repository on September 26, and
+  this site keeps the published story and its delivery files.
+- Add an Iron Verdict audio player to the MurderBird story (September 26).
 
 ## 2026-09-20: Mermaid 12 and self-hosted fonts
 
@@ -212,9 +224,13 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   development cases. Maturity remains draftable; native completion and cost
   savings are not established by these reviews.
 
-## 2026-09-13: MurderBird v2 artwork
+## 2026-09-12: MurderBird v2 artwork
 
 - Replace the older MurderBird artwork on the public pages and share cards. The historical galleries keep theirs.
+
+## 2026-09-08: First Choice in the MurderBird story
+
+- Add the First Choice video to `/writings/murderbird/`.
 
 ## 2026-09-05: The MurderBird story
 
@@ -250,14 +266,19 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 
 - Add French home, projects, about and contact pages.
 
-## 2026-08-08 to 2026-08-26: Three project pages
+## 2026-08-08 to 2026-08-26: Four project pages
 
 - Add `/projects/found-ry/` (August 8), `/projects/telling-forward/` (August 22) and `/projects/kierans-lifetrkr/`
   (August 26).
+- Add `/projects/first-diagram-is-a-liar/` (August 26). It now redirects to `/projects/diagram-truth/`.
 
 ## 2026-07-15 to 2026-07-19: Chai Chasers and Skillz Forge
 
 - Add `/projects/glee-fully-chai-chasers/` (July 15) and the first Skillz Forge page (July 19).
+
+## 2026-06-25: Abrahamic Reference Engine in the menu
+
+- Link `/projects/abrahamic-reference-engine/` from the site navigation.
 
 ## 2026-05-27: The Vault
 
@@ -267,12 +288,13 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 
 - Add Council-Assisted Scoring to `/writings/first-diagram-is-a-liar/`: each council member scores every submission
   against the seven-point rubric. Round 1 agrees on Copilot V1. Round 2 splits, and the architect stays with Claude V2.
-- Add the model self-interviews. All five scoring members rated their own submission lower than the architect did.
+- Add the model self-interviews. The release reported that all five scoring members rated their own
+  submission lower than the architect did.
 - Point the site-wide banner at the release.
 
 ## 2026-05-15: The First Diagram Is Usually a Liar, v0.3.3 and v0.4
 
-- v0.3.3: close the public polls and publish the scoring debrief.
+- v0.3.3: record the closed public polls and publish the scoring debrief.
 - v0.4: explain the Council of AIs, who sat on it and how its answers were combined.
 
 ## 2026-05-09 to 2026-05-13: Two project pages

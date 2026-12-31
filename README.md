@@ -136,6 +136,8 @@ because host-controlled security and cache headers remained blocked. See
 
 ## Repository layout
 
+The main folders and files:
+
 ```
 .
 ├── index.html, 404.html, ...        Published pages, generated from site-src/
@@ -172,7 +174,8 @@ because host-controlled security and cache headers remained blocked. See
 when it drifts from the published HTML. Pages marked `noindex` stay live but
 out of the sitemap: the regional drafts, `/search/`, the old `/found-ry/`,
 `/projects/skillz/` and `/projects/first-diagram-is-a-liar/` addresses, and a few project and writing pages that are
-drafts or kept for the record. The same check reports each one.
+drafts or kept for the record. The same check reports each of these. The 404 and
+under-construction pages are also `noindex`, and the check does not list them.
 
 ## Validation
 
