@@ -2,7 +2,7 @@
 
 **Precision · Protocol · Promptcraft**
 
-The public site and source materials for **OverKill Hill P³™** — the digital forge behind protocol-driven promptcraft, custom GPT architecture, AI system design, and structured visual communication.
+The public site and source materials for **OverKill Hill P³™** — the digital forge behind protocol-driven promptcraft, AI assistant architecture, AI system design, and structured visual communication.
 
 - **Live site:** <https://overkillhill.com>
 - **Status:** Active build zone (forge mode, not museum mode)

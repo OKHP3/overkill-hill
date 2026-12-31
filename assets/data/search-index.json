@@ -1,7 +1,7 @@
 {
   "site": "https://overkillhill.com",
   "generated": "static",
-  "count": 231,
+  "count": 232,
   "entries": [
     {
       "url": "/",
@@ -194,9 +194,9 @@
       "url": "/prompt-forge/#gpt-audit",
       "title": "GPT Interrogation Agent GPT Audit Contract — Prompt Forge | OverKill Hill P³™",
       "category": "Brand",
-      "description": "GPT Interrogation Agent GPT Audit Contract Public-safe pattern Purpose: Forces Custom GPTs to disclose identity, capabilities, limits, modes, knowledge boundaries, routing, and guardrails.",
+      "description": "GPT Interrogation Agent GPT Audit Contract Public-safe pattern Purpose: Forces an AI assistant to disclose identity, capabilities, limits, modes, knowledge boundaries, routing, and guardrails.",
       "headings": [],
-      "body": "GPT Interrogation Agent GPT Audit Contract Public-safe pattern Purpose: Forces Custom GPTs to disclose identity, capabilities, limits, modes, knowledge boundaries, routing, and guardrails. Produces a self-reported description to compare with observed behavior and other evidence. Self-report alone does not establish how an assistant operates. Flips the normal relationship: instead of asking a GPT to perform, it asks the GPT to confess its operating envelope. Before trusting a Custom GPT: force it to state what it thinks it is, what it has access to, what it cannot do, and where the builder instructions are steering it. audit contract governance capability disclosure safe completions meta-prompt See the prompt vault →",
+      "body": "GPT Interrogation Agent GPT Audit Contract Public-safe pattern Purpose: Forces an AI assistant to disclose identity, capabilities, limits, modes, knowledge boundaries, routing, and guardrails. Produces a self-reported description to compare with observed behavior and other evidence. Self-report alone does not establish how an assistant operates. Flips the normal relationship: instead of asking an assistant to perform, it asks the assistant to confess its operating envelope. Before trusting an assistant: force it to state what it thinks it is, what it has access to, what it cannot do, and where the builder instructions are steering it. audit contract governance capability disclosure safe completions meta-prompt See the prompt vault →",
       "parent": "/prompt-forge/"
     },
     {
@@ -1490,27 +1490,28 @@
       "url": "/projects/found-ry/",
       "title": "Found‑Rᵧ | OverKill Hill P³™",
       "category": "Project",
-      "description": "A browser-only build workbench for production-grade Custom GPTs. Nine stations from build brief to ship gate, plus audit scoring and a full spec export.",
+      "description": "A browser workbench for portable AI capabilities. Build a new Agent Skill or recover the method in an existing GPT, in six stages, with nothing leaving your browser.",
       "headings": [
         "Capability transition",
         "About the project",
         "A good prototype is not a thing you can hand to anyone",
         "Ore, heat, anvil, quench",
         "Where this sits in the ecosystem",
+        "Six stages, from intent to handoff",
         "Nine stations, in this order, for a reason",
         "Three tools that run on the finished work",
         "A design workbench, not a hosting platform",
-        "The rules the workbench runs on.",
+        "The rules it was built on.",
         "The first five hundred pieces",
         "Where the build is going",
         "Bring something to the anvil",
-        "The builder UI rewards vagueness",
-        "The hard parts have no surface",
-        "The reasoning evaporates",
-        "There is no exit",
+        "The builder UI rewarded vagueness",
+        "The hard parts had no surface",
+        "The reasoning evaporated",
+        "There was no easy exit",
         "The ore is the prompt",
         "The heat is the pressure of specificity",
-        "The anvil is the nine stations",
+        "The anvil is the sequence",
         "The quench is where you find out",
         "The maker's mark is governance",
         "The shelf is where it becomes reusable",
@@ -1523,9 +1524,9 @@
         "The gate has to be able to say no",
         "The specification leaves with you",
         "Nothing leaves the browser",
-        "Need a Custom GPT that survives contact with real users?"
+        "Need an AI assistant that survives contact with real users?"
       ],
-      "body": "Availability: Published project. Maturity: Browser workbench; maturity unverified. Evidence: Source description only. Delivery: unknown. Capability transition OpenAI retired Custom GPTs on December 11, 2026 for most accounts and workspaces. This workbench retains GPT-era design material while its capability scope evolves. Read the transition plan → overkillhill.com / projects / found-ry Found‑Rᵧ A browser workbench for carrying a Custom GPT from its first brief to a reviewed, exportable specification. Browser workbench; maturity unverified. Operation unverified. Status and source Availability: Published project. Maturity: Browser workbench; maturity unverified."
+      "body": "Availability: Published project. Maturity: Browser workbench; maturity unverified. Evidence: Source description only. Delivery: unknown. Capability transition OpenAI retired Custom GPTs on December 11, 2026 for most accounts and workspaces. This workbench now helps you build portable Agent Skills. Its original Custom GPT studio is still available inside it. Read the transition plan → overkillhill.com / projects / found-ry Found‑Rᵧ A browser workbench for turning a useful AI method into a portable Agent Skill, or recovering the method from an old GPT. Browser workbench; maturity unverified. Operation unverified. Status and source Availability: Published project."
     },
     {
       "url": "/projects/found-ry/#ecosystem",
@@ -1533,7 +1534,7 @@
       "category": "Project",
       "description": "The Forge Path Where this sits in the ecosystem The same capability moves through four surfaces: design, packaging, discovery, and preservation. Each surface does one job and hands off. Found‑Rᵧ is the second.",
       "headings": [],
-      "body": "The Forge Path Where this sits in the ecosystem The same capability moves through four surfaces: design, packaging, discovery, and preservation. Each surface does one job and hands off. Found‑Rᵧ is the second. Stage 01 Prompt Forge Designs and hardens prompts, protocols, audit contracts, and reusable AI workflows. Where the ore is graded. Enter Prompt Forge → Stage 02: You are here Found‑Rᵧ Packages a reusable AI capability into a governed, inspectable artifact with a specification attached. Enter the Found‑Rᵧ ↗ Stage 03 Skillz Forge Helps visitors discover, understand, install, compose, share, and improve those capabilities. Browse Skillz Forge → Stage 04 GitHub Stores the source, history, issues, pull requests, discussions, and review record.",
+      "body": "The Forge Path Where this sits in the ecosystem The same capability moves through four surfaces: design, packaging, discovery, and preservation. Each surface does one job and hands off. Found‑Rᵧ is the second. Stage 01 Prompt Forge Designs and hardens prompts, protocols, audit contracts, and reusable AI workflows. Where the ore is graded. Enter Prompt Forge → Stage 02: You are here Found‑Rᵧ Packages a reusable AI capability into files someone else can inspect and review. Enter the Found‑Rᵧ ↗ Stage 03 Skillz Forge Helps visitors discover, understand, install, compose, share, and improve those capabilities. Browse Skillz Forge → Stage 04 GitHub Stores the source, history, issues, pull requests, discussions, and review record. OKHP3/OverKill-Hill-FoundRy ↗ No surface duplicates another.",
       "parent": "/projects/found-ry/"
     },
     {
@@ -1547,20 +1548,20 @@
     },
     {
       "url": "/projects/found-ry/#principles",
-      "title": "The rules the workbench runs on. — Found‑Rᵧ | OverKill Hill P³™",
+      "title": "The rules it was built on. — Found‑Rᵧ | OverKill Hill P³™",
       "category": "Project",
-      "description": "Principles The rules the workbench runs on. 1 If a prompt would do the job, do not build a GPT The workbench opens with this as its stated core principle.",
+      "description": "Principles The rules it was built on. 1 If a prompt would do the job, do not build a GPT The original studio opens with this as its stated core principle.",
       "headings": [],
-      "body": "Principles The rules the workbench runs on. 1 If a prompt would do the job, do not build a GPT The workbench opens with this as its stated core principle. A Custom GPT that cannot outperform a well-written one-off prompt does not deserve to exist, and the Build Brief is designed to surface that verdict early rather than after the build. 2 Non-goals are a first-class field Scope drift is the default failure mode of anything built for everyone. Explicit out-of-scope bounds are captured at station zero and carried forward, because what a tool refuses is as much a design decision as what it does. 3 Every capability carries a rationale Toggling a capability on is easy and reversible. Writing down why is neither, which is exactly the point.",
+      "body": "Principles The rules it was built on. 1 If a prompt would do the job, do not build a GPT The original studio opens with this as its stated core principle. A GPT that cannot outperform a well-written one-off prompt does not deserve to exist, and the Build Brief is designed to surface that verdict early rather than after the build. 2 Non-goals are a first-class field Scope drift is the default failure mode of anything built for everyone. Explicit out-of-scope bounds are captured at station zero and carried forward, because what a tool refuses is as much a design decision as what it does. 3 Every capability carries a rationale Toggling a capability on is easy and reversible. Writing down why is neither, which is exactly the point.",
       "parent": "/projects/found-ry/"
     },
     {
       "url": "/projects/found-ry/#problem",
       "title": "A good prototype is not a thing you can hand to anyone — Found‑Rᵧ | OverKill Hill P³™",
       "category": "Project",
-      "description": "The Problem A good prototype is not a thing you can hand to anyone ◑ The builder UI rewards vagueness Every Custom GPT builder opens with a chat box and an encouraging tone.",
+      "description": "The Problem A good prototype is not a thing you can hand to anyone ◑ The builder UI rewarded vagueness OpenAI’s GPT builder opened with a chat box and an encouraging tone.",
       "headings": [],
-      "body": "The Problem A good prototype is not a thing you can hand to anyone ◑ The builder UI rewards vagueness Every Custom GPT builder opens with a chat box and an encouraging tone. You describe what you want, it writes instructions for you, and you ship something that behaves fine in the demo and drifts the moment a real user arrives. Nothing in that flow ever asks what the GPT must refuse to do. ⊕ The hard parts have no surface Scope boundaries, catastrophic failure modes, knowledge retrieval routing, capability rationale, red-team cases, version ownership. These are the decisions that separate a working GPT from a demo, and no builder interface has a field for any of them.",
+      "body": "The Problem A good prototype is not a thing you can hand to anyone ◑ The builder UI rewarded vagueness OpenAI’s GPT builder opened with a chat box and an encouraging tone. You described what you wanted, it wrote instructions for you, and you shipped something that behaved fine in the demo and drifted the moment a real user arrived. Nothing in that flow ever asked what the GPT must refuse to do. ⊕ The hard parts had no surface Scope boundaries, catastrophic failure modes, knowledge retrieval routing, capability rationale, red-team cases, version ownership. These are the decisions that separate a working assistant from a demo, and the builder had no field for any of them.",
       "parent": "/projects/found-ry/"
     },
     {
@@ -1578,16 +1579,25 @@
       "category": "Project",
       "description": "Roadmap Where the build is going ✓ Nine-Station Build Pipeline Shipped All nine stations live with per-station local storage persistence, completeness meters, a sidebar pipeline with progress tracking, and light, dark,…",
       "headings": [],
-      "body": "Roadmap Where the build is going ✓ Nine-Station Build Pipeline Shipped All nine stations live with per-station local storage persistence, completeness meters, a sidebar pipeline with progress tracking, and light, dark, and system theme support resolved before first paint. ✓ Audit Mode, Platform Comparison, Export Package Shipped Ten-item scoring rubric with an enforced ship gate, a three-platform decision tree and feature matrix, and full Markdown specification export with an instructions-only view. ✓ Public Deployment Shipped Continuous deployment to GitHub Pages from the repository's main branch via GitHub Actions. Client-only build, no server, no secrets in the bundle. ▶ Project Page and Ecosystem Alignment Active This page.",
+      "body": "Roadmap Where the build is going ✓ Nine-Station Build Pipeline Shipped All nine stations live with per-station local storage persistence, completeness meters, a sidebar pipeline with progress tracking, and light, dark, and system theme support resolved before first paint. ✓ Audit Mode, Platform Comparison, Export Package Shipped Ten-item scoring rubric with an enforced ship gate, a three-platform decision tree and feature matrix, and full Markdown specification export with an instructions-only view. ✓ Public Deployment Shipped Continuous deployment to GitHub Pages from the repository's main branch via GitHub Actions. Client-only build, no server, no secrets in the bundle.",
+      "parent": "/projects/found-ry/"
+    },
+    {
+      "url": "/projects/found-ry/#stages",
+      "title": "Six stages, from intent to handoff — Found‑Rᵧ | OverKill Hill P³™",
+      "category": "Project",
+      "description": "The Workbench Today Six stages, from intent to handoff The current workbench starts from what you want the capability to do, not from the product that will run it. If you have an old GPT, bring it.",
+      "headings": [],
+      "body": "The Workbench Today Six stages, from intent to handoff The current workbench starts from what you want the capability to do, not from the product that will run it. If you have an old GPT, bring it. The second stage is where it goes. Step Name What it covers 01 Brief Purpose and audience 02 Convert and adapt What an existing GPT did, and how the result should be packaged for each host 03 Contract Inputs, outputs, and boundaries 04 Build The method and its components 05 Validate Evidence you have actually observed 06 Package Files someone else can review Exports are starter files. They don't publish or deploy anything, and plugin and connector exports are packaging plans, not installed integrations.",
       "parent": "/projects/found-ry/"
     },
     {
       "url": "/projects/found-ry/#stations",
       "title": "Nine stations, in this order, for a reason — Found‑Rᵧ | OverKill Hill P³™",
       "category": "Project",
-      "description": "The Build Pipeline Nine stations, in this order, for a reason Each station writes an artifact the next station consumes. You can skip ahead, and the tool will let you, but the instruction stack is much harder to write…",
+      "description": "The Original GPT Studio Nine stations, in this order, for a reason This is where Found‑Rᵧ began, and it still opens from inside the workbench, labeled as the legacy studio.",
       "headings": [],
-      "body": "The Build Pipeline Nine stations, in this order, for a reason Each station writes an artifact the next station consumes. You can skip ahead, and the tool will let you, but the instruction stack is much harder to write when the conversation contract is still blank. The sequence is the opinion. Station Name What you settle here 00 Build Brief The job, the users, primary outcomes, explicit non-goals, measurable acceptance criteria, allowed and disallowed data sources 01 Conversation Contract Inputs in, outputs out, the top tasks it must nail, and the catastrophic failure modes that would make it worse than nothing 02 Instruction Stack Eight ordered layers inside a hard character budget, so instruction weight lands where behavior actually changes 03 Knowledge Files The file manifest and the…",
+      "body": "The Original GPT Studio Nine stations, in this order, for a reason This is where Found‑Rᵧ began, and it still opens from inside the workbench, labeled as the legacy studio. Each station writes an artifact the next station consumes. You can skip ahead, and the tool will let you, but the instruction stack is much harder to write when the conversation contract is still blank. The sequence is the opinion. Station Name What you settle here 00 Build Brief The job, the users, primary outcomes, explicit non-goals, measurable acceptance criteria, allowed and disallowed data sources 01 Conversation Contract Inputs in, outputs out, the top tasks it must nail, and the catastrophic failure modes that would make it worse than nothing 02 Instruction Stack Eight ordered layers inside a hard character…",
       "parent": "/projects/found-ry/"
     },
     {
@@ -1603,18 +1613,18 @@
       "url": "/projects/found-ry/#tools",
       "title": "Three tools that run on the finished work — Found‑Rᵧ | OverKill Hill P³™",
       "category": "Project",
-      "description": "Beyond the Pipeline Three tools that run on the finished work Audit Mode Score it before you defend it A ten-item rubric scored zero to five, with a ship gate that requires an average at or above four and a safety score…",
+      "description": "Also in the Original Studio Three tools that run on the finished work Audit Mode Score it before you defend it A ten-item rubric scored zero to five, with a ship gate that requires an average at or above four and a…",
       "headings": [],
-      "body": "Beyond the Pipeline Three tools that run on the finished work Audit Mode Score it before you defend it A ten-item rubric scored zero to five, with a ship gate that requires an average at or above four and a safety score no lower than four. Audit Mode is designed to fail builds. A rubric that passes everything is a decoration, not a control. Platform Comparison Decide where it should live A decision tree and feature matrix across OpenAI Custom GPTs, Gemini Gems, and Microsoft Copilot declarative agents, plus a taxonomy and an evolution timeline. Because the right answer is sometimes a different platform, and sometimes it is a plain prompt.",
+      "body": "Also in the Original Studio Three tools that run on the finished work Audit Mode Score it before you defend it A ten-item rubric scored zero to five, with a ship gate that requires an average at or above four and a safety score no lower than four. Audit Mode is designed to fail builds. A rubric that passes everything is a decoration, not a control. Platform Comparison Decide where it should live A decision tree and feature matrix across OpenAI Custom GPTs, Gemini Gems, and Microsoft Copilot declarative agents, plus a taxonomy and an evolution timeline. Its Custom GPT column is mostly history now. The habit of asking where something belongs is not.",
       "parent": "/projects/found-ry/"
     },
     {
       "url": "/projects/found-ry/#what-it-is",
       "title": "A design workbench, not a hosting platform — Found‑Rᵧ | OverKill Hill P³™",
       "category": "Project",
-      "description": "Honest Scope A design workbench, not a hosting platform Found‑Rᵧ Is ◆ A structured workbench for designing a Custom GPT properly ◆ An audit surface with a rubric that can withhold a pass ◆ A platform comparison for GPT,…",
+      "description": "Honest Scope A design workbench, not a hosting platform Found‑Rᵧ Is ◆ A structured workbench for designing a portable AI capability properly ◆ An audit rubric, in the original studio, that can withhold a pass ◆ A way to…",
       "headings": [],
-      "body": "Honest Scope A design workbench, not a hosting platform Found‑Rᵧ Is ◆ A structured workbench for designing a Custom GPT properly ◆ An audit surface with a rubric that can withhold a pass ◆ A platform comparison for GPT, Gem, and Copilot agent ◆ A Markdown specification generator you can commit anywhere ◆ Browser-only, no login, local storage, free always ◆ The operational face of the okhp3-custom-gpt-builder method Found‑Rᵧ Is Not • Not a place to run or host a Custom GPT • Not connected to any vendor API or account • Not a prompt generator that writes the GPT for you • Not a guarantee that a scored build will behave in production • Not a replacement for testing against real users • Not a marketplace, a directory, or a social layer",
+      "body": "Honest Scope A design workbench, not a hosting platform Found‑Rᵧ Is ◆ A structured workbench for designing a portable AI capability properly ◆ An audit rubric, in the original studio, that can withhold a pass ◆ A way to recover the useful method inside an existing GPT ◆ An exporter of readable source and Markdown you can commit anywhere ◆ Browser-only, no login, local storage, free always ◆ Home of the original studio, built on the okhp3-custom-gpt-builder method Found‑Rᵧ Is Not • Not a place to run or host a Custom GPT • Not connected to any vendor API or account • Not a prompt generator that writes the GPT for you • Not a guarantee that a scored build will behave in production • Not a replacement for testing against real users • Not a marketplace, a directory, or a social layer",
       "parent": "/projects/found-ry/"
     },
     {

@@ -312,6 +312,9 @@ jobs:
       - name: Check current published-locale freshness
         run: python3 scripts/check-i18n-release.py --mode check --format json
 
+      - name: Keep retired GPT wording and links off published pages
+        run: python3 tests/test-gpt-retirement-wording.py
+
       - name: Keep localized homepage heroes aligned
         run: python3 tests/test-homepage-hero-parity.py
 
