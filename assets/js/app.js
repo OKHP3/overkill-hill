@@ -633,13 +633,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Language switcher dropdown (i18n pilot pages only -- the markup only
-  // exists on the four pilot routes and their /fr/, /de/, /es/
-  // equivalents, so this is a no-op everywhere else). Same disclosure
-  // shape as the theme toggle above: a small button shows the current
-  // state (here, the active page's language flag) and a click reveals
-  // the other options. Unlike the theme toggle this doesn't hold its own
-  // state -- each option is a real link to a different page.
+  // Language switcher: a button that reveals links to the same page in other
+  // languages. Only the four translated routes and their locale copies have it.
   document.querySelectorAll(".lang-switch").forEach((wrap) => {
     const toggle = wrap.querySelector(".lang-switch-toggle");
     const menu = wrap.querySelector(".lang-switch-menu");
@@ -650,6 +645,8 @@ document.addEventListener("DOMContentLoaded", () => {
       toggle.setAttribute("aria-expanded", "false");
     };
     const openMenu = () => {
+      // Two open panels would cover each other on a phone.
+      if (header?.classList.contains("nav-open")) dismissMenu?.();
       menu.hidden = false;
       toggle.setAttribute("aria-expanded", "true");
     };

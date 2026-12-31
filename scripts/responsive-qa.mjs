@@ -189,6 +189,19 @@ async function runWithPlaywright() {
             ? [`LANG MENU ${label} outside viewport: ${rect.left.toFixed(2)}..${rect.right.toFixed(2)} of ${viewportWidth}`]
             : [];
         });
+        // The switcher belongs in the header row, outside the collapsible menu,
+        // beside the other controls and with links large enough to tap.
+        const toggleBox = toggle.getBoundingClientRect();
+        if (toggle.closest('.primary-nav') || !toggleBox.width || toggleBox.left < 0 || toggleBox.right > viewportWidth) {
+          failures.push('LANG SWITCH is not visible in the header row');
+        }
+        if (viewportWidth <= 768) {
+          const controls = document.querySelector('.header-controls')?.getBoundingClientRect();
+          const gap = controls ? controls.left - toggleBox.right : NaN;
+          if (!(gap >= 8 && gap <= 40)) failures.push(`LANG SWITCH is ${gap.toFixed(1)}px from the header controls (expected 8 to 40)`);
+          const shortest = Math.min(...Array.from(menu.querySelectorAll('.lang-switch-option'), o => o.getBoundingClientRect().height));
+          if (shortest < 44) failures.push(`LANG MENU links are ${shortest.toFixed(1)}px tall (expected 44 or more)`);
+        }
         toggle.click();
         return failures;
       });

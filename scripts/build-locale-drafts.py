@@ -80,6 +80,8 @@ LOCALE_MENU = (
     ('es', 'es-ES', 'Español (España)', SPAIN),
     ('es-mx', 'es-MX', 'Español (México) · Borrador', MEXICO),
 )
+# The spoken name of the switcher, in the language of the page.
+SWITCH_LABEL = {'en-gb': 'Language', 'es-mx': 'Idioma'}
 
 
 def noindex(page: str) -> str:
@@ -111,7 +113,7 @@ def render_locale_switch(active_locale: str, route: str) -> str:
         )
     return (
         '<div class="lang-switch"><button aria-expanded="false" aria-haspopup="true" '
-        f'aria-label="Language: {active[2]}" class="lang-switch-toggle" type="button">'
+        f'aria-label="{SWITCH_LABEL[active_locale]}: {active[2]}" class="lang-switch-toggle" type="button">'
         f'<span class="lang-flag-current">{active[3]}</span></button>'
         f'<ul class="lang-switch-menu" hidden>{"".join(options)}</ul></div>'
     )
