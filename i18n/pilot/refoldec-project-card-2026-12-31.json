@@ -1,0 +1,24 @@
+{
+  "reviewed_on": "2026-12-31",
+  "source_route": "/projects/",
+  "source_sha256_normalized": "0d5caba04def2360cc34b3e9675641d5b9deb01f2564e3f73a28398b1571bf1e",
+  "scope": "The new ReFolDec card follows the Diagram Truth card in both noindex regional draft catalogs. en-GB keeps the English wording, which needs no British spelling change. es-MX translates the card text and status unit; the project name, the source link and the English detail page are unchanged. Regional draft menus are unchanged.",
+  "status": "ai-reviewed-draft",
+  "digest_basis": "committed Git blob bytes, before platform checkout newline conversion",
+  "human_native_approved": false,
+  "release_accepted": false,
+  "targets": [
+    {
+      "locale": "en-gb",
+      "path": "en-gb/projects/index.html",
+      "sha256": "0efbeb02b1e98b3d7c2b07b071ace2c3fb43b899ae0abaef327c4b048be11dd7"
+    },
+    {
+      "locale": "es-mx",
+      "path": "es-mx/projects/index.html",
+      "sha256": "448d534f8e256615ca112d6723f5408828140e7d4cb0492db84b81ee052dee92",
+      "reviewed_input": "i18n/pilot/es-mx/reviewed/projects-index.html",
+      "reviewed_input_sha256": "b1b7277f767f26cd03a29822da5d328180ce6b7e3b81825ce6d705d365e0a775"
+    }
+  ]
+}
