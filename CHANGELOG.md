@@ -31,15 +31,21 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   new card and keep their menus.
 - Correct the Found-Ry page, which placed the ReFolDec framework in the FoundRy repository. It has its own.
 
+## 2026-12-31: Discord in the footer
+
+- Add the OverKill Hill P³ Discord invite to the Connect list in the shared footer, after YouTube, on every English page,
+  the page templates and the en-GB draft. The other language pages keep their shorter Connect lists.
+
 ## 2026-12-31: FoundRy links follow its main branch
 
 - Point the license link on the FoundRy project page, and two links in dated notes, at the FoundRy's `main` branch
   instead of a fixed commit. The linked files are unchanged.
 
-## 2026-12-31: Discord in the footer
+## 2026-12-31: Mermaid community work on the BPMN page
 
-- Add the OverKill Hill P³ Discord invite to the Connect list in the shared footer, after YouTube, on every English page,
-  the page templates and the en-GB draft. The other language pages keep their shorter Connect lists.
+- Add a Mermaid Community section to the BPMN for Mermaid page: five public contributions, each with a link and its status
+  on December 31, 2026. It says that the project is independent and that the click-to-open code is another contributor's.
+  It uses the shared stylesheet only.
 
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
