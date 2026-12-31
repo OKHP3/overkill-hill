@@ -209,7 +209,7 @@ The findings above are kept as written in August. This table records what happen
 | UX-03 | Fixed | The Contact page says what to send and what to do if the email link does not open |
 | A11Y-04 | Fixed, except as noted | 68 public pages checked with Tab and at 320px wide (the same as 400% zoom of a 1280px window). On five project pages a few links can still sit under the "On This Page" menu at 1280px |
 | UX-04 | Fixed on six pages | Glossary at `/prompt-forge/#plain-terms`, with a plain lead on five project pages. The home, About and Projects pages were left alone, because they were being rewritten separately |
-| UX-05 | Fixed on this site | Loading panels are announced, the fallback link takes focus, and `tests/reader-access.test.mjs` checks all seven. LifeTrkr has no loading panel, but an "Open LifeTrkr Full Screen" link always sits above its demo |
+| UX-05 | Fixed on this site | Loading panels are open to screen readers, the slow-load message is announced, the fallback link takes focus, and `tests/reader-access.test.mjs` checks all seven. LifeTrkr has no loading panel, but an "Open LifeTrkr Full Screen" link always sits above its demo |
 
 Not covered: a pass with a real screen reader on a real phone, and keyboard behavior inside the embedded demos, which are
 separate apps.

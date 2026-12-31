@@ -9,8 +9,8 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   borders, backgrounds and buttons. On a dark band the lighter link color applies in both themes.
 - Show the focus ring on the theme and language buttons, and underline links inside sentences.
 - Let keyboard users reach and scroll code samples and tables that are wider than the screen.
-- Announce the "Loading" panel of the seven embedded demos to screen readers. Its "Taking longer than expected?" link now
-  waits until the demo is on its way, and focus moves on instead of getting lost when the demo loads.
+- Stop hiding the "Loading" panel of the seven embedded demos from screen readers, and announce its "Taking longer than
+  expected?" link when it appears. The link now waits until the demo is on its way, and focus moves on instead of getting lost when the demo loads.
 - Add "The Terms, in Plain English" to the Prompt Forge, and a short plain lead to five project pages that points to it.
 - Add `tests/reader-access.test.mjs` to CI. It measures text contrast on every public page in both themes, except text
   over a gradient or picture, and checks the focus rings, wide areas and demo panels.
