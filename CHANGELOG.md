@@ -46,6 +46,12 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Name the switcher in the language of the page on the German, Spanish and Mexican Spanish drafts. Screen readers used to
   hear "Language" there. The responsive browser check now covers the switcher's position and link size.
 
+## 2026-12-31: Mermaid community work on the BPMN page
+
+- Add a Mermaid Community section to the BPMN for Mermaid page: five public contributions, each with a link and its status
+  on December 31, 2026. It says that the project is independent and that the click-to-open code is another contributor's.
+  It uses the shared stylesheet only.
+
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
 - Report the first made-up-screens test on `/projects/agentic-endpoint-orchestration/`: the watcher failed its preset stop
