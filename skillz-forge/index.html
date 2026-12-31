@@ -213,7 +213,9 @@
 </div></section>
 <section aria-labelledby="project-introduction-title" class="container content-section project-introduction"><h2 id="project-introduction-title">About the project</h2><p class="hero-sub">Reusable capabilities from the OverKill Hill P³™ forge.</p><p>
             Skillz turns recurring AI methods into portable, inspectable, versioned <code>SKILL.md</code> contracts that agents can load, compose, and improve. Browse the public catalog, inspect a package and its supporting files, then follow its install instructions. Propose changes on GitHub.
-          </p></section>
+          </p>
+<p class="plain-lead"><strong>In plain terms:</strong> an Agent Skill is a folder of instructions that teaches an AI agent how to do one kind of job. This is a catalog of them. <a href="/prompt-forge/#plain-terms">More terms in plain English</a>.</p>
+</section>
 <div class="container">
 <!-- TWO-COLUMN LAYOUT ───────────────────────────────────── -->
 <div class="project-layout">
@@ -305,7 +307,7 @@
 </div>
 </div>
 <div class="skill-note" style="margin-top:1.25rem;">
-                Skills live in the <a href="https://github.com/OKHP3/skillz" rel="noopener noreferrer" style="color:var(--okh-orange);" target="_blank">OKHP3/skillz repository ↗</a> and are browsable in the <a href="https://okhp3.github.io/skillz/" rel="noopener noreferrer" style="color:var(--okh-orange);" target="_blank">live Skillz Forge application ↗</a>. Public source downloads need no account. A raw SKILL.md URL is useful for inspection, but does not include supporting resources. Each package declares its own runtime requirements.
+                Skills live in the <a href="https://github.com/OKHP3/skillz" rel="noopener noreferrer" style="color:var(--color-link-hover);" target="_blank">OKHP3/skillz repository ↗</a> and are browsable in the <a href="https://okhp3.github.io/skillz/" rel="noopener noreferrer" style="color:var(--color-link-hover);" target="_blank">live Skillz Forge application ↗</a>. Public source downloads need no account. A raw SKILL.md URL is useful for inspection, but does not include supporting resources. Each package declares its own runtime requirements.
               </div>
 </div>
 <!-- IS / IS NOT ──────────────────────────────────────── -->
@@ -365,11 +367,11 @@
                 outside this site’s trust boundary.
               </p>
 <div class="embed-frame-wrapper">
-<div aria-hidden="true" class="iframe-loading-overlay" id="iframe-overlay">
-<div class="iframe-spinner"></div>
+<div class="iframe-loading-overlay" id="iframe-overlay" role="status">
+<div aria-hidden="true" class="iframe-spinner"></div>
 <span class="iframe-loading-text">Loading Skillz Forge…</span>
 <div class="iframe-slow-fallback" id="iframe-fallback">
-<span class="iframe-loading-text" style="opacity:0.6;">Taking longer than expected?</span>
+<span class="iframe-loading-text">Taking longer than expected?</span>
 <a href="https://okhp3.github.io/skillz/" rel="noopener noreferrer" target="_blank">Open the tool in a new tab →</a>
 </div>
 </div>
@@ -392,29 +394,29 @@
 <h2>How a prompt becomes a portable capability</h2>
 <p style="font-size:0.875rem;color:var(--color-muted);margin-bottom:1.25rem;line-height:1.7;">The same method moves through four stages: design, packaging, discovery, and collaboration. Each stage has a specific surface in the OverKill Hill ecosystem.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0;border:1px solid var(--color-border-subtle);border-radius:var(--radius-md);overflow:hidden;">
-<div style="padding:1.25rem;border-right:1px solid var(--color-border-subtle);background:rgba(0,0,0,0.15);">
+<div style="padding:1.25rem;border-right:1px solid var(--color-border-subtle);background:rgba(0,0,0,0.1);">
 <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--color-muted);margin-bottom:0.5rem;">Stage 01</div>
 <div style="font-size:1rem;font-weight:600;color:var(--color-fg);margin-bottom:0.4rem;">Prompt Forge</div>
 <div style="font-size:0.8rem;color:var(--color-muted);line-height:1.6;">Designs and hardens prompts, protocols, audit contracts, and reusable AI workflows.</div>
-<div style="margin-top:0.75rem;"><a href="/prompt-forge/" style="font-size:0.78rem;color:var(--okh-orange);">Enter Prompt Forge →</a></div>
+<div style="margin-top:0.75rem;"><a href="/prompt-forge/" style="font-size:0.78rem;color:var(--color-link-hover);">Enter Prompt Forge →</a></div>
 </div>
 <div style="padding:1.25rem;border-right:1px solid var(--color-border-subtle);background:rgba(0,0,0,0.1);">
 <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--color-muted);margin-bottom:0.5rem;">Stage 02</div>
 <div style="font-size:1rem;font-weight:600;color:var(--color-fg);margin-bottom:0.4rem;">Found‑Rᵧ</div>
 <div style="font-size:0.8rem;color:var(--color-muted);line-height:1.6;">Packages a reusable AI capability into a governed, inspectable repository artifact.</div>
-<div style="margin-top:0.75rem;"><a href="/projects/found-ry/" style="font-size:0.78rem;color:var(--okh-orange);">Explore Found‑Rᵧ →</a></div>
+<div style="margin-top:0.75rem;"><a href="/projects/found-ry/" style="font-size:0.78rem;color:var(--color-link-hover);">Explore Found‑Rᵧ →</a></div>
 </div>
 <div style="padding:1.25rem;border-right:1px solid var(--color-border-subtle);background:rgba(196,106,44,0.08);border-top:2px solid var(--okh-orange);">
-<div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--okh-orange);margin-bottom:0.5rem;">Stage 03: You are here</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--color-link-hover);margin-bottom:0.5rem;">Stage 03: You are here</div>
 <div style="font-size:1rem;font-weight:600;color:var(--color-fg);margin-bottom:0.4rem;">Skillz Forge</div>
 <div style="font-size:0.8rem;color:var(--color-muted);line-height:1.6;">Helps visitors discover, understand, install, compose, share, and improve those capabilities.</div>
-<div style="margin-top:0.75rem;"><a data-gtag-category="forge-path" data-gtag-event="skillz_live_app_open" data-gtag-label="map" href="https://okhp3.github.io/skillz/" rel="noopener noreferrer" style="font-size:0.78rem;color:var(--okh-orange);" target="_blank">Enter Skillz Forge ↗</a></div>
+<div style="margin-top:0.75rem;"><a data-gtag-category="forge-path" data-gtag-event="skillz_live_app_open" data-gtag-label="map" href="https://okhp3.github.io/skillz/" rel="noopener noreferrer" style="font-size:0.78rem;color:var(--color-link-hover);" target="_blank">Enter Skillz Forge ↗</a></div>
 </div>
 <div style="padding:1.25rem;background:rgba(0,0,0,0.1);">
 <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--color-muted);margin-bottom:0.5rem;">Stage 04</div>
 <div style="font-size:1rem;font-weight:600;color:var(--color-fg);margin-bottom:0.4rem;">GitHub</div>
 <div style="font-size:0.8rem;color:var(--color-muted);line-height:1.6;">Stores the source, history, issues, pull requests, discussions, and review record.</div>
-<div style="margin-top:0.75rem;"><a data-gtag-category="forge-path" data-gtag-event="skillz_github_open" data-gtag-label="map" href="https://github.com/OKHP3/skillz" rel="noopener noreferrer" style="font-size:0.78rem;color:var(--okh-orange);" target="_blank">OKHP3/skillz ↗</a></div>
+<div style="margin-top:0.75rem;"><a data-gtag-category="forge-path" data-gtag-event="skillz_github_open" data-gtag-label="map" href="https://github.com/OKHP3/skillz" rel="noopener noreferrer" style="font-size:0.78rem;color:var(--color-link-hover);" target="_blank">OKHP3/skillz ↗</a></div>
 </div>
 </div>
 <p style="font-size:0.78rem;color:var(--color-muted);margin-top:0.75rem;line-height:1.6;">Design a method in Prompt Forge, package it in Found‑Rᵧ, find it in Skillz Forge and maintain it on GitHub. Start at <code>SKILL.md</code> and keep the scripts, references and assets the package uses.</p>
@@ -426,7 +428,7 @@
 <p style="font-size:0.875rem;color:var(--color-muted);margin-bottom:1.25rem;line-height:1.7;">The inventory below loads from the live generated catalog (<code>project-summary.json</code>). <span id="skillz-live-as-of">Checking the current source snapshot.</span> If it is unavailable, use the <a href="https://okhp3.github.io/skillz/">live Forge catalog</a> for current counts and families.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.75rem;margin-bottom:1.25rem;">
 <div style="padding:0.875rem;border:1px solid var(--color-border-subtle);border-radius:var(--radius-md);background:rgba(0,0,0,0.1);">
-<div id="skillz-live-skill-card" style="font-family:'JetBrains Mono',monospace;font-size:1.5rem;font-weight:700;color:var(--okh-orange);line-height:1;">Pending</div>
+<div id="skillz-live-skill-card" style="font-family:'JetBrains Mono',monospace;font-size:1.5rem;font-weight:700;color:var(--color-link-hover);line-height:1;">Pending</div>
 <div style="font-size:0.78rem;color:var(--color-muted);margin-top:0.25rem;">public distribution skills</div>
 </div>
 <div style="padding:0.875rem;border:1px solid var(--color-border-subtle);border-radius:var(--radius-md);background:rgba(0,0,0,0.1);">
@@ -434,8 +436,8 @@
 <div style="font-size:0.78rem;color:var(--color-muted);margin-top:0.25rem;">active families</div>
 </div>
 </div>
-<p style="font-size:0.825rem;color:var(--color-muted);margin-bottom:0.75rem;line-height:1.6;"><span id="skillz-live-maturity-summary">Maturity counts are loading from the current catalog.</span> Maturity describes the contract's completeness; it is tracked separately from <strong style="color:var(--color-fg);">evidence status</strong>, which describes what proof exists for the current version. See <a href="#maturity" style="color:var(--okh-orange);">how maturity and evidence work</a> below.</p>
-<p style="font-size:0.825rem;color:var(--color-muted);line-height:1.6;">This page does not maintain a live family directory. The SPA is the authoritative exploration surface: family breakdowns, maturity filters, and per-skill detail are all available there. <a data-gtag-category="inventory" data-gtag-event="skillz_live_app_open" data-gtag-label="explore" href="https://okhp3.github.io/skillz/" rel="noopener noreferrer" style="color:var(--okh-orange);" target="_blank">Explore the full catalog in Skillz Forge ↗</a> · <a data-gtag-category="inventory" data-gtag-event="github_handoff" data-gtag-label="audit_docs" href="https://github.com/OKHP3/skillz/tree/main/docs" rel="noopener noreferrer" style="color:var(--okh-orange);" target="_blank">Read the July 29, 2026 maturity audit ↗</a></p>
+<p style="font-size:0.825rem;color:var(--color-muted);margin-bottom:0.75rem;line-height:1.6;"><span id="skillz-live-maturity-summary">Maturity counts are loading from the current catalog.</span> Maturity describes the contract's completeness; it is tracked separately from <strong style="color:var(--color-fg);">evidence status</strong>, which describes what proof exists for the current version. See <a href="#maturity" style="color:var(--color-link-hover);">how maturity and evidence work</a> below.</p>
+<p style="font-size:0.825rem;color:var(--color-muted);line-height:1.6;">This page does not maintain a live family directory. The SPA is the authoritative exploration surface: family breakdowns, maturity filters, and per-skill detail are all available there. <a data-gtag-category="inventory" data-gtag-event="skillz_live_app_open" data-gtag-label="explore" href="https://okhp3.github.io/skillz/" rel="noopener noreferrer" style="color:var(--color-link-hover);" target="_blank">Explore the full catalog in Skillz Forge ↗</a> · <a data-gtag-category="inventory" data-gtag-event="github_handoff" data-gtag-label="audit_docs" href="https://github.com/OKHP3/skillz/tree/main/docs" rel="noopener noreferrer" style="color:var(--color-link-hover);" target="_blank">Read the July 29, 2026 maturity audit ↗</a></p>
 </div>
 <!-- WHAT VISITORS CAN DO ─────────────────────────────── -->
 <div class="content-block" data-search-index="" id="features">
@@ -529,36 +531,36 @@
 <p style="font-size:0.875rem;color:var(--color-muted);margin-bottom:1rem;line-height:1.7;">Each pathway shows a recurring problem, the relevant skill family in the repository, the resulting artifact, and where to find it. These are real repository examples, not invented scenarios.</p>
 <div style="display:grid;gap:1rem;">
 <div style="border:1px solid var(--color-border-subtle);border-left:3px solid var(--okh-orange);border-radius:var(--radius-md);padding:1.25rem;background:var(--color-surface);">
-<div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--okh-orange);margin-bottom:0.5rem;">Pathway 01</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--color-link-hover);margin-bottom:0.5rem;">Pathway 01</div>
 <h3 style="margin:0 0 0.5rem;font-size:1rem;">Governed Mermaid Workflow</h3>
 <p style="font-size:0.825rem;color:var(--color-muted);margin-bottom:0.75rem;line-height:1.6;"><strong style="color:var(--color-fg);">The problem:</strong> AI-generated Mermaid diagrams drift in style, break in target renderers, and require repeated follow-up prompts to fix. The governance rules are re-stated from scratch every session.</p>
 <p style="font-size:0.825rem;color:var(--color-muted);margin-bottom:0.75rem;line-height:1.6;"><strong style="color:var(--color-fg);">The skill family:</strong> <strong style="color:var(--color-fg);">Mermaid</strong>: palette definitions, renderer profiles, prompt scaffold generation, and diagram-family capability rules.</p>
 <p style="font-size:0.825rem;color:var(--color-muted);margin-bottom:0.75rem;line-height:1.6;"><strong style="color:var(--color-fg);">The artifact:</strong> A <code>SKILL.md</code> that an agent loads once. Every subsequent diagram generation inherits the brand palette, renderer target, and constraint rules, without re-prompting.</p>
-<a data-gtag-category="pathway" data-gtag-event="skillz_live_app_open" data-gtag-label="mermaid" href="https://okhp3.github.io/skillz/" rel="noopener noreferrer" style="font-size:0.8rem;color:var(--okh-orange);" target="_blank">Browse Mermaid family in Skillz Forge ↗</a>
+<a data-gtag-category="pathway" data-gtag-event="skillz_live_app_open" data-gtag-label="mermaid" href="https://okhp3.github.io/skillz/" rel="noopener noreferrer" style="font-size:0.8rem;color:var(--color-link-hover);" target="_blank">Browse Mermaid family in Skillz Forge ↗</a>
 </div>
 <div style="border:1px solid var(--color-border-subtle);border-left:3px solid var(--okh-orange);border-radius:var(--radius-md);padding:1.25rem;background:var(--color-surface);">
-<div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--okh-orange);margin-bottom:0.5rem;">Pathway 02</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--color-link-hover);margin-bottom:0.5rem;">Pathway 02</div>
 <h3 style="margin:0 0 0.5rem;font-size:1rem;">Process Documentation Pipeline</h3>
 <p style="font-size:0.825rem;color:var(--color-muted);margin-bottom:0.75rem;line-height:1.6;"><strong style="color:var(--color-fg);">The problem:</strong> Documenting a business process requires consistent vocabulary, BPMN-aligned structure, and reproducible output across team members and AI tools, none of which a one-off prompt delivers.</p>
 <p style="font-size:0.825rem;color:var(--color-muted);margin-bottom:0.75rem;line-height:1.6;"><strong style="color:var(--color-fg);">The skill family:</strong> <strong style="color:var(--color-fg);">Process Capture</strong>: intake, roles, interviews, the current process, gaps and exceptions, the diagram, and the checks before publication. The skills are maintained with <a href="/projects/bpmn-for-mermaid/">BPMN for Mermaid</a>, whose parser tests what they produce.</p>
 <p style="font-size:0.825rem;color:var(--color-muted);margin-bottom:0.75rem;line-height:1.6;"><strong style="color:var(--color-fg);">The artifact:</strong> A reviewed process record in one Markdown file, with a <code>process-map</code> diagram, work instructions, and a responsibility matrix made from it.</p>
-<a data-gtag-category="pathway" data-gtag-event="skillz_live_app_open" data-gtag-label="process-capture" href="https://okhp3.github.io/skillz/" rel="noopener noreferrer" style="font-size:0.8rem;color:var(--okh-orange);" target="_blank">Browse Process Capture family in Skillz Forge ↗</a>
+<a data-gtag-category="pathway" data-gtag-event="skillz_live_app_open" data-gtag-label="process-capture" href="https://okhp3.github.io/skillz/" rel="noopener noreferrer" style="font-size:0.8rem;color:var(--color-link-hover);" target="_blank">Browse Process Capture family in Skillz Forge ↗</a>
 </div>
 <div style="border:1px solid var(--color-border-subtle);border-left:3px solid var(--okh-orange);border-radius:var(--radius-md);padding:1.25rem;background:var(--color-surface);">
-<div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--okh-orange);margin-bottom:0.5rem;">Pathway 03</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--color-link-hover);margin-bottom:0.5rem;">Pathway 03</div>
 <h3 style="margin:0 0 0.5rem;font-size:1rem;">New Skill Creation Pipeline</h3>
 <p style="font-size:0.825rem;color:var(--color-muted);margin-bottom:0.75rem;line-height:1.6;"><strong style="color:var(--color-fg);">The problem:</strong> Writing a well-formed <code>SKILL.md</code> from scratch requires remembering the full contract schema (triggers, inputs, method, boundaries, failure handling, outputs, and validation) every time.</p>
 <p style="font-size:0.825rem;color:var(--color-muted);margin-bottom:0.75rem;line-height:1.6;"><strong style="color:var(--color-fg);">The skill family:</strong> <strong style="color:var(--color-fg);">Agent Foundry</strong>: schema validation, field completeness checking, trigger description quality, and companion skill mapping.</p>
 <p style="font-size:0.825rem;color:var(--color-muted);margin-bottom:0.75rem;line-height:1.6;"><strong style="color:var(--color-fg);">The artifact:</strong> A <code>SKILL.md</code> for creating <code>SKILL.md</code> files. The agent follows the authoring contract and produces a well-formed, schema-valid skill file on the first pass.</p>
-<a data-gtag-category="pathway" data-gtag-event="skillz_live_app_open" data-gtag-label="agent-foundry" href="https://okhp3.github.io/skillz/" rel="noopener noreferrer" style="font-size:0.8rem;color:var(--okh-orange);" target="_blank">Browse Agent Foundry family in Skillz Forge ↗</a>
+<a data-gtag-category="pathway" data-gtag-event="skillz_live_app_open" data-gtag-label="agent-foundry" href="https://okhp3.github.io/skillz/" rel="noopener noreferrer" style="font-size:0.8rem;color:var(--color-link-hover);" target="_blank">Browse Agent Foundry family in Skillz Forge ↗</a>
 </div>
 <div style="border:1px solid var(--color-border-subtle);border-left:3px solid var(--okh-orange);border-radius:var(--radius-md);padding:1.25rem;background:var(--color-surface);">
-<div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--okh-orange);margin-bottom:0.5rem;">Pathway 04</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--color-link-hover);margin-bottom:0.5rem;">Pathway 04</div>
 <h3 style="margin:0 0 0.5rem;font-size:1rem;">AI Conversation Capture and Repository Reconciliation</h3>
 <p style="font-size:0.825rem;color:var(--color-muted);margin-bottom:0.75rem;line-height:1.6;"><strong style="color:var(--color-fg);">The problem:</strong> Valuable insight from an AI conversation (a working method, a reusable protocol, a verified approach) lives in a chat window and disappears. Reconciling it against existing repository artifacts is manual and error-prone.</p>
 <p style="font-size:0.825rem;color:var(--color-muted);margin-bottom:0.75rem;line-height:1.6;"><strong style="color:var(--color-fg);">The skill family:</strong> <strong style="color:var(--color-fg);">Context Extraction</strong>: thread routing, deduplication against existing skills, classification as new, complementary, or duplicate, and repository integration paths.</p>
 <p style="font-size:0.825rem;color:var(--color-muted);margin-bottom:0.75rem;line-height:1.6;"><strong style="color:var(--color-fg);">The artifact:</strong> A governed capture workflow that converts a chat export into a reconciled repository contribution, preserving the method, not just the conversation.</p>
-<a data-gtag-category="pathway" data-gtag-event="skillz_live_app_open" data-gtag-label="context-extraction" href="https://okhp3.github.io/skillz/" rel="noopener noreferrer" style="font-size:0.8rem;color:var(--okh-orange);" target="_blank">Browse Context Extraction family in Skillz Forge ↗</a>
+<a data-gtag-category="pathway" data-gtag-event="skillz_live_app_open" data-gtag-label="context-extraction" href="https://okhp3.github.io/skillz/" rel="noopener noreferrer" style="font-size:0.8rem;color:var(--color-link-hover);" target="_blank">Browse Context Extraction family in Skillz Forge ↗</a>
 </div>
 </div>
 </div>
@@ -585,15 +587,15 @@
 <div style="font-size:0.825rem;color:var(--color-muted);line-height:1.5;">The skill has been exercised in real workflows. Limits are documented. Suitable for unsupervised use by an experienced operator.</div>
 </div>
 <div style="display:grid;grid-template-columns:140px 1fr;gap:0.75rem;align-items:start;padding:0.75rem;border:1px solid var(--color-border-subtle);border-radius:6px;background:rgba(196,106,44,0.07);">
-<div style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;font-weight:700;color:var(--okh-orange);">Validated</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;font-weight:700;color:var(--color-link-hover);">Validated</div>
 <div style="font-size:0.825rem;color:var(--color-muted);line-height:1.5;">Field-tested, peer-reviewed, and verified against its stated contract. Known failure modes are documented.</div>
 </div>
 <div style="display:grid;grid-template-columns:140px 1fr;gap:0.75rem;align-items:start;padding:0.75rem;border:1px solid var(--okh-orange);border-radius:6px;background:rgba(196,106,44,0.1);">
-<div style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;font-weight:700;color:var(--okh-orange);">Published</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;font-weight:700;color:var(--color-link-hover);">Published</div>
 <div style="font-size:0.825rem;color:var(--color-muted);line-height:1.5;">Stable API surface, full documentation, and formal provenance. Suitable as a dependency for downstream skills and agent stacks.</div>
 </div>
 </div>
-<p style="font-size:0.78rem;color:var(--color-muted);margin-top:0.75rem;line-height:1.6;">Maturity is set in the repository by the skill author or a maintainer. It is not automatically inferred. If a skill's maturity does not match your observations, <a href="https://github.com/OKHP3/skillz/issues" rel="noopener noreferrer" style="color:var(--okh-orange);" target="_blank">open an issue ↗</a>.</p>
+<p style="font-size:0.78rem;color:var(--color-muted);margin-top:0.75rem;line-height:1.6;">Maturity is set in the repository by the skill author or a maintainer. It is not automatically inferred. If a skill's maturity does not match your observations, <a href="https://github.com/OKHP3/skillz/issues" rel="noopener noreferrer" style="color:var(--color-link-hover);" target="_blank">open an issue ↗</a>.</p>
 <h3 style="margin:1.5rem 0 0.5rem;font-size:0.95rem;">Evidence status, separately</h3>
 <p style="font-size:0.825rem;color:var(--color-muted);margin-bottom:0.75rem;line-height:1.6;"><code>draftable</code> does not mean validated, and <code>usable</code> does not mean production-safe in every environment. <code>validated</code> is reserved for a fresh, version-matched benchmark with a measurable result and a protected holdout; no skill in the current catalog has reached it yet. An evidence note may be <code>historical</code> (a benchmark from an older version of the same skill), <code>not-run</code> (a written evaluation design that has not been executed), or <code>none</code> (no indexed evidence record, not a claim that the skill is unsafe).</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0.5rem;margin-bottom:0.5rem;">
@@ -616,28 +618,28 @@
 <div aria-hidden="true" class="feature-icon">⊘</div>
 <div>
 <h3>Open an issue for a bug</h3>
-<p>Skill behaves differently than its contract states? The trigger fires incorrectly? <a href="https://github.com/OKHP3/skillz/issues" rel="noopener noreferrer" style="color:var(--okh-orange);" target="_blank">File an issue ↗</a></p>
+<p>Skill behaves differently than its contract states? The trigger fires incorrectly? <a href="https://github.com/OKHP3/skillz/issues" rel="noopener noreferrer" style="color:var(--color-link-hover);" target="_blank">File an issue ↗</a></p>
 </div>
 </div>
 <div class="feature-item">
 <div aria-hidden="true" class="feature-icon">⊕</div>
 <div>
 <h3>Suggest a new skill</h3>
-<p>Describe the recurring task, the gap the skill would fill, and what a correct output looks like. <a href="https://github.com/OKHP3/skillz/issues" rel="noopener noreferrer" style="color:var(--okh-orange);" target="_blank">Suggest via Issues ↗</a></p>
+<p>Describe the recurring task, the gap the skill would fill, and what a correct output looks like. <a href="https://github.com/OKHP3/skillz/issues" rel="noopener noreferrer" style="color:var(--color-link-hover);" target="_blank">Suggest via Issues ↗</a></p>
 </div>
 </div>
 <div class="feature-item">
 <div aria-hidden="true" class="feature-icon">◻</div>
 <div>
 <h3>Improve trigger descriptions</h3>
-<p>Better trigger language improves match rates across agents and coding assistants. Open a pull request with the improved wording. <a href="https://github.com/OKHP3/skillz/pulls" rel="noopener noreferrer" style="color:var(--okh-orange);" target="_blank">Open a PR ↗</a></p>
+<p>Better trigger language improves match rates across agents and coding assistants. Open a pull request with the improved wording. <a href="https://github.com/OKHP3/skillz/pulls" rel="noopener noreferrer" style="color:var(--color-link-hover);" target="_blank">Open a PR ↗</a></p>
 </div>
 </div>
 <div class="feature-item">
 <div aria-hidden="true" class="feature-icon">◈</div>
 <div>
 <h3>Use Discussions for design questions</h3>
-<p>Scope, contract design, and family organization questions belong in Discussions, not issues. <a href="https://github.com/OKHP3/skillz/discussions" rel="noopener noreferrer" style="color:var(--okh-orange);" target="_blank">Open a Discussion ↗</a></p>
+<p>Scope, contract design, and family organization questions belong in Discussions, not issues. <a href="https://github.com/OKHP3/skillz/discussions" rel="noopener noreferrer" style="color:var(--color-link-hover);" target="_blank">Open a Discussion ↗</a></p>
 </div>
 </div>
 <div class="feature-item">
@@ -843,7 +845,7 @@
 <strong>Install for your client without overwriting</strong>
 <p>For <a href="https://code.claude.com/docs/en/skills#where-skills-live" rel="noopener noreferrer" target="_blank">Claude Code</a>, use <code>.claude/skills/okhp3-universe-map/</code>. For <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills" rel="noopener noreferrer" target="_blank">GitHub Copilot in VS Code agent mode</a>, use <code>.github/skills/okhp3-universe-map/</code>. Choose one destination below. Other clients need their own documented discovery setup.</p>
 <p>Save this as <code>install-skill.py</code> in the project root. Run <code>py -3 install-skill.py</code> on Windows or <code>python3 install-skill.py</code> on macOS/Linux from that same directory. No Python packages are needed.</p>
-<pre id="skillz-install-python" style="background:rgba(0,0,0,0.3);border:1px solid var(--color-border-subtle);border-radius:6px;padding:0.75rem 1rem;font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--color-muted);overflow-x:auto;margin:0.4rem 0 0.9rem;">from pathlib import Path
+<pre id="skillz-install-python" style="background:rgba(0,0,0,0.1);border:1px solid var(--color-border-subtle);border-radius:6px;padding:0.75rem 1rem;font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--color-muted);overflow-x:auto;margin:0.4rem 0 0.9rem;">from pathlib import Path
 import shutil
 
 revision = "1a8686ce386928cccef04b53ac6bb98e0ab40b61"
@@ -904,15 +906,15 @@ print("Installed complete package at", destination)</pre>
 </div>
 <div class="faq-item">
 <p class="faq-q">What is Found‑Rᵧ and how does it relate?</p>
-<p class="faq-a">Found‑Rᵧ is the OverKill Hill meta-framework for recursive AI agent architecture: the packaging stage that turns a governed prompt protocol into a formal repository artifact. A skill goes through Found‑Rᵧ on its way to appearing in the Skillz catalog. See <a href="/projects/found-ry/" style="color:var(--okh-orange);">the Found‑Rᵧ page</a> for details.</p>
+<p class="faq-a">Found‑Rᵧ is the OverKill Hill meta-framework for recursive AI agent architecture: the packaging stage that turns a governed prompt protocol into a formal repository artifact. A skill goes through Found‑Rᵧ on its way to appearing in the Skillz catalog. See <a href="/projects/found-ry/" style="color:var(--color-link-hover);">the Found‑Rᵧ page</a> for details.</p>
 </div>
 <div class="faq-item">
 <p class="faq-q">Can I contribute my own skills to the catalog?</p>
-<p class="faq-a">Yes. Open a pull request against the <a href="https://github.com/OKHP3/skillz" rel="noopener noreferrer" style="color:var(--okh-orange);" target="_blank">OKHP3/skillz repository ↗</a>. Include a well-formed SKILL.md following the schema, a proposed family assignment, and an initial maturity level. The contribution guide is in the repository.</p>
+<p class="faq-a">Yes. Open a pull request against the <a href="https://github.com/OKHP3/skillz" rel="noopener noreferrer" style="color:var(--color-link-hover);" target="_blank">OKHP3/skillz repository ↗</a>. Include a well-formed SKILL.md following the schema, a proposed family assignment, and an initial maturity level. The contribution guide is in the repository.</p>
 </div>
 <div class="faq-item">
 <p class="faq-q">Does the application send my data anywhere?</p>
-<p class="faq-a">Search and browsing run locally in the browser against the static generated catalog, and raw search text is never transmitted. The app does make a few outbound network requests: it loads the catalog JSON from GitHub Pages (public, read-only content), it loads its typeface files from Google Fonts, and it sends aggregate usage events to Google Analytics 4. Those events include page views and bucketed interaction counts, never raw search text or personal information. See <a href="https://okhp3.github.io/skillz/#/privacy" rel="noopener noreferrer" style="color:var(--okh-orange);" target="_blank">the Privacy page ↗</a> for the full disclosure.</p>
+<p class="faq-a">Search and browsing run locally in the browser against the static generated catalog, and raw search text is never transmitted. The app does make a few outbound network requests: it loads the catalog JSON from GitHub Pages (public, read-only content), it loads its typeface files from Google Fonts, and it sends aggregate usage events to Google Analytics 4. Those events include page views and bucketed interaction counts, never raw search text or personal information. See <a href="https://okhp3.github.io/skillz/#/privacy" rel="noopener noreferrer" style="color:var(--color-link-hover);" target="_blank">the Privacy page ↗</a> for the full disclosure.</p>
 </div>
 <div class="faq-item">
 <p class="faq-q">How do I report a skill that produces harmful or incorrect output?</p>
@@ -949,7 +951,7 @@ print("Installed complete package at", destination)</pre>
 <aside aria-label="Project information" class="sidebar-rail">
 <!-- Start Now CTA -->
 <div class="sidebar-meta" style="background:rgba(196,106,44,0.1);border-color:rgba(196,106,44,0.35);">
-<div class="section-label" style="color:var(--okh-orange);">Start Now</div>
+<div class="section-label" style="color:var(--color-link-hover);">Start Now</div>
 <p style="font-size:0.825rem;color:var(--color-muted);margin-bottom:0.75rem;line-height:1.5;">The full catalog is live and browsable. No account. No install. Enter and explore.</p>
 <a class="btn btn-primary" data-gtag-category="sidebar" data-gtag-event="skillz_live_app_open" data-gtag-label="cta" href="https://okhp3.github.io/skillz/" rel="noopener noreferrer" style="width:100%;text-align:center;display:block;" target="_blank">⤢ Enter Skillz Forge</a>
 </div>
@@ -982,11 +984,11 @@ print("Installed complete package at", destination)</pre>
 </div>
 <div class="meta-item">
 <span class="meta-key">Live App</span>
-<span class="meta-val"><a href="https://okhp3.github.io/skillz/" rel="noopener noreferrer" style="color:var(--okh-orange);" target="_blank">okhp3.github.io/skillz ↗</a></span>
+<span class="meta-val"><a href="https://okhp3.github.io/skillz/" rel="noopener noreferrer" style="color:var(--color-link-hover);" target="_blank">okhp3.github.io/skillz ↗</a></span>
 </div>
 <div class="meta-item">
 <span class="meta-key">Source</span>
-<span class="meta-val"><a href="https://github.com/OKHP3/skillz" rel="noopener noreferrer" style="color:var(--okh-orange);" target="_blank">github.com/OKHP3/skillz ↗</a></span>
+<span class="meta-val"><a href="https://github.com/OKHP3/skillz" rel="noopener noreferrer" style="color:var(--color-link-hover);" target="_blank">github.com/OKHP3/skillz ↗</a></span>
 </div>
 </div></details>
 <div class="sidebar-links">
@@ -1134,17 +1136,24 @@ print("Installed complete package at", destination)</pre>
         if (!iframe) return;
 
         var slowTimer = null;
+        var loaded = false;
+        var near = !('IntersectionObserver' in window);
 
         function showLoading() {
           if (overlay) overlay.classList.remove('loaded');
           if (fallback) fallback.classList.remove('visible');
+          loaded = false;
           clearTimeout(slowTimer);
-          slowTimer = setTimeout(function () {
+          // The frame loads lazily, so only count time once it is near the screen.
+          if (near) slowTimer = setTimeout(function () {
             if (fallback) fallback.classList.add('visible');
           }, 8000);
         }
 
         function hideLoading() {
+          // Keep the keyboard position when the link with focus goes away.
+          if (fallback && fallback.contains(document.activeElement)) (btn || iframe).focus();
+          loaded = true;
           clearTimeout(slowTimer);
           if (overlay) overlay.classList.add('loaded');
           if (fallback) fallback.classList.remove('visible');
@@ -1160,6 +1169,15 @@ print("Installed complete package at", destination)</pre>
         }
 
         showLoading();
+        if (!near) {
+          var watcher = new IntersectionObserver(function (entries) {
+            if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+            watcher.disconnect();
+            near = true;
+            if (!loaded) showLoading();
+          }, { rootMargin: '300px' });
+          watcher.observe(iframe);
+        }
       })();
     </script>
 <script type="application/ld+json">

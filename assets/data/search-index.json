@@ -129,6 +129,7 @@
         "From Raw Intent to Working Protocol",
         "The Prompt Vault",
         "Council of AIs: Critique Before Execution",
+        "The Terms, in Plain English",
         "What Gets Published, and What Does Not",
         "Related Paths",
         "Bring a Messy Prompt to the Forge",
@@ -241,7 +242,7 @@
       "category": "Brand",
       "description": "The Thesis Prompts Are Not the Artifact A prompt is the interface layer between intent, context, constraints, tools, memory, and execution. Weak prompts ask for output.",
       "headings": [],
-      "body": "The Thesis Prompts Are Not the Artifact A prompt is the interface layer between intent, context, constraints, tools, memory, and execution. Weak prompts ask for output. Strong prompts define the operating conditions under which useful output can exist. OverKill Hill P³™ treats promptcraft as architecture: define the role, bind the context, declare the boundaries, shape the output, test the result, and route the artifact to the next system. Most prompts are disposable. OverKill Hill treats prompts as durable instruments. A strong prompt carries context, role, boundaries, test criteria, failure modes, output shape, and revision logic. The best prompts become protocols. The best protocols become systems. The best systems become reusable public methods. The best prompt is not clever.",
+      "body": "The Thesis Prompts Are Not the Artifact A prompt is the interface layer between intent, context, constraints, tools, memory, and execution. Weak prompts ask for output. Strong prompts define the operating conditions under which useful output can exist. OverKill Hill P³™ treats promptcraft as architecture: define the role, bind the context, declare the boundaries, shape the output, test the result, and route the artifact to the next system. New to the vocabulary? Read the terms in plain English . Most prompts are disposable. OverKill Hill treats prompts as durable instruments. A strong prompt carries context, role, boundaries, test criteria, failure modes, output shape, and revision logic. The best prompts become protocols. The best protocols become systems.",
       "parent": "/prompt-forge/"
     },
     {
