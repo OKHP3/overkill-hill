@@ -2,7 +2,7 @@
   "previous_record": "i18n/pilot/regional-footer-reflow.json",
   "previous_revision": "git:b76d5e6fff9ff302ca3159f10e6731ed9d2dc071",
   "source_revision": "git:b76d5e6fff9ff302ca3159f10e6731ed9d2dc071+project-status-working-tree",
-  "scope": "Update existing status units for Skillz Forge, Skillz Shield, Mermaid Theme Builder, BPMN for Mermaid and Diagram Truth. Correct both Mermaid project descriptions on /projects/. Preserve draft and release boundaries. Amended the same day: the Mermaid Theme Builder version changed from v0.15.0 to v0.16.0 and then v0.16.1 with its source link. No translated wording changed. The December 30 update adds Two Cookies, One Kitchen to the shared English Projects menu after BPMN for Mermaid, and BPMN for Cookies to the shared English Writings menu after The First Diagram is a Liar; regional draft menus are unchanged. The same day the BPMN for Mermaid card names the keyword process-map in place of bpmn-beta, in the canonical index and in both regional drafts.",
+  "scope": "Update existing status units for Skillz Forge, Skillz Shield, Mermaid Theme Builder, BPMN for Mermaid and Diagram Truth. Correct both Mermaid project descriptions on /projects/. Preserve draft and release boundaries. Amended the same day: the Mermaid Theme Builder version changed from v0.15.0 to v0.16.0 and then v0.16.1 with its source link. No translated wording changed. The December 30 update adds Two Cookies, One Kitchen to the shared English Projects menu after BPMN for Mermaid, and BPMN for Cookies to the shared English Writings menu after The First Diagram is a Liar; regional draft menus are unchanged. The same day the BPMN for Mermaid card names the keyword process-map in place of bpmn-beta, in the canonical index and in both regional drafts. The same day the homepage Custom GPT notice changes from a scheduled retirement to a completed one, dated December 11, 2026, in the canonical homepage and in both regional drafts.",
   "previous_normalized_routes": {
     "/": "510e0a51d403488dbee7cee389a8d263758626ff0704f2b22a4376a8fab36eff",
     "/about/": "496ef054a86a062f502c408faef9b17b929a060d7482bafac96e3fa561716253",
@@ -10,7 +10,7 @@
     "/contact/": "83e25a7c1909e40aca5d5ea504bd2723487c99879a3041909f9e0c0bddc75627"
   },
   "normalized_routes": {
-    "/": "e89b2a5c8f9a7231b2e5632d70f2193cf096b36afa33cded361b201ad05daf86",
+    "/": "5fd4b6e2c5d424f0ad6190cf51afb82b1a29dd390e7a14bd899c86190d4c320d",
     "/about/": "7e847e6c7b121595cf4ccd02ea05c539581e8515a5250c3d0fa8299614c4cf9d",
     "/projects/": "a9358b1bfe3b9f86f540509ba9992cb01b84027e52724964a456bacf41555602",
     "/contact/": "16ef715c96f4e4e77cd93263a0963aefc165218ebf078c61a675130d7e49f0d9"
