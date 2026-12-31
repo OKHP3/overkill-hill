@@ -34,7 +34,7 @@
         "Inspect the work",
         "Discuss a project"
       ],
-      "body": "Capability transition OpenAI retired Custom GPTs on December 11, 2026 for most accounts and workspaces. I’m actively working to carry useful GPT-era concepts and systems into Agent Skills and plugins. Read the transition plan → The Forge Precision · Protocol · Promptcraft The digital forge AI tools, working methods, and the evidence behind them. Use a tool Inspect the work Discuss a project Meet the MurderBird: read the origin story → Selected work Project records distinguish published descriptions from verified operation. Skillz Forge Discoverable, inspectable, and installable Agent Skill contracts. Active build; package maturity varies. Operation unverified."
+      "body": "Capability transition OpenAI retired Custom GPTs on December 11, 2026 for most accounts and workspaces. I’m actively working to carry useful GPT-era concepts and systems into Agent Skills and plugins. Read the transition plan → The Forge Precision · Protocol · Promptcraft The digital forge AI tools, working methods, and the evidence behind them. Use a tool Inspect the work Get in touch Meet the MurderBird: read the origin story → Selected work Project records distinguish published descriptions from verified operation. Skillz Forge Discoverable, inspectable, and installable Agent Skill contracts. Active build; package maturity varies. Operation unverified."
     },
     {
       "url": "/about/",
@@ -854,7 +854,7 @@
         "How the pieces would fit",
         "A status is only worth its evidence",
         "Most of the parts already exist",
-        "What I'd test first, and what would stop me",
+        "The first test failed",
         "The roadmap, with exits",
         "A new question for the reef",
         "Read the brief, or tell me what I missed",
@@ -863,17 +863,17 @@
         "Needs me",
         "Can't tell",
         "One conductor, separate computers",
-        "False finishes",
-        "Missed decisions",
-        "Time to notice",
-        "My time spent checking",
+        "False finishes: 5 of 28",
+        "Problems raised: 14 of 21",
+        "False alarms: 11 of 27",
+        "My time spent checking: not measured",
         "What hasn't been shown",
         "SHOAL",
         "Mac Studio Workbench",
         "Infusing a Soul",
         "Skillz Forge"
       ],
-      "body": "Availability: Published research concept. Maturity: Research concept; no working system and no tested hardware. Evidence: The December 28, 2026 brief records a proposal, prior art and an evaluation plan; nothing has been built or measured. Delivery: unknown. overkillhill.com / projects / agentic-endpoint-orchestration Research concept · December 2026 Agentic Endpoint Orchestration Three computers are working and one of them needs me. I'd like the desk to tell me which one. Research concept; no working system and no tested hardware. Delivery unverified. Status and source Availability: Published research concept. Maturity: Research concept; no working system and no tested hardware."
+      "body": "Availability: Published research concept. Maturity: Research concept; no working system and no tested hardware. Evidence: The December 28, 2026 brief, revised December 30, records a proposal, prior art, an evaluation plan and a first test on made-up screens that failed; no system has been built. Delivery: unknown. overkillhill.com / projects / agentic-endpoint-orchestration Research concept · December 2026 Agentic Endpoint Orchestration Three computers are working and one of them needs me. I'd like the desk to tell me which one. Research concept; no working system and no tested hardware. Delivery unverified. Status and source Availability: Published research concept."
     },
     {
       "url": "/projects/agentic-endpoint-orchestration/#architecture",
@@ -895,11 +895,11 @@
     },
     {
       "url": "/projects/agentic-endpoint-orchestration/#experiment",
-      "title": "What I'd test first, and what would stop me — Agentic Endpoint Orchestration | OverKill Hill P³™",
+      "title": "The first test failed — Agentic Endpoint Orchestration | OverKill Hill P³™",
       "category": "Project",
-      "description": "The Evidence Plan What I'd test first, and what would stop me The first experiment only watches. It uses made-up tasks with known outcomes, on screens that hold nothing private, and it compares three ways of keeping up:…",
+      "description": "The Evidence Plan The first test failed The first experiment only watched. On December 30, 2026, a simple watcher looked at 28 made-up sequences it had never seen, each with a known outcome and nothing private on…",
       "headings": [],
-      "body": "The Evidence Plan What I'd test first, and what would stop me The first experiment only watches. It uses made-up tasks with known outcomes, on screens that hold nothing private, and it compares three ways of keeping up: switching between computers by hand, seeing the screens side by side, and reading a short list of exceptions. Some of those screens are there to fool it, including a frozen picture, a lost connection, and a window that announces it's finished when it isn't. 01 False finishes How often it says \"done\" too early. This is the number that matters most. 02 Missed decisions How often something waited on me and the list didn't say so. 03 Time to notice How long it takes for a real change to become a useful alert.",
+      "body": "The Evidence Plan The first test failed The first experiment only watched. On December 30, 2026, a simple watcher looked at 28 made-up sequences it had never seen, each with a known outcome and nothing private on screen. Some were there to fool it, including a frozen clock, a black screen, and a finish notice that belonged to another job. The rule set beforehand said that a single false \"done\" would stop the work at this stage, and there were five. 01 False finishes: 5 of 28 It called unfinished work done in five sequences. This is the number that matters most, and the limit was zero. 02 Problems raised: 14 of 21 Another four showed up only as something to check later, and three never appeared at all.",
       "parent": "/projects/agentic-endpoint-orchestration/"
     },
     {
@@ -944,7 +944,7 @@
       "category": "Project",
       "description": "Planned, Not Promised The roadmap, with exits Each stage has to earn the next one, and any of them can end the project. Stopping because somebody else already solved it would count as a good result.",
       "headings": [],
-      "body": "Planned, Not Promised The roadmap, with exits Each stage has to earn the next one, and any of them can end the project. Stopping because somebody else already solved it would count as a good result. Stage What it should produce I'd stop if 1. Map the field A current list of existing work and the gaps in it. The first pass is in the December 28 brief. An existing project already answers the question. 2. Made-up screens Counts from all three ways of keeping up, including the misses. It can't tell the states apart, or it costs me more effort than switching. 3. My own desk, watching only Two of my computers seen independently, with nothing installed on either. The hardware isn't compatible, or viewing can't be separated from control. 4.",
+      "body": "Planned, Not Promised The roadmap, with exits Each stage has to earn the next one, and any of them can end the project. Stopping because somebody else already solved it would count as a good result. Stage What it should produce I'd stop if 1. Map the field A current list of existing work and the gaps in it. The first pass is in the December 28 brief. An existing project already answers the question. 2. Made-up screens Counts from all three ways of keeping up, including the misses. The first run failed on December 30, so this stage gets repeated. It can't tell the states apart, or it costs me more effort than switching. 3. My own desk, watching only Two of my computers seen independently, with nothing installed on either.",
       "parent": "/projects/agentic-endpoint-orchestration/"
     },
     {
@@ -2818,7 +2818,7 @@
         "Examiner le travail",
         "Parler d’un projet"
       ],
-      "body": "La forge Précision · Protocoles · Promptcraft La forge numérique Des outils d’IA, des méthodes de travail et les éléments probants qui les étayent. Utiliser un outil (en anglais) Examiner le travail Discuter d’un projet Découvrez le MurderBird : lisez son histoire (en anglais) → Travaux sélectionnés Les dossiers de projet distinguent les descriptions publiées du fonctionnement vérifié. Skillz Forge Construction active ; maturité variable selon les packages. Fonctionnement réel : non vérifié. État et source Disponibilité : Projet de catalogue publié. Maturité : Construction active ; maturité variable selon les packages. Éléments probants : Description dans la source uniquement."
+      "body": "La forge Précision · Protocoles · Promptcraft La forge numérique Des outils d’IA, des méthodes de travail et les éléments probants qui les étayent. Utiliser un outil (en anglais) Examiner le travail Me contacter Découvrez le MurderBird : lisez son histoire (en anglais) → Travaux sélectionnés Les dossiers de projet distinguent les descriptions publiées du fonctionnement vérifié. Skillz Forge Construction active ; maturité variable selon les packages. Fonctionnement réel : non vérifié. État et source Disponibilité : Projet de catalogue publié. Maturité : Construction active ; maturité variable selon les packages. Éléments probants : Description dans la source uniquement."
     },
     {
       "url": "/fr/about/",
