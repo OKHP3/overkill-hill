@@ -4,7 +4,7 @@
   "source": {
     "repository": "https://github.com/OKHP3/mermaid-theme-builder",
     "path": "skills/okhp3-mermaid-theme-builder/scripts/apply-theme.mjs",
-    "revision": "2725b243810c6cc5d8011f054e3e0e94bd336067",
+    "version": "Theme Builder 0.16.1",
     "palette": "overkill-hill",
     "mermaid": "13.0.0, from assets/vendor/mermaid in OKHP3/overkill-hill",
     "diagram": "flowchart TD\n    A([Your diagram]) --> B{Like it?}\n    B -->|Yes| C[Keep it]\n    B -->|No| D[Restyle it]\n    C --> E([Share it])\n    D --> E\n"
