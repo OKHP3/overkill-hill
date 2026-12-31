@@ -4,8 +4,9 @@
   "source": {
     "repository": "https://github.com/OKHP3/mermaid-theme-builder",
     "path": "skills/okhp3-mermaid-theme-builder/scripts/apply-theme.mjs",
+    "revision": "2725b243810c6cc5d8011f054e3e0e94bd336067",
     "palette": "overkill-hill",
-    "mermaid": "13.0.0, from assets/vendor/mermaid",
+    "mermaid": "13.0.0, from assets/vendor/mermaid in OKHP3/overkill-hill",
     "diagram": "flowchart TD\n    A([Your diagram]) --> B{Like it?}\n    B -->|Yes| C[Keep it]\n    B -->|No| D[Restyle it]\n    C --> E([Share it])\n    D --> E\n"
   },
   "derivative": {
@@ -15,7 +16,7 @@
       630
     ],
     "mode": "RGB",
-    "transformation": "The same diagram rendered twice in headless Chromium and split on a diagonal. The left half uses colors sampled from Mermaid's default theme, on the base theme so both halves share one layout. The right half uses the OKHP3 palette, on the site's dark ink background. Both use DM Sans at 16px, and shape outlines and connector lines are widened to 2px for legibility."
+    "transformation": "The same diagram rendered twice in headless Chromium and split on a diagonal. The left half uses colors sampled from Mermaid's default theme, on the base theme so both halves share one layout. The right half uses the OKHP3 palette, on #0d1117. Both use DM Sans at 16px, and shape outlines and connector lines are widened to 2px for legibility."
   },
   "scope": "Original artwork made 2026-12-31 for the website's social metadata. Type is the site's own Alfa Slab One, DM Sans and JetBrains Mono. The tagline is quoted from the page's Builder's Note."
 }

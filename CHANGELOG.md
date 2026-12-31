@@ -2,6 +2,11 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-31: A share image for the Mermaid Theme Builder page
+
+- Give the page its own share image: one flowchart, half in Mermaid's default colors and half in the OKHP3 palette.
+- Add a line to the builder's note, and link it to the article section on visual consistency.
+
 ## 2026-12-31: Agentic Endpoint Orchestration, a research concept
 
 - Add `/projects/agentic-endpoint-orchestration/`, a project page for a research concept in the SHOAL family. It names no
