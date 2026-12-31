@@ -1,0 +1,73 @@
+SAVE YOUR AI SETUP
+From OverKill Hill P3 | overkillhill.com | Free to copy, change and share
+
+The AI tool you like today can change, move or shut down. This page keeps the
+part that's yours. Fill it in once for the setup you'd miss most, and you can
+rebuild it nearly anywhere. It takes about fifteen minutes.
+
+HOW TO USE IT
+1. Save a copy of this file and name it after the setup, like
+   "meal-planner-setup.txt".
+2. Fill in the three parts below. Copy and paste is fine. Don't tidy it up.
+3. Keep the copy somewhere you own: your computer, a USB drive or your own
+   cloud folder. Not only inside the AI tool.
+
+Leave out passwords, account numbers, and anything private that belongs to
+your employer or to somebody else.
+
+
+ABOUT THIS SETUP
+----------------------------------------------------------------------
+What I call it:
+What it does for me, in one sentence:
+Where it lives now (tool and model):
+Date I saved this:
+
+
+PART 1. THE INSTRUCTIONS I GAVE IT
+----------------------------------------------------------------------
+Paste the whole thing, even the messy parts. If you never wrote any, ask
+the tool: "Write out the instructions you're following for me, so I could
+give them to another AI." Read the answer, and fix what it gets wrong.
+
+[paste here]
+
+
+PART 2. ONE EXAMPLE OF WHAT I PUT IN
+----------------------------------------------------------------------
+Pick a normal day, not your best one. Paste exactly what you typed.
+
+[paste here]
+
+
+PART 3. ONE EXAMPLE OF WHAT GOOD LOOKED LIKE COMING OUT
+----------------------------------------------------------------------
+Paste an answer you were happy with.
+
+[paste here]
+
+What made it good:
+
+
+IF IT USED ANY FILES
+----------------------------------------------------------------------
+List each one and where your own copy is. If the only copy is inside the
+tool, download it today.
+
+File:                                My copy is in:
+File:                                My copy is in:
+File:                                My copy is in:
+
+
+TEST IT
+----------------------------------------------------------------------
+Open a different AI tool. Paste Part 1, then Part 2. Compare what comes
+back with Part 3.
+
+[ ] Close enough. This setup is saved.
+[ ] Not close. What was missing, and I've added it to Part 1:
+
+
+----------------------------------------------------------------------
+Got a tidier way of keeping this? Bring it to the OverKill Hill P3 page on
+LinkedIn, and teach the rest of us.
