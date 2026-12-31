@@ -6,8 +6,8 @@ on:
       release_artifact_name:
         description: Exact artifact produced by the successful validation attempt
         value: ${{ jobs.validate.outputs.release_artifact_name }}
-  push:
-    branches: [main]
+  # No push trigger. pages.yml calls this workflow for every push to main, so a
+  # trigger here would run the same checks twice on each merge.
   pull_request:
     branches: [main]
   schedule:
@@ -390,7 +390,7 @@ jobs:
         run: python3 scripts/check-links.py --external-archives
 
       - name: Check QA inventory and missing-browser regressions
-        run: node --test tests/release-qa-inventory.test.mjs tests/responsive-mode.test.mjs
+        run: node --test tests/release-qa-inventory.test.mjs tests/responsive-mode.test.mjs tests/measure-quality.test.mjs
 
       - name: Check phone-size overflow on every shipped page
         run: |
