@@ -199,7 +199,7 @@
 <span>agentic-endpoint-orchestration</span>
 </nav>
 <div class="hero-eyebrow">Research concept · December 2026</div>
-<h1 id="page-title">Agentic Endpoint Orchestration</h1><p class="hero-sub">Three computers are working and one of them needs me. I'd like the desk to tell me which one.</p><div data-project-status-disclosure="agentic-endpoint-orchestration"><p data-project-status-brief="">Research concept; no working system and no tested hardware. Delivery unverified.</p><details><summary>Status and source</summary><!-- AUTOGEN:PROJECT-STATUS --><p data-project-status="agentic-endpoint-orchestration"><span data-project-status-text="">Availability: Published research concept. Maturity: Research concept; no working system and no tested hardware. Evidence: The December 28, 2026 brief records a proposal, prior art and an evaluation plan; no system has been built, and a first test on made-up screens failed. Delivery: unknown.</span> <a href="https://github.com/OKHP3/shoal-ai-server/blob/df432d038e9543fef72ca15910dcb3e6dc71a7d4/docs/agentic-endpoint-orchestration.md">Source record</a> (reviewed 2026-12-31).</p><!-- /AUTOGEN:PROJECT-STATUS --><div class="tag-row" data-project-labels="">
+<h1 id="page-title">Agentic Endpoint Orchestration</h1><p class="hero-sub">Three computers are working and one of them needs me. I'd like the desk to tell me which one.</p><div data-project-status-disclosure="agentic-endpoint-orchestration"><p data-project-status-brief="">Research concept; no working system and no tested hardware. Delivery unverified.</p><details><summary>Status and source</summary><!-- AUTOGEN:PROJECT-STATUS --><p data-project-status="agentic-endpoint-orchestration"><span data-project-status-text="">Availability: Published research concept. Maturity: Research concept; no working system and no tested hardware. Evidence: The December 28, 2026 brief, revised December 30, records a proposal, prior art, an evaluation plan and a first test on made-up screens that failed; no system has been built. Delivery: unknown.</span> <a href="https://github.com/OKHP3/shoal-ai-server/blob/5e8c66919062b88b12e4b420cec55930ef455cf9/docs/agentic-endpoint-orchestration.md">Source record</a> (reviewed 2026-12-31).</p><!-- /AUTOGEN:PROJECT-STATUS --><div class="tag-row" data-project-labels="">
 <span class="tag tag--accent">Research Concept</span>
 <span class="tag">Agent Orchestration</span>
 <span class="tag">KVM</span>
@@ -211,7 +211,7 @@
 <a class="btn btn-quiet" href="#prior-art">See the Prior Art</a>
 </div>
 </div></section>
-<section aria-labelledby="project-introduction-title" class="container content-section project-introduction"><h2 id="project-introduction-title">About this concept</h2><p>Agentic Endpoint Orchestration, or AEO, is a question I'm working through in public. Can one local agent keep track of the work running on several computers, know what each one was asked to do, and come back to me only when there's a decision to make? The idea borrows from the KVM switch, from model routing and from agent orchestration, and it puts the task at the center instead of the machine.</p><p><strong>Reading this page:</strong> This is a design, not a working system. I haven't built it, I haven't connected any hardware for it, and I haven't tried the products named below on my own computers. The only thing I have to show is one test of a simple watcher on made-up screens, and it <a href="#experiment">failed</a>. What I say about them comes from their makers' documentation, read between December 28 and December 31, 2026.</p></section>
+<section aria-labelledby="project-introduction-title" class="container content-section project-introduction"><h2 id="project-introduction-title">About this concept</h2><p>Agentic Endpoint Orchestration, or AEO, is a question I'm working through in public. Can one local agent keep track of the work running on several computers, know what each one was asked to do, and come back to me only when there's a decision to make? The idea borrows from the KVM switch, from model routing and from agent orchestration, and it puts the task at the center instead of the machine.</p><p><strong>Reading this page:</strong> This is a design, not a working system. I haven't built it, I haven't connected any hardware for it, and I haven't tried the products named below on my own computers. The only thing I have to show is one test of a simple watcher on made-up screens, and it <a href="#experiment">failed</a>. What I say about them comes from their makers' documentation, read between December 28 and December 30, 2026.</p></section>
 <div class="container">
 <div class="project-layout">
 <div>
@@ -401,7 +401,7 @@ flowchart BT
 <div class="content-block" data-search-index="" id="experiment">
 <div class="section-label">The Evidence Plan</div>
 <h2>The first test failed</h2>
-<p>The first experiment only watched. On December 31, 2026, a simple watcher looked at 28 made-up sequences it had never seen, each with a known outcome and nothing private on screen. Some were there to fool it, including a frozen clock, a black screen, and a finish notice that belonged to another job. The rule set beforehand said that a single false "done" would stop the work at this stage, and there were five.</p>
+<p>The first experiment only watched. On December 30, 2026, a simple watcher looked at 28 made-up sequences it had never seen, each with a known outcome and nothing private on screen. Some were there to fool it, including a frozen clock, a black screen, and a finish notice that belonged to another job. The rule set beforehand said that a single false "done" would stop the work at this stage, and there were five.</p>
 <div class="feature-grid">
 <div class="feature-item"><div aria-hidden="true" class="feature-icon">01</div><div>
 <h3>False finishes: 5 of 28</h3><p>It called unfinished work done in five sequences. This is the number that matters most, and the limit was zero.</p>
@@ -416,7 +416,7 @@ flowchart BT
 <h3>My time spent checking: not measured</h3><p>Nobody has been timed yet, and saving attention is the entire point.</p>
 </div></div>
 </div>
-<p style="margin-top:1rem;">Most of the mistakes weren't about reading the words. The watcher read them and gave them to the wrong job, so an agent's plan to finish when a test suite passed was taken as proof that it had passed. It used text recognition and fixed rules with no AI model, on a small set of screens written to be hard, which means one simple watcher failed and the question is still open. A better picture wouldn't have fixed that, so the next step is a watcher that knows which task each line belongs to, tested on new screens before any hardware.</p>
+<p style="margin-top:1rem;">Most of the mistakes weren't about reading the words. The watcher read them and gave them to the wrong job, so an agent's plan to finish when a test suite passed was taken as proof that it had passed. It used text recognition and fixed rules with no AI model, on a small set of screens written to be hard, which means one simple watcher failed and the question is still open. A better picture wouldn't have fixed that, so the next step is a watcher that knows which task each line belongs to, tested on new screens before any hardware. The brief has the <a href="https://github.com/OKHP3/shoal-ai-server/blob/main/docs/agentic-endpoint-orchestration.md#first-result-the-synthetic-observer-failed-december-30-2026" rel="noopener noreferrer" target="_blank">full account of this test</a> and its limits.</p>
 <h3>What hasn't been shown</h3>
 <ul>
 <li>No AEO system exists, and no part of the design above has run as a whole.</li>
@@ -437,7 +437,7 @@ flowchart BT
 </thead>
 <tbody>
 <tr><td><strong>1. Map the field</strong></td><td>A current list of existing work and the gaps in it. The first pass is in the December 28 brief.</td><td>An existing project already answers the question.</td></tr>
-<tr><td><strong>2. Made-up screens</strong></td><td>Counts from all three ways of keeping up, including the misses. The first run failed on December 31, so this stage gets repeated.</td><td>It can't tell the states apart, or it costs me more effort than switching.</td></tr>
+<tr><td><strong>2. Made-up screens</strong></td><td>Counts from all three ways of keeping up, including the misses. The first run failed on December 30, so this stage gets repeated.</td><td>It can't tell the states apart, or it costs me more effort than switching.</td></tr>
 <tr><td><strong>3. My own desk, watching only</strong></td><td>Two of my computers seen independently, with nothing installed on either.</td><td>The hardware isn't compatible, or viewing can't be separated from control.</td></tr>
 <tr><td><strong>4. Limited input</strong></td><td>Single approved actions on made-up tasks, with a takeover that works.</td><td>There's any doubt about which computer an action would reach.</td></tr>
 <tr><td><strong>5. Handing off</strong></td><td>One bounded task given to another computer's own agent, with a receipt.</td><td>Private information would have to cross a boundary nobody approved.</td></tr>
@@ -482,8 +482,8 @@ flowchart BT
 <div class="meta-item"><span class="meta-key">Hardware tested</span><span class="meta-val">None</span></div>
 <div class="meta-item"><span class="meta-key">Parent project</span><span class="meta-val">SHOAL</span></div>
 <div class="meta-item"><span class="meta-key">First test</span><span class="meta-val">Made-up screens; failed</span></div>
-<div class="meta-item"><span class="meta-key">Source brief</span><span class="meta-val">Dated December 28, 2026</span></div>
-<div class="meta-item"><span class="meta-key">Sources read</span><span class="meta-val">Dec 28 to 31, 2026</span></div>
+<div class="meta-item"><span class="meta-key">Source brief</span><span class="meta-val">December 28, 2026, revised December 30</span></div>
+<div class="meta-item"><span class="meta-key">Sources read</span><span class="meta-val">Dec 28 to 30, 2026</span></div>
 </div></details>
 <div class="sidebar-links">
 <a class="sidebar-link" href="https://github.com/OKHP3/shoal-ai-server/blob/main/docs/agentic-endpoint-orchestration.md" rel="noopener noreferrer" target="_blank">◻ Research brief on GitHub</a>

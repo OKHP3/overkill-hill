@@ -1,7 +1,7 @@
 {
   "reviewed_on": "2026-12-31",
   "source_route": "/projects/",
-  "source_sha256_normalized": "19f27c41fc12f45590a04fd70112db2b82a127e353d88405d187bc2a0dbc6e02",
+  "source_sha256_normalized": "6d391adccd59557a1d2e869ebdc20646ba4e354d062324331f9e8f5f321c0205",
   "scope": "The new Agentic Endpoint Orchestration card follows the Infusing a Soul card in both noindex regional draft catalogs. en-GB keeps the English wording, which needs no British spelling change. es-MX translates the card text and status unit; the project name, the source link and the English detail page are unchanged. Regional draft menus are unchanged.",
   "status": "ai-reviewed-draft",
   "digest_basis": "committed Git blob bytes, before platform checkout newline conversion",
@@ -11,14 +11,14 @@
     {
       "locale": "en-gb",
       "path": "en-gb/projects/index.html",
-      "sha256": "57ed4a3c9fd091e9a943d5abe5a30434190e4638345008cd470caef4c1a11ead"
+      "sha256": "5f7568d8f8266065bd0ff2dcccf9571961c3f270b7cf71eeab36e1d7e4beeda7"
     },
     {
       "locale": "es-mx",
       "path": "es-mx/projects/index.html",
-      "sha256": "39470bf05c6105bd3dd59f2d66081a581ec70abadcf343dd7a9e64436a6e2e0f",
+      "sha256": "ab022f1ee50368492344b035ba74138ec4d56f30e60856027e5cf4e356f718d0",
       "reviewed_input": "i18n/pilot/es-mx/reviewed/projects-index.html",
-      "reviewed_input_sha256": "54d72bdf6f7e5ca722cb8f15c51592a429b5191dd829873e1f20689f850cc627"
+      "reviewed_input_sha256": "f3762c3f695016b53c937d2d127a4fe5da258e9ba1d9586a6a2253c54333e133"
     }
   ]
 }
