@@ -2,16 +2,25 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
-## 2026-12-31: Mermaid community work on the BPMN page
+## 2026-12-31: ReFolDec gets a project page
 
-- Add a Mermaid Community section to the BPMN for Mermaid page: five public contributions, each with a link and its status
-  on December 31, 2026. It says that the project is independent and that the click-to-open code is another contributor's.
-  It uses the shared stylesheet only.
+- Add `/projects/refoldec/`, a project page for the framework behind the diagramming and the writing projects: what the
+  name means, the three engine pairs, one small worked example with a diagram, and a table of what exists and what
+  doesn't. It uses the shared project layout, stylesheet and brand share image only.
+- Link it from the Our Projects menu, the project shelf, the sitemap and `llms.txt`. Both regional draft catalogs carry the
+  new card and keep their menus.
+- Correct the Found-Ry page, which placed the ReFolDec framework in the FoundRy repository. It has its own.
 
 ## 2026-12-31: FoundRy links follow its main branch
 
 - Point the license link on the FoundRy project page, and two links in dated notes, at the FoundRy's `main` branch
   instead of a fixed commit. The linked files are unchanged.
+
+## 2026-12-31: Mermaid community work on the BPMN page
+
+- Add a Mermaid Community section to the BPMN for Mermaid page: five public contributions, each with a link and its status
+  on December 31, 2026. It says that the project is independent and that the click-to-open code is another contributor's.
+  It uses the shared stylesheet only.
 
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
