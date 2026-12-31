@@ -2,6 +2,11 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-31: FoundRy links follow its main branch
+
+- Point the license link on the FoundRy project page, and two links in dated notes, at the FoundRy's `main` branch
+  instead of a fixed commit. The linked files are unchanged.
+
 ## 2026-12-31: Skill links on the BPMN page
 
 - Link each of the 15 skills in the BPMN for Mermaid table to its own page in the skills browser.
