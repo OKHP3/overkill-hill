@@ -351,9 +351,9 @@ def render_page(page: dict[str, str], csp_policies: dict[str, str], classify) ->
     if transition_kind or page["route"] == "/":
         qualifier = {
             "legacy": "This page records a legacy GPT prototype. Its replacement is not announced here.",
-            "workbench": "This workbench retains GPT-era design material while its capability scope evolves.",
+            "workbench": "This workbench now helps you build portable Agent Skills. Its original Custom GPT studio is still available inside it.",
             "origin": "This page records an early GPT. Its ideas carry on in BPMN for Mermaid.",
-            "concept": "The GPT components described here are concepts, not released replacements.",
+            "concept": "The assistants described here are concepts, not released replacements.",
             "methods": "This page includes GPT-era methods and records; references are not replacement releases.",
         }.get(transition_kind, "I’m actively working to carry useful GPT-era concepts and systems into Agent Skills and plugins.")
         main = (

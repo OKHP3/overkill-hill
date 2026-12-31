@@ -78,7 +78,7 @@
 <!-- OverKill Hill P³ fonts are loaded by the shared theme stylesheet. -->
 <link href="https://www.googletagmanager.com" rel="dns-prefetch"/>
 <script>!function(){var s=null;try{s=localStorage.getItem("okh-theme")}catch(e){s=null}document.documentElement.setAttribute("data-theme",s==="dark"||(s!=="light"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light")}();</script>
-<link href="/assets/css/theme.css?v=a654720c" rel="stylesheet"/>
+<link href="/assets/css/theme.css?v=4caec3bc" rel="stylesheet"/>
 <script type="speculationrules">
     {
       "prefetch": [
@@ -263,7 +263,9 @@
 <div class="diagram-block">
 <h3>One Reef, Every Screen</h3>
 <p>Every fish reaches the reef the same way, whether it sits on the home network or connects from the road through Tailscale. The ocean stays optional and deliberate.</p>
-<div class="mermaid">
+<p class="diagram-scroll-hint diagram-scroll-hint--narrow">Scroll sideways inside the diagram to see all of it.</p>
+<div aria-label="Shoal map, scrollable" class="mermaid-scroll-wrap mermaid-scroll-wrap--narrow" role="region" tabindex="0">
+<div class="mermaid" data-diagram-label="One reef for every screen: devices at home or on Tailscale reach Open WebUI, which uses local models first and cloud services by choice">
 
 %%{init: {"layout":"dagre","look":"classic",'theme': 'classic-dark', 'themeVariables': {'edgeLabelBackground': '#181f26'}}}%%
 
@@ -288,6 +290,7 @@ flowchart LR
     style E fill:#1e3575,stroke:#7c93d4,color:#f5f0eb
 
                   </div>
+</div>
 </div>
 </div>
 <!-- MY SHOAL -->
@@ -522,7 +525,7 @@ flowchart LR
 </div>
 </div>
 </div><!-- /.mac-body-main -->
-<aside class="mac-toc-sidebar" id="toc-widget">
+<aside aria-label="On this page" class="mac-toc-sidebar" id="toc-widget">
 <div class="section-label">On This Page</div>
 <ul class="toc-list">
 <li><a href="#how-it-works">How It Works</a></li>
@@ -582,6 +585,7 @@ flowchart LR
 <li><a href="https://facebook.com/OverKillHillP3/" rel="noopener noreferrer" target="_blank">Facebook</a></li>
 <li><a href="https://x.com/OverKillHillP3" rel="noopener noreferrer" target="_blank">X (Twitter)</a></li>
 <li><a href="https://www.youtube.com/@OverKillHillP3" rel="noopener noreferrer" target="_blank">YouTube</a></li>
+<li><a href="https://discord.gg/MKdcSgfYFZ" rel="noopener noreferrer" target="_blank">Discord</a></li>
 </ul>
 </div>
 </div>
@@ -592,8 +596,8 @@ flowchart LR
 </div>
 </footer>
 
-    <script src="/assets/js/app.js?v=93c7d153"></script>
-<script src="/assets/js/mermaid-init.js?v=07766513" type="module"></script>
+    <script src="/assets/js/app.js?v=d056b90b"></script>
+<script src="/assets/js/mermaid-init.js?v=b918f06c" type="module"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

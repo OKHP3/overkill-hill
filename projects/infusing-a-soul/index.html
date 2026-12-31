@@ -78,7 +78,7 @@
 <!-- OverKill Hill P³ fonts are loaded by the shared theme stylesheet. -->
 <link href="https://www.googletagmanager.com" rel="dns-prefetch"/>
 <script>!function(){var s=null;try{s=localStorage.getItem("okh-theme")}catch(e){s=null}document.documentElement.setAttribute("data-theme",s==="dark"||(s!=="light"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light")}();</script>
-<link href="/assets/css/theme.css?v=a654720c" rel="stylesheet"/>
+<link href="/assets/css/theme.css?v=4caec3bc" rel="stylesheet"/>
 <script type="speculationrules">
     {
       "prefetch": [
@@ -249,7 +249,7 @@
 <div aria-label="Mac Studio and ASUS laptop role comparison" class="data-table-wrap" role="region" tabindex="0">
 <table class="data-table">
 <thead>
-<tr><th></th><th>Mac Studio M4 Max</th><th>ASUS Vivobook Pro 15</th></tr>
+<tr><th><span class="sr-only">Question</span></th><th>Mac Studio M4 Max</th><th>ASUS Vivobook Pro 15</th></tr>
 </thead>
 <tbody>
 <tr><td><strong>Role</strong></td><td>AI home server</td><td>Daily driver and agent host</td></tr>
@@ -561,7 +561,9 @@
 <div class="diagram-block">
 <h3>Topology</h3>
 <p>The laptop hosts Glee-fully's gateway and the queue. The Mac hosts the brain and Larry. The tailnet connects them, and nothing else can see the Mac's models.</p>
-<div class="mermaid">
+<p class="diagram-scroll-hint diagram-scroll-hint--narrow">Scroll sideways inside the diagram to see all of it.</p>
+<div aria-label="Topology, scrollable" class="mermaid-scroll-wrap mermaid-scroll-wrap--narrow" role="region" tabindex="0">
+<div class="mermaid" data-diagram-label="Topology of the ASUS laptop and the Mac Studio, with the model, memory and planned links between them">
 %%{init: {"layout":"dagre","look":"classic",'theme': 'classic-dark'}}%%
 flowchart TB
   subgraph Laptop["💻 ASUS laptop · daily driver · agent host"]
@@ -589,6 +591,7 @@ flowchart TB
   style LMS fill:#2a2320,stroke:#7c93d4,color:#f5f0eb
   style Larry fill:#3d2f20,stroke:#c46a2c,color:#f5f0eb
   style Services fill:#1e3575,stroke:#7c93d4,color:#f5f0eb
+</div>
 </div>
 </div>
 <div aria-label="Model routing table" class="data-table-wrap" role="region" tabindex="0">
@@ -730,6 +733,7 @@ flowchart TB
 <li><a href="https://facebook.com/OverKillHillP3/" rel="noopener noreferrer" target="_blank">Facebook</a></li>
 <li><a href="https://x.com/OverKillHillP3" rel="noopener noreferrer" target="_blank">X (Twitter)</a></li>
 <li><a href="https://www.youtube.com/@OverKillHillP3" rel="noopener noreferrer" target="_blank">YouTube</a></li>
+<li><a href="https://discord.gg/MKdcSgfYFZ" rel="noopener noreferrer" target="_blank">Discord</a></li>
 </ul>
 </div>
 </div>
@@ -740,8 +744,8 @@ flowchart TB
 </div>
 </footer>
 
-    <script src="/assets/js/app.js?v=93c7d153"></script>
-<script src="/assets/js/mermaid-init.js?v=07766513" type="module"></script>
+    <script src="/assets/js/app.js?v=d056b90b"></script>
+<script src="/assets/js/mermaid-init.js?v=b918f06c" type="module"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

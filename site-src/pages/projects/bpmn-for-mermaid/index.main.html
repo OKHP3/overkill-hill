@@ -18,13 +18,15 @@
 
 <div class="hero-ctas">
 <a class="btn btn-primary" href="#embed-playground">Try the Playground →</a>
-<a class="btn btn-primary" href="https://okhp3.github.io/mermaid-diagram-bpmn/skills" rel="noopener noreferrer" style="background:color-mix(in srgb, var(--color-accent) 15%, transparent);border:1px solid color-mix(in srgb, var(--color-accent) 50%, transparent);color:var(--okh-orange);" target="_blank">Explore the Agent Skills →</a>
+<a class="btn btn-secondary" href="https://okhp3.github.io/mermaid-diagram-bpmn/skills" rel="noopener noreferrer" target="_blank">Explore the Agent Skills →</a>
 <a class="btn btn-quiet" href="https://github.com/OKHP3/mermaid-diagram-bpmn" rel="noopener noreferrer" target="_blank">View on GitHub</a>
 </div>
 </div></section>
 <section class="container content-section project-introduction" aria-labelledby="project-introduction-title"><h2 id="project-introduction-title">About the project</h2><p class="hero-sub">Text-first. Standards-aware. Git-native. Agent-ready.</p><p>
-            Two things live in this project. First: <code style="font-family:'JetBrains Mono',monospace;font-size:0.92rem;color:var(--okh-orange);">process-map</code>, a text language for business process diagrams, built as a Mermaid diagram plugin. It draws a documented BPMN 2.0 descriptive subset. No XML, no heavyweight tools, no bpmn-js. Second: BP-SKILL, a 15-skill Business Process Agent Skill Suite that uses process-map as its visual output layer, packaged in the Agent Skills open standard and compatible with Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, and Cursor.
-          </p></section>
+            Two things live in this project. First: <code style="font-family:'JetBrains Mono',monospace;font-size:0.92rem;color:var(--color-link-hover);">process-map</code>, a text language for business process diagrams, built as a Mermaid diagram plugin. It draws a documented BPMN 2.0 descriptive subset. No XML, no heavyweight tools, no bpmn-js. Second: BP-SKILL, a 15-skill Business Process Agent Skill Suite that uses process-map as its visual output layer, packaged in the Agent Skills open standard and compatible with Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, Cursor, and VS Code.
+          </p>
+<p class="plain-lead"><strong>In plain terms:</strong> BPMN is a standard set of symbols for drawing how work moves from step to step. Mermaid is a text format that draws diagrams from what you type. This project lets you type out a process and see it drawn. <a href="/prompt-forge/#plain-terms">More terms in plain English</a>.</p>
+</section>
 
 
 <div class="container">
@@ -59,11 +61,11 @@
                 outside this site’s trust boundary.
               </p>
 <div class="embed-frame-wrapper">
-<div aria-hidden="true" class="iframe-loading-overlay" id="bpmn-iframe-overlay">
-<div class="iframe-spinner"></div>
+<div class="iframe-loading-overlay" role="status" id="bpmn-iframe-overlay">
+<div aria-hidden="true" class="iframe-spinner"></div>
 <span class="iframe-loading-text">Loading BPMN Playground…</span>
 <div class="iframe-slow-fallback" id="bpmn-iframe-fallback">
-<span class="iframe-loading-text" style="opacity:0.6;">Taking longer than expected?</span>
+<span class="iframe-loading-text">Taking longer than expected?</span>
 <a href="https://okhp3.github.io/mermaid-diagram-bpmn/" rel="noopener noreferrer" target="_blank">Open the playground in a new tab →</a>
 </div>
 </div>
@@ -179,7 +181,7 @@
 <h2>BP-SKILL</h2>
 <h3 style="font-size:1rem;margin:1.25rem 0 0.5rem;font-family:var(--font-body);">What it is</h3>
 <p style="font-size:0.9rem;color:var(--color-muted);margin-bottom:0.75rem;line-height:1.7;">
-                Skills are the AI analogue of SOPs -- executable, version-controlled, platform-portable instruction sets that auto-activate on semantic match. The Agent Skills open standard (<a href="https://agentskills.io" rel="noopener noreferrer" style="color:var(--okh-orange);" target="_blank">agentskills.io</a>) defines the SKILL.md format. Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, Cursor, and VS Code all support it as of May 2026.
+                Skills are the AI analogue of SOPs -- executable, version-controlled, platform-portable instruction sets that auto-activate on semantic match. The Agent Skills open standard (<a href="https://agentskills.io" rel="noopener noreferrer" style="color:var(--color-link-hover);" target="_blank">agentskills.io</a>) defines the SKILL.md format. Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, Cursor, and VS Code all support it as of May 2026.
               </p>
 <p style="font-size:0.9rem;color:var(--color-muted);margin-bottom:1.25rem;line-height:1.7;">
                 BP-SKILL is a suite of 15 core business process agent skills, organized around the process lifecycle and packaged in the Agent Skills open standard. The repository also carries five supplemental packages.
@@ -197,78 +199,78 @@
 <tbody>
 <tr>
 <td class="dsl-kwd" style="font-size:0.75rem;white-space:nowrap;">Discovery</td>
-<td class="dsl-desc">Process Intake &amp; Scope</td>
-<td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--okh-orange);">Core</span></td>
+<td class="dsl-desc"><a class="link-amber" href="https://okhp3.github.io/mermaid-diagram-bpmn/skills/okhp3-process-intake-and-scope" rel="noopener noreferrer" target="_blank">Process Intake &amp; Scope</a></td>
+<td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--color-link-hover);">Core</span></td>
 </tr>
 <tr>
 <td class="dsl-kwd" style="font-size:0.75rem;white-space:nowrap;">Discovery</td>
-<td class="dsl-desc">Stakeholder &amp; Role Mapping</td>
-<td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--okh-orange);">Core</span></td>
+<td class="dsl-desc"><a class="link-amber" href="https://okhp3.github.io/mermaid-diagram-bpmn/skills/okhp3-stakeholder-and-role-mapping" rel="noopener noreferrer" target="_blank">Stakeholder &amp; Role Mapping</a></td>
+<td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--color-link-hover);">Core</span></td>
 </tr>
 <tr>
 <td class="dsl-kwd" style="font-size:0.75rem;white-space:nowrap;">Discovery</td>
-<td class="dsl-desc">Elicitation &amp; Interview Facilitation</td>
-<td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--okh-orange);">Core</span></td>
+<td class="dsl-desc"><a class="link-amber" href="https://okhp3.github.io/mermaid-diagram-bpmn/skills/okhp3-elicitation-interviews" rel="noopener noreferrer" target="_blank">Elicitation &amp; Interview Facilitation</a></td>
+<td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--color-link-hover);">Core</span></td>
 </tr>
 <tr>
 <td class="dsl-kwd" style="font-size:0.75rem;white-space:nowrap;opacity:0.7;">Narrative</td>
-<td class="dsl-desc">As-Is Process Capture</td>
-<td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--okh-orange);">Core</span></td>
+<td class="dsl-desc"><a class="link-amber" href="https://okhp3.github.io/mermaid-diagram-bpmn/skills/okhp3-as-is-process-capture" rel="noopener noreferrer" target="_blank">As-Is Process Capture</a></td>
+<td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--color-link-hover);">Core</span></td>
 </tr>
 <tr>
 <td class="dsl-kwd" style="font-size:0.75rem;white-space:nowrap;opacity:0.7;">Narrative</td>
-<td class="dsl-desc">Process Narrative Authoring</td>
-<td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--okh-orange);">Core</span></td>
+<td class="dsl-desc"><a class="link-amber" href="https://okhp3.github.io/mermaid-diagram-bpmn/skills/okhp3-process-narrative-authoring" rel="noopener noreferrer" target="_blank">Process Narrative Authoring</a></td>
+<td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--color-link-hover);">Core</span></td>
 </tr>
 <tr>
 <td class="dsl-kwd" style="font-size:0.75rem;white-space:nowrap;opacity:0.7;">Narrative</td>
-<td class="dsl-desc">Gap &amp; Exception Analysis</td>
-<td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--okh-orange);">Core</span></td>
+<td class="dsl-desc"><a class="link-amber" href="https://okhp3.github.io/mermaid-diagram-bpmn/skills/okhp3-process-gap-exception-analysis" rel="noopener noreferrer" target="_blank">Gap &amp; Exception Analysis</a></td>
+<td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--color-link-hover);">Core</span></td>
 </tr>
 <tr>
 <td class="dsl-kwd" style="font-size:0.75rem;white-space:nowrap;opacity:0.7;">Narrative</td>
-<td class="dsl-desc">Future-State &amp; Change Strategy</td>
+<td class="dsl-desc"><a class="link-amber" href="https://okhp3.github.io/mermaid-diagram-bpmn/skills/okhp3-future-state-change-strategy" rel="noopener noreferrer" target="_blank">Future-State &amp; Change Strategy</a></td>
 <td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--color-muted);">Extension</span></td>
 </tr>
 <tr>
 <td class="dsl-kwd" style="font-size:0.75rem;white-space:nowrap;opacity:0.7;">Narrative</td>
-<td class="dsl-desc">Validation &amp; Quality Scoring</td>
-<td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--okh-orange);">Core</span></td>
+<td class="dsl-desc"><a class="link-amber" href="https://okhp3.github.io/mermaid-diagram-bpmn/skills/okhp3-process-validation-scoring" rel="noopener noreferrer" target="_blank">Validation &amp; Quality Scoring</a></td>
+<td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--color-link-hover);">Core</span></td>
 </tr>
 <tr>
 <td class="dsl-kwd" style="font-size:0.75rem;white-space:nowrap;">Visual Modeling</td>
-<td class="dsl-desc">Visual Process Modeling <em style="font-size:0.7rem;opacity:0.6;">(uses process-map)</em></td>
-<td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--okh-orange);">Core</span></td>
+<td class="dsl-desc"><a class="link-amber" href="https://okhp3.github.io/mermaid-diagram-bpmn/skills/okhp3-visual-process-modeling" rel="noopener noreferrer" target="_blank">Visual Process Modeling</a> <em style="font-size:0.7rem;opacity:0.6;">(uses process-map)</em></td>
+<td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--color-link-hover);">Core</span></td>
 </tr>
 <tr>
 <td class="dsl-kwd" style="font-size:0.75rem;white-space:nowrap;">Visual Modeling</td>
-<td class="dsl-desc">Decision Model Authoring</td>
+<td class="dsl-desc"><a class="link-amber" href="https://okhp3.github.io/mermaid-diagram-bpmn/skills/okhp3-decision-model-authoring" rel="noopener noreferrer" target="_blank">Decision Model Authoring</a></td>
 <td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--color-muted);">Extension</span></td>
 </tr>
 <tr>
 <td class="dsl-kwd" style="font-size:0.75rem;white-space:nowrap;opacity:0.7;">Operational</td>
-<td class="dsl-desc">Measures &amp; Controls Definition</td>
+<td class="dsl-desc"><a class="link-amber" href="https://okhp3.github.io/mermaid-diagram-bpmn/skills/okhp3-process-measures-controls" rel="noopener noreferrer" target="_blank">Measures &amp; Controls Definition</a></td>
 <td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--color-muted);">Extension</span></td>
 </tr>
 <tr>
 <td class="dsl-kwd" style="font-size:0.75rem;white-space:nowrap;opacity:0.7;">Operational</td>
-<td class="dsl-desc">SOP &amp; Work Instruction Generation</td>
-<td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--okh-orange);">Core</span></td>
+<td class="dsl-desc"><a class="link-amber" href="https://okhp3.github.io/mermaid-diagram-bpmn/skills/okhp3-sop-work-instructions" rel="noopener noreferrer" target="_blank">SOP &amp; Work Instruction Generation</a></td>
+<td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--color-link-hover);">Core</span></td>
 </tr>
 <tr>
 <td class="dsl-kwd" style="font-size:0.75rem;white-space:nowrap;opacity:0.7;">Governance</td>
-<td class="dsl-desc">RACI &amp; Governance Matrix</td>
-<td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--okh-orange);">Core</span></td>
+<td class="dsl-desc"><a class="link-amber" href="https://okhp3.github.io/mermaid-diagram-bpmn/skills/okhp3-raci-governance-matrix" rel="noopener noreferrer" target="_blank">RACI &amp; Governance Matrix</a></td>
+<td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--color-link-hover);">Core</span></td>
 </tr>
 <tr>
 <td class="dsl-kwd" style="font-size:0.75rem;white-space:nowrap;opacity:0.7;">Governance</td>
-<td class="dsl-desc">SIPOC Generation</td>
-<td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--okh-orange);">Core</span></td>
+<td class="dsl-desc"><a class="link-amber" href="https://okhp3.github.io/mermaid-diagram-bpmn/skills/okhp3-sipoc-generation" rel="noopener noreferrer" target="_blank">SIPOC Generation</a></td>
+<td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--color-link-hover);">Core</span></td>
 </tr>
 <tr>
 <td class="dsl-kwd" style="font-size:0.75rem;white-space:nowrap;opacity:0.7;">Publication</td>
-<td class="dsl-desc">Publication &amp; Handoff Packaging</td>
-<td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--okh-orange);">Core</span></td>
+<td class="dsl-desc"><a class="link-amber" href="https://okhp3.github.io/mermaid-diagram-bpmn/skills/okhp3-publication-handoff-packaging" rel="noopener noreferrer" target="_blank">Publication &amp; Handoff Packaging</a></td>
+<td><span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--color-link-hover);">Core</span></td>
 </tr>
 </tbody>
 </table>
@@ -295,7 +297,7 @@
   &amp;&amp; mkdir -p skills &amp;&amp; cp -r mermaid-diagram-bpmn/skills/. ./skills/</pre>
 <p style="font-size:0.875rem;color:var(--color-muted);margin-top:0.75rem;">
                 The skills browser also builds <code>bp-skill-suite-v0.3.zip</code>: the 15 core SKILL.md files, the context templates, and the PNS template:
-<a href="https://okhp3.github.io/mermaid-diagram-bpmn/skills" rel="noopener noreferrer" style="color:var(--okh-orange);" target="_blank">okhp3.github.io/mermaid-diagram-bpmn/skills →</a>
+<a href="https://okhp3.github.io/mermaid-diagram-bpmn/skills" rel="noopener noreferrer" style="color:var(--color-link-hover);" target="_blank">okhp3.github.io/mermaid-diagram-bpmn/skills →</a>
 </p>
 </div>
 <!-- PROTOTYPE STATUS ─────────────────────────────── -->
@@ -326,6 +328,7 @@
 <div class="section-label">Why This Exists</div>
 <h2>The gap Mermaid has always had</h2>
 <p>I didn't set out to build a product. I saw a gap and it needed fixing. People have asked for BPMN in Mermaid <a href="https://github.com/mermaid-js/mermaid/issues/660" rel="noopener noreferrer" target="_blank">since 2018</a>, and the <a href="https://github.com/mermaid-js/mermaid/issues/2623" rel="noopener noreferrer" target="_blank">request from 2022</a> is still open. In May 2026 I started on it.</p>
+<p>The idea is older than the project. In August 2025 I built <a href="/projects/pathscrib-r/">PathScrib‑R</a>, a GPT that interviewed you about a process and then drew it. A sibling, Flowpilot Scribbler, took the same idea to a different set of tools. BPMN for Mermaid carries the idea on, but none of their parts. It was written fresh.</p>
 <p>The notation was only one of the gaps. The missing visual templates looked like an even bigger miss to me, and <a href="/projects/mermaid-theme-builder/">Mermaid Theme Builder</a> is my answer to that. The part I know best happens before there is anything to draw. Somebody has to ask the people who do the work what they do, in what order, and what happens when it goes wrong. The agent skills are for that, and they are the contribution I care about most.</p>
 <div class="why-grid">
 <div class="why-col">
@@ -481,7 +484,7 @@
 <div aria-hidden="true" class="feature-icon">⬡</div>
 <div>
 <h3>15 Agent Skills -- BP-SKILL Suite</h3>
-<p>Fifteen SKILL.md files package business process lifecycle guidance as portable agent instructions. Compatible with Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, and Cursor. The suite references BABOK v3, BPM CBOK v4.0, APQC PCF v7.4, BPMN 2.0.2, DMN 1.4, and ISO 9001:2015.</p>
+<p>Fifteen SKILL.md files package business process lifecycle guidance as portable agent instructions. Compatible with Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, Cursor, and VS Code. The suite references BABOK v3, BPM CBOK v4.0, APQC PCF v7.4, BPMN 2.0.2, DMN 1.4, and ISO 9001:2015.</p>
 </div>
 </div>
 <div class="feature-item">
@@ -504,7 +507,7 @@
 <li><span class="scope-yes">✓</span> Text-first, Git-native, works inside a Markdown code fence.</li>
 <li><span class="scope-yes">✓</span> AI-generatable: designed for LLM authoring, with output validation still required.</li>
 <li><span class="scope-yes">✓</span> The visual output layer of the business process documentation methodology described by BP-SKILL.</li>
-<li><span class="scope-yes">✓</span> BP-SKILL is a proposed domain extension to the Agent Skills open standard (agentskills.io).</li>
+<li><span class="scope-yes">✓</span> BP-SKILL is an independent suite in the open Agent Skills format (agentskills.io). It is not part of the standard.</li>
 <li><span class="scope-yes">✓</span> Compatible with Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, Cursor, VS Code, and all other Agent Skills-conformant platforms.</li>
 <li><span class="scope-no">✗</span> Not executable BPMN: no process engine, no token simulation, no runtime semantics.</li>
 <li><span class="scope-no">✗</span> Not a BPMN XML tool: the plugin does not read or write BPMN 2.0 files. A script in the visual modeling skill converts between them and the text.</li>
@@ -568,14 +571,7 @@
 <span class="progress-marker progress-marker--done">✓</span>
 <div class="progress-phase-content">
 <p class="progress-phase-title">BP-SKILL v0.3 -- 15-skill Agent Skill Suite <span class="phase-pill phase-pill--shipped">Shipped</span></p>
-<p class="progress-phase-desc">15 SKILL.md files, 9 variable layer templates, Process Narrative Specification schema, eval suite, agent skills browser in the React app, suite ZIP download, and installation by repository clone. Proposed domain extension to agentskills.io.</p>
-</div>
-</li>
-<li class="progress-phase">
-<span class="progress-marker progress-marker--planned">○</span>
-<div class="progress-phase-content">
-<p class="progress-phase-title">agentskills.io Formal Submission <span class="phase-pill phase-pill--planned">Planned</span></p>
-<p class="progress-phase-desc">Submit BP-SKILL as a formal domain extension proposal to the Agent Skills community governance repository.</p>
+<p class="progress-phase-desc">15 SKILL.md files, 9 variable layer templates, Process Narrative Specification schema, eval suite, agent skills browser in the React app, suite ZIP download, and installation by repository clone. Packaged in the open Agent Skills format.</p>
 </div>
 </li>
 <li class="progress-phase">
@@ -697,11 +693,11 @@
 </div>
 <div class="section-label" style="margin-top:1rem;">Pool &amp; Lane Rules</div>
 <ul style="font-size:0.875rem;color:var(--color-muted);line-height:1.7;padding-left:1.25rem;margin-top:0.5rem;">
-<li>Sequence flows (<code style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--okh-orange);">--&gt;</code>) belong inside a pool. One that crosses pools is drawn with a warning.</li>
-<li>Message flows (<code style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--okh-orange);">~~&gt;</code>) connect pools and go at the top level, outside every block with braces.</li>
+<li>Sequence flows (<code style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--color-link-hover);">--&gt;</code>) belong inside a pool. One that crosses pools is drawn with a warning.</li>
+<li>Message flows (<code style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--color-link-hover);">~~&gt;</code>) connect pools and go at the top level, outside every block with braces.</li>
 <li>Lanes are one level deep. Nested lanes are not supported.</li>
-<li>IDs use letters, digits, <code style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--okh-orange);">_</code>, and <code style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--okh-orange);">-</code> between them, in any script. Short IDs like <code style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--okh-orange);">s1</code> and <code style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--okh-orange);">t1</code> are recommended.</li>
-<li>Comments: <code style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--okh-orange);">%%</code>, following Mermaid convention.</li>
+<li>IDs use letters, digits, <code style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--color-link-hover);">_</code>, and <code style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--color-link-hover);">-</code> between them, in any script. Short IDs like <code style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--color-link-hover);">s1</code> and <code style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--color-link-hover);">t1</code> are recommended.</li>
+<li>Comments: <code style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--color-link-hover);">%%</code>, following Mermaid convention.</li>
 </ul>
 <div class="section-label" style="margin-top:1rem;">Not Supported</div>
 <p style="font-size:0.875rem;color:var(--color-muted);line-height:1.7;margin-top:0.5rem;">
@@ -835,6 +831,7 @@
 <ul>
 <li><a href="/projects/bpmn-for-mermaid/cookies-at-every-level/">Cookies at Every Level</a></li>
 <li><a href="/projects/bpmn-for-mermaid/two-cookies-one-kitchen/">Two Cookies, One Kitchen</a></li>
+<li><a href="/projects/pathscrib-r/">PathScrib‑R, where it started</a></li>
 <li><a href="/projects/mermaid-theme-builder/">Mermaid Theme Builder ↗</a></li>
 <li><a href="/projects/diagram-truth/">Diagram Truth ↗</a></li>
 <li><a href="https://mermaid.js.org/config/theming.html" rel="noopener noreferrer" target="_blank">Mermaid.js Theming Docs ↗</a></li>
