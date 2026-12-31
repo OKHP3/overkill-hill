@@ -2,21 +2,16 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
-## 2026-12-31: Project diagrams readable in both themes and on phones
+## 2026-12-31: The About page describes a personal project
 
-- Redraw the Physical Architecture diagram on the Mac Studio Local AI Workbench page. Its labels were near-white on the
-  light page and about 6 pixels tall. The parts and connections are unchanged, though five
-  services now share two boxes. Both wide diagrams have a text version.
-- Show the full "Retrieval, next phase" label on the Capability Map. The parentheses had hidden the first word.
-- Give project-page diagrams a dark surface, so pale connecting lines show in the light theme. On a phone they scroll
-  inside their own panel instead of shrinking to text as small as 5 pixels.
-- Stop the shared diagram colors from giving a label the same color as its box, which hid labels on three
-  First Diagram comparison pages.
-- Build automatic diagram descriptions from the diagram text, not its color settings.
-- Keep the "On This Page" menu inside its own column. On two project pages it covered the closing panel.
-- Add `tests/diagram-legibility.test.mjs` to CI. It checks contrast and descriptions on every published diagram in
-  both themes, and text size on a phone for the project diagrams. Some First Diagram comparison drawings stay
-  very small.
+- Rewrite "Who's on the Hill", "Why the Hill exists" and the closing section of `/about/`. The page now calls OverKill
+  Hill a hobby and continuing education in practical AI, as the LinkedIn page does, and no longer speaks of clients.
+  Fiverr stays linked for paid work. The credentials are unchanged.
+- Replace the two service pitches on the homepage, and drop "internal client work" from the introduction to `/projects/`.
+- Link the two free downloads from the About page, the diagram sheet from the resource list of The First Diagram Is
+  Usually a Liar, and the setup template from the capability transition page. The published essay keeps its wording.
+- The British English, French, German and Spanish pages follow, with corrections to two mistranslated headings, the
+  German page title and the Spanish degree name.
 
 ## 2026-12-31: Agentic Endpoint Orchestration, corrections and a share card
 
@@ -40,6 +35,22 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 
 - Point the license link on the FoundRy project page, and two links in dated notes, at the FoundRy's `main` branch
   instead of a fixed commit. The linked files are unchanged.
+
+## 2026-12-31: Project diagrams readable in both themes and on phones
+
+- Redraw the Physical Architecture diagram on the Mac Studio Local AI Workbench page. Its labels were near-white on the
+  light page and about 6 pixels tall. The parts and connections are unchanged, though five
+  services now share two boxes. Both wide diagrams have a text version.
+- Show the full "Retrieval, next phase" label on the Capability Map. The parentheses had hidden the first word.
+- Give project-page diagrams a dark surface, so pale connecting lines show in the light theme. On a phone they scroll
+  inside their own panel instead of shrinking to text as small as 5 pixels.
+- Stop the shared diagram colors from giving a label the same color as its box, which hid labels on three
+  First Diagram comparison pages.
+- Build automatic diagram descriptions from the diagram text, not its color settings.
+- Keep the "On This Page" menu inside its own column. On two project pages it covered the closing panel.
+- Add `tests/diagram-legibility.test.mjs` to CI. It checks contrast and descriptions on every published diagram in
+  both themes, and text size on a phone for the project diagrams. Some First Diagram comparison drawings stay
+  very small.
 
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
