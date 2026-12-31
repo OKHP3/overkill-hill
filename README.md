@@ -341,9 +341,20 @@ VoiceOver+Safari) session on the home, article, project, and utility pages.
 
 ## Related projects
 
-- **AskJamie™** — <https://askjamie.bot> — mid-century AI helpdesk persona
-- **Mermaid Theme Builder** — `/projects/mermaid-theme-builder/` — live tool, MIT-licensed
-- **Prompt Forge** — `/prompt-forge/` — protocol-driven prompt engineering workshop
+This repository holds the public pages and published writing. Each project below keeps its code and working files in its own repository, so new work on it starts there and gets a page here when it's ready.
+
+| Repository | What it owns |
+|---|---|
+| [AskJamie™](https://github.com/OKHP3/askjamie) | The <https://askjamie.bot> site and its mid-century AI helpdesk persona |
+| [Glee-fully Personalizable Tools™](https://github.com/OKHP3/glee-fullytools) | The <https://glee-fully.tools> site and tool catalog |
+| [OverKill Hill FoundRy](https://github.com/OKHP3/overkill-hill-foundry) | The workbench where new OverKill Hill capabilities start |
+| [Skillz](https://github.com/OKHP3/skillz) | The agent skill catalog that every project shares |
+| [Mermaid Theme Builder](https://github.com/OKHP3/mermaid-theme-builder) | How a Mermaid diagram looks (live tool, MIT-licensed) |
+| [BPMN for Mermaid](https://github.com/OKHP3/mermaid-diagram-bpmn) | Process diagrams, and the skills that capture a process |
+| [The First Diagram Is Usually a Liar](https://github.com/OKHP3/first-diagram-is-a-liar) | The interactive guide and evidence behind the essay |
+| [SHOAL](https://github.com/OKHP3/shoal-ai-server) | Shared local AI, and the starting point for new local AI ideas |
+
+The [ReFolDec family map](https://github.com/OKHP3/refoldec/blob/main/ECOSYSTEM.md#the-family-map) shows how the writing and diagramming projects connect. **Prompt Forge**, the prompt engineering workshop, has no separate repository. It lives here at `/prompt-forge/`.
 
 ## Known limitations
 
