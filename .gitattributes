@@ -15,3 +15,6 @@ feed.xml text eol=lf
 
 # Keep integrity-verified Mermaid publisher bytes identical on every host.
 assets/vendor/mermaid/** -text
+
+# Keep downloadable PDFs byte-identical across hosts.
+assets/downloads/*.pdf binary
