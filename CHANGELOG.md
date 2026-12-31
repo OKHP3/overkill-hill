@@ -2,6 +2,11 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-31: One copy of the skill promotion package
+
+- Remove the root `skills/` folder. Its nine files were identical to `.agents/skills/okhp3-skill-promotion/`, which stays.
+  No page changed.
+
 ## 2026-12-31: Square hero images on phones, and no unused Mermaid script
 
 - Let square hero images fill their column on phones, on Telling Forward, Found-Ry, Legal and Contact. A height limit had
