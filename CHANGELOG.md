@@ -31,11 +31,6 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   new card and keep their menus.
 - Correct the Found-Ry page, which placed the ReFolDec framework in the FoundRy repository. It has its own.
 
-## 2026-12-31: FoundRy links follow its main branch
-
-- Point the license link on the FoundRy project page, and two links in dated notes, at the FoundRy's `main` branch
-  instead of a fixed commit. The linked files are unchanged.
-
 ## 2026-12-31: AGENTS.md matches the repositories it governs
 
 - State which `AGENTS.md` rules are universal and how each OKHP3 repository carries them. Four of the guides no longer copy
@@ -43,6 +38,17 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Describe both web application layouts, flat and `app/`, with their real workflow and build paths.
 - Remove instructions that named archived scripts, a second `assets/downloads/` entry, and image counts that had gone stale.
 - Mark `docs/cross-site-sync-plan.md` as history and point to `scripts/sync-foundation-files.py`.
+
+## 2026-12-31: FoundRy links follow its main branch
+
+- Point the license link on the FoundRy project page, and two links in dated notes, at the FoundRy's `main` branch
+  instead of a fixed commit. The linked files are unchanged.
+
+## 2026-12-31: Mermaid community work on the BPMN page
+
+- Add a Mermaid Community section to the BPMN for Mermaid page: five public contributions, each with a link and its status
+  on December 31, 2026. It says that the project is independent and that the click-to-open code is another contributor's.
+  It uses the shared stylesheet only.
 
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
