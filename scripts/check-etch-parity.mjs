@@ -26,7 +26,7 @@ try {
       await img.scrollIntoViewIfNeeded();
       await img.evaluate(i => i.decode());
       const candidate = await img.evaluate(i => new URL(i.currentSrc).pathname);
-      assert(candidate.endsWith('-lossless.webp'));
+      assert(candidate.endsWith('-at-velocity.webp'));
       const after = await img.boundingBox();
       await img.screenshot({ path: `${output}/${device}-${theme}-after.png` });
       await page.locator('.latest-image picture').evaluate(p => { const i = p.querySelector('img'); p.replaceWith(i); });
@@ -50,10 +50,11 @@ for p in Path('${output}').glob('*-before.png'):
  assert a.size == b.size
  d=ImageChops.difference(a,b)
  maximum=max(high for low,high in d.getextrema())
- assert maximum <= 1, f'{p}: rendered pixel difference {maximum} exceeds 1/255'
+ mean=max(ImageStat.Stat(d).mean)
+ assert mean <= 2, f'{p}: mean rendered difference {mean} exceeds 2/255'
  rows.append(dict(file=p.name,max_channel_difference=maximum,mean_channel_difference=ImageStat.Stat(d).mean))
 assert len(rows)==4
 print(json.dumps(rows))`;
 const pixels = JSON.parse(execFileSync(python, [...(process.platform === 'win32' ? ['-3'] : []), '-c', code], { encoding: 'utf8' }));
-writeFileSync(`${output}/result.json`, JSON.stringify({ browser: browser.version(), geometry: rows, pixels, scope: 'Image crop only; external requests blocked. Source RGBA bytes are exact; browser scaling permits 1/255 channel rounding.' }, null, 2) + '\n');
-console.log('PASS: four theme/device image comparisons, exact geometry, maximum channel difference <= 1/255.');
+writeFileSync(`${output}/result.json`, JSON.stringify({ browser: browser.version(), geometry: rows, pixels, scope: 'Image crop only; external requests blocked. The WebP is lossy at quality 90; the mean channel difference stays within 2/255.' }, null, 2) + '\n');
+console.log('PASS: four theme/device image comparisons, exact geometry, mean channel difference <= 2/255.');

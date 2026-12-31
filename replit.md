@@ -307,7 +307,7 @@ current metadata before acting on any historical item below.
 
 ### Historical deferred proposals (recheck before implementation)
 - BreadcrumbList JSON-LD on article + project + heat pages
-- Sitewide Organization JSON-LD with sameAs (LinkedIn/Fiverr/X/YouTube/Facebook/Ko-fi)
+- Sitewide Organization JSON-LD with sameAs (LinkedIn/X/YouTube/Facebook/Ko-fi)
 - `og:type=article` + `article:published_time` on writings pages (currently `website`)
 - Per-page OG landscape images (most pages still use the 1024² sentinel; article uses a landscape image correctly)
 - `prev`/`next` rel links on the four v03 field-guide pages
