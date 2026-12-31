@@ -29,7 +29,7 @@
       "kind": "detail",
       "availability": "Published case study",
       "maturity": "Independent prototype",
-      "reviewed": "2026-09-07",
+      "reviewed": "2026-12-31",
       "shelf": false,
       "shelf_exception": "Historical independent prototype, retained off the main shelf.",
       "evidence": {
@@ -37,8 +37,8 @@
         "summary": "Source description only.",
         "source": "site-src/pages/projects/bfs-framing-intelligent-futures/index.main.html",
         "delivery": "unknown",
-        "revision": "98922aebf71d90b2b18ecc34c8b00a041fff51c7",
-        "url": "https://github.com/OKHP3/OverKill-Hill/blob/98922aebf71d90b2b18ecc34c8b00a041fff51c7/projects/bfs-framing-intelligent-futures/index.html"
+        "revision": "a966f7d0075fe48a19cd70e228ceb3909f453d98",
+        "url": "https://github.com/OKHP3/OverKill-Hill/blob/a966f7d0075fe48a19cd70e228ceb3909f453d98/projects/bfs-framing-intelligent-futures/index.html"
       }
     },
     {
