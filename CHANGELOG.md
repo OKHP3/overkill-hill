@@ -75,6 +75,16 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   lists every difference and what was done with it.
 - Add `tests/test-forge-tokens.py` and run it in site validation. Record the rule in `AGENTS.md`, Section 2.2.
 
+## 2026-12-31: Language switcher on phones
+
+- Group the header controls at the right of the phone header on every page. They used to spread across the row, most
+  visibly on tablets. Where a page has a language switcher, it comes first, set apart by a clearer divider.
+- Make each language link at least 44 pixels tall in narrow windows and on touch screens, make the language menu opaque,
+  and show a focus ring on the switcher and its links for keyboard users.
+- Opening the language menu now closes the main menu, so the two no longer cover each other on a phone.
+- Name the switcher in the language of the page on the German, Spanish and Mexican Spanish drafts. Screen readers used to
+  hear "Language" there. The responsive browser check now covers the switcher's position and link size.
+
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
 - Report the first made-up-screens test on `/projects/agentic-endpoint-orchestration/`: the watcher failed its preset stop

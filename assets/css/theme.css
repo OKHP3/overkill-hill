@@ -1168,8 +1168,7 @@ html[data-theme="light"] .primary-nav .submenu a:where(.glee-main *, .askjamie-m
 }
 
 /* ========== Header: pilot-language dropdown switcher ========== */
-/* The flag identifies the page locale. Keep the language links outside
-   the collapsible navigation, separated from Search and theme by a rule. */
+/* Stays outside the collapsible menu, set apart from Search by a rule. */
 .site-header .lang-switch {
   position: relative;
   display: flex;
@@ -1201,7 +1200,6 @@ html[data-theme="light"] .primary-nav .submenu a:where(.glee-main *, .askjamie-m
 .site-header .lang-switch-toggle:hover,
 .site-header .lang-switch-toggle:focus-visible {
   border-color: var(--okh-orange, #c46a2c);
-  outline: none;
 }
 
 .site-header .lang-switch-toggle[aria-expanded="true"] {
@@ -1233,7 +1231,7 @@ html[data-theme="light"] .primary-nav .submenu a:where(.glee-main *, .askjamie-m
   list-style: none;
   border-radius: 10px;
   border: 1px solid rgba(148, 163, 184, 0.3);
-  background: rgba(15, 23, 42, 0.96);
+  background: #0f172a;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
 }
 
@@ -1257,7 +1255,12 @@ html[data-theme="light"] .primary-nav .submenu a:where(.glee-main *, .askjamie-m
 .site-header .lang-switch-option:focus-visible {
   opacity: 1;
   background: rgba(148, 163, 184, 0.18);
-  outline: none;
+}
+
+/* Inset to avoid clipping; light to differ from the current-language ring. */
+.site-header .lang-switch-option:focus-visible {
+  outline: 2px solid #f9fafb;
+  outline-offset: -2px;
 }
 
 .site-header .lang-switch-option.is-current {
@@ -4064,16 +4067,15 @@ body:not(.askjamie-main):not(.glee-main) .diagram-block .mermaid:where(:not(svg)
   }
 }
 
-/* Keep the language switcher beside the mobile controls when the menu closes. */
+/* Phone header controls */
 @media (max-width: 768px) {
   .site-header .lang-switch {
-    margin-right: 0.5rem;
-    padding-right: 0.5rem;
+    margin-right: clamp(10px, 3vw, 16px);
+    padding-right: clamp(10px, 3vw, 16px);
+    border-color: rgba(148, 163, 184, 0.5);
   }
 
-  /* Anchor the disclosure to the viewport on compact headers. The language
-     control sits between several fixed-width header controls, so positioning
-     a 15rem menu against that narrow flex item can push the menu off-screen. */
+  /* Span the header: a menu hung from the button could leave the screen. */
   .site-header .lang-switch-menu {
     position: fixed;
     top: calc(3.75rem + 0.5rem);
@@ -4081,6 +4083,16 @@ body:not(.askjamie-main):not(.glee-main) .diagram-block .mermaid:where(:not(svg)
     left: 0.5rem;
     width: auto;
   }
+
+  /* Keep the header controls together on the right. */
+  body:not(.glee-main, .askjamie-main) .site-header {
+    .logo { margin-right: auto; }
+    .nav-toggle { margin-left: 4px; }
+  }
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .site-header .lang-switch-option { min-height: 44px; }
 }
 
 @media (max-width: 480px) {
@@ -4100,11 +4112,6 @@ body:not(.askjamie-main):not(.glee-main) .diagram-block .mermaid:where(:not(svg)
       min-width: 0;
       padding-left: min(1.25rem, 20px);
     }
-  }
-
-  .site-header .lang-switch {
-    margin-right: 0.35rem;
-    padding-right: 0.35rem;
   }
 }
 
