@@ -11,6 +11,11 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Give the page its own share card, and say in the page description, the project card and `llms.txt` that the first test
   failed.
 
+## 2026-12-31: FoundRy links follow its main branch
+
+- Point the license link on the FoundRy project page, and two links in dated notes, at the FoundRy's `main` branch
+  instead of a fixed commit. The linked files are unchanged.
+
 ## 2026-12-30: Agentic Endpoint Orchestration, first test results
 
 - Report the first made-up-screens test on `/projects/agentic-endpoint-orchestration/`: the watcher failed its preset stop
