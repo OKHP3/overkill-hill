@@ -59,7 +59,7 @@
 <div aria-label="Mac Studio and ASUS laptop role comparison" class="data-table-wrap" role="region" tabindex="0">
 <table class="data-table">
 <thead>
-<tr><th></th><th>Mac Studio M4 Max</th><th>ASUS Vivobook Pro 15</th></tr>
+<tr><th><span class="sr-only">Question</span></th><th>Mac Studio M4 Max</th><th>ASUS Vivobook Pro 15</th></tr>
 </thead>
 <tbody>
 <tr><td><strong>Role</strong></td><td>AI home server</td><td>Daily driver and agent host</td></tr>
@@ -378,7 +378,9 @@
 <div class="diagram-block">
 <h3>Topology</h3>
 <p>The laptop hosts Glee-fully's gateway and the queue. The Mac hosts the brain and Larry. The tailnet connects them, and nothing else can see the Mac's models.</p>
-<div class="mermaid">
+<p class="diagram-scroll-hint diagram-scroll-hint--narrow">Scroll sideways inside the diagram to see all of it.</p>
+<div aria-label="Topology, scrollable" class="mermaid-scroll-wrap mermaid-scroll-wrap--narrow" role="region" tabindex="0">
+<div class="mermaid" data-diagram-label="Topology of the ASUS laptop and the Mac Studio, with the model, memory and planned links between them">
 %%{init: {"layout":"dagre","look":"classic",'theme': 'classic-dark'}}%%
 flowchart TB
   subgraph Laptop["💻 ASUS laptop · daily driver · agent host"]
@@ -406,6 +408,7 @@ flowchart TB
   style LMS fill:#2a2320,stroke:#7c93d4,color:#f5f0eb
   style Larry fill:#3d2f20,stroke:#c46a2c,color:#f5f0eb
   style Services fill:#1e3575,stroke:#7c93d4,color:#f5f0eb
+</div>
 </div>
 </div>
 <div aria-label="Model routing table" class="data-table-wrap" role="region" tabindex="0">

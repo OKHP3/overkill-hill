@@ -28,7 +28,9 @@ const geometry = (mode = 'current') => {
     const boundaryTop = Math.min(footer.top, stop?.top ?? footer.top);
     const gap = Math.max(112, (document.querySelector('.site-header')?.getBoundingClientRect().height || 0) + 16);
     const desiredTop = Math.max(gap, (innerHeight - r.height) / 2);
-    const maximum = Math.max(0, boundaryTop + scrollY - 32 - natural - r.height);
+    const column = toc.closest('.mac-body-with-sidebar, .pf-body-with-sidebar, .project-layout, .article-layout, .manifesto-layout');
+    const columnBottom = column?.getBoundingClientRect().bottom ?? Infinity;
+    const maximum = Math.max(0, Math.min(boundaryTop - 32, columnBottom) + scrollY - natural - r.height);
     const expected = natural - scrollY + Math.min(Math.max(0, scrollY + desiredTop - natural), maximum);
     const error = Math.abs(r.top - expected);
     return { top: r.top, bottom: r.bottom, height: r.height, expected, error, footer: footer.top,
@@ -84,6 +86,54 @@ try {
         console.error(`FAIL article TOC shortcut ${width}px JavaScript=${javaScriptEnabled}: ${error.message}`);
       } finally { await page.close(); }
     }
+  }
+  // The first link can be visible even when later focus rings clip inside the sidebar.
+  for (const [width, height, size] of [[1280, 720, 32], [844, 430, 20]]) {
+    const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
+    try {
+      await page.goto(base + '/writings/first-diagram-is-a-liar/', { waitUntil: 'load' });
+      await page.evaluate(async px => {
+        document.documentElement.style.fontSize = px + 'px';
+        await document.fonts.ready;
+      }, size);
+      await page.locator('a.okh-skip-link[href="#toc-widget"]').focus();
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(() => document.activeElement?.id === 'toc-widget');
+      const links = page.locator('#toc-widget .toc-list a[href]');
+      const count = await links.count();
+      assert(count > 1, 'Need multiple article links to test keyboard scrolling');
+      let articlePosition;
+      for (let step = 0; step < count * 2 - 1; step++) {
+        const forward = step < count;
+        const index = forward ? step : count * 2 - 2 - step;
+        await page.keyboard.press(forward ? 'Tab' : 'Shift+Tab');
+        const { visible, y } = await links.nth(index).evaluate(async link => {
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          const toc = link.closest('#toc-widget');
+          const box = link.getBoundingClientRect();
+          const style = getComputedStyle(link);
+          const ring = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+          const header = document.querySelector('.site-header').getBoundingClientRect();
+          const top = toc.getBoundingClientRect().top + toc.clientTop;
+          const visible = link === document.activeElement && link.matches(':focus-visible') &&
+            parseFloat(style.outlineWidth) > 0 && box.height > 0 &&
+            box.top >= Math.max(0, header.bottom, top) + ring &&
+            box.bottom <= Math.min(innerHeight, top + toc.clientHeight) - ring &&
+            [...link.getClientRects()].filter(r => r.width && r.height).every(r =>
+              link.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)));
+          return { visible, y: scrollY };
+        });
+        assert(visible, `Article contents link ${index + 1} clipped or skipped on ${forward ? 'Tab' : 'Shift+Tab'} at ${width}px`);
+        if (width >= 1024) {
+          articlePosition ??= y;
+          assert.equal(y, articlePosition, 'Scrolling within the sidebar must keep the article in place');
+        }
+      }
+      console.log(`PASS article contents keyboard scrolling ${width}px, ${count} links in both directions`);
+    } catch (error) {
+      failures++;
+      console.error(`FAIL article contents keyboard scrolling ${width}px: ${error.message}`);
+    } finally { await page.close(); }
   }
   for (const file of menus) {
     const route = '/' + file.replace(/index\.html$/, '');
@@ -152,6 +202,19 @@ try {
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
       const bottom = await page.evaluate(geometry, 'stable');
       assert(bottom.bottom <= bottom.footer - 30, `Sidebar must clear footer: ${JSON.stringify(bottom)}`);
+      // A full-width panel below the sidebar's column must stay uncovered.
+      for (const width of await page.locator('.article-footer-cta').count() ? [1024, 1440] : []) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.locator('.article-footer-cta').evaluate(panel => panel.scrollIntoView({ block: 'center' }));
+        await page.evaluate(geometry, 'stable');
+        const gap = await page.evaluate(() => {
+          const menu = document.getElementById('toc-widget').getBoundingClientRect();
+          const panel = document.querySelector('.article-footer-cta').getBoundingClientRect();
+          const apart = menu.right <= panel.left || menu.left >= panel.right || menu.top >= panel.bottom;
+          return apart ? Infinity : panel.top - menu.bottom;
+        });
+        assert(gap >= 0, `TOC covers the closing panel by ${-gap}px at ${width}px`);
+      }
       if (route === '/writings/murderbird/') {
         assert.equal(await page.locator('#toc-widget').getAttribute('data-toc-stop-before'), 'visual-record');
         for (const width of [1024, 1440]) {

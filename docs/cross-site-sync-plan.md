@@ -2,7 +2,11 @@
 
 **Date:** 2026-05-28  
 **Author:** OverKill Hill P³  
-**Status:** Active — Phase 2 (Architecture decisions resolved 2026-05-28; Category B merges pending)
+**Status:** Historical. Kept as the May 2026 record.
+
+> The commands below no longer run: `cross-site-sync.py` is in `scripts/archive/`.
+> To compare or sync shared files now, use `scripts/sync-foundation-files.py`. Its
+> default run is a read-only audit. File sizes and open decisions below are from May.
 
 ---
 

@@ -268,8 +268,14 @@ jobs:
           python3 tests/test-ci-concurrency.py
           python3 tests/test-foundation-pr-freshness.py
 
+      - name: Keep checkouts free of line-ending noise
+        run: python3 tests/test-line-endings.py
+
       - name: Run live-edge asset, image/font MIME, and data-feed regression tests
         run: python3 -m unittest tests/test_verify_live_edge.py
+
+      - name: Check the token block that companion apps copy from theme.css
+        run: python3 tests/test-forge-tokens.py
 
       - name: Run shared-foundation sync safety regressions
         run: python3 -m unittest tests/test-sync-foundation-files.py
@@ -311,6 +317,9 @@ jobs:
 
       - name: Check current published-locale freshness
         run: python3 scripts/check-i18n-release.py --mode check --format json
+
+      - name: Keep retired GPT wording and links off published pages
+        run: python3 tests/test-gpt-retirement-wording.py
 
       - name: Keep localized homepage heroes aligned
         run: python3 tests/test-homepage-hero-parity.py
@@ -546,7 +555,7 @@ jobs:
         run: |
           python3 tests/test-search-sections.py
           python3 scripts/tests/test-search-index.py
-          node --test tests/search-page.test.mjs tests/search-index.test.mjs tests/search-index-locale.test.mjs tests/embed-workflow.test.mjs tests/mermaid-links.test.mjs tests/mermaid-label-colors.test.mjs tests/foundry-diagram.test.mjs tests/mac-studio-diagrams.test.mjs
+          node --test tests/search-page.test.mjs tests/search-index.test.mjs tests/search-index-locale.test.mjs tests/embed-workflow.test.mjs tests/mermaid-links.test.mjs tests/mermaid-label-colors.test.mjs tests/foundry-diagram.test.mjs tests/mac-studio-diagrams.test.mjs tests/diagram-legibility.test.mjs
 
       - name: Verify BrandGuard font arrival and enlarged text
         run: |
@@ -565,6 +574,9 @@ jobs:
           path: brandguard-font-report.json
           if-no-files-found: warn
           retention-days: 30
+
+      - name: Check readable text, focus rings and live-demo loading panels
+        run: node --test tests/reader-access.test.mjs
 
       - name: Verify reveal recovery, footer reflow and Ask compatibility styles
         run: |

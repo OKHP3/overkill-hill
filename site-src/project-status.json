@@ -29,7 +29,7 @@
       "kind": "detail",
       "availability": "Published case study",
       "maturity": "Independent prototype",
-      "reviewed": "2026-09-07",
+      "reviewed": "2026-12-31",
       "shelf": false,
       "shelf_exception": "Historical independent prototype, retained off the main shelf.",
       "evidence": {
@@ -37,8 +37,8 @@
         "summary": "Source description only.",
         "source": "site-src/pages/projects/bfs-framing-intelligent-futures/index.main.html",
         "delivery": "unknown",
-        "revision": "98922aebf71d90b2b18ecc34c8b00a041fff51c7",
-        "url": "https://github.com/OKHP3/OverKill-Hill/blob/98922aebf71d90b2b18ecc34c8b00a041fff51c7/projects/bfs-framing-intelligent-futures/index.html"
+        "revision": "a966f7d0075fe48a19cd70e228ceb3909f453d98",
+        "url": "https://github.com/OKHP3/OverKill-Hill/blob/a966f7d0075fe48a19cd70e228ceb3909f453d98/projects/bfs-framing-intelligent-futures/index.html"
       }
     },
     {
@@ -262,7 +262,7 @@
       "shelf_exception": null,
       "evidence": {
         "tier": "source-described",
-        "summary": "The December 28, 2026 brief, revised December 30, records a proposal, prior art, an evaluation plan and a first test on made-up screens that failed; no system has been built.",
+        "summary": "The December 28, 2026 brief, revised December 30, records a proposal, prior art, an evaluation plan and a first test on made-up screens that failed; a second test passed on December 31, after that revision. No system has been built.",
         "source": "site-src/pages/projects/agentic-endpoint-orchestration/index.main.html",
         "delivery": "unknown",
         "revision": "5e8c66919062b88b12e4b420cec55930ef455cf9",
@@ -351,17 +351,17 @@
       "route": "/projects/telling-forward/",
       "kind": "detail",
       "availability": "Published project",
-      "maturity": "Static Author App prototype; service operations separate",
-      "reviewed": "2026-09-07",
+      "maturity": "Author App preview; no service connected",
+      "reviewed": "2026-12-31",
       "shelf": true,
       "shelf_exception": null,
       "evidence": {
         "tier": "source-described",
-        "summary": "Source description only.",
+        "summary": "The October 23, 2026 deployment record shows no service address set for the public preview.",
         "source": "site-src/pages/projects/telling-forward/index.main.html",
         "delivery": "unknown",
-        "revision": "98922aebf71d90b2b18ecc34c8b00a041fff51c7",
-        "url": "https://github.com/OKHP3/OverKill-Hill/blob/98922aebf71d90b2b18ecc34c8b00a041fff51c7/projects/telling-forward/index.html"
+        "revision": "ff9deed81128920d6a0d2ec6ddf0e14c3ffccd6a",
+        "url": "https://github.com/OKHP3/telling-forward/blob/ff9deed81128920d6a0d2ec6ddf0e14c3ffccd6a/docs/reviews/2026-08-26-api-deployment-record.md"
       }
     },
     {

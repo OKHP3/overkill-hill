@@ -37,7 +37,7 @@ follows the same convention as `askjamie/scripts/README.md`.
 | `generate-csp.py` | active | Apply CSP policies to every page |
 | `lint-voice.py` | active | Voice/style lint (invoked by `validate-site.py`) |
 | `phone-overflow-qa.mjs` | active | Phone-viewport overflow QA (`npm run test:*`) |
-| `toc-follow-qa.mjs` | active | All published sidebar menus: centered easing, footer clearance, keyboard reachability, breakpoint changes and reduced motion (`npm run test:toc`) |
+| `toc-follow-qa.mjs` | active | All published sidebar menus: centered easing, footer and closing-panel clearance, keyboard reachability, breakpoint changes and reduced motion (`npm run test:toc`) |
 | `check-performance-budget.py` | active | Deterministic first-party asset-weight regression guard for three representative routes |
 | `measure-page-costs.mjs` | active | Manual cold/warm Chromium transfer experiment; gzip/cache fixture, live external costs, phone/desktop trials; writes `.local/a16/` |
 | `measure-quality.mjs` | active | Manual Lighthouse and axe-core measurement of a built release; loopback only, not a CI gate. Results and the check-by-check tool comparison are in `docs/qa-tool-coverage-map.md` |

@@ -38,7 +38,8 @@
 </div>
 
 </div></section>
-<section class="container content-section" id="journal-context" aria-labelledby="journal-context-title"><h2 id="journal-context-title">About this build journal</h2><p><strong>Reading this journal:</strong> Hardware, service counts and timeline entries below describe the May 2026 build, not a fresh audit of today’s workstation. The <a href="https://github.com/OKHP3/mac-studio-local-ai-workbench/blob/863d48a80958d91452e5ccac0bb0d181f7192688/docs/05-benchmark-results.md">May 30 benchmark record</a> reports six Ollama models tested with five strict output-only prompts: zero outright failures, with formatting issues still recorded. The <a href="https://github.com/OKHP3/mac-studio-local-ai-workbench/blob/863d48a80958d91452e5ccac0bb0d181f7192688/reports/openclaw-related-runtime-readiness-audit-2026-08-02.md">August 2 readiness report</a> found local services responding but left document ingestion, retrieval and citation through RAG unverified. Earlier pending work is retained below as history.</p><div aria-label="Hardware specification" class="hw-spec-row">
+<section class="container content-section" id="journal-context" aria-labelledby="journal-context-title"><h2 id="journal-context-title">About this build journal</h2><p><strong>Reading this journal:</strong> Hardware, service counts and timeline entries below describe the May 2026 build, not a fresh audit of today’s workstation. The <a href="https://github.com/OKHP3/mac-studio-local-ai-workbench/blob/863d48a80958d91452e5ccac0bb0d181f7192688/docs/05-benchmark-results.md">May 30 benchmark record</a> reports six Ollama models tested with five strict output-only prompts: zero outright failures, with formatting issues still recorded. The <a href="https://github.com/OKHP3/mac-studio-local-ai-workbench/blob/863d48a80958d91452e5ccac0bb0d181f7192688/reports/openclaw-related-runtime-readiness-audit-2026-08-02.md">August 2 readiness report</a> found local services responding but left document ingestion, retrieval and citation through RAG unverified. Earlier pending work is retained below as history.</p>
+<p class="plain-lead"><strong>In plain terms:</strong> this build runs AI models on one desk computer and keeps cloud services for the jobs that need them. MCP servers connect an AI application to outside tools and data. RAG means the AI looks things up in a set of documents before it answers. <a href="/prompt-forge/#plain-terms">More terms in plain English</a>.</p><div aria-label="Hardware specification" class="hw-spec-row">
 <span class="hw-chip"><strong>M4 Max</strong></span>
 <span class="hw-chip"><strong>36GB</strong> unified memory</span>
 <span class="hw-chip"><strong>512GB</strong> internal SSD</span>
@@ -411,7 +412,7 @@
 <div class="timeline-rows">
 <div class="timeline-row">
 <span class="timeline-row-label did">Did</span>
-<span class="timeline-row-content">Corrected Ollama plist path; the Homebrew launchd service had been pointing at the pre-normalization path via symlink rather than the canonical <code>/Volumes/OKH-Local/07_Local_LLMs/ollama/models</code>. Edited plist directly, restarted service, confirmed all 6 models visible. Updated Open WebUI (stopped and removed old container, pulled latest image, recreated container with original run parameters. The v0.9.5 update banner resolved. Resolved Edge PWA localhost authentication). Open WebUI pinned as standalone Edge app. Confirmed access at <code>localhost:3000</code> without login prompt. Project page published to overkillhill.com.</span>
+<span class="timeline-row-content">Corrected Ollama plist path; the Homebrew launchd service had been pointing at the pre-normalization path via symlink rather than the canonical <code>/Volumes/OKH-Local/07_Local_LLMs/ollama/models</code>. Edited plist directly, restarted service, confirmed all 6 models visible. Updated Open WebUI: stopped and removed the old container, pulled the latest image and recreated the container with its original run parameters. The v0.9.5 update banner resolved. Resolved Edge PWA localhost authentication. Open WebUI pinned as standalone Edge app. Confirmed access at <code>localhost:3000</code> without login prompt. Project page published to overkillhill.com.</span>
 </div>
 <div class="timeline-row">
 <span class="timeline-row-label worked">Worked</span>
@@ -431,7 +432,7 @@
 <div class="timeline-rows">
 <div class="timeline-row">
 <span class="timeline-row-label did">Did</span>
-<span class="timeline-row-content">Installed OpenClaw 2026.5.26 via npm. Ran setup and onboard wizards. Configured Ollama local-only mode, LaunchAgent for auto-start at login, session-memory and command-logger hooks. Selected 11 skills during onboard. Disabled iMessage channel (imsg binary not available via npm or Homebrew (requires source build). Resolved context overflow) phi4:14b's 16k window cannot accommodate OpenClaw's workspace system prompt; switched primary model to gemma3:27b (131k window, 9% utilization). Cleared bloated session files from iMessage crash loop. Agent confirmed responding.</span>
+<span class="timeline-row-content">Installed OpenClaw 2026.5.26 via npm. Ran setup and onboard wizards. Configured Ollama local-only mode, LaunchAgent for auto-start at login, session-memory and command-logger hooks. Selected 11 skills during onboard. Disabled iMessage channel (imsg binary not available via npm or Homebrew; requires source build). Resolved context overflow: phi4:14b's 16k window cannot accommodate OpenClaw's workspace system prompt; switched primary model to gemma3:27b (131k window, 9% utilization). Cleared bloated session files from iMessage crash loop. Agent confirmed responding.</span>
 </div>
 <div class="timeline-row">
 <span class="timeline-row-label worked">Worked</span>
@@ -510,7 +511,7 @@
 <table class="data-table">
 <thead>
 <tr>
-<th></th>
+<th><span class="sr-only">Question</span></th>
 <th>Open WebUI</th>
 <th>Larry (OpenClaw)</th>
 </tr>
@@ -736,6 +737,8 @@
 </ul>
 <p>Either path can send the result to Notebook, GitHub, Notion, or the file system.</p>
 </details>
+<p class="diagram-scroll-hint diagram-scroll-hint--narrow">Scroll sideways inside the diagram to see all of it.</p>
+<div aria-label="Token routing, scrollable" class="mermaid-scroll-wrap mermaid-scroll-wrap--narrow" role="region" tabindex="0">
 <div class="mermaid" data-diagram-label="Token routing from four inputs through local or cloud models to shared output options">
 
 %%{init: {"layout":"dagre","look":"classic","theme":"classic-dark","themeVariables":{"edgeLabelBackground":"#181f26"}}}%%
@@ -776,10 +779,23 @@ flowchart TD
 
                   </div>
 </div>
+</div>
 <div class="diagram-block">
 <h3>Capability Map: What the Workbench Can Do</h3>
 <p>The full capability surface: local inference, protocol orchestration, retrieval, autonomous operation, and the external integrations that complete the Council of AIs workflow.</p>
-<div class="mermaid">
+<details class="project-record">
+<summary>Read the capability map as text</summary>
+<ul>
+<li><strong>Local inference.</strong> Ollama 0.23.1 with phi4:14b, gemma3:27b and codestral:22b. LM Studio 0.4.12 with Gemma 4 E4B and Gemma 4 26B A4B. mlx-lm 0.31.3 at 139 tok/s.</li>
+<li><strong>Orchestration.</strong> Claude Desktop with 11 MCP servers, Open WebUI in Docker on localhost:3000, and Continue.dev with Codestral autocomplete.</li>
+<li><strong>Autonomous agent.</strong> OpenClaw 2026.5.26 with the Larry persona, gemma3:27b as primary model, 28 eligible skills and SearXNG web search.</li>
+<li><strong>Retrieval, next phase.</strong> Qdrant vector store, nomic-embed-text and Open WebUI Knowledge.</li>
+<li><strong>Cloud tier.</strong> The Council of AIs: Claude, ChatGPT, Copilot and Perplexity.</li>
+</ul>
+</details>
+<p class="diagram-scroll-hint diagram-scroll-hint--wide">Scroll sideways inside the diagram to see all of it.</p>
+<div aria-label="Capability map, scrollable" class="mermaid-scroll-wrap mermaid-scroll-wrap--wide" role="region" tabindex="0">
+<div class="mermaid" data-diagram-label="Capability map of the Mac Studio M4 Max: local inference, orchestration, autonomous agent, retrieval and cloud tier">
 %%{init: {'theme': 'classic-dark', 'themeVariables': {'background': '#1f2020', 'mainBkg': '#1f2020', 'gitBranchLabel0': '#000000'}}}%%
 mindmap
   root((Mac Studio M4 Max))
@@ -806,7 +822,7 @@ mindmap
         gemma3:27b primary
         28 skills eligible
         SearXNG web search
-    Retrieval (next phase)
+    Retrieval, next phase
       Qdrant vector store
       nomic-embed-text
       Open WebUI Knowledge
@@ -818,220 +834,84 @@ mindmap
         Perplexity
 </div>
 </div>
+</div>
 <div class="diagram-block">
 <h3>Physical Architecture: Where Everything Lives</h3>
 <p>Hardware topology: what runs on internal SSD, what runs on the external NVMe, and how all services bind together at runtime.</p>
-<div class="mermaid">
-
-                    %%{init: {"theme": "base", "architecture": {"randomize": false}, "themeVariables": {"primaryColor": "#111827", "primaryTextColor": "#e5e7eb", "primaryBorderColor": "#c46a2c", "lineColor": "#c46a2c", "secondaryColor": "#181f26", "secondaryTextColor": "#e5e7eb", "secondaryBorderColor": "#c46a2c", "tertiaryColor": "#1c3a34", "tertiaryTextColor": "#e5e7eb", "tertiaryBorderColor": "#c46a2c", "textColor": "#e5e7eb", "background": "#111827", "mainBkg": "#111827", "nodeBorder": "#c46a2c", "clusterBkg": "#0d1117", "titleColor": "#c46a2c", "edgeLabelBackground": "#181f26", "fontSize": "20px", "fontFamily": "Trebuchet MS, Calibri, sans-serif"}}}%%
-
-                    %% Theme: OverKill-Architecture
-
-                    %% Theme ID: overkill-hill
-
-                    %% Theme Version: 0.2.0
-
-                    %% Created with: Mermaid Theme Builder by OverKill Hill P³
-
-                    %% Tool URL: https://overkillhill.com/projects/mermaid-theme-builder/
-
-                    %% Tool Version: 0.5.0
-
-                    %% Theme Created: 2026-06-01T22:25:49.838Z
-
-                    %% Theme Updated: 2026-06-01T22:25:49.838Z
-
-                    %% Brand source: https://overkillhill.com/
-
-                    architecture-beta
-
-                        group mac_studio["🖥️ Mac Studio M4 Max: 36GB · macOS Sequoia"]
-
-                        group okhlocal["💾 OKH-Local 1TB NVMe"] in mac_studio
-
-                        group docker_runtime["🐳 Docker Runtime"] in mac_studio
-
-                        group ollama_runtime["⚡ Ollama Runtime"] in mac_studio
-
-                        group mcp_layer["🔌 MCP Layer: 11 Servers"] in mac_studio
-
-                        group cloud_paid["💳 Paid Cloud Tier"]
-
-                        group cloud_exec["⚙️ Execution Tier"]
-
-                        group cloud_free["🆓 Free Access Tier"]
-
-
-
-                        service soc(server)["M4 Max SoC
-
-                        36GB Unified Memory
-
-                        MLX Accelerated"] in mac_studio
-
-
-
-                        service nvm(disk)["WD Black SN7100
-
-                        1TB NVMe"] in okhlocal
-
-
-
-                        service model_store(database)["Model Weights
-
-                        ~272GB · 29 Models"] in okhlocal
-
-
-
-                        service qdrant_store(database)["Qdrant Storage
-
-                        Vector Index"] in okhlocal
-
-
-
-                        service ollama(server)["Ollama 0.23.1
-
-                        Port 11434 · 6 Models"] in ollama_runtime
-
-
-
-                        service lmstudio(server)["LM Studio 0.4.12
-
-                        Port 1234 · 22 Models"] in mac_studio
-
-
-
-                        service mlx(server)["mlx-lm 0.31.3
-
-                        139 tok/s"] in mac_studio
-
-
-
-                        service openwebui(internet)["Open WebUI
-
-                        Port 3000"] in docker_runtime
-
-
-
-                        service qdrant(database)["Qdrant 1.18.1
-
-                        Port 6333"] in docker_runtime
-
-
-
-                        service searxng(internet)["SearXNG
-
-                        Port 8888"] in docker_runtime
-
-
-
-                        service larry(server)["Larry / OpenClaw
-
-                        Port 18789 · 28 Skills"] in mac_studio
-
-
-
-                        service claude_desktop(internet)["Claude Desktop
-
-                        11 MCP Servers"] in mcp_layer
-
-
-
-                        service vscode(internet)["VSCode 1.119
-
-                        Continue.dev"] in mac_studio
-
-
-
-                        service claude_pro(internet)["Claude Pro
-
-                        Memory + MCP Hub"] in cloud_paid
-
-
-
-                        service chatgpt(internet)["ChatGPT Plus
-
-                        GitHub + Ideation"] in cloud_paid
-
-
-
-                        service perplexity(internet)["Perplexity Pro
-
-                        Citation Research"] in cloud_paid
-
-
-
-                        service copilot_pro(internet)["Copilot Pro
-
-                        M365 Ecosystem"] in cloud_paid
-
-
-
-                        service replit(server)["Replit Core
-
-                        Build Engine"] in cloud_exec
-
-
-
-                        service gh_copilot(internet)["GitHub Copilot
-
-                        Code Review"] in cloud_exec
-
-
-
-                        service notion(internet)["Notion Business
-
-                        Working Canon"] in cloud_exec
-
-
-
-                        service gemini(internet)["Gemini
-
-                        Google"] in cloud_free
-
-
-
-                        service grok(internet)["Grok
-
-                        Real-time"] in cloud_free
-
-
-
-                        service mistral_free(internet)["Mistral
-
-                        EU Open Weight"] in cloud_free
-
-
-
-                        soc:R -- L:nvm
-
-                        ollama:B -- T:model_store
-
-                        lmstudio:B -- T:model_store
-
-                        mlx:B -- T:model_store
-
-                        qdrant:B -- T:qdrant_store
-
-                        openwebui:R -- L:ollama
-
-                        openwebui:B -- T:qdrant
-
-                        larry:R -- L:ollama
-
-                        larry:B -- T:searxng
-
-                        vscode:R -- L:ollama
-
-                        claude_desktop:B -- T:larry
-
-                        claude_pro:R -- L:claude_desktop
-
-                        chatgpt:R -- L:replit
-
-                        notion:R -- L:replit
-
-                  </div>
+<p>Redrawn December 31, 2026 from the May original, with the same parts and connections, so every label can be read.</p>
+<details class="project-record">
+<summary>Read the physical architecture as text</summary>
+<ul>
+<li><strong>On the Mac Studio.</strong> Claude Desktop connects to Larry. Larry connects to SearXNG and Ollama. VSCode with Continue.dev connects to Ollama. Open WebUI connects to Ollama and Qdrant.</li>
+<li><strong>In Docker.</strong> Open WebUI on port 3000, SearXNG on port 8888 and Qdrant 1.18.1 on port 6333.</li>
+<li><strong>Models and agents.</strong> Ollama 0.23.1 on port 11434 with 6 models, LM Studio 0.4.12 on port 1234 with 22 models, and mlx-lm 0.31.3 at 139 tok/s. Larry (OpenClaw) runs on port 18789 with 28 skills. Claude Desktop has 11 MCP servers.</li>
+<li><strong>On the external NVMe.</strong> The WD Black SN7100 holds the model weights (about 272GB, 29 models) that Ollama, LM Studio and mlx-lm share, plus the Qdrant vector index. It connects to the M4 Max SoC, which has 36GB of unified memory.</li>
+<li><strong>In the cloud.</strong> Claude Pro connects to Claude Desktop. ChatGPT Plus and Notion Business connect to Replit Core. Perplexity Pro, Copilot Pro, GitHub Copilot, Gemini, Grok and Mistral stand alone.</li>
+<li><strong>Cloud roles.</strong> Claude Pro: memory and MCP hub. ChatGPT Plus: GitHub and ideation. Notion Business: working canon. Replit Core: build engine. GitHub Copilot: code review. Perplexity Pro: citation research. Copilot Pro: M365 ecosystem. Grok: real-time. Mistral: EU open weight.</li>
+</ul>
+</details>
+<p class="diagram-scroll-hint diagram-scroll-hint--mid">Scroll sideways inside the diagram to see all of it.</p>
+<div aria-label="Physical architecture, scrollable" class="mermaid-scroll-wrap mermaid-scroll-wrap--mid" role="region" tabindex="0">
+<div class="mermaid" data-diagram-label="Physical architecture of the Mac Studio workbench: services on the Mac, storage on the external NVMe, and the cloud tiers around it">
+%%{init: {"layout": "dagre", "look": "classic", "theme": "base", "flowchart": {"wrappingWidth": 190, "nodeSpacing": 24, "rankSpacing": 44}, "themeVariables": {"primaryColor": "#111827", "primaryTextColor": "#e5e7eb", "primaryBorderColor": "#c46a2c", "lineColor": "#c46a2c", "secondaryColor": "#181f26", "secondaryTextColor": "#e5e7eb", "secondaryBorderColor": "#c46a2c", "tertiaryColor": "#1c3a34", "tertiaryTextColor": "#e5e7eb", "tertiaryBorderColor": "#c46a2c", "textColor": "#e5e7eb", "background": "#111827", "mainBkg": "#111827", "nodeBorder": "#c46a2c", "clusterBkg": "#0d1117", "titleColor": "#e5e7eb", "edgeLabelBackground": "#181f26"}}}%%
+%% Palette: OverKill-Architecture, made with Mermaid Theme Builder by OverKill Hill P³
+%% https://overkillhill.com/projects/mermaid-theme-builder/
+flowchart TB
+  subgraph cloud_free["🆓 Free Access Tier"]
+    free["Gemini · Google&lt;br/&gt;Grok · Real-time&lt;br/&gt;Mistral · EU Open Weight"]
+  end
+  subgraph cloud_paid["💳 Paid Cloud Tier"]
+    paid_other["Perplexity Pro&lt;br/&gt;Citation Research&lt;br/&gt;Copilot Pro&lt;br/&gt;M365 Ecosystem"]
+    chatgpt["ChatGPT Plus&lt;br/&gt;GitHub + Ideation"]
+    claude_pro["Claude Pro&lt;br/&gt;Memory + MCP Hub"]
+  end
+  subgraph cloud_exec["⚙️ Execution Tier"]
+    notion["Notion Business&lt;br/&gt;Working Canon"]
+    replit["Replit Core&lt;br/&gt;Build Engine"]
+    gh_copilot["GitHub Copilot&lt;br/&gt;Code Review"]
+  end
+  subgraph mac_studio["🖥️ Mac Studio M4 Max: 36GB · macOS Sequoia"]
+    subgraph mcp_layer["🔌 MCP Layer"]
+      claude_desktop["Claude Desktop&lt;br/&gt;11 MCP Servers"]
+    end
+    larry["Larry / OpenClaw&lt;br/&gt;Port 18789 · 28 Skills"]
+    vscode["VSCode 1.119&lt;br/&gt;Continue.dev"]
+    subgraph docker_runtime["🐳 Docker Runtime"]
+      openwebui["Open WebUI&lt;br/&gt;Port 3000"]
+      searxng["SearXNG&lt;br/&gt;Port 8888"]
+      qdrant["Qdrant 1.18.1&lt;br/&gt;Port 6333"]
+    end
+    subgraph ollama_runtime["⚡ Ollama Runtime"]
+      ollama["Ollama 0.23.1&lt;br/&gt;Port 11434 · 6 Models"]
+    end
+    lmstudio["LM Studio 0.4.12&lt;br/&gt;Port 1234 · 22 Models"]
+    mlx["mlx-lm 0.31.3&lt;br/&gt;139 tok/s"]
+    soc["M4 Max SoC&lt;br/&gt;36GB Unified Memory&lt;br/&gt;MLX Accelerated"]
+    subgraph okhlocal["💾 OKH-Local 1TB NVMe"]
+      model_store[("Model Weights&lt;br/&gt;~272GB · 29 Models")]
+      qdrant_store[("Qdrant Storage&lt;br/&gt;Vector Index")]
+      nvm["WD Black SN7100&lt;br/&gt;1TB NVMe"]
+    end
+  end
+  claude_pro --- claude_desktop
+  chatgpt --- replit
+  notion --- replit
+  claude_desktop --- larry
+  larry --- searxng
+  larry --- ollama
+  vscode --- ollama
+  openwebui --- ollama
+  openwebui --- qdrant
+  ollama --- model_store
+  lmstudio --- model_store
+  mlx --- model_store
+  qdrant --- qdrant_store
+  soc --- nvm
+  replit ~~~ claude_desktop
+  replit ~~~ vscode
+  free ~~~ gh_copilot
+</div>
+</div>
 </div>
 </div>
 <!-- THE OPERATING MODEL -->
@@ -1280,7 +1160,7 @@ mindmap
 </div>
 </div>
 </div><!-- /.mac-body-main -->
-<aside class="mac-toc-sidebar" id="toc-widget">
+<aside aria-label="On this page" class="mac-toc-sidebar" id="toc-widget">
 <div class="section-label">On This Page</div>
 <ul class="toc-list">
 <li><a href="#upgrade-skill">Upgrade Skill</a></li>
