@@ -36,6 +36,15 @@ const readyFaces = JSON.parse(loader.match(/const faces = (\[.*\]);/)[1]).map(fa
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.json': 'application/json' };
 const brands = process.env.BRANDGUARD_TEST_BRANDS?.split(',') || ['index', 'bfs-framing-intelligent-futures', 'lvmh', 'brooks-running', 'coca-cola', 'costco', 'discount-tire', 'dollar-general', 'hershey', 'lego', 'mathews-archery', 'ping', 'scheels', 'starbucks'];
 const widths = (process.env.BRANDGUARD_TEST_WIDTHS || '320,360,390,401,900').split(',').map(Number);
+// Each case owns its browser context, so two per engine can share one browser.
+// Most of a case is fixed settling time; every case and assertion still runs.
+const workers = Number(process.env.BRANDGUARD_TEST_WORKERS || 2);
+assert.ok(Number.isInteger(workers) && workers > 0, 'BRANDGUARD_TEST_WORKERS must be a positive integer');
+// Delay every font together, then release in reverse order. Fast and
+// failed fonts get separate witnesses below without multiplying CI cost.
+const cases = brands.flatMap(brand => widths.flatMap(width => [16, 32].flatMap(size =>
+  (width === 390 ? ['late', 'fast', 'ready', 'failed'] : ['late']).map(mode => ({ brand, width, size, mode })))));
+const engines = [['chromium', chromium], ['webkit', webkit]];
 const results = [], failures = [];
 async function geometry(page) {
   return page.evaluate(() => {
@@ -47,16 +56,15 @@ async function geometry(page) {
     })]));
   });
 }
-await Promise.all([['chromium', chromium], ['webkit', webkit]].map(async ([engine, type]) => {
+await Promise.all(engines.map(async ([engine, type]) => {
   const browser = await type.launch(engine === 'chromium' && process.platform === 'darwin'
     ? { channel: 'chromium', args: ['--disable-gpu'] }
     : {});
   try {
-    for (const brand of brands) for (const width of widths) for (const size of [16, 32]) {
-      // Delay every font together, then release in reverse order. Fast and
-      // failed fonts get separate witnesses below without multiplying CI cost.
-      const modes = width === 390 ? ['late', 'fast', 'ready', 'failed'] : ['late'];
-      for (const mode of modes) {
+    const queue = [...cases];
+    await Promise.all(Array.from({ length: workers }, async () => {
+      while (queue.length) {
+        const { brand, width, size, mode } = queue.shift();
         const label = `${engine}/${brand}/${width}/${size}/${mode}`;
         const context = await browser.newContext({ viewport: { width, height: 480 }, reducedMotion: 'reduce' });
         const page = await context.newPage();
@@ -204,9 +212,10 @@ await Promise.all([['chromium', chromium], ['webkit', webkit]].map(async ([engin
         } catch (e) { failures.push({ label, error: e.message, snapshots, requests: requests.length, missing, errors }); }
         finally { released = true; for (const resolve of pending) resolve(); await context.close(); }
       }
-    }
+    }));
   } finally { await browser.close(); }
 }));
+assert.equal(results.length + failures.length, cases.length * engines.length, 'every BrandGuard case must report once');
 results.sort((a, b) => a.label.localeCompare(b.label));
 failures.sort((a, b) => a.label.localeCompare(b.label));
 const report = { source: manifest.source_repository, revision, cssSha256: createHash('sha256').update(css).digest('hex'),
