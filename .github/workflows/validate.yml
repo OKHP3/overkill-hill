@@ -274,6 +274,9 @@ jobs:
       - name: Run live-edge asset, image/font MIME, and data-feed regression tests
         run: python3 -m unittest tests/test_verify_live_edge.py
 
+      - name: Check the token block that companion apps copy from theme.css
+        run: python3 tests/test-forge-tokens.py
+
       - name: Run shared-foundation sync safety regressions
         run: python3 -m unittest tests/test-sync-foundation-files.py
 

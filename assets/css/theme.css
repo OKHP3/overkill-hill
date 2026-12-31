@@ -9,6 +9,7 @@
    │   3. GLEE-FULLY    `.glee-main`-scoped overrides               │
    │   4. ASKJAMIE      `.askjamie-main`-scoped overrides           │
    │                                                                │
+   │  Companion apps copy the @forge-tokens block in section 1.     │
    │  Maintenance: edit here, then run                              │
    │    python3 scripts/reorg-theme-css.py --dry-run         │
    │  to verify the section a new rule lands in.                    │
@@ -105,6 +106,356 @@
   --transition-fast:    150ms ease;
   --transition-normal:  300ms ease;
 }
+
+/* ===== COMPANION-APP TOKENS ================================
+   The lines between the two @forge-tokens markers are copied verbatim into
+   src/styles/forge-tokens.css of each companion app. Keep both markers, keep
+   the block whole, and keep it below the first ROOT TOKENS rule. A name that
+   appears in both needs the same value. Checked by tests/test-forge-tokens.py. */
+/* @forge-tokens:start */
+/* OKH FORGE UI SYSTEM: forge-tokens.css v0.2.0
+   Shared design tokens for the OverKill Hill P3 companion apps.
+
+   SOURCE: the @forge-tokens block in assets/css/theme.css of
+   https://github.com/OKHP3/OverKill-Hill. Edit it there and nowhere else.
+   In an app, src/styles/forge-tokens.css is a derived copy of that block,
+   written by scripts/sync-forge-tokens.mjs. Never hand-edit the copy.
+
+   Default mode is LIGHT. Dark mode activates only through the .dark class on
+   the document root. Do not apply .dark on load and do not follow the system
+   color scheme by default.
+
+   Apps embedded in an iframe need their own copy, because CSS does not cross
+   the iframe boundary.
+
+   The @theme inline block at the end is for Tailwind v4. Browsers skip it on
+   the static sites, which load this block inside theme.css. */
+
+/* ─────────────────────────────────────────────────────────────────────────
+   SECTION A: RAW PALETTE TOKENS
+   Canonical brand hex values. Fixed across light and dark. Read, do not
+   override in component scope.
+   ───────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* Core forge palette */
+  --okh-forge-bg: #f0ebe5; /* warm paper page background      */
+  --okh-forge-paper: #f6f2ee; /* lighter card surface            */
+  --okh-forge-ink: #0f172a; /* primary text / deep navy        */
+  --okh-forge-teal: #1c3a34; /* header + always-dark surfaces   */
+  --okh-forge-rust: #c46a2c; /* primary action / brand accent   */
+  --okh-forge-amber: #e6a03c; /* secondary accent / warm highlight */
+  --okh-forge-code-bg: #0f1f1c; /* code / workbench panel background */
+  --okh-forge-code-fg: #d4c9b5; /* code / workbench panel text     */
+
+  /* Header surface (always-dark, identical in light and dark mode) */
+  --forge-header-bg: var(--okh-forge-teal); /* #1c3a34 */
+  --forge-header-fg: #e5e7eb;
+  --forge-header-muted: rgba(229, 231, 235, 0.62);
+  --forge-header-border: rgba(255, 255, 255, 0.07);
+
+  /* Footer rail (always-dark, darker than header) */
+  --forge-footer-bg: #0f1a17;
+  --forge-footer-fg: rgba(229, 231, 235, 0.65);
+  --forge-footer-border: rgba(255, 255, 255, 0.08);
+
+  /* Mobile nav (always-dark, matches header tone) */
+  --forge-mobile-nav-bg: rgba(28, 58, 52, 0.97);
+  --forge-mobile-nav-border: rgba(255, 255, 255, 0.1);
+
+  /* Blueprint grid texture */
+  --forge-grid-size: 28px;
+  --forge-grid-light: rgba(0, 0, 0, 0.028);
+  --forge-grid-dark: rgba(255, 255, 255, 0.018);
+
+  /* Elevation overlays (used by hover/active utilities) */
+  --elevate-1: rgba(0, 0, 0, 0.03);
+  --elevate-2: rgba(0, 0, 0, 0.08);
+
+  /* Button / badge outline helpers */
+  --button-outline: rgba(0, 0, 0, 0.1);
+  --badge-outline: rgba(0, 0, 0, 0.05);
+  --opaque-button-border-intensity: -8;
+
+  /* Canonical Mermaid render tokens (match theme.css and the OverKill Hill P3
+     palette emitted by the Mermaid Theme Builder). Used for diagram output. */
+  --mermaid-primary-color: #111827;
+  --mermaid-primary-text-color: #e5e7eb;
+  --mermaid-text-color: #e5e7eb; /* alias: matches okhp3-forge.yaml naming */
+  --mermaid-primary-border-color: #c46a2c;
+  --mermaid-line-color: #c46a2c;
+  --mermaid-secondary-color: #181f26;
+  --mermaid-tertiary-color: #1c3a34;
+  --mermaid-cluster-bg: #0d1117;
+  --mermaid-edge-label-bg: #181f26;
+
+  /* Header-specific text tones (warm cream family for always-dark header) */
+  --forge-header-title: #e8dcc8; /* warm cream app title: warmer than header-fg */
+  --forge-header-slug: #b8aa96; /* muted warm cream for slug/code badge */
+
+  /* Legacy shorthand aliases (backward compat; prefer --okh-forge-*) */
+  --okh-teal: #1c3a34;
+  --okh-orange: #c46a2c;
+  --okh-amber: #e6a03c;
+  --okh-paper: #f6f2ee;
+}
+
+.dark {
+  --elevate-1: rgba(255, 255, 255, 0.04);
+  --elevate-2: rgba(255, 255, 255, 0.09);
+  --button-outline: rgba(255, 255, 255, 0.1);
+  --badge-outline: rgba(255, 255, 255, 0.05);
+  --opaque-button-border-intensity: 9;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   SECTION B: SEMANTIC DESIGN TOKENS (LIGHT MODE, default)
+   All HSL channel values. Derived from the raw forge palette above.
+   ───────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* Page */
+  --background: 33 18% 94%; /* #f0ebe5  warm paper page bg */
+  --foreground: 222 47% 11%; /* #0f172a  deep navy ink */
+  --border: 30 20% 88%; /* warm subtle border */
+
+  /* Card / Popover */
+  --card: 34 35% 95%; /* #f6f2ee warm paper */
+  --card-foreground: 222 47% 11%;
+  --card-border: 30 20% 88%;
+  --popover: 34 35% 97%;
+  --popover-foreground: 222 47% 11%;
+  --popover-border: 30 20% 88%;
+
+  /* Primary: rust-orange #c46a2c */
+  --primary: 25 63% 47%;
+  --primary-foreground: 222 47% 11%;
+
+  /* Secondary / Muted / Accent */
+  --secondary: 33 28% 92%;
+  --secondary-foreground: 222 30% 20%;
+  --muted: 33 25% 91%;
+  --muted-foreground: 220 9% 35%; /* #4b5563 */
+  --accent: 25 40% 92%; /* light rust tint */
+  --accent-foreground: 25 63% 35%;
+
+  /* Sidebar */
+  --sidebar: 33 28% 93%;
+  --sidebar-foreground: 222 47% 11%;
+  --sidebar-border: 30 18% 86%;
+  --sidebar-primary: 25 63% 47%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 25 40% 92%;
+  --sidebar-accent-foreground: 25 63% 35%;
+  --sidebar-ring: 25 63% 47%;
+
+  /* System */
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 30 20% 85%;
+  --ring: 25 63% 47%; /* rust-orange focus ring */
+
+  /* Chart palette */
+  --chart-1: 25 63% 47%;
+  --chart-2: 196 90% 45%;
+  --chart-3: 38 92% 52%;
+  --chart-4: 142 72% 42%;
+  --chart-5: 330 80% 54%;
+
+  /* Typography */
+  --app-font-sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --app-font-display: "Alfa Slab One", Georgia, serif;
+  --app-font-serif: Georgia, serif;
+  --app-font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  /* Shape / spacing */
+  --radius: 0.75rem;
+  --spacing: 0.25rem;
+  --tracking-normal: 0em;
+
+  /* Shadow scale (light) */
+  --shadow-2xs: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+  --shadow-xs: 0 1px 3px 0 rgba(0, 0, 0, 0.06);
+  --shadow-sm: 0 2px 4px 0 rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+  --shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 6px 16px 0 rgba(0, 0, 0, 0.1), 0 3px 6px -3px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 24px 0 rgba(0, 0, 0, 0.12), 0 4px 8px -4px rgba(0, 0, 0, 0.07);
+  --shadow-xl: 0 16px 40px 0 rgba(0, 0, 0, 0.14), 0 8px 16px -8px rgba(0, 0, 0, 0.08);
+  --shadow-2xl: 0 24px 60px 0 rgba(0, 0, 0, 0.18);
+
+  /* Opaque border helpers */
+  --sidebar-primary-border: hsl(
+    from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+  --sidebar-accent-border: hsl(
+    from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+  --primary-border: hsl(
+    from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+  --secondary-border: hsl(
+    from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+  --muted-border: hsl(
+    from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+  --accent-border: hsl(
+    from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+  --destructive-border: hsl(
+    from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   SECTION C: SEMANTIC DESIGN TOKENS (DARK MODE)
+   Espresso / blueprint palette (slate-blue family, hue ~224).
+   Header and footer surfaces stay always-dark via Section A.
+   ───────────────────────────────────────────────────────────────────────── */
+
+.dark {
+  --background: 224 30% 8%;
+  --foreground: 220 14% 92%;
+  --border: 224 20% 18%;
+
+  --card: 224 25% 11%;
+  --card-foreground: 220 14% 92%;
+  --card-border: 224 20% 18%;
+  --popover: 224 25% 11%;
+  --popover-foreground: 220 14% 92%;
+  --popover-border: 224 20% 18%;
+
+  --primary: 25 63% 58%; /* rust-orange, lifted for dark bg */
+  --primary-foreground: 222 47% 11%;
+
+  --secondary: 224 20% 16%;
+  --secondary-foreground: 220 14% 88%;
+  --muted: 224 20% 14%;
+  --muted-foreground: 220 12% 56%;
+  --accent: 25 25% 18%;
+  --accent-foreground: 25 50% 75%;
+
+  --sidebar: 224 28% 10%;
+  --sidebar-foreground: 220 14% 90%;
+  --sidebar-border: 224 20% 16%;
+  --sidebar-primary: 25 63% 58%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 25 25% 18%;
+  --sidebar-accent-foreground: 25 50% 75%;
+  --sidebar-ring: 25 63% 58%;
+
+  --destructive: 0 72% 58%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 224 20% 18%;
+  --ring: 25 63% 58%;
+
+  --chart-1: 25 63% 58%;
+  --chart-2: 196 90% 52%;
+  --chart-3: 38 92% 58%;
+  --chart-4: 142 72% 48%;
+  --chart-5: 330 80% 60%;
+
+  /* Shadow scale (dark) */
+  --shadow-2xs: 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+  --shadow-xs: 0 1px 3px 0 rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 2px 4px 0 rgba(0, 0, 0, 0.25), 0 1px 2px -1px rgba(0, 0, 0, 0.2);
+  --shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 6px 16px 0 rgba(0, 0, 0, 0.35), 0 3px 6px -3px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 10px 24px 0 rgba(0, 0, 0, 0.4), 0 4px 8px -4px rgba(0, 0, 0, 0.32);
+  --shadow-xl: 0 16px 40px 0 rgba(0, 0, 0, 0.45), 0 8px 16px -8px rgba(0, 0, 0, 0.36);
+  --shadow-2xl: 0 24px 60px 0 rgba(0, 0, 0, 0.5);
+
+  --sidebar-primary-border: hsl(
+    from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+  --sidebar-accent-border: hsl(
+    from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+  --primary-border: hsl(
+    from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+  --secondary-border: hsl(
+    from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+  --muted-border: hsl(
+    from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+  --accent-border: hsl(
+    from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+  --destructive-border: hsl(
+    from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   SECTION D: TAILWIND @THEME BRIDGE
+   Maps the CSS variables above into Tailwind's color/font/radius utilities.
+   ───────────────────────────────────────────────────────────────────────── */
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-primary-border: var(--sidebar-primary-border);
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-accent-border: var(--sidebar-accent-border);
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --font-sans: var(--app-font-sans);
+  --font-display: var(--app-font-display);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+/* @forge-tokens:end */
 
 /* ===== SELF-HOSTED FONTS (site-wide) =====================================
    Self-hosted 2026-09-20 to drop the fonts.googleapis.com / fonts.gstatic.com
@@ -704,8 +1055,23 @@ html:not(.forge-tall-header):has(body:not(.glee-main, .askjamie-main) .site-spec
   position: relative;
 }
 
-.primary-nav > ul > li > a {
+.primary-nav > ul > li > a:where(:not(.glee-main *, .askjamie-main *)) {
   font-weight: 500;
+}
+
+/* Glee-fully and AskJamie keep their own header look. :where() adds no
+   specificity, so these rules rank exactly as the plain selectors would. */
+.primary-nav ul:where(.glee-main *, .askjamie-main *) {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.primary-nav a:where(.glee-main *, .askjamie-main *) {
+  color: var(--color-muted);
+}
+
+html[data-theme="light"] .primary-nav a:where(.glee-main *, .askjamie-main *) {
+  color: rgba(229, 231, 235, 0.68);
 }
 
 .primary-nav a::after {
@@ -724,6 +1090,18 @@ html:not(.forge-tall-header):has(body:not(.glee-main, .askjamie-main) .site-spec
 .primary-nav a.is-current {
   color: var(--okh-amber);
   font-weight: 600;
+}
+
+.primary-nav a:is([aria-current="page"], .is-current):where(.glee-main *, .askjamie-main *) {
+  color: var(--color-accent);
+}
+
+html[data-theme="light"] .primary-nav a:is([aria-current="page"], .is-current):where(.glee-main *, .askjamie-main *) {
+  color: var(--okh-orange);
+}
+
+html[data-theme="light"] .primary-nav .submenu a:where(.glee-main *, .askjamie-main *) {
+  color: var(--okh-teal);
 }
 
 .primary-nav a[aria-current="page"]::after,
@@ -3599,22 +3977,27 @@ html[data-theme="light"] .pf-boundary-label--private    { color: #475569; }
     z-index: 20;
   }
 
+  /* The siblings' submenu links are dark in both schemes, so the panel stays white. */
+  .primary-nav .has-submenu > .submenu:where(.glee-main *, .askjamie-main *) {
+    background-color: #ffffff;
+  }
+
   .primary-nav .has-submenu:hover > .submenu,
   .primary-nav .has-submenu:focus-within > .submenu,
-  .primary-nav .has-submenu > a[aria-expanded="true"] + .submenu {
+  .primary-nav .has-submenu > a[aria-expanded="true"] + .submenu:where(:not(.glee-main *, .askjamie-main *)) {
     display: block;
   }
 
   /* Touch browsers can keep hover or focus after the dropdown is dismissed. */
-  .primary-nav .has-submenu > a[aria-expanded="false"] + .submenu {
+  .primary-nav .has-submenu > a[aria-expanded="false"] + .submenu:where(:not(.glee-main *, .askjamie-main *)) {
     display: none;
   }
 
-  html[data-theme="light"] .primary-nav .submenu a {
+  html[data-theme="light"] .primary-nav .submenu a:where(:not(.glee-main *, .askjamie-main *)) {
     color: var(--okh-teal);
   }
 
-  html[data-theme="light"] .primary-nav .submenu a:is([aria-current="page"], .is-current) {
+  html[data-theme="light"] .primary-nav .submenu a:is([aria-current="page"], .is-current):where(:not(.glee-main *, .askjamie-main *)) {
     color: var(--color-link-hover);
   }
 
@@ -3729,6 +4112,13 @@ html[data-theme="light"] .pf-boundary-label--private    { color: #475569; }
     background: #020617; /* default: OverKill blueprint */
     transform: translateY(-120%);
     transition: transform 0.2s ease;
+  }
+
+  /* AskJamie: full-size touch targets in the mobile menu. */
+  .primary-nav a[href]:where(.askjamie-main *) {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
   }
 
   /* Clear the full panel and its top inset even in short viewports. */
@@ -6045,6 +6435,16 @@ html body .forge-masthead :focus-visible { outline: 3px solid #ffcf91; outline-o
 .glee-main .glee-transition-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1rem; }
 .glee-main .glee-transition-actions > a,
 .glee-main .glee-transition-actions > button { min-height: 44px; display: inline-flex; align-items: center; }
+.glee-main .glee-transition-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 1rem;
+}
+.glee-main .glee-transition-link:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+}
 .glee-main .glee-transition-reopen { color: var(--color-fg); background: transparent; border: 1px solid var(--color-border-subtle); border-radius: .5rem; padding: .65rem 1rem; font: inherit; cursor: pointer; }
 .glee-main .glee-transition-reopen[hidden] { display: none; }
 .glee-main .glee-transition-dialog {
@@ -7980,6 +8380,17 @@ html body.askjamie-main {
   white-space: nowrap;
 }
 
+/* Responsive QA activates this same-origin override on isolated pages to
+   verify that BrandGuard breadcrumbs tolerate increased text spacing. */
+html[data-responsive-qa-text-spacing="true"]
+  .askjamie-main .askjamie-breadcrumb,
+html[data-responsive-qa-text-spacing="true"]
+  .askjamie-main .askjamie-breadcrumb * {
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important;
+  line-height: 1.5 !important;
+}
+
 /* Smaller, inline logo for breadcrumb (doesn't affect main hero logo) */
 .askjamie-main .askjamie-logo--crumb {
   margin-bottom: 0; /* override hero logo spacing */
@@ -8054,29 +8465,638 @@ html body.askjamie-main {
     max-width: 7.5rem;
   }
 
-  .askjamie-main.askjamie-brandguard-page .askjamie-breadcrumb .breadcrumb-label {
+  :where(.askjamie-main).askjamie-brandguard-page .askjamie-breadcrumb .breadcrumb-label {
+    min-width: 15.25rem;
+  }
+
+  :where(html:not([data-brandguard-fonts="google"])) .askjamie-main.askjamie-brandguard-page .askjamie-breadcrumb .breadcrumb-label {
     min-width: min(15.25rem, 100%);
   }
 
   /* Enlarged text can outgrow the hero even above the compact layout. */
-  .askjamie-main.askjamie-brandguard-page .askjamie-breadcrumb .breadcrumb-label,
-  .askjamie-main:has(.brandguard-demo-notice) .askjamie-breadcrumb .breadcrumb-label {
+  :where(html:not([data-brandguard-fonts="google"])) .askjamie-main.askjamie-brandguard-page .askjamie-breadcrumb .breadcrumb-label,
+  :where(html:not([data-brandguard-fonts="google"])) .askjamie-main:has(.brandguard-demo-notice) .askjamie-breadcrumb .breadcrumb-label {
     max-width: 100%;
     white-space: normal;
     overflow-wrap: anywhere;
   }
 }
 
-/* Give long BrandGuard labels their own line across compact phone widths. */
-@media (max-width: 401px) {
+/* AskJamie's current pages load Google Fonts and say so with
+   <html data-brandguard-fonts="google">. The rules below hold their line counts
+   steady while those fonts arrive. Without that attribute, the local font policy
+   near the end of this file applies and cancels them. */
+@media (max-width: 340px) {
+  .askjamie-main:is(.askjamie-brandguard-page, .brandguard-lvmh-page, .brandguard-bfs-page)
+    .site-header.nav-open .primary-nav a[href]:focus-visible {
+    outline: 3px solid var(--color-accent, #2d6f7e);
+    outline-offset: 2px;
+    position: relative;
+    z-index: 1;
+    scroll-margin-block: 8px;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy .hero-actions,
+  .askjamie-main:has(.brandguard-demo-notice) .askjamie-hero-copy .hero-actions {
+    align-content: flex-start;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy .hero-actions > a,
+  .askjamie-main:has(.brandguard-demo-notice) .askjamie-hero-copy .hero-actions > a {
+    display: inline-flex;
+    flex: 0 0 100%;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 100%;
+    height: 6.5rem;
+    min-height: 6.5rem;
+    padding: 0.7rem 1.4rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .askjamie-main:is(.askjamie-brandguard-page, .brandguard-lvmh-page, .brandguard-bfs-page)
+    .askjamie-hero-copy .hero-actions > a:focus-visible {
+    outline: 3px solid var(--color-accent, #2d6f7e);
+    outline-offset: 3px;
+    scroll-margin-block: 8px;
+    position: relative;
+    z-index: 1;
+  }
+
   .askjamie-main.askjamie-brandguard-page .askjamie-breadcrumb .breadcrumb-label,
   .askjamie-main:has(.brandguard-demo-notice) .askjamie-breadcrumb .breadcrumb-label {
     flex: 1 1 100%;
     min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .askjamie-main.askjamie-brandguard-page .askjamie-breadcrumb .breadcrumb-separator,
   .askjamie-main:has(.brandguard-demo-notice) .askjamie-breadcrumb .breadcrumb-separator {
+    display: none;
+  }
+
+}
+
+@media (forced-colors: active) and (max-width: 340px) {
+  .askjamie-main:is(.askjamie-brandguard-page, .brandguard-lvmh-page, .brandguard-bfs-page)
+    .askjamie-hero-copy .hero-actions > a:focus-visible {
+    outline: 3px solid CanvasText;
+    outline-offset: 3px;
+    forced-color-adjust: auto;
+  }
+}
+
+@media (min-width: 341px) and (max-width: 370px) {
+  /* Reserve the fallback breadcrumb's extra line so font loading cannot move the hero. */
+  .askjamie-main.askjamie-brandguard-page .askjamie-breadcrumb,
+  .askjamie-main:has(.brandguard-demo-notice) .askjamie-breadcrumb {
+    min-height: 14.6rem;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-breadcrumb .breadcrumb-label,
+  .askjamie-main:has(.brandguard-demo-notice) .askjamie-breadcrumb .breadcrumb-label {
+    flex: 1 1 100%;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-breadcrumb .breadcrumb-separator,
+  .askjamie-main:has(.brandguard-demo-notice) .askjamie-breadcrumb .breadcrumb-separator {
+    display: none;
+  }
+
+  .askjamie-main[class*="brandguard"] .askjamie-breadcrumb a:focus-visible,
+  .askjamie-main:has(.brandguard-demo-notice) .askjamie-breadcrumb a:focus-visible {
+    outline: 3px solid var(--color-accent, #2d6f7e);
+    outline-offset: 3px;
+    position: relative;
+    z-index: 1;
+    scroll-margin-block: 8px;
+  }
+}
+
+/* Keep longer BrandGuard breadcrumb labels inside the viewport at the
+   400px/401px edges when only system fallback fonts are available. */
+@media (min-width: 400px) and (max-width: 401px) {
+  .askjamie-main[class*="brandguard"] .askjamie-breadcrumb {
+    min-height: 14.54rem;
+  }
+
+  .askjamie-main[class*="brandguard"] .askjamie-breadcrumb .breadcrumb-label {
+    flex: 1 1 100%;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .askjamie-main[class*="brandguard"] .askjamie-breadcrumb .breadcrumb-separator {
+    display: none;
+  }
+}
+
+/* At 360px, keep fallback and deferred BrandGuard text on the same line counts
+   without applying the 390px-specific tracking across narrower phone widths. */
+@media (min-width: 350px) and (max-width: 370px) {
+  /* Reserve the loaded font's line counts across narrower system fallbacks. */
+  .askjamie-main.askjamie-brandguard-page .capability-transition > p:nth-of-type(2) {
+    min-height: 9.6rem;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .capability-transition > p:last-of-type {
+    min-height: 3.2rem;
+  }
+
+  .askjamie-main.brandguard-lvmh-page .capability-transition > p:last-of-type {
+    min-height: 3.2rem;
+  }
+
+  .askjamie-main.brandguard-lvmh-page .askjamie-hero-copy .hero-tagline {
+    min-height: 4.8rem;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .capability-transition h2 {
+    letter-spacing: -0.05em;
+  }
+
+  .askjamie-main:has(.brandguard-demo-notice) .capability-transition h2 {
+    letter-spacing: -0.05em;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy h1 {
+    letter-spacing: -0.08em;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy .hero-subtitle {
+    font-size: 1rem;
+    letter-spacing: -1.25px;
+  }
+
+  .askjamie-main:has(.brandguard-demo-notice) .askjamie-hero-copy h1 {
+    font-size: 1.75rem;
+    letter-spacing: 0.5px;
+  }
+
+  .askjamie-main:has(.brandguard-demo-notice) .askjamie-hero-copy .hero-subtitle {
+    font-size: 0.97rem;
+    letter-spacing: -1.1px;
+  }
+
+  /* Reserve the taller BFS line counts across system and branded fonts. */
+  .askjamie-main.brandguard-bfs-page .capability-transition > p:last-of-type {
+    min-height: 2lh;
+  }
+
+  .askjamie-main.brandguard-bfs-page .askjamie-hero-copy .hero-subtitle,
+  .askjamie-main.brandguard-bfs-page .askjamie-hero-copy .hero-tagline {
+    min-height: 5lh;
+  }
+
+  /* Reserve only line counts that the 360px browser measurements showed
+     changing between system fallbacks and the loaded BrandGuard fonts. */
+  .askjamie-main:has(.brandguard-demo-notice) .capability-transition > p:last-of-type {
+    min-height: 2lh;
+  }
+
+  .askjamie-main.brandguard-case-costco .site-header {
+    min-height: 11.37rem;
+  }
+
+  .askjamie-main.brandguard-case-lego .askjamie-hero-copy .hero-tagline {
+    min-height: 4lh;
+  }
+
+  .askjamie-main.coke-brandguard .askjamie-hero-copy .hero-tagline,
+  .askjamie-main.brandguard-case-discount-tire .askjamie-hero-copy .hero-tagline {
+    min-height: 5lh;
+  }
+
+  .askjamie-main.brandguard-case-ping .askjamie-hero-copy .hero-tagline,
+  .askjamie-main.brandguard-case-dollar-general .askjamie-hero-copy .hero-tagline {
+    min-height: 7lh;
+  }
+
+  .askjamie-main.brandguard-case-dollar-general .askjamie-hero-copy .hero-subtitle {
+    min-height: 2lh;
+  }
+
+  .askjamie-main.brandguard-case-lego .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-case-hershey .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-case-discount-tire .askjamie-hero-copy h1 {
+    min-height: 3lh;
+  }
+
+  .askjamie-main.brandguard-starbucks .askjamie-hero-copy h1,
+  .askjamie-main.coke-brandguard .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-case-costco .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-case-scheels .askjamie-hero-copy h1 {
+    min-height: 2lh;
+  }
+
+  .askjamie-main.brandguard-case-lego .askjamie-hero-copy .hero-subtitle,
+  .askjamie-main.brandguard-starbucks .askjamie-hero-copy .hero-subtitle,
+  .askjamie-main.coke-brandguard .askjamie-hero-copy .hero-subtitle {
+    min-height: 6lh;
+  }
+
+  .askjamie-main.brandguard-case-hershey .askjamie-hero-copy .hero-subtitle {
+    min-height: 8lh;
+  }
+
+  .askjamie-main.brandguard-case-mathews-archery .askjamie-hero-copy .hero-subtitle,
+  .askjamie-main.brandguard-case-scheels .askjamie-hero-copy .hero-subtitle {
+    min-height: 7lh;
+  }
+
+  .askjamie-main.brandguard-case-brooks-running .askjamie-hero-copy .hero-tagline {
+    min-height: 8lh;
+  }
+
+  .askjamie-main.brandguard-case-costco .askjamie-hero-copy .hero-tagline {
+    min-height: 7lh;
+  }
+
+  /* The Coca-Cola quotation loses one fallback line when Kalam loads. */
+  .askjamie-main.coke-brandguard .manifesto-blockquote {
+    min-height: 3lh;
+  }
+}
+
+/* Reserve the tallest fallback line counts at 390px so deferred font loading
+   cannot change the measured BrandGuard hero geometry. */
+@media (min-width: 381px) and (max-width: 400px) {
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy .hero-subtitle {
+    min-height: 6lh;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .capability-transition > p:nth-of-type(2) {
+    letter-spacing: -0.005em;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy h1 {
+    letter-spacing: -0.03em;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy .hero-subtitle {
+    letter-spacing: -0.04em;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy .hero-tagline,
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy .askjamie-hero-tagline {
+    letter-spacing: -0.04em;
+  }
+
+  .askjamie-main.coke-brandguard .site-header,
+  .askjamie-main.brandguard-case-dollar-general .site-header,
+  .askjamie-main.brandguard-case-costco .site-header {
+    min-height: 11.37rem;
+  }
+
+  .askjamie-main.brandguard-case-lego .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-case-discount-tire .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-case-hershey .askjamie-hero-copy h1 {
+    min-height: 3lh;
+  }
+
+  .askjamie-main.brandguard-starbucks .askjamie-hero-copy h1,
+  .askjamie-main.coke-brandguard .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-case-costco .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-case-scheels .askjamie-hero-copy h1 {
+    min-height: 2lh;
+  }
+
+  .askjamie-main.brandguard-case-lego .askjamie-hero-copy .hero-subtitle,
+  .askjamie-main.brandguard-starbucks .askjamie-hero-copy .hero-subtitle,
+  .askjamie-main.coke-brandguard .askjamie-hero-copy .hero-subtitle {
+    min-height: 6lh;
+  }
+
+  .askjamie-main.brandguard-case-mathews-archery .askjamie-hero-copy .hero-subtitle,
+  .askjamie-main.brandguard-case-scheels .askjamie-hero-copy .hero-subtitle {
+    min-height: 7lh;
+  }
+
+  .askjamie-main.brandguard-case-costco .askjamie-hero-copy .hero-subtitle {
+    min-height: 2lh;
+  }
+
+  /* Preserve fallback wraps that change after Kalam loads at 400px. */
+  .askjamie-main.brandguard-case-costco .askjamie-hero-copy .hero-tagline {
+    min-height: 6lh;
+  }
+
+  .askjamie-main.brandguard-case-dollar-general .askjamie-hero-copy .hero-subtitle {
+    min-height: 2lh;
+  }
+
+  .askjamie-main.brandguard-case-dollar-general .askjamie-hero-copy .hero-tagline {
+    min-height: 6lh;
+  }
+
+  .askjamie-main.brandguard-case-hershey .askjamie-hero-copy .hero-subtitle {
+    min-height: 8lh;
+  }
+
+  .askjamie-main.brandguard-case-hershey .askjamie-hero-copy .hero-tagline {
+    min-height: 5lh;
+  }
+
+  .askjamie-main.brandguard-case-brooks-running .askjamie-hero-copy .hero-tagline,
+  .askjamie-main.brandguard-case-ping .askjamie-hero-copy .hero-tagline {
+    min-height: 6lh;
+  }
+
+  .askjamie-main.brandguard-case-mathews-archery .askjamie-hero-copy .hero-tagline {
+    min-height: 3lh;
+  }
+
+  .askjamie-main.coke-brandguard .manifesto-blockquote {
+    min-height: 3lh;
+  }
+}
+
+/* Preserve the two fallback subtitle lines measured at 350px. */
+@media (min-width: 350px) and (max-width: 350px) {
+  .askjamie-main.brandguard-case-costco .askjamie-hero-copy .hero-subtitle {
+    min-height: 2lh;
+  }
+}
+
+/* Reserve only the line counts measured at the 350px edge. */
+@media (min-width: 350px) and (max-width: 355px) {
+  .askjamie-main.brandguard-bfs-page .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-lvmh-page .capability-transition > p:nth-of-type(2) {
+    min-height: 7lh;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-bfs-page .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-case-lego .askjamie-hero-copy h1 {
+    min-height: 4lh;
+  }
+
+  .askjamie-main.brandguard-starbucks .askjamie-hero-copy .hero-tagline {
+    min-height: 8lh;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy .hero-subtitle {
+    min-height: 6lh;
+  }
+
+  .askjamie-main.brandguard-lvmh-page .askjamie-hero-copy h1 {
+    min-height: 2lh;
+  }
+}
+
+/* The first width outside the 350–355px reservations exposed two fallback
+   wraps: the hub subtitle and BFS heading. Keep those measured blocks steady. */
+@media (min-width: 356px) and (max-width: 356px) {
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy .hero-subtitle {
+    min-height: 6lh;
+  }
+}
+
+/* The BFS heading keeps its four-line fallback reservation through 359px. */
+@media (min-width: 356px) and (max-width: 359px) {
+  .askjamie-main.brandguard-bfs-page .askjamie-hero-copy h1 {
+    min-height: 4lh;
+  }
+}
+
+/* LVMH and BFS transition copy loses one fallback line at 364px. */
+@media (min-width: 364px) and (max-width: 364px) {
+  .askjamie-main.brandguard-bfs-page .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-lvmh-page .capability-transition > p:nth-of-type(2) {
+    min-height: 7lh;
+  }
+}
+
+/* Keep the measured seven-line fallback transition copy and BFS headline
+   from shortening when branded fonts load at the 370px edge. */
+@media (min-width: 365px) and (max-width: 370px) {
+  .askjamie-main.brandguard-bfs-page .askjamie-hero-copy h1 {
+    min-height: 3lh;
+  }
+
+  .askjamie-main.brandguard-bfs-page .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-lvmh-page .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-case-lego .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-starbucks .capability-transition > p:nth-of-type(2),
+  .askjamie-main.coke-brandguard .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-case-brooks-running .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-case-costco .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-case-discount-tire .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-case-dollar-general .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-case-hershey .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-case-mathews-archery .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-case-ping .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-case-scheels .capability-transition > p:nth-of-type(2) {
+    min-height: 7lh;
+  }
+}
+
+/* Reserve only fallback wraps measured on the outer 349px edge. */
+@media (min-width: 349px) and (max-width: 349px) {
+  .askjamie-main.askjamie-brandguard-page .capability-transition > h2,
+  .askjamie-main.brandguard-lvmh-page .capability-transition > h2,
+  .askjamie-main.brandguard-bfs-page .capability-transition > h2 {
+    min-height: 2lh;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy h1 {
+    min-height: 4lh;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy .hero-subtitle {
+    min-height: 7lh;
+  }
+
+  .askjamie-main.brandguard-lvmh-page .askjamie-hero-copy h1 {
+    min-height: 2lh;
+  }
+}
+
+/* Keep the transition panel and measured hero wraps stable at 371px. */
+@media (min-width: 371px) and (max-width: 371px) {
+  .askjamie-main.askjamie-brandguard-page .capability-transition > h2,
+  .askjamie-main.brandguard-lvmh-page .capability-transition > h2,
+  .askjamie-main.brandguard-bfs-page .capability-transition > h2 {
+    min-height: 2lh;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .capability-transition > p:nth-of-type(2) {
+    min-height: 6lh;
+  }
+
+  .askjamie-main.brandguard-lvmh-page .capability-transition > p:nth-of-type(2),
+  .askjamie-main.brandguard-bfs-page .capability-transition > p:nth-of-type(2) {
+    min-height: 7lh;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .capability-transition > p:nth-of-type(3),
+  .askjamie-main.brandguard-lvmh-page .capability-transition > p:nth-of-type(3),
+  .askjamie-main.brandguard-bfs-page .capability-transition > p:nth-of-type(3) {
+    min-height: 2lh;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-bfs-page .askjamie-hero-copy h1 {
+    min-height: 4lh;
+  }
+
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy .hero-subtitle {
+    min-height: 6lh;
+  }
+
+  .askjamie-main.brandguard-bfs-page .askjamie-hero-copy .hero-subtitle {
+    min-height: 3lh;
+  }
+
+  .askjamie-main.brandguard-lvmh-page .askjamie-hero-copy h1 {
+    min-height: 2lh;
+  }
+
+  .askjamie-main.brandguard-lvmh-page .askjamie-hero-copy .hero-tagline {
+    min-height: 3lh;
+  }
+}
+
+/* Case-study copy uses an active Google Fonts stylesheet. Match fallback line
+   counts before those faces load so each measured hero keeps its geometry. */
+@media (min-width: 381px) and (max-width: 400px) {
+  .askjamie-main:has(.brandguard-demo-notice) .askjamie-hero-copy h1 {
+    font-size: 2.125rem;
+    letter-spacing: -0.04em;
+  }
+
+  /* Preserve the BFS fallback heading's three lines when Baloo 2 loads. */
+  .askjamie-main.brandguard-bfs-page .askjamie-hero-copy h1 {
+    min-height: 3lh;
+  }
+
+  .askjamie-main:has(.brandguard-demo-notice) .askjamie-hero-copy .hero-subtitle {
+    font-size: 1rem;
+    letter-spacing: -0.04em;
+  }
+
+  .askjamie-main:has(.brandguard-demo-notice) .askjamie-hero-copy .hero-tagline {
+    letter-spacing: -0.04em;
+  }
+}
+
+/* The 401px layout leaves the 390px tracking band; reserve only the measured
+   fallback wraps at this edge so the loaded BrandGuard fonts do not move copy. */
+@media (min-width: 401px) and (max-width: 401px) {
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy .hero-subtitle {
+    min-height: 6lh;
+  }
+
+  .askjamie-main.brandguard-bfs-page .askjamie-hero-copy h1 {
+    min-height: 4lh;
+  }
+
+  .askjamie-main.brandguard-case-lego .askjamie-hero-copy h1 {
+    min-height: 4lh;
+  }
+
+  .askjamie-main.brandguard-bfs-page .askjamie-hero-copy .hero-subtitle {
+    min-height: 3lh;
+  }
+
+  .askjamie-main.brandguard-starbucks .askjamie-hero-copy .hero-subtitle {
+    min-height: 6lh;
+  }
+
+  .askjamie-main.brandguard-starbucks .askjamie-hero-copy .hero-tagline,
+  .askjamie-main.brandguard-case-brooks-running .askjamie-hero-copy .hero-tagline {
+    min-height: 7lh;
+  }
+
+  .askjamie-main.coke-brandguard .site-header,
+  .askjamie-main.brandguard-case-dollar-general .site-header {
+    min-height: 11.37rem;
+  }
+
+  .askjamie-main.coke-brandguard .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-case-costco .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-case-scheels .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-lvmh-page .askjamie-hero-copy h1 {
+    min-height: 2lh;
+  }
+
+  .askjamie-main.coke-brandguard .askjamie-hero-copy .hero-subtitle {
+    min-height: 7lh;
+  }
+
+  .askjamie-main.coke-brandguard .askjamie-hero-copy .hero-tagline {
+    min-height: 4lh;
+  }
+
+  .askjamie-main.brandguard-case-costco .askjamie-hero-copy .hero-tagline,
+  .askjamie-main.brandguard-case-dollar-general .askjamie-hero-copy .hero-tagline {
+    min-height: 6lh;
+  }
+
+  .askjamie-main.brandguard-case-discount-tire .askjamie-hero-copy h1 {
+    min-height: 3lh;
+  }
+
+  .askjamie-main.brandguard-case-discount-tire .askjamie-hero-copy .hero-tagline {
+    min-height: 5lh;
+  }
+
+  .askjamie-main.brandguard-case-hershey .askjamie-hero-copy h1,
+  .askjamie-main.brandguard-case-mathews-archery .askjamie-hero-copy h1 {
+    min-height: 3lh;
+  }
+
+  .askjamie-main.brandguard-case-hershey .askjamie-hero-copy .hero-subtitle {
+    min-height: 8lh;
+  }
+
+  .askjamie-main.brandguard-case-hershey .askjamie-hero-copy .hero-tagline {
+    min-height: 5lh;
+  }
+
+  .askjamie-main.brandguard-case-mathews-archery .askjamie-hero-copy .hero-subtitle {
+    min-height: 7lh;
+  }
+
+  .askjamie-main.brandguard-case-mathews-archery .askjamie-hero-copy .hero-tagline {
+    min-height: 3lh;
+  }
+
+  .askjamie-main.brandguard-case-scheels .askjamie-hero-copy .hero-subtitle {
+    min-height: 7lh;
+  }
+
+  .askjamie-main.brandguard-lvmh-page .askjamie-hero-copy .hero-subtitle {
+    min-height: 4lh;
+  }
+
+  .askjamie-main.brandguard-lvmh-page .askjamie-hero-copy .hero-tagline {
+    min-height: 3lh;
+  }
+}
+
+/* Give long BrandGuard labels their own line across compact phone widths. */
+@media (max-width: 401px) {
+  :where(html:not([data-brandguard-fonts="google"])) .askjamie-main.askjamie-brandguard-page .askjamie-breadcrumb .breadcrumb-label,
+  :where(html:not([data-brandguard-fonts="google"])) .askjamie-main:has(.brandguard-demo-notice) .askjamie-breadcrumb .breadcrumb-label {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  :where(html:not([data-brandguard-fonts="google"])) .askjamie-main.askjamie-brandguard-page .askjamie-breadcrumb .breadcrumb-separator,
+  :where(html:not([data-brandguard-fonts="google"])) .askjamie-main:has(.brandguard-demo-notice) .askjamie-breadcrumb .breadcrumb-separator {
     display: none;
   }
 }
@@ -8496,6 +9516,55 @@ html[data-color-scheme="dark"] .glee-search-page__form, html[data-color-scheme="
   stroke: var(--color-fg) !important;
 }
 
+@media (forced-colors: active) {
+  .askjamie-main .universe-map-generated .universe-map-group {
+    background-color: Canvas;
+    border: 1px solid CanvasText;
+  }
+  .askjamie-main .universe-map-generated .universe-map-group > summary {
+    color: CanvasText;
+  }
+  .askjamie-main .universe-map-generated .universe-map-group a[data-universe-node] {
+    color: LinkText;
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+    text-underline-offset: 0.15em;
+  }
+  .askjamie-main .universe-map-generated .universe-map-group > summary:focus-visible,
+  .askjamie-main .universe-map-generated .universe-map-group a[data-universe-node]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 3px;
+  }
+  .askjamie-main .universe-map-generated .mermaid svg,
+  .askjamie-main .askjamie-hero--universe .mermaid svg {
+    forced-color-adjust: none;
+  }
+  .askjamie-main .universe-map-generated .mermaid .node rect,
+  .askjamie-main .askjamie-hero--universe .mermaid .node rect,
+  .askjamie-main .universe-map-generated .mermaid .edgeLabel rect,
+  .askjamie-main .askjamie-hero--universe .mermaid .edgeLabel rect {
+    fill: Canvas !important;
+    stroke: CanvasText !important;
+  }
+  .askjamie-main .universe-map-generated .mermaid .nodeLabel *,
+  .askjamie-main .askjamie-hero--universe .mermaid .nodeLabel *,
+  .askjamie-main .universe-map-generated .mermaid .nodeLabel,
+  .askjamie-main .askjamie-hero--universe .mermaid .nodeLabel,
+  .askjamie-main .universe-map-generated .mermaid .edgeLabel *,
+  .askjamie-main .askjamie-hero--universe .mermaid .edgeLabel *,
+  .askjamie-main .universe-map-generated .mermaid .edgeLabel {
+    color: CanvasText !important;
+    fill: CanvasText !important;
+  }
+  .askjamie-main .universe-map-generated .mermaid .flowchart-link,
+  .askjamie-main .askjamie-hero--universe .mermaid .flowchart-link,
+  .askjamie-main .universe-map-generated .mermaid marker path,
+  .askjamie-main .askjamie-hero--universe .mermaid marker path {
+    stroke: CanvasText !important;
+    fill: CanvasText !important;
+  }
+}
+
 /* Keep source syntax out of the visitor view before rendering or without JS. */
 .askjamie-main .askjamie-mermaid-shell .mermaid:where(:not(svg)):not([data-universe-ready="1"]) {
   visibility: hidden;
@@ -8605,6 +9674,82 @@ html .capability-transition-dialog .hero-eyebrow { color: var(--color-muted); }
 .askjamie-main .capability-transition-story > p { max-width: 70ch; }
 .askjamie-main .capability-transition-story > h2 { margin-top: 2rem; }
 
+@media (max-width: 767px) {
+  .askjamie-main[class*="brandguard"] main a.btn[href],
+  .askjamie-main.askjamie-brandguard-page main a.brandguard-case-card[href] {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+}
+
+/* Keep the Universe return action stable across system and branded fonts. */
+.askjamie-main .askjamie-hero--universe .askjamie-hero-copy .btn-quiet {
+  min-inline-size: min(14rem, 100%);
+}
+
+/* The legal-page description needs seven lines with loaded fonts at 390px. */
+@media (min-width: 381px) and (max-width: 400px) {
+  .askjamie-main .universe-map-group li:has(> a[href="/legal/"]) {
+    min-block-size: 7lh;
+  }
+}
+
+/* Reserve the line counts measured in the Mac tablet and 320px font review. */
+@media (max-width: 320px) {
+  .askjamie-main.brandguard-case-dollar-general .askjamie-hero-copy .hero-tagline,
+  .askjamie-main.brandguard-case-ping .askjamie-hero-copy .hero-tagline {
+    min-height: 8lh;
+  }
+
+  .askjamie-main.brandguard-case-mathews-archery .askjamie-hero-copy .hero-tagline {
+    min-height: 4lh;
+  }
+}
+
+@media (min-width: 356px) and (max-width: 375px) {
+  .askjamie-main.brandguard-case-costco .askjamie-hero-copy .hero-subtitle {
+    min-height: 2lh;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 899px) {
+  .askjamie-main.brandguard-case-scheels .askjamie-hero-copy .hero-tagline {
+    min-height: 2lh;
+  }
+}
+/* Preserve line counts observed in the October 22 Mac font review. */
+@media (min-width: 355px) and (max-width: 358px) {
+  .askjamie-main[class*="brandguard"] .capability-transition > p:nth-of-type(2) {
+    min-height: 7lh;
+  }
+}
+@media (min-width: 355px) and (max-width: 355px) {
+  .askjamie-main.brandguard-case-costco .askjamie-hero-copy .hero-subtitle {
+    min-height: 2lh;
+  }
+}
+@media (min-width: 361px) and (max-width: 364px) {
+  .askjamie-main.brandguard-bfs-page .askjamie-hero-copy h1 {
+    min-height: 3lh;
+  }
+}
+@media (min-width: 371px) and (max-width: 371px) {
+  .askjamie-main.brandguard-bfs-page .askjamie-hero-copy .hero-tagline {
+    min-height: 5lh;
+  }
+}
+@media (min-width: 900px) and (max-width: 900px) {
+  .askjamie-main.coke-brandguard .askjamie-hero-copy .hero-tagline {
+    min-height: 4lh;
+  }
+}
+@media (min-width: 356px) and (max-width: 356px),
+       (min-width: 401px) and (max-width: 401px) {
+  .askjamie-main.askjamie-brandguard-page .askjamie-hero-copy .hero-subtitle {
+    min-height: 6lh;
+  }
+}
+
 /* Let enlarged AskJamie text reflow instead of sizing grids to long words. */
 .askjamie-main .brandguard-case-card { display: block; height: 100%; color: inherit; text-decoration: none; }
 .askjamie-main .brandguard-case-card:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
@@ -8626,10 +9771,25 @@ html[data-theme="light"] .askjamie-main .site-footer h4 { color: var(--color-fg)
 }
 @media (max-width: 768px) {
   .askjamie-main .askjamie-hero-copy { padding-inline: 0; }
-  .askjamie-main .primary-nav .submenu { min-width: 0; }
+  /* At 768px a sibling's own dropdown rules can also match. Keep About in the mobile menu. */
+  .askjamie-main .primary-nav .submenu {
+    min-width: 0;
+    position: static;
+    display: block;
+    background: transparent;
+    box-shadow: none;
+  }
+  .askjamie-main .primary-nav ul { align-items: stretch; }
+  .askjamie-main .primary-nav li { width: 100%; }
+  .askjamie-main .primary-nav a {
+    display: block;
+    width: 100%;
+    line-height: 1.5rem;
+  }
 }
 
 /* Keep BrandGuard fallback visible when local fonts miss the first frame. */
+:where(html:not([data-brandguard-fonts="google"]))
 .askjamie-main:is(.askjamie-brandguard-page, .brandguard-bfs-page,
   .brandguard-lvmh-page, :has(.brandguard-demo-notice)) {
   --brandguard-system: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -8668,13 +9828,22 @@ html[data-theme="light"] .askjamie-main .site-footer h4 { color: var(--color-fg)
     letter-spacing: 0.01em;
   }
 
-  & :is(.hero-tagline, .askjamie-hero-tagline, .capability-transition h2) {
+  & :is(.hero-tagline, .askjamie-hero-tagline, .capability-transition h2),
+  & .askjamie-hero-copy :is(.hero-tagline, .askjamie-hero-tagline),
+  & .capability-transition > p:nth-of-type(n) {
     letter-spacing: normal;
   }
 
   & .askjamie-hero-copy :is(h1, .hero-subtitle, .hero-tagline),
-  & .capability-transition > p {
+  & .capability-transition > :is(h2, p:nth-of-type(n)),
+  & .askjamie-breadcrumb,
+  & .manifesto-blockquote {
     min-height: 0;
+  }
+
+  & .askjamie-hero-copy .hero-actions > a {
+    height: auto;
+    min-height: 44px;
   }
 
   & .site-header {
@@ -8689,3 +9858,6 @@ html[data-theme="light"] .askjamie-main .site-footer h4 { color: var(--color-fg)
     }
   }
 }
+
+/* The sites' sync scripts look for the next line to know that the file is complete. Keep it last. */
+/* @shared-theme:end */
