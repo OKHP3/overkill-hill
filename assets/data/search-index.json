@@ -933,9 +933,9 @@
       "url": "/projects/agentic-endpoint-orchestration/#prior-art",
       "title": "Most of the parts already exist — Agentic Endpoint Orchestration | OverKill Hill P³™",
       "category": "Project",
-      "description": "Prior Art Most of the parts already exist I didn't invent the KVM, the single-cable bridge, the idea of giving an agent the controls or the one screen that watches several computers.",
+      "description": "Prior Art Most of the parts already exist I didn't invent the KVM, the single-cable bridge, the idea of giving an agent the controls, the one screen that watches several computers or the list of agents waiting on an…",
       "headings": [],
-      "body": "Prior Art Most of the parts already exist I didn't invent the KVM, the single-cable bridge, the idea of giving an agent the controls or the one screen that watches several computers. The people behind these projects did that work, and it's the reason the next question can be asked at all. Each row links to what the maker says about its own product. Project What its maker documents What this research still has to ask PiKVM Switch One PiKVM can view and control several computers, up to 20 ports, with one selected at a time for video and USB. How to follow computers that aren't the one selected. ATEN CM1284 Four video sources on one screen, including a quad view. Whether a list of exceptions beats simply seeing every screen at once.",
+      "body": "Prior Art Most of the parts already exist I didn't invent the KVM, the single-cable bridge, the idea of giving an agent the controls, the one screen that watches several computers or the list of agents waiting on an answer. The people behind these projects did that work, and it's the reason the next question can be asked at all. Each row links to what the maker says about its own product. Project What its maker documents What this research still has to ask PiKVM Switch One PiKVM can view and control several computers, up to 20 ports, with one selected at a time for video and USB. How to follow computers that aren't the one selected. ATEN CM1284 Four video sources on one screen, including a quad view. Whether a list of exceptions beats simply seeing every screen at once.",
       "parent": "/projects/agentic-endpoint-orchestration/"
     },
     {
