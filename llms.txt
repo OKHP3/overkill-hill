@@ -28,6 +28,7 @@ linkable, and safe to summarize or quote with attribution.
 ## Projects (custom GPTs and tools)
 
 - [The Hub](https://overkillhill.com/projects/): All projects
+- [ReFolDec](https://overkillhill.com/projects/refoldec/): Framework for growing rough ideas into finished work and opening finished work back up into reusable parts; a written method, not software
 - [Mermaid Theme Builder](https://overkillhill.com/projects/mermaid-theme-builder/): Theming utility for Mermaid diagrams
 - [BPMN for Mermaid](https://overkillhill.com/projects/bpmn-for-mermaid/): Open-source Mermaid plugin and agent skills for capturing and drawing business processes
 - [Cookies at Every Level](https://overkillhill.com/projects/bpmn-for-mermaid/cookies-at-every-level/): Worked example that explains business process levels 1 to 4 with one process
