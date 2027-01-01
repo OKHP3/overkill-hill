@@ -326,7 +326,7 @@ which workflow or script calls it. The main ones in use:
 When adapting a script for a sibling repo, update these per-site constants:
 `SITE` / `SITE_ORIGIN`, `GA4_ID`, `EXPECTED_THEME_COLOR`, any hardcoded
 localStorage key, and any brand-specific image filename lists.
-To compare or sync shared foundation files, use `scripts/sync-foundation-files.py`.
+To compare the shared foundation files, use `scripts/sync-foundation-files.py`. Each site copies them with its own `scripts/sync-theme-css.py`.
 `docs/cross-site-sync-plan.md` is the May 2026 plan, kept as history.
 
 Scripts that mutate HTML must carry an `<!-- AUTOGEN:<MARKER> -->` comment for
