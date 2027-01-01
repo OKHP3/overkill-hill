@@ -32,16 +32,16 @@ from pathlib import Path
 
 VERSION_CONFIG = {
     # The deployed app version. Verify Git tags separately for installation examples.
-    "current_version": "v0.16.1",
+    "current_version": "v0.17.0",
 
     # Month + year the version shipped, e.g. "August 2026"
     "shipped_date": "Dec 2026",
 
     # The active sprint series label, e.g. "v0.6.x"
-    "active_sprint": "v0.16.x",
+    "active_sprint": "v0.17.x",
 
     # The active sprint short name (no series prefix), e.g. "Ko-fi Artifacts"
-    "active_sprint_name": "Document Destinations",
+    "active_sprint_name": "Style and Meaning",
 
     # The sprint being closed out (the one moving from Active → Shipped).
     # Set this to the old active_sprint label (e.g. "v0.5.x") when cutting a
