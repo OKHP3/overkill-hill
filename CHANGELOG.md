@@ -28,6 +28,11 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Describe in `replit.md` how Glee-fully and AskJamie copy the shared files, and that they are edited here only. No page
   changed.
 
+## 2027-01-01: An offer page for mapping one process
+
+- Add `/one-process/`, a fixed-price process mapping offer with a sample for a made-up tent rental company, and link it
+  from the BPMN for Mermaid page.
+
 ## 2027-01-01: A shorter AGENTS.md
 
 - Move the folder tree, folder descriptions, and folder inventory from Section 2 of `AGENTS.md` to
