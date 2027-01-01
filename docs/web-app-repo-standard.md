@@ -62,7 +62,7 @@ is driven by a CI workflow rather than committed HTML files.
 |   |-- pages/                top-level route components (PascalCase)
 |   |   +-- tabs/             tab-level route sub-components
 |   |-- styles/               CSS files including forge-tokens.css (derived from
-|   |                         theme.css; see Section 2.2, never hand-edit)
+|   |                         theme.css; see Section 2, never hand-edit)
 |   |-- App.tsx               root shell component
 |   |-- index.css             global Tailwind directives and CSS custom properties
 |   |-- main.tsx              Vite entry point (React root mount)
@@ -185,7 +185,7 @@ naming tokens must be used for UI classes.
 ### 9.6 Per-app directory inventory
 
 Current state of the repo's directories as surveyed on a given date. Format
-matches Section 2.2.1 in the static site repos -- a table of directory, current
+matches Section 2.2.1 of [`site-repo-standard.md`](site-repo-standard.md) -- a table of directory, current
 state, and notes. Updated here when the inventory changes materially.
 
 ### 9.7 Deprecated files and workflows
