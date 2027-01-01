@@ -16,6 +16,13 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Add a test that fails if a line on the sheet no longer matches the manifesto, and a script that rebuilds the PDF.
 - Correct the README: the locked `AutoCAD 10` wording is in the First Diagram article, not the manifesto.
 
+## 2027-01-01: The manifesto as one Markdown file
+
+- Add the full text of the manifesto as a Markdown download, to attach to an AI assistant. Link it from the manifesto page
+  and `llms.txt`.
+- Build it from the page with `scripts/build-manifesto-markdown.py`. A test fails if the two fall out of step or the file
+  leaves out a paragraph.
+
 ## 2026-12-31: Shared file checks use current sister-site versions
 
 - Compare `theme.css`, `app.js` and `mermaid-init.js` with the current Glee-fully and AskJamie versions in CI, not the
