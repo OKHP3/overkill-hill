@@ -107,6 +107,11 @@ twice. Pull request 420 runs it once and took 840 seconds on its first run.
 
 Each column is a single run, so a few seconds either way is normal.
 
-Do not move slow steps into a separate job that the required check merely
-`needs`. [GitHub reports a skipped job as "Success"](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks),
-so a failure there could let a merge through.
+The slow browser suites now run side by side in four groups, next to the static
+checks. The required check, "Validate site HTML, links, and structure", is a
+short last job that reads the result of each one and fails unless all of them
+succeeded.
+
+Keep `if: always()` on that last job, and keep it reading every result. A job
+that merely `needs` the others is skipped when one fails. [GitHub reports a skipped job as "Success"](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks),
+so a failure could let a merge through. `tests/test-ci-concurrency.py` checks both.
