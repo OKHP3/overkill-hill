@@ -245,7 +245,7 @@ class ReleasePackageTests(unittest.TestCase):
             "site-src/pages.json": json.dumps({"pages": [{"path": "index.html"}]}),
             "index.html": "<!doctype html><title>Release boundary fixture</title>" + "".join(
                 f'<img src="/{path}" alt="">' for path in accepted_murderbird_media()
-            ) + '<img src="/assets/img/library/used-library-fixture.webp" alt="">',
+            ) + '<img src="/assets/img/library/used-library-fixture.webp" alt=""><img src="/assets/img/webp/shared-name-fixture.webp" alt="">',
             "sitemap.xml": '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://overkillhill.com/</loc></url></urlset>',
             "feed.xml": '<?xml version="1.0" encoding="UTF-8"?><feed xmlns="http://www.w3.org/2005/Atom"><id>https://overkillhill.com/writings/</id></feed>\n',
             "assets/data/search-index.json": "{}",
@@ -260,6 +260,9 @@ class ReleasePackageTests(unittest.TestCase):
         paths["assets/murderbird/v2/masters/01-maker.png"] = "historical fixture"
         paths["assets/img/library/used-library-fixture.webp"] = "used fixture"
         paths["assets/img/library/unused-library-fixture.png"] = "unused fixture"
+        # Same filename in both folders; the page names only the webp/ copy.
+        paths["assets/img/webp/shared-name-fixture.webp"] = "served copy"
+        paths["assets/img/library/shared-name-fixture.webp"] = "archived copy"
         for relative, value in paths.items():
             target = source / relative
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -300,6 +303,8 @@ class ReleasePackageTests(unittest.TestCase):
             self.assertEqual(built.returncode, 0, built.stderr)
             self.assertTrue((output / used).is_file())
             self.assertFalse((output / unused).exists())
+            self.assertTrue((output / "assets/img/webp/shared-name-fixture.webp").is_file())
+            self.assertFalse((output / "assets/img/library/shared-name-fixture.webp").exists())
 
             shutil.copy2(source / unused, output / unused)
             rejected = self.verify(output, source)

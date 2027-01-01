@@ -93,7 +93,7 @@ WCAG failure.
 ## Where the CI time goes
 
 One validation run took 872 to 1,118 seconds across 25 publishing runs, with a
-median of 1,047. The job is stopped at 1,200 seconds, and each push to `main` ran it
+median of 1,047. The job was stopped at 1,200 seconds, and each push to `main` ran it
 twice. Pull request 420 runs it once and took 840 seconds on its first run.
 
 | Step | Before, seconds | After, seconds | What changed |
@@ -107,8 +107,9 @@ twice. Pull request 420 runs it once and took 840 seconds on its first run.
 
 Each column is a single run, so a few seconds either way is normal.
 
-The slow browser suites now run side by side in four groups, next to the static
-checks. The required check, "Validate site HTML, links, and structure", is a
+Those times are from the single job used until January 1, 2027. The slow browser
+suites now run side by side in four groups, next to the static checks. The first
+fully passing run took just under five minutes. The required check, "Validate site HTML, links, and structure", is a
 short last job that reads the result of each one and fails unless all of them
 succeeded.
 

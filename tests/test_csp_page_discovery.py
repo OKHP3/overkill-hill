@@ -471,6 +471,7 @@ class CspStructuredDataTests(unittest.TestCase):
             # An unknown type stays hashed, so a typo cannot hide a script.
             '<script type="application/ld+jsonx">three()</script>',
             '<script data-type="application/ld+json">four()</script>',
+            '<script type="module" type="application/ld+json">five()</script>',
         )
         self.assertEqual(csp.inline_script_hashes(data), set())
         self.assertEqual(len(csp.inline_script_hashes(data + "".join(runs))), len(runs))

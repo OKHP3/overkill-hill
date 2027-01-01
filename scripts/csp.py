@@ -46,7 +46,7 @@ META_RE = re.compile(
     re.IGNORECASE,
 )
 
-JSON_LD_TYPE_RE = re.compile(r"""\stype=(["\'])application/ld\+json\1""", re.IGNORECASE)
+SCRIPT_TYPE_RE = re.compile(r"""\stype\s*=\s*(["\']?)([^"\'\s>]*)\1""", re.IGNORECASE)
 
 
 def page_class(path: Path) -> str:
@@ -92,6 +92,12 @@ def sha256_source(value: str) -> str:
     return "'sha256-" + base64.b64encode(digest).decode("ascii") + "'"
 
 
+def is_json_ld(attributes: str) -> bool:
+    """Use the first type attribute, as a browser does when one is repeated."""
+    declared = SCRIPT_TYPE_RE.search(attributes)
+    return bool(declared) and declared.group(2).lower() == "application/ld+json"
+
+
 def inline_script_hashes(source: str) -> set[str]:
     """Hash every inline script a browser would run.
 
@@ -102,7 +108,7 @@ def inline_script_hashes(source: str) -> set[str]:
     return {
         sha256_source(match.group(2))
         for match in re.finditer(r"<script\b(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)</script>", source, re.I)
-        if match.group(2).strip() and not JSON_LD_TYPE_RE.search(match.group(1))
+        if match.group(2).strip() and not is_json_ld(match.group(1))
     }
 
 

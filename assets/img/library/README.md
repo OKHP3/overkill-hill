@@ -1,7 +1,7 @@
 # Brand image library
 
 Source renders, alternate crops and WebP conversions. Most of these files are an
-archive that no page uses. A few are live: eight when this was written on
+archive that no page uses. A few are live: seven when this was written on
 January 1, 2027.
 
 `scripts/build-release.py` publishes a library image only when a published page,

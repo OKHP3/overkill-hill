@@ -479,7 +479,8 @@ jobs:
           path: site-release
           include-hidden-files: true
           if-no-files-found: error
-          retention-days: 1
+          # Long enough to rerun one failed browser group later without rebuilding.
+          retention-days: 3
 
   browser:
     # These groups share nothing with each other, so they run side by side.

@@ -65,8 +65,10 @@ its destinations and behavior.
 
 ## Failure diagnosis
 
-- Validation failure: run the same commands from the `validate` job locally and
-  fix the reported file or generated artifact before retrying.
+- Validation failure: run the same commands from the failed `validate` or
+  `browser` job locally and fix the reported file or generated artifact before
+  retrying. "Re-run failed jobs" reuses the release artifact, which is kept for
+  three days. After that, rerun all jobs.
 - Pages failure: confirm the workflow has `pages: write` and `id-token: write`,
   then inspect the failed `upload-pages-artifact` or `deploy-pages` step.
 - Authentication failure: inspect the existing Git/GitHub session and report

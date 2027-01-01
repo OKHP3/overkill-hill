@@ -205,6 +205,11 @@ def is_library_file(relative: Path | PurePosixPath) -> bool:
     return PurePosixPath(relative.as_posix()).is_relative_to(LIBRARY)
 
 
+def library_reference(relative: Path | PurePosixPath) -> str:
+    """The path a page must name. A filename alone also matches assets/img/webp/."""
+    return f"img/library/{PurePosixPath(relative.as_posix()).relative_to(LIBRARY).as_posix()}"
+
+
 def shipped_text(output: Path) -> str:
     """Every packaged text file that can name an image, except the manifest."""
     return "\n".join(
@@ -224,7 +229,7 @@ def copy_named_library_images(source: Path, output: Path, archived: set[Path]) -
     for original in sorted(directory.rglob("*")):
         relative = original.relative_to(source)
         if (original.is_file() and original.suffix.lower() in STATIC_EXTENSIONS
-                and relative not in archived and original.name in text):
+                and relative not in archived and library_reference(relative) in text):
             copy_file(source, output, relative)
 
 
@@ -236,7 +241,8 @@ def verify_library_images(output: Path) -> None:
     if missing:
         fail("library images named by a page are missing from package: " + ", ".join(missing))
     directory = output / LIBRARY
-    unnamed = sorted(path.name for path in directory.rglob("*") if path.is_file() and path.name not in text)
+    unnamed = sorted(path.name for path in directory.rglob("*")
+                     if path.is_file() and library_reference(path.relative_to(output)) not in text)
     if unnamed:
         fail("library images no page uses entered release package: " + ", ".join(unnamed))
 
