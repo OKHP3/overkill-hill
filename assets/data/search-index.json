@@ -2128,7 +2128,7 @@
         "Mermaid 13",
         "35 Diagram Families",
         "Guides for People and Agents",
-        "People ask for this",
+        "What people asked for",
         "The host changes the result",
         "Check it where it will live",
         "Other tools do themes too",
@@ -2169,9 +2169,9 @@
       "url": "/projects/mermaid-theme-builder/#features",
       "title": "What the builder does — Mermaid Theme Builder | OverKill Hill P³™",
       "category": "Project",
-      "description": "Features What the builder does ⚡ Live Diagram Preview Every color change reflects instantly across multiple diagram types: flowchart, sequence, class, Gantt, and more. What you see is what you get.",
+      "description": "Features What the builder does ⚡ Live Diagram Preview Every color change reflects instantly across multiple diagram types: flowchart, sequence, class, Gantt, and more.",
       "headings": [],
-      "body": "Features What the builder does ⚡ Live Diagram Preview Every color change reflects instantly across multiple diagram types: flowchart, sequence, class, Gantt, and more. What you see is what you get. ⟳ Diagram Family Detection Automatically identifies your diagram type and applies family-appropriate transformations. Not all Mermaid families behave the same; the tool knows the difference. </> Multi-Format Export Export as a complete themeVariables block, a Markdown style bootstrap you paste before any diagram, or a model-specific LLM prompt scaffold. ◎ Prompt Scaffold Generator Generates LLM-ready prompt prefixes with your theme embedded. The scaffold aims to reduce styling rework. Check the generated diagram in your target renderer; follow-up edits may still be needed.",
+      "body": "Features What the builder does ⚡ Live Diagram Preview Every color change reflects instantly across multiple diagram types: flowchart, sequence, class, Gantt, and more. ⟳ Diagram Family Detection Automatically identifies your diagram type and applies family-appropriate transformations. Not all Mermaid families behave the same; the tool knows the difference. </> Multi-Format Export Export as a complete themeVariables block, a Markdown style bootstrap you paste before any diagram, or a model-specific LLM prompt scaffold. ◎ Prompt Scaffold Generator Generates LLM-ready prompt prefixes with your theme embedded. The scaffold aims to reduce styling rework. Check the generated diagram in your target renderer; follow-up edits may still be needed.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -2214,9 +2214,9 @@
       "url": "/projects/mermaid-theme-builder/#research",
       "title": "What the evidence shows — Mermaid Theme Builder | OverKill Hill P³™",
       "category": "Project",
-      "description": "Research What the evidence shows The need is easy to find in public. Whether this tool saves you time hasn't been measured. ◉ People ask for this Mermaid users have asked for a color picker , documented theme variables…",
+      "description": "Research What the evidence shows People have asked for this in public. Whether this tool saves you time hasn't been measured. ◉ What people asked for Mermaid users have asked for a color picker , documented theme…",
       "headings": [],
-      "body": "Research What the evidence shows The need is easy to find in public. Whether this tool saves you time hasn't been measured. ◉ People ask for this Mermaid users have asked for a color picker , documented theme variables , help with Gantt colors and more consistent theming . ◆ The host changes the result One GitHub user found a flowchart unreadable in dark mode because of its custom colors. ⊕ Check it where it will live Compare the preview with the target renderer and reuse the same theme in your next prompt or document. ◱ Other tools do themes too Some editors now save reusable Mermaid themes. This one is free, exports for each destination, and gives your agent the same theme. The First Diagram Is a Liar article compares two rounds of diagrams from several AI models.",
+      "body": "Research What the evidence shows People have asked for this in public. Whether this tool saves you time hasn't been measured. ◉ What people asked for Mermaid users have asked for a color picker , documented theme variables , clearer docs for Gantt colors and more consistent theming . ◆ The host changes the result In a 2022 GitHub discussion , users reported flowcharts that were hard to read in dark mode. One traced it to custom node colors. ⊕ Check it where it will live Compare the preview with the target renderer and reuse the same theme in your next prompt or document. ◱ Other tools do themes too Some editors now save reusable Mermaid themes. This one is free, exports for each destination, and gives your agent the same theme.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {

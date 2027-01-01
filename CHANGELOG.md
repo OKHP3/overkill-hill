@@ -11,6 +11,9 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   what hasn't been measured.
 - Drop an uncounted "3-5 follow-up prompts" and the claim that every behavior has a passing test. Call the article an
   article, not a research report.
+- Say what v0.14.0 lacks beside the installation examples: the drift check and the fix for harmful font names.
+- Match the app's own notes on which hosts apply theme variables and draw the Neo and Hand-Drawn looks. Drop two setup
+  times that nobody measured.
 
 ## 2026-12-31: Shared file checks use current sister-site versions
 

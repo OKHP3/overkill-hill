@@ -202,9 +202,9 @@ Path: `/projects/mermaid-theme-builder/`
 | `#what-it-is` | A governance workbench, not a diagram editor | Is/Is-Not grid — two-column comparison of what the tool is and isn't |
 | `#why-this-exists` | What you get here that you don't get from prompting an LLM | Why-grid — LLM prompting vs. MTB side-by-side |
 | `#since-v06` | What shipped from v0.7 to v0.17 | Preserve `#since-v03` on the section label for existing links. Eleven cards cover themes, publishing, accessibility, diagram families and guides. |
-| `#features` | What the builder does | Feature card grid — 16 cards covering all major capabilities |
+| `#features` | What the builder does | Feature card grid — 15 cards covering all major capabilities |
 | `#roadmap` | Where the build is going | Progress track, 16 entries: V0.1 to v0.17.0 Shipped, v0.17.x Style and Meaning active, Governance Profiles and v1.0 planned |
-| *(no ID — collapsibles block)* | User Guide / Palette Reference / FAQ | Three collapsible `<details>` sections: 6-step User Guide, 21-row Palette Reference variable table, FAQ with 11 Q&A pairs |
+| *(no ID — collapsibles block)* | User Guide / Palette Reference / FAQ | Three collapsible `<details>` sections: 5-step User Guide, 15-row Palette Reference variable table, FAQ with 11 Q&A pairs |
 | *(no ID — builder's note + dev update)* | *(closing)* | Builder's Note blockquote, Development Update (December 2026), BPMN for Mermaid sibling link, builder sign-off |
 
 ### Sidebar Widgets
