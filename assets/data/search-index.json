@@ -2085,13 +2085,13 @@
       "headings": [
         "About the project",
         "The Missing Layer",
-        "v0.16.1: Shipped Dec 2026",
+        "v0.17.0: Shipped Dec 2026",
         "A governance workbench, not a diagram editor",
         "What you get here that you don't get from prompting an LLM",
         "Who uses Mermaid Theme Builder",
         "Six community pain points MTB addresses",
-        "What shipped from v0.7 to v0.16",
-        "Hypothesis Validated",
+        "What shipped from v0.7 to v0.17",
+        "What the evidence shows",
         "What it's built on",
         "What the builder does",
         "How it fits the ecosystem",
@@ -2103,7 +2103,7 @@
         "Every prompt is a fresh roll of the dice",
         "Default styling = brand disconnection",
         "Not all diagram types style the same way",
-        "3–5 follow-up prompts just to fix styling",
+        "Follow-up prompts just to fix styling",
         "Prompting an LLM",
         "Mermaid Theme Builder",
         "Enterprise Architects",
@@ -2117,6 +2117,8 @@
         "Export fidelity",
         "Diagram-family limits",
         "AI-generated Mermaid drift",
+        "Separate style files",
+        "Classes named by role",
         "Mermaid 13 themes",
         "One stylesheet for a site",
         "Document Themes",
@@ -2126,8 +2128,8 @@
         "Mermaid 13",
         "35 Diagram Families",
         "Guides for People and Agents",
-        "98 sources analyzed",
-        "Pain is real and documented",
+        "What people asked for",
+        "The host changes the result",
         "Check it where it will live",
         "Other tools do themes too",
         "React 19 + Vite 8",
@@ -2161,15 +2163,15 @@
         "Useful subset, honestly scoped",
         "Need a Mermaid governance layer for your stack?"
       ],
-      "body": "Availability: Published project. Maturity: Release v0.16.1, December 2026. Evidence: Source description only. Delivery: unknown. overkillhill.com / projects / mermaid-theme-builder Mermaid Theme Builder A visual workbench for designing, previewing, and exporting Mermaid diagram themes. Release v0.16.1, December 2026. Operation unverified. Status and source Availability: Published project. Maturity: Release v0.16.1, December 2026. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-12-24). Community Tool Open Source ⤢ Launch Theme Builder Read Research Report View Source on GitHub About the project Visual governance for AI-generated Mermaid diagrams."
+      "body": "Availability: Published project. Maturity: Release v0.17.0, December 2026. Evidence: Source description only. Delivery: unknown. overkillhill.com / projects / mermaid-theme-builder Mermaid Theme Builder A visual workbench for designing, previewing, and exporting Mermaid diagram themes. Release v0.17.0, December 2026. Operation unverified. Status and source Availability: Published project. Maturity: Release v0.17.0, December 2026. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2027-01-01). Community Tool Open Source ⤢ Launch Theme Builder Read the Article View Source on GitHub About the project Visual governance for AI-generated Mermaid diagrams."
     },
     {
       "url": "/projects/mermaid-theme-builder/#features",
       "title": "What the builder does — Mermaid Theme Builder | OverKill Hill P³™",
       "category": "Project",
-      "description": "Features What the builder does ⚡ Live Diagram Preview Every color change reflects instantly across multiple diagram types: flowchart, sequence, class, Gantt, and more. What you see is what you get.",
+      "description": "Features What the builder does ⚡ Live Diagram Preview Every color change reflects instantly across multiple diagram types: flowchart, sequence, class, Gantt, and more.",
       "headings": [],
-      "body": "Features What the builder does ⚡ Live Diagram Preview Every color change reflects instantly across multiple diagram types: flowchart, sequence, class, Gantt, and more. What you see is what you get. ⟳ Diagram Family Detection Automatically identifies your diagram type and applies family-appropriate transformations. Not all Mermaid families behave the same; the tool knows the difference. </> Multi-Format Export Export as a complete themeVariables block, a Markdown style bootstrap you paste before any diagram, or a model-specific LLM prompt scaffold. ◎ Prompt Scaffold Generator Generates LLM-ready prompt prefixes with your theme embedded. The scaffold aims to reduce styling rework. Check the generated diagram in your target renderer; follow-up edits may still be needed.",
+      "body": "Features What the builder does ⚡ Live Diagram Preview Every color change reflects instantly across multiple diagram types: flowchart, sequence, class, Gantt, and more. ⟳ Diagram Family Detection Automatically identifies your diagram type and applies family-appropriate transformations. Not all Mermaid families behave the same; the tool knows the difference. </> Multi-Format Export Export as a complete themeVariables block, a Markdown style bootstrap you paste before any diagram, or a model-specific LLM prompt scaffold. ◎ Prompt Scaffold Generator Generates LLM-ready prompt prefixes with your theme embedded. The scaffold aims to reduce styling rework. Check the generated diagram in your target renderer; follow-up edits may still be needed.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -2187,7 +2189,7 @@
       "category": "Project",
       "description": "The Problem The Missing Layer 🎲 Every prompt is a fresh roll of the dice When ChatGPT, Claude, Copilot, or Gemini generate Mermaid diagrams, each prompt produces different colors, inconsistent styling, and no memory of…",
       "headings": [],
-      "body": "The Problem The Missing Layer 🎲 Every prompt is a fresh roll of the dice When ChatGPT, Claude, Copilot, or Gemini generate Mermaid diagrams, each prompt produces different colors, inconsistent styling, and no memory of what worked before. ◫ Default styling = brand disconnection Mermaid's default theme makes every AI-generated diagram look generic: no relationship to your brand system, your document style, or each other. ⚐ Not all diagram types style the same way Flowcharts, sequence diagrams, and class diagrams each expose different styling surfaces. What works for one may break another, and AI tools don't know the difference.",
+      "body": "The Problem The Missing Layer 🎲 Every prompt is a fresh roll of the dice When ChatGPT, Claude, Copilot, or Gemini generate Mermaid diagrams, each prompt produces different colors, inconsistent styling, and no memory of what worked before. ◫ Default styling = brand disconnection Mermaid's default theme makes every AI-generated diagram look generic: no relationship to your brand system, your document style, or each other. ⚐ Not all diagram types style the same way Flowcharts, sequence diagrams, and class diagrams each expose different styling surfaces. What works for one may break another, and AI tools don't know the difference. ↺ Follow-up prompts just to fix styling Correcting colors, fixing made-up theme variables and chasing consistency takes time away from the diagram itself.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -2201,20 +2203,20 @@
     },
     {
       "url": "/projects/mermaid-theme-builder/#release",
-      "title": "v0.16.1: Shipped Dec 2026 — Mermaid Theme Builder | OverKill Hill P³™",
+      "title": "v0.17.0: Shipped Dec 2026 — Mermaid Theme Builder | OverKill Hill P³™",
       "category": "Project",
-      "description": "Deployed app v0.16.1: Shipped Dec 2026 Version v0.16.1: shipped Dec 2026 Active Sprint v0.16.x Document Destinations License MIT: free always Runtime Browser-only · no server · no account Live Tool…",
+      "description": "Deployed app v0.17.0: Shipped Dec 2026 Version v0.17.0: shipped Dec 2026 Active Sprint v0.17.x Style and Meaning License MIT: free always Runtime Browser-only · no server · no account Live Tool…",
       "headings": [],
-      "body": "Deployed app v0.16.1: Shipped Dec 2026 Version v0.16.1: shipped Dec 2026 Active Sprint v0.16.x Document Destinations License MIT: free always Runtime Browser-only · no server · no account Live Tool okhp3.github.io/mermaid-theme-builder ↗ Source github.com/OKHP3/mermaid-theme-builder ↗ Mermaid.js 13.0.0 in the app; exported code works in 10 to 13",
+      "body": "Deployed app v0.17.0: Shipped Dec 2026 Version v0.17.0: shipped Dec 2026 Active Sprint v0.17.x Style and Meaning License MIT: free always Runtime Browser-only · no server · no account Live Tool okhp3.github.io/mermaid-theme-builder ↗ Source github.com/OKHP3/mermaid-theme-builder ↗ Mermaid.js 13.0.0 in the app; exported code works in 10 to 13",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
       "url": "/projects/mermaid-theme-builder/#research",
-      "title": "Hypothesis Validated — Mermaid Theme Builder | OverKill Hill P³™",
+      "title": "What the evidence shows — Mermaid Theme Builder | OverKill Hill P³™",
       "category": "Project",
-      "description": "Research Validation Hypothesis Validated Built against a validated research hypothesis, not shipped on a hunch. ◉ 98 sources analyzed GitHub issues, Stack Overflow threads, enterprise documentation, and community…",
+      "description": "Research What the evidence shows People have asked for this in public. Whether this tool saves you time hasn't been measured. ◉ What people asked for Mermaid users have asked for a color picker , documented theme…",
       "headings": [],
-      "body": "Research Validation Hypothesis Validated Built against a validated research hypothesis, not shipped on a hunch. ◉ 98 sources analyzed GitHub issues, Stack Overflow threads, enterprise documentation, and community forums, all pointing to the same gap in the Mermaid ecosystem. ◆ Pain is real and documented Users across every major LLM tool report the same struggle: Mermaid theming is inconsistent, renderer-dependent, and invisible to AI generation workflows. ⊕ Check it where it will live Compare the preview with the target renderer and reuse the same theme in your next prompt or document. ◱ Other tools do themes too Some editors now save reusable Mermaid themes. This one is free, exports for each destination, and gives your agent the same theme.",
+      "body": "Research What the evidence shows People have asked for this in public. Whether this tool saves you time hasn't been measured. ◉ What people asked for Mermaid users have asked for a color picker , documented theme variables , clearer docs for Gantt colors and more consistent theming . ◆ The host changes the result In a 2022 GitHub discussion , users reported flowcharts that were hard to read in dark mode. One traced it to custom node colors. ⊕ Check it where it will live Compare the preview with the target renderer and reuse the same theme in your next prompt or document. ◱ Other tools do themes too Some editors now save reusable Mermaid themes. This one is free, exports for each destination, and gives your agent the same theme.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -2228,11 +2230,11 @@
     },
     {
       "url": "/projects/mermaid-theme-builder/#since-v06",
-      "title": "What shipped from v0.7 to v0.16 — Mermaid Theme Builder | OverKill Hill P³™",
+      "title": "What shipped from v0.7 to v0.17 — Mermaid Theme Builder | OverKill Hill P³™",
       "category": "Project",
-      "description": "Since August 2026 (v0.6.1) What shipped from v0.7 to v0.16 ▤ Mermaid 13 themes Compare 34 themeable diagram types in Compose. Apply keeps the title, layout and curve settings you wrote.",
+      "description": "Since August 2026 (v0.6.1) What shipped from v0.7 to v0.17 ◧ Separate style files Split a diagram into a content file and a style file in Extract. Edit the colors visually, compare the two versions, then rejoin them.",
       "headings": [],
-      "body": "Since August 2026 (v0.6.1) What shipped from v0.7 to v0.16 ▤ Mermaid 13 themes Compare 34 themeable diagram types in Compose. Apply keeps the title, layout and curve settings you wrote. Choose a destination to see its export in the preview and diff. The default export targets Mermaid 10 through 13. ◐ One stylesheet for a site Export a page theme as CSS for Mermaid 13. Set a dark theme for readers who prefer it, or use the switch already on your site. For a single figure, download SVG or PNG with the theme background and font. ▤ Document Themes Paste a whole Markdown document. The builder finds every Mermaid block, previews each one before and after, and saves the document with the changes you choose. Prose, existing settings, and skipped diagrams stay as they were.",
+      "body": "Since August 2026 (v0.6.1) What shipped from v0.7 to v0.17 ◧ Separate style files Split a diagram into a content file and a style file in Extract. Edit the colors visually, compare the two versions, then rejoin them. ◆ Classes named by role A class now says what a step is, such as decision or external . Apply also themes a diagram inside another diagram. ▤ Mermaid 13 themes Compare 34 themeable diagram types in Compose. Apply keeps the title, layout and curve settings you wrote. Choose a destination to see its export in the preview and diff. The default export targets Mermaid 10 through 13. ◐ One stylesheet for a site Export a page theme as CSS for Mermaid 13. Set a dark theme for readers who prefer it, or use the switch already on your site.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
