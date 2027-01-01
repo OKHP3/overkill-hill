@@ -31,6 +31,9 @@ python3 scripts/build-search-index.py --check # search-index freshness + orphan 
 
 If you change content, run `python3 scripts/build-search-index.py` (without `--check`) to rebuild the search index. English pages are generated from `site-src/`, so edit the source there and run `python3 scripts/build-site.py` to rebuild the HTML. See `README.md` → "Build / maintenance scripts" for the full list.
 
+## Changelog
+Don't edit `CHANGELOG.md` directly. Add a short note in `docs/changes/`; its `README.md` shows the format.
+
 ## Maintainer
 Jamie Hill / OverKill Hill P³™  
 contact@overkillhill.com
