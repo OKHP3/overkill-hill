@@ -3,8 +3,8 @@
 `assets/css/theme.css` had drifted into three versions since commit `0ee6bc8`. This record lists the differences and
 what was done with each, as `docs/adr/0001-shared-runtime-compatibility.md` and the 2026-10-13 handoff ask.
 
-**Scope:** `theme.css` only. `app.js` and `mermaid-init.js` still differ between the sites. The CI pins in
-`validate.yml` and the release record are unchanged, and changing them needs separate owner approval.
+**Scope:** `theme.css` only. The CI pins in `validate.yml` did not move with this work. They moved later, together with
+`app.js` and `mermaid-init.js`, in [the 2026-12-31 release record](foundation-release-2026-12-31.md).
 
 **Compared revisions:** Glee-fully Tools `8711b92`, AskJamie `7f3cb33`, and OverKill Hill `main` plus the token block.
 

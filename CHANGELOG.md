@@ -2,6 +2,11 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2026-12-31: Shared file checks use current sister-site versions
+
+- Compare `theme.css`, `app.js` and `mermaid-init.js` with the current Glee-fully and AskJamie versions in CI, not the
+  ones from September. The commits are listed in `docs/audit/foundation-release-2026-12-31.md`. No page changed.
+
 ## 2026-12-31: One copy of the skill promotion package
 
 - Remove the root `skills/` folder. Its nine files were identical to `.agents/skills/okhp3-skill-promotion/`, which stays.

@@ -28,9 +28,9 @@ jobs:
     # Cancel obsolete PR validation only. Caller names separate reusable runs;
     # push/dispatch run IDs keep retries from canceling another release.
     env:
-      THEME_CONTROL_OKH_REVISION: 0ee6bc875a183ca2e065448d01fe97da62fc1ff7
-      THEME_CONTROL_GLEE_REVISION: f5689fe4852b72e5d584db9d8f87cac9121b87c4
-      THEME_CONTROL_ASKJAMIE_REVISION: e800d4aebf0dc2543c5ced295ec78d10ba192473
+      THEME_CONTROL_OKH_REVISION: b0108fe938146285734b7018fee8e1a5190f1f90
+      THEME_CONTROL_GLEE_REVISION: edd0daf7021d6e9059260461f68eae67727005c9
+      THEME_CONTROL_ASKJAMIE_REVISION: 99722f27c4c240ae3c747bef0502acfc8cf50750
       THEME_CONTROL_CONTRACT_REVISION: 1817cc0498f5c64401c75a1f140f6dd382d137c9
     concurrency:
       group: site-validation-${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
@@ -533,9 +533,9 @@ jobs:
       - name: Run shared theme-control regressions
         env:
           THEME_CONTROL_SITES: >-
-            [{"name":"OKH","root":".","revision":"0ee6bc875a183ca2e065448d01fe97da62fc1ff7"},
-            {"name":"Glee","root":".ci/theme-sites/glee-fullytools","revision":"f5689fe4852b72e5d584db9d8f87cac9121b87c4"},
-            {"name":"AskJamie","root":".ci/theme-sites/askjamie","revision":"e800d4aebf0dc2543c5ced295ec78d10ba192473"}]
+            [{"name":"OKH","root":".","revision":"b0108fe938146285734b7018fee8e1a5190f1f90"},
+            {"name":"Glee","root":".ci/theme-sites/glee-fullytools","revision":"edd0daf7021d6e9059260461f68eae67727005c9"},
+            {"name":"AskJamie","root":".ci/theme-sites/askjamie","revision":"99722f27c4c240ae3c747bef0502acfc8cf50750"}]
         run: |
           git fetch --no-tags --depth=1 origin "$THEME_CONTROL_CONTRACT_REVISION"
           npm run test:theme-controls
