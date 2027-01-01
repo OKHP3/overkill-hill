@@ -7,6 +7,14 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Compare `theme.css`, `app.js` and `mermaid-init.js` with the current Glee-fully and AskJamie versions in CI, not the
   ones from September. The commits are listed in `docs/audit/foundation-release-2026-12-31.md`. No page changed.
 
+## 2027-01-01: Smaller published site, shorter security policy, faster checks
+
+- Publish an image from `assets/img/library/` only when a page names it. The published site drops from 203 MB to 72 MB.
+  Nothing is deleted from the repository, and no page changes.
+- Stop hashing structured data in the security policy, because browsers never run it. Standard pages go from 38 script
+  hashes to 7, and editing one article's structured data no longer changes every page.
+- Run the slow browser checks side by side. The required check keeps its name and passes only when every group passes.
+
 ## 2026-12-31: One copy of the skill promotion package
 
 - Remove the root `skills/` folder. Its nine files were identical to `.agents/skills/okhp3-skill-promotion/`, which stays.

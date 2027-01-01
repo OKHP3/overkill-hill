@@ -46,6 +46,8 @@ META_RE = re.compile(
     re.IGNORECASE,
 )
 
+JSON_LD_TYPE_RE = re.compile(r"""\stype=(["\'])application/ld\+json\1""", re.IGNORECASE)
+
 
 def page_class(path: Path) -> str:
     rel = path.relative_to(ROOT).as_posix()
@@ -90,13 +92,23 @@ def sha256_source(value: str) -> str:
     return "'sha256-" + base64.b64encode(digest).decode("ascii") + "'"
 
 
+def inline_script_hashes(source: str) -> set[str]:
+    """Hash every inline script a browser would run.
+
+    JSON-LD is skipped. Browsers treat it as data and never run it, so CSP does
+    not apply to it, and hashing it rewrote the policy on every page whenever
+    one article's structured data changed. Any other type is still hashed.
+    """
+    return {
+        sha256_source(match.group(2))
+        for match in re.finditer(r"<script\b(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)</script>", source, re.I)
+        if match.group(2).strip() and not JSON_LD_TYPE_RE.search(match.group(1))
+    }
+
+
 def inline_sources(path: Path) -> tuple[set[str], set[str]]:
     source = read_page_source(path)
-    script_hashes = {
-        sha256_source(match.group(1))
-        for match in re.finditer(r"<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)</script>", source, re.I)
-        if match.group(1).strip()
-    }
+    script_hashes = inline_script_hashes(source)
     style_attr_hashes = {
         sha256_source(html.unescape(match.group(2)))
         for match in re.finditer(r'\bstyle=(["\'])(.*?)\1', source, re.I)

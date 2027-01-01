@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import sys
 from pathlib import Path, PurePosixPath
@@ -26,6 +27,10 @@ from public_page_boundary import is_public_page_path, iter_public_html_files
 
 
 ROOT = Path(__file__).resolve().parents[1]
+# The brand image library is an on-disk archive. Only the images that a shipped
+# page, stylesheet, script or data file names are published from it.
+LIBRARY = PurePosixPath("assets/img/library")
+REFERENCE_EXTENSIONS = {".css", ".html", ".js", ".json", ".mjs", ".svg", ".txt", ".webmanifest", ".xml"}
 MANIFEST_RELATIVE = "assets/audit/release-manifest.json"
 ARCHIVE_POLICY = "config/murderbird-source-archive.json"
 ROOT_FILES = (
@@ -191,9 +196,49 @@ def copy_runtime_assets(source: Path, output: Path, archived: set[Path]) -> None
                 continue
             if extensions is not None and original.suffix.lower() not in extensions:
                 continue
-            if relative in archived:
+            if relative in archived or is_library_file(relative):
                 continue
             copy_file(source, output, relative)
+
+
+def is_library_file(relative: Path | PurePosixPath) -> bool:
+    return PurePosixPath(relative.as_posix()).is_relative_to(LIBRARY)
+
+
+def shipped_text(output: Path) -> str:
+    """Every packaged text file that can name an image, except the manifest."""
+    return "\n".join(
+        path.read_text(encoding="utf-8", errors="replace")
+        for path in sorted(output.rglob("*"))
+        if path.is_file() and path.suffix.lower() in REFERENCE_EXTENSIONS
+        and path.relative_to(output).as_posix() != MANIFEST_RELATIVE
+    )
+
+
+def copy_named_library_images(source: Path, output: Path, archived: set[Path]) -> None:
+    """Publish a library image only when something already packaged names it."""
+    directory = source / LIBRARY
+    if not directory.is_dir():
+        return
+    text = shipped_text(output)
+    for original in sorted(directory.rglob("*")):
+        relative = original.relative_to(source)
+        if (original.is_file() and original.suffix.lower() in STATIC_EXTENSIONS
+                and relative not in archived and original.name in text):
+            copy_file(source, output, relative)
+
+
+def verify_library_images(output: Path) -> None:
+    """The package holds each library image it names, and no others."""
+    text = shipped_text(output)
+    named = set(re.findall(r"assets/img/library/([\w./-]+\.(?:avif|gif|ico|jpe?g|png|svg|webp))", text, re.IGNORECASE))
+    missing = sorted(name for name in named if not (output / LIBRARY / name).is_file())
+    if missing:
+        fail("library images named by a page are missing from package: " + ", ".join(missing))
+    directory = output / LIBRARY
+    unnamed = sorted(path.name for path in directory.rglob("*") if path.is_file() and path.name not in text)
+    if unnamed:
+        fail("library images no page uses entered release package: " + ", ".join(unnamed))
 
 
 def is_private_download_archive(relative: Path | PurePosixPath) -> bool:
@@ -232,6 +277,7 @@ def verify_package(output: Path, pages: list[Path], archived: set[Path]) -> None
         relative = path.relative_to(output)
         if is_private_download_archive(relative):
             fail(f"private download archive entered release package: {relative.as_posix()}")
+    verify_library_images(output)
 
     try:
         sitemap = ElementTree.parse(output / "sitemap.xml")
@@ -288,6 +334,7 @@ def build(source: Path, output: Path, commit: str) -> None:
     for root_file in ROOT_FILES:
         copy_file(source, output, Path(root_file))
     copy_runtime_assets(source, output, archived)
+    copy_named_library_images(source, output, archived)
     verify_package(output, pages, archived)
     write_manifest(output, commit)
     print(f"Built allowlisted release: {len(pages)} HTML pages, {sum(1 for path in output.rglob('*') if path.is_file())} files")

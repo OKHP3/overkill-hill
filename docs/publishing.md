@@ -15,6 +15,8 @@ validation checks that committed HTML, search data, and universe output are
 current. It then builds an allowlisted `site-release` artifact named
 `validated-site-<commit-sha>-<run-id>-<producer-attempt>` and exports its exact
 name as the reusable workflow output `release_artifact_name`.
+From `assets/img/library/`, the artifact takes only the images that a packaged
+page, stylesheet, script or data file names.
 The deploy job requires that output, downloads the named artifact, and verifies
 its commit identity and recorded file hashes and byte lengths with
 `scripts/build-release.py --verify` before uploading it to Pages. Schema 3
