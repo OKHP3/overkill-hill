@@ -19,7 +19,7 @@
 
 <div class="hero-ctas">
 <a class="btn btn-primary" href="https://okhp3.github.io/mermaid-theme-builder/#compose" rel="noopener noreferrer" target="_blank">⤢ Launch Theme Builder</a>
-<a class="btn btn-quiet" href="/writings/first-diagram-is-a-liar/">Read Research Report</a>
+<a class="btn btn-quiet" href="/writings/first-diagram-is-a-liar/">Read the Article</a>
 <a class="btn btn-quiet" href="https://github.com/OKHP3/mermaid-theme-builder" rel="noopener noreferrer" target="_blank">View Source on GitHub</a>
 </div>
 </div></section>
@@ -64,8 +64,8 @@
 <div class="feature-item">
 <div aria-hidden="true" class="feature-icon">↺</div>
 <div>
-<h3>3–5 follow-up prompts just to fix styling</h3>
-<p>Users routinely spend more time correcting colors, fixing syntax errors from hallucinated theme variables, and chasing consistency than on actual diagram content.</p>
+<h3>Follow-up prompts just to fix styling</h3>
+<p>Correcting colors, fixing made-up theme variables and chasing consistency takes time away from the diagram itself.</p>
 </div>
 </div>
 </div>
@@ -125,15 +125,15 @@
 <!-- CURRENT RELEASE SNAPSHOT ───────────────────────── -->
 <div class="content-block card" data-search-index="" id="release">
 <div class="section-label">Deployed app</div>
-<h2>v0.16.1: Shipped Dec 2026</h2>
+<h2>v0.17.0: Shipped Dec 2026</h2>
 <div class="meta-row" style="margin-bottom:0;">
 <div class="meta-item">
 <span class="meta-key">Version</span>
-<span class="meta-val"><span class="status-dot"></span>v0.16.1: shipped Dec 2026</span>
+<span class="meta-val"><span class="status-dot"></span>v0.17.0: shipped Dec 2026</span>
 </div>
 <div class="meta-item">
 <span class="meta-key">Active Sprint</span>
-<span class="meta-val">v0.16.x Document Destinations</span>
+<span class="meta-val">v0.17.x Style and Meaning</span>
 </div>
 <div class="meta-item">
 <span class="meta-key">License</span>
@@ -307,8 +307,22 @@
 <!-- WHAT CHANGED SINCE v0.6 ─────────────────────── -->
 <div class="content-block" data-search-index="" id="since-v06">
 <div class="section-label" id="since-v03">Since August 2026 (v0.6.1)</div>
-<h2>What shipped from v0.7 to v0.16</h2>
+<h2>What shipped from v0.7 to v0.17</h2>
 <div class="feature-grid">
+<div class="feature-item">
+<div aria-hidden="true" class="feature-icon">◧</div>
+<div>
+<h3>Separate style files</h3>
+<p>Split a diagram into a content file and a style file in Extract. Edit the colors visually, compare the two versions, then rejoin them.</p>
+</div>
+</div>
+<div class="feature-item">
+<div aria-hidden="true" class="feature-icon">◆</div>
+<div>
+<h3>Classes named by role</h3>
+<p>A class now says what a step is, such as <code>decision</code> or <code>external</code>. Apply also themes a diagram inside another diagram.</p>
+</div>
+</div>
 <div class="feature-item">
 <div aria-hidden="true" class="feature-icon">▤</div>
 <div>
@@ -376,22 +390,22 @@
 </div>
 <!-- RESEARCH VALIDATION ─────────────────────────────── -->
 <div class="content-block card" data-search-index="" id="research">
-<div class="section-label">Research Validation</div>
-<h2>Hypothesis Validated</h2>
-<p style="font-size:0.9rem;color:var(--color-muted);line-height:1.7;margin-bottom:1.25rem;">Built against a validated research hypothesis, not shipped on a hunch.</p>
+<div class="section-label">Research</div>
+<h2>What the evidence shows</h2>
+<p style="font-size:0.9rem;color:var(--color-muted);line-height:1.7;margin-bottom:1.25rem;">People have asked for this in public. Whether this tool saves you time hasn't been measured.</p>
 <div class="feature-grid" style="margin-top:0;margin-bottom:1.25rem;">
 <div class="feature-item">
 <div aria-hidden="true" class="feature-icon">◉</div>
 <div>
-<h3>98 sources analyzed</h3>
-<p>GitHub issues, Stack Overflow threads, enterprise documentation, and community forums, all pointing to the same gap in the Mermaid ecosystem.</p>
+<h3>What people asked for</h3>
+<p>Mermaid users have asked for <a href="https://github.com/mermaid-js/mermaid/issues/4987" rel="noopener noreferrer" target="_blank">a color picker</a>, <a href="https://github.com/mermaid-js/mermaid/issues/4931" rel="noopener noreferrer" target="_blank">documented theme variables</a>, <a href="https://github.com/mermaid-js/mermaid/issues/5915" rel="noopener noreferrer" target="_blank">clearer docs for Gantt colors</a> and <a href="https://github.com/mermaid-js/mermaid/issues/7340" rel="noopener noreferrer" target="_blank">more consistent theming</a>.</p>
 </div>
 </div>
 <div class="feature-item">
 <div aria-hidden="true" class="feature-icon">◆</div>
 <div>
-<h3>Pain is real and documented</h3>
-<p>Users across every major LLM tool report the same struggle: Mermaid theming is inconsistent, renderer-dependent, and invisible to AI generation workflows.</p>
+<h3>The host changes the result</h3>
+<p>In a 2022 <a href="https://github.com/orgs/community/discussions/35733" rel="noopener noreferrer" target="_blank">GitHub discussion</a>, users reported flowcharts that were hard to read in dark mode. One traced it to custom node colors.</p>
 </div>
 </div>
 <div class="feature-item">
@@ -410,7 +424,7 @@
 </div>
 </div>
 <div class="why-note">
-                The full research and validation methodology is documented in the <a href="/writings/first-diagram-is-a-liar/" style="color:var(--color-link-hover);">First Diagram Is a Liar</a> article series, including 9 rounds of comparative AI testing across ChatGPT, Claude, Copilot, Gemini, Notion, Replit, and Perplexity.
+                The <a href="/writings/first-diagram-is-a-liar/" style="color:var(--color-link-hover);">First Diagram Is a Liar</a> article compares two rounds of diagrams from several AI models. It was an exploratory exercise, not a controlled benchmark, and it didn't test this tool.
               </div>
 </div>
 <!-- TECHNICAL HIGHLIGHTS ────────────────────────────── -->
@@ -450,7 +464,7 @@
 <div aria-hidden="true" class="feature-icon">◱</div>
 <div>
 <h3>Playwright e2e Tests</h3>
-<p>End-to-end test coverage for export integrity, renderer profiles, and diagram family classification. Every claimed behavior is a passing test, not a documented assumption.</p>
+<p>End-to-end test coverage for export integrity, renderer profiles, and diagram family classification. The tests run on every pull request and every push to main.</p>
 </div>
 </div>
 <div class="feature-item">
@@ -471,7 +485,7 @@
 <div aria-hidden="true" class="feature-icon">⚡</div>
 <div>
 <h3>Live Diagram Preview</h3>
-<p>Every color change reflects instantly across multiple diagram types: flowchart, sequence, class, Gantt, and more. What you see is what you get.</p>
+<p>Every color change reflects instantly across multiple diagram types: flowchart, sequence, class, Gantt, and more.</p>
 </div>
 </div>
 <div class="feature-item">
@@ -666,9 +680,9 @@
 <h2>Why renderer-aware output matters</h2>
 <p style="font-size:0.9rem;color:var(--color-muted);line-height:1.7;">Mermaid.js can render a diagram that GitHub Markdown, Notion, or Obsidian cannot. The same <code>themeVariables</code> object that works perfectly in a browser may fail silently, or break layout, in a hosted renderer.</p>
 <ul style="font-size:0.875rem;color:var(--color-muted);line-height:1.7;margin:0.75rem 0 1rem;padding-left:1.25rem;">
-<li>GitHub, GitLab, and Obsidian apply theme variables. Notion, Confluence, and Microsoft Loop apply only some of them.</li>
+<li>GitHub and GitLab apply theme variables. Obsidian, Notion, Confluence, and Microsoft Loop apply only some of them.</li>
 <li>Custom CSS overrides work in the browser but are ignored by GitHub, GitLab, Notion, and Confluence.</li>
-<li>Hosts pin their own Mermaid version. Most of them do not draw the Hand-Drawn look, and Neo only in part.</li>
+<li>Hosts choose their own Mermaid version. Support for the Neo and Hand-Drawn looks is unknown on several of them.</li>
 <li>Newer diagram families need a newer Mermaid.js than some hosts run. MTB names the version that each type needs.</li>
 <li>Mermaid.js version pinning varies by host, so the same code behaves differently in GitHub vs. Obsidian vs. Confluence.</li>
 </ul>
@@ -693,7 +707,7 @@
 </ul>
 <p>Review the exported diagram in its destination before publishing.</p>
 <h3 style="margin-top:1rem;">Install in your AI coding assistant</h3>
-<p>For the current engine, see the <a href="https://github.com/OKHP3/mermaid-theme-builder/tree/8ed5a179aa0c874b305dfee2118fd0c96f466f3f/skills/okhp3-mermaid-theme-builder" rel="noopener noreferrer" target="_blank">v0.16.1 skill source</a>. It includes <code>check-drift.mjs</code> to find diagrams that lost the team theme. The installation examples below use the earlier, reviewed <code>v0.14.0</code> tag and verify commit <code>da276bd584b0fe1e99a8a9ed3e8af56696fa4ec4</code>. Each example starts from a project root, stages the package in a temporary directory, refuses to overwrite an existing destination, and copies the complete <code>okhp3-mermaid-theme-builder/</code> directory with its <code>SKILL.md</code>, <code>assets/</code>, <code>references/</code>, <code>scripts/</code>, and <code>tests/</code>.</p>
+<p>For the current engine, see the <a href="https://github.com/OKHP3/mermaid-theme-builder/tree/aaeac73280576c7ff7d873939da324177eca2a36/skills/okhp3-mermaid-theme-builder" rel="noopener noreferrer" target="_blank">v0.17.0 skill source</a>. It includes <code>check-drift.mjs</code> to find diagrams that lost the team theme. The installation examples below use <code>v0.14.0</code>, the newest tag. It lacks the drift check and the v0.17.0 fix for harmful font names, so use it only with themes you trust. The examples verify commit <code>da276bd584b0fe1e99a8a9ed3e8af56696fa4ec4</code>. Each example starts from a project root, stages the package in a temporary directory, refuses to overwrite an existing destination, and copies the complete <code>okhp3-mermaid-theme-builder/</code> directory with its <code>SKILL.md</code>, <code>assets/</code>, <code>references/</code>, <code>scripts/</code>, and <code>tests/</code>.</p>
 <p><strong>Shell:</strong> Bash/POSIX shell. On Windows, run these examples in Git Bash or WSL, not PowerShell.</p>
 <p><strong>Claude Code</strong></p>
 <pre style="background:color-mix(in srgb, var(--color-bg) 30%, transparent);border:1px solid var(--color-border-subtle);border-radius:6px;padding:0.75rem 1rem;font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--color-muted);overflow-x:auto;margin:0.4rem 0 0.9rem;"># Run from a fresh project root. Re-running refuses to overwrite the destination.
@@ -892,10 +906,20 @@ cp -R "$package" .github/skills/okhp3-mermaid-theme-builder</pre>
 </div>
 </li>
 <li class="progress-phase">
+<span class="progress-marker progress-marker--done">✓</span>
+<div class="progress-phase-content">
+<div class="progress-phase-title">
+ v0.17.0: Style and Meaning
+ <span class="phase-pill phase-pill--shipped">Shipped</span>
+</div>
+<p class="progress-phase-desc">Classes named by role, separate content and style files, and a visual guide you can open from Reference.</p>
+</div>
+</li>
+<li class="progress-phase">
 <span class="progress-marker progress-marker--active">▶</span>
 <div class="progress-phase-content">
 <div class="progress-phase-title">
- v0.16.x: Document Destinations
+ v0.17.x: Style and Meaning
  <span class="phase-pill phase-pill--active">Active</span>
 </div>
 <p class="progress-phase-desc">Check the output in the places where people publish, and learn whether authors need fewer correction prompts.</p>
@@ -943,7 +967,7 @@ cp -R "$package" .github/skills/okhp3-mermaid-theme-builder</pre>
 </summary>
 <div class="collapsible-body">
 <p style="font-size:0.875rem;color:var(--color-muted);margin-bottom:0.75rem;">
-                    Get from zero to a custom Mermaid theme in under five minutes.
+                    Get from zero to a custom Mermaid theme.
                   </p>
 <ol class="guide-steps">
 <li class="guide-step">
@@ -984,7 +1008,7 @@ cp -R "$package" .github/skills/okhp3-mermaid-theme-builder</pre>
 </ol>
 <div class="guide-tier-note">
 <strong>Tier 1 users:</strong> Go straight to the tool. It's self-evident.<br/>
-<strong>Tier 2 users:</strong> Follow steps 1–5. Total time: ~3 minutes.
+<strong>Tier 2 users:</strong> Follow steps 1–5.
                   </div>
 </div>
 </details>
@@ -1103,7 +1127,7 @@ cp -R "$package" .github/skills/okhp3-mermaid-theme-builder</pre>
 <div class="builder-note" style="border-color: color-mix(in srgb, var(--color-accent) 35%, transparent);">
 <div class="section-label">Development Update: Dec 2026</div>
 <blockquote>
-<p>With v0.16.1, try a diagram that already has a title and a layout. Choose a theme, select your publishing destination, and open the diff. Your settings should survive the change.</p>
+<p>With v0.17.0, open Extract and split a styled diagram into content and style. Change one color, then rejoin the pair. The steps and arrows should be the same as before.</p>
 <p>For a Markdown file, pick the destination, preview each diagram and choose which changes to keep. For a whole site running Mermaid 13, export a page theme from Compose.</p>
 </blockquote>
 <p class="builder-sig">December 2026 · OverKill Hill P³</p>
@@ -1116,11 +1140,11 @@ cp -R "$package" .github/skills/okhp3-mermaid-theme-builder</pre>
 <details class="project-record"><summary>Project details</summary><div class="meta-row">
 <div class="meta-item">
 <span class="meta-key">Status</span>
-<span class="meta-val"><span class="status-dot"></span>v0.16.1 Shipped</span>
+<span class="meta-val"><span class="status-dot"></span>v0.17.0 Shipped</span>
 </div>
 <div class="meta-item">
 <span class="meta-key">Build Phase</span>
-<span class="meta-val">v0.16.x Document Destinations</span>
+<span class="meta-val">v0.17.x Style and Meaning</span>
 </div>
 <div class="meta-item">
 <span class="meta-key">License</span>
@@ -1188,7 +1212,7 @@ cp -R "$package" .github/skills/okhp3-mermaid-theme-builder</pre>
 <li><a href="#why-this-exists">Why This Exists</a></li>
 <li><a href="#personas">Built For</a></li>
 <li><a href="#where-this-helps">Where It Helps</a></li>
-<li><a href="#research">Research Validation</a></li>
+<li><a href="#research">Research</a></li>
 <li><a href="#features">Features</a></li>
 <li><a href="#stack">Tech Stack</a></li>
 <li><a href="#roadmap">Roadmap</a></li>
