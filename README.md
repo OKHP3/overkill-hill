@@ -143,6 +143,7 @@ The main folders and files:
 ├── index.html, 404.html, ...        Published pages, generated from site-src/
 ├── about/ contact/ legal/ manifesto/ universe/ search/ vault/
 ├── capability-transition/           What replaced the retired Custom GPTs
+├── one-process/                     Fixed-price process mapping offer, with a made-up sample
 ├── prompt-forge/                    The Prompt Forge
 ├── found-ry/                        Notice that the page moved to /projects/found-ry/
 ├── skillz-forge/                    Skillz Forge, with skillz-shield/ inside
