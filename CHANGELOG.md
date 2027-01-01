@@ -9,6 +9,13 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   session, down from 882. The rules are unchanged.
 - Add the Abrahamic Reference Engine to the shared-rules table, and fill in the AskJamie FoundRy row. No page changed.
 
+## 2027-01-01: The manifesto on one page
+
+- Add the theatrical cut of the manifesto, a one-page PDF with the twelve principles in the page's own words, and link it
+  from the start of the principles.
+- Add a test that fails if a line on the sheet no longer matches the manifesto, and a script that rebuilds the PDF.
+- Correct the README: the locked `AutoCAD 10` wording is in the First Diagram article, not the manifesto.
+
 ## 2027-01-01: Readable dark mode on Glee-fully
 
 - Fix the shared stylesheet for Glee-fully pages in dark mode. A light page background had stayed behind light text, so
