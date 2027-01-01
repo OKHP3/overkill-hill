@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- ========================================
+       METADATA: Core Document & Character Set
+       ======================================== -->
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="strict-origin-when-cross-origin" name="referrer"/><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-2NPQY0ewseycVRsC+HHUhYLy0axbXFwhzfvpOSU+nIw=' 'sha256-3Cackdtp7Do2OrDkhZ8HQxibdFsvQhw0sUCB/9aSLkI=' 'sha256-3e+uz8JyUVREayOofGtT7xzNexRt5TCg6RldkSFGZwk=' 'sha256-4rs1GhG4jH6g9YTwg6mvRmmHv7bjyUH7GvZnMekLv8k=' 'sha256-5zoTvMYhq4W21HfXLARBsu3xrPV9/TmLgyEVBwN8Lws=' 'sha256-6qQFrumK+MBJP2jBD5/c2oyyWQl9kmfvYhkrAHbwAQI=' 'sha256-7//FvIo12Na/Gl24V5LF1JFIQrbnz6eFUWZuNysAJ98=' 'sha256-7xDjo2X53t3p3w5O/66XkJRrLrYP4BolkoKOjhBaQ18=' 'sha256-8WvBwG1H+RgyK7+Dxi0fEuD4eJpaxf18NUEDkYCxcwg=' 'sha256-9+gDIB/FoOZbtN1NX7WLQUlPsi9h3u6HN1J0LVyv/44=' 'sha256-AA2PW7k11qt91Zc8yW1+ZfayiKhkDFCQsf15o1P30IQ=' 'sha256-AoOtS/Oy98lq33Bzi2Ql2ULsxM3fbrxb09xvuAGMkWw=' 'sha256-G+DxQyXs++4whuyvITyH7TzJYe2wrbVhiJd3bptL9tA=' 'sha256-HrbWrEf59iQsdL74Limvgw9V+hKATKJsmYeu2n8k3cs=' 'sha256-IV7/rv93zL3nxJ2m/rrFdQRyIwMWzsl2WAxs3eMRnxo=' 'sha256-JSwcPjWGXDAYaTZGfCB+6cpd0/AW82XCWneB7fLvyJo=' 'sha256-KPE5ui6CfQFY1vcShV5JQqG/wFuo8fkRFVxhoOlZo8A=' 'sha256-MeFc1OBrUnHhSWGybWiv3K9SoMc8Yylep3SY/tuq16U=' 'sha256-SJqd3VF24drm18hb24VjucUORCbEW3/fr+XY4kufN50=' 'sha256-Tas+0h0CkkBgZYJbPhHpNPO3V3PfPz8NXZJSp/H7xKY=' 'sha256-WSDkVylC2ryMql5mrf9gYiOpx45jep9Nmq96Yi2igzM=' 'sha256-WwnnOCDpTxPsK2RDrm6unyMaoiIBSRhanv1aPVlHyRc=' 'sha256-ZCip9CRySfoKaD5D2GhNFISP5pMJCXca5ESTFC14RuQ=' 'sha256-ZxSxyzV41dF3H4h7OMJeeXS55rH/oq9fxRkKP4Z/2Rk=' 'sha256-bQeG3wkgT3Z17xF+L0egnr+92D4uADxrE7UZvPoCz/E=' 'sha256-cHY7OR9f7yZBQZ/CjV9cFkE5gO4FYdPgaF7AW8kOI9k=' 'sha256-eoZKPPj7R1opAA3EaZUGTmO56gm1hhyiyo8phdpFl9c=' 'sha256-eutEWLHrZOpCF5cjTQT1hpIOS/uleI6nDTbPZlWVQ/A=' 'sha256-hH9EGPlUiYqavToJy3vCG1lvV1R2elatrrLEcp7al/s=' 'sha256-ifPtde5wXsLugO5t9IqZOGJUJMDQhWM+R63RDPpO6uA=' 'sha256-krcOfrw9BPVyVjNuLfF3q89x0nSY7DBLmIOqyEf9jR8=' 'sha256-l/PdTy5HWMe1nzt7m5liItsDDozCwJs4PXnNtMfVw8Q=' 'sha256-lF+ti2jwAVkclmfUfadvnIPEVg5xCxth9S+VP6+XGqw=' 'sha256-mp6lyUlmS9p/vWjep6wkQJYFgohVN7+KFcLvsnyQgIY=' 'sha256-rKatRrh50JqzJHNNB8uIt+SImyNDwvBee81XkO1D8oE=' 'sha256-vbjnumaGfnX0chgJjnlz2mHY4K4YSldoiIN5tMpsJ8w=' 'sha256-wd7L+4xERUS41TdULGOd5iSbG/lIr9JMGjIrnV7SVbU=' 'sha256-xh7CUIAeDEyuZ439ct3hPfIQiNb6U+VN/0//lRZ6kZg=' 'sha256-yUOkJaqPNIZARyYqMlDbRGTCmZ/C+wMChomy6GJP3QI=' 'sha256-z+kbhAfYnais1UUyDCDwulWuXH8+RLiV94ugXlzKRl8='; script-src-attr 'none'; style-src 'self' 'sha256-+/8l6fxQyrdundiK66ViWS5VlHiQUAi4V/Ir8XXFYh0=' 'sha256-02ObSVUox8Jemge0oiQ9C1xwK2uZrOMeqo8pLzcnFpU=' 'sha256-4ABrSkoP1/Af9jwER6ZHoKy+DIHE9hcdKtberkZwsQI=' 'sha256-4tOJl/LDQ37yihVDrOJTU8JF655RR92gpymrNA5hPak=' 'sha256-AC3CbEeLPJf2W6daVbkfUpWh5e6gLviBovIHzqhb7I4=' 'sha256-BVQwI1XMs+judwuBp6qTSKeBm7Qe/9Y0vierNK2EKW4=' 'sha256-Dw2yuZXpfLbQGVSS6+Dc1yQqtnkxA5bItx0dDpfEL7k=' 'sha256-G/EXI3nAn343k9zX00AXuWnDLIfGCfMFrLNYLazYwn4=' 'sha256-HNiWpXaWt2LIZnxwvhkuVd7Wm1LEyIXrCJ3LC4ED7jw=' 'sha256-JamKOmpIVQSPv+gDrYtzbxnVclnrvhrOMLmA+WaGPIE=' 'sha256-JkcUl1N8/ZqQ17T0hfO0ayOxtdvjh/bW1olXdBFpYew=' 'sha256-PcnIAdtr1NmNZcLFf5ftF5SvhkwLfoF+o79JrRr9ylA=' 'sha256-RCsCPlU52CtIRNNS7jAHKQnZEcAOjjd8Oeo0MPekLSw=' 'sha256-SZEeY3BjbbuYB9q7WMKkH+vVi//Im1FmD+bhHtViozw=' 'sha256-TOaIIZeh/Z50l+BRNbNisks9iBtnjrws592kTESLTN0=' 'sha256-XIBB7vkTmAUIJl44z0N7ywoeVnnl7kVsLHvhi2EwqUE=' 'sha256-cqi81knIZxngzyb4XrnqGdtxXgRacT17c5EgKXhc/BQ=' 'sha256-i2sZysJsK6bSduhXCopySYrSJWwkyofJX+CaFV8z00c=' 'sha256-o8nFr6pN4NzYV5vroc+6INvuMSqnMnjDaeyL6r9Khf0=' 'sha256-r7zPOqM+1h0txetMIbk4qyJDeS62YpiQ8jkhkzFtS2k=' 'sha256-y5obLVRChtKifE0CL62I5G9KcKibCbsobXYQpYejssY=' 'sha256-z+AkgkT28yIyST9LT2RBjr0JxOfBXijJkLuTEYGGKLg='; style-src-attr 'unsafe-hashes' 'sha256-+/8l6fxQyrdundiK66ViWS5VlHiQUAi4V/Ir8XXFYh0=' 'sha256-02ObSVUox8Jemge0oiQ9C1xwK2uZrOMeqo8pLzcnFpU=' 'sha256-4ABrSkoP1/Af9jwER6ZHoKy+DIHE9hcdKtberkZwsQI=' 'sha256-4tOJl/LDQ37yihVDrOJTU8JF655RR92gpymrNA5hPak=' 'sha256-AC3CbEeLPJf2W6daVbkfUpWh5e6gLviBovIHzqhb7I4=' 'sha256-BVQwI1XMs+judwuBp6qTSKeBm7Qe/9Y0vierNK2EKW4=' 'sha256-Dw2yuZXpfLbQGVSS6+Dc1yQqtnkxA5bItx0dDpfEL7k=' 'sha256-G/EXI3nAn343k9zX00AXuWnDLIfGCfMFrLNYLazYwn4=' 'sha256-HNiWpXaWt2LIZnxwvhkuVd7Wm1LEyIXrCJ3LC4ED7jw=' 'sha256-JamKOmpIVQSPv+gDrYtzbxnVclnrvhrOMLmA+WaGPIE=' 'sha256-JkcUl1N8/ZqQ17T0hfO0ayOxtdvjh/bW1olXdBFpYew=' 'sha256-PcnIAdtr1NmNZcLFf5ftF5SvhkwLfoF+o79JrRr9ylA=' 'sha256-RCsCPlU52CtIRNNS7jAHKQnZEcAOjjd8Oeo0MPekLSw=' 'sha256-SZEeY3BjbbuYB9q7WMKkH+vVi//Im1FmD+bhHtViozw=' 'sha256-TOaIIZeh/Z50l+BRNbNisks9iBtnjrws592kTESLTN0=' 'sha256-XIBB7vkTmAUIJl44z0N7ywoeVnnl7kVsLHvhi2EwqUE=' 'sha256-cqi81knIZxngzyb4XrnqGdtxXgRacT17c5EgKXhc/BQ=' 'sha256-i2sZysJsK6bSduhXCopySYrSJWwkyofJX+CaFV8z00c=' 'sha256-o8nFr6pN4NzYV5vroc+6INvuMSqnMnjDaeyL6r9Khf0=' 'sha256-r7zPOqM+1h0txetMIbk4qyJDeS62YpiQ8jkhkzFtS2k=' 'sha256-y5obLVRChtKifE0CL62I5G9KcKibCbsobXYQpYejssY=' 'sha256-z+AkgkT28yIyST9LT2RBjr0JxOfBXijJkLuTEYGGKLg='; font-src 'self' data:; img-src 'self' data: https://overkillhill.com https://*.github.io https://avatars.githubusercontent.com https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://okhp3.github.io; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests" /><meta content="English" name="language"/>
+<!-- ========================================
+       METADATA: Primary Title & Description
+       ======================================== -->
+<title>One Process, Agreed and Drawn | OverKill Hill P³™</title>
+<meta content="I talk to the people who do the work and give you one agreed process map, the steps in writing and a list of the gaps. One process, $2,400 fixed." name="description"/>
+<meta content="process mapping, process documentation, numbered steps, process gaps, BPMN, OverKill Hill" name="keywords"/>
+<meta content="OverKill Hill P³™" name="author"/>
+<meta content="OverKill Hill P³™" name="creator"/>
+<meta content="OverKill Hill P³™" name="publisher"/>
+<!-- ========================================
+       METADATA: Open Graph (Social Sharing)
+       ======================================== -->
+<meta content="One Process, Agreed and Drawn | OverKill Hill P³™" property="og:title"/>
+<meta content="I talk to the people who do the work and give you one agreed process map, the steps in writing and a list of the gaps. One process, $2,400 fixed." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://overkillhill.com/one-process/" property="og:url"/>
+<meta content="https://overkillhill.com/assets/img/og/murderbird-v2-brand-share-1200x630.png" property="og:image"/>
+<meta content="OverKill Hill P³™: a bronze CRT computer against blueprint lines and forge colors." property="og:image:alt"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="image/png" property="og:image:type"/>
+<meta content="OverKill Hill P³™" property="og:site_name"/>
+<meta content="en_US" property="og:locale"/>
+
+<!-- ========================================
+       METADATA: Twitter Card (X Social)
+       ======================================== -->
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="One Process, Agreed and Drawn | OverKill Hill P³™" name="twitter:title"/>
+<meta content="I talk to the people who do the work and give you one agreed process map, the steps in writing and a list of the gaps. One process, $2,400 fixed." name="twitter:description"/>
+<meta content="https://overkillhill.com/assets/img/og/murderbird-v2-brand-share-1200x630.png" name="twitter:image"/>
+<meta content="OverKill Hill P³™: a bronze CRT computer against blueprint lines and forge colors." name="twitter:image:alt"/>
+<meta content="@OverKillHillP3" name="twitter:site"/>
+<meta content="@OverKillHillP3" name="twitter:creator"/>
+<!-- ========================================
+       METADATA: Search & Crawling
+       ======================================== -->
+<meta content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" name="robots"/>
+<meta content="index, follow" name="googlebot"/>
+<meta content="index, follow" name="bingbot"/>
+<meta content="7 days" name="revisit-after"/>
+<link href="/humans.txt" rel="author"/>
+<link href="https://overkillhill.com/one-process/" rel="canonical"/>
+<link href="https://overkillhill.com/one-process/" hreflang="en" rel="alternate"/><link href="/feed.xml" rel="alternate" title="OverKill Hill P³™ writing feed" type="application/atom+xml"/>
+<!-- ========================================
+       METADATA: Color Scheme & Theme
+       ======================================== -->
+<meta content="#2a2320" name="theme-color"/>
+<meta content="dark light" name="color-scheme"/>
+<!-- ========================================
+       METADATA: Web App & PWA
+       ======================================== -->
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<!-- ========================================
+       FAVICONS: Multi-Format Icon Support
+       ======================================== -->
+<link href="/assets/img/favicons/murderbird-v2-icon-browser-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/assets/img/favicons/murderbird-v2-icon-browser-16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="/assets/img/favicons/murderbird-v2-icon-browser-48.png" rel="icon" sizes="48x48" type="image/png"/>
+<link href="/assets/img/favicons/murderbird-v2-icon-opaque-180.png" rel="apple-touch-icon" sizes="180x180" type="image/png"/>
+<link href="/assets/img/favicons/murderbird-v2-icon.ico" rel="icon" sizes="any"/>
+<link href="/site.webmanifest" rel="manifest"/>
+<!-- ========================================
+       STYLESHEETS & FONTS
+       ======================================== -->
+<!-- AUTOGEN:SELF-HOSTED-FONTS -->
+<!-- OverKill Hill P³ fonts are loaded by the shared theme stylesheet. -->
+<link href="https://www.googletagmanager.com" rel="dns-prefetch"/>
+<script>!function(){var s=null;try{s=localStorage.getItem("okh-theme")}catch(e){s=null}document.documentElement.setAttribute("data-theme",s==="dark"||(s!=="light"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light")}();</script>
+<link href="/assets/css/theme.css?v=ce97d5dc" rel="stylesheet"/>
+<script type="speculationrules">
+    {
+      "prefetch": [
+        { "source": "document", "where": { "and": [
+          { "href_matches": "/*" },
+          { "not": { "selector_matches": "[rel~=nofollow]" } },
+          { "not": { "href_matches": "/*.{png,jpg,jpeg,webp,svg,ico,gif,pdf,zip}" } }
+        ]}, "eagerness": "moderate" }
+      ]
+    }
+    </script>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-VJ1BKXS27H"></script>
+<script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-VJ1BKXS27H');
+    </script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://overkillhill.com/#organization",
+  "name": "OverKill Hill P³™",
+  "url": "https://overkillhill.com/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://overkillhill.com/assets/img/favicons/murderbird-v2-icon-1024.png",
+    "width": 1024,
+    "height": 1024
+  },
+  "sameAs": [
+    "https://www.linkedin.com/company/overkillhillp3",
+    "https://facebook.com/OverKillHillP3/",
+    "https://x.com/OverKillHillP3",
+    "https://www.youtube.com/@OverKillHillP3",
+    "https://ko-fi.com/overkillhillp3"
+  ]
+}
+</script>
+</head>
+
+<body>
+  <a class="okh-skip-link" href="#main">Skip to main content</a>
+<header class="site-header" id="top">
+<div class="container">
+<div class="logo">
+<a aria-label="OverKill Hill P³ home" href="/">
+<img alt="OverKill Hill P³" height="40" loading="eager" src="/assets/img/murderbird-v2-icon-nav-96.png" width="40"/>
+<span class="sr-only">OverKill Hill P³™ Home</span>
+</a>
+</div>
+<nav aria-label="Primary" class="primary-nav" id="navigation">
+<ul>
+<li><a href="/#forge">The Forge</a></li>
+<li class="has-submenu">
+<a href="/projects/">Our Projects</a>
+<ul class="submenu">
+<li><a href="/skillz-forge/">Skillz Forge</a></li>
+<li><a href="/skillz-forge/skillz-shield/">Skillz Shield</a></li>
+<li><a href="/projects/found-ry/">Found‑Rᵧ</a></li>
+<li><a href="/projects/mermaid-theme-builder/">Mermaid Theme Builder</a></li>
+<li><a href="/projects/bpmn-for-mermaid/">BPMN for Mermaid</a></li>
+<li><a href="/projects/bpmn-for-mermaid/two-cookies-one-kitchen/">Two Cookies, One Kitchen</a></li>
+<li><a href="/projects/diagram-truth/">Diagram Truth</a></li>
+<li><a href="/projects/refoldec/">ReFolDec</a></li>
+<li><a href="/projects/mac-studio-local-ai-workbench/">Mac Studio Local AI Workbench</a></li>
+<li><a href="/projects/safety-of-the-ai-shoal/">Safety of the [AI] Shoal</a></li>
+<li><a href="/projects/infusing-a-soul/">Infusing a Soul</a></li>
+<li><a href="/projects/agentic-endpoint-orchestration/">Agentic Endpoint Orchestration</a></li>
+<li><a href="/projects/abrahamic-reference-engine/">Abrahamic Reference Engine</a></li>
+<li><a href="/projects/murderbird-uncaged/">MurderBird: Uncaged</a></li>
+<li><a href="/projects/glee-fully-chai-chasers/">Glee-fully Chai Chasers</a></li>
+<li><a href="/projects/kierans-lifetrkr/">Kieran's LifeTrkr</a></li>
+<li><a href="/projects/telling-forward/">Telling Forward</a></li>
+</ul>
+</li>
+<!-- Writings cluster: Manifesto / MurderBird / Promptcraft / FDIAL -->
+<li class="has-submenu">
+<a href="/writings/">Writings</a>
+<ul class="submenu">
+<li><a href="/manifesto/">The Manifesto</a></li>
+<li><a href="/writings/murderbird/">The MurderBird</a></li>
+<li><a href="/prompt-forge/">The Prompt Forge</a></li>
+<li><a href="/writings/first-diagram-is-a-liar/">The First Diagram is a Liar</a></li>
+<li><a href="/writings/bpmn-for-cookies/">BPMN for Cookies</a></li>
+</ul>
+</li>
+<!-- About cluster: Universe / About / Contact / Legal -->
+<li class="has-submenu">
+<a href="/about/">About</a>
+<ul class="submenu">
+<li><a href="/universe/">OKHP³™ Universe</a></li>
+<li><a href="/about/">About OKHP³™</a></li>
+<li><a href="/contact/">Contact</a></li>
+<li><a href="/legal/">Legal</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+<button aria-controls="navigation" aria-expanded="false" class="nav-toggle">
+<span class="sr-only">Toggle navigation</span>
+<span class="bar"></span><span class="bar"></span><span class="bar"></span>
+</button>
+</div>
+<section aria-label="Forge update" class="site-specials site-specials--okh">
+<span class="site-specials-label">🔥Hot off the FORGE⚒️</span>
+<a class="site-specials-link" data-banner-release="v1.0" href="/writings/first-diagram-is-a-liar/#read-or-interact">The Final Cut is live: read the complete story or explore Diagram Truth, the interactive guide to more honest diagrams. Read or explore →</a>
+</section>
+</header>
+
+  <main id="main">
+<!-- HERO -->
+<section aria-labelledby="page-title" class="hero forge-masthead forge-masthead--brand"><div aria-hidden="true" class="brand-stripes brand-stripes--okh"></div><div aria-hidden="true" class="hero-blueprint-bg"></div><div class="container hero-inner">
+<p class="hero-eyebrow">Process mapping &middot; One fixed price</p>
+<h1 id="page-title">One process, agreed and drawn</h1>
+<p class="hero-sub">Ask three people how an order gets from the phone to the truck and you’ll usually get three answers.</p>
+<div class="hero-ctas">
+<a class="btn btn-primary" href="mailto:contact@overkillhill.com?subject=One%20process%2C%20agreed%20and%20drawn">Tell Me Which Process Hurts</a>
+<a class="btn btn-quiet" href="#sample">See a Sample</a>
+</div>
+</div></section>
+
+<div class="container content-section">
+<div class="content-block" data-search-index="" id="what-you-get">
+<h2>What you get</h2>
+<p>I talk to the people who do the work, write down what really happens, and give you one version your team has checked and agreed on.</p>
+<ul>
+<li>Up to three interviews, 45 minutes each, with the people who do the work</li>
+<li>A process map showing the usual path, the exceptions and every handoff</li>
+<li>The same process as numbered steps, for people who’d rather read a list than a diagram</li>
+<li>A short list of the gaps: steps nobody owns, rules nobody can explain, and work that gets typed twice</li>
+<li>One review call with your team, then one round of corrections</li>
+<li>All of it as files you keep, with the text source and images</li>
+</ul>
+</div>
+<div class="content-block" data-search-index="" id="price">
+<h2>Price and time</h2>
+<p><strong>$2,400, fixed.</strong> Half to start, half on delivery. Sales tax may apply in Texas.</p>
+<p>You’ll have it ten business days after the last interview.</p>
+</div>
+<div class="content-block" data-search-index="" id="what-i-need">
+<h2>What I need from you</h2>
+<p>One person who can make decisions about the process, and the people who do the work for 45 minutes each. Use roles instead of customer names, and leave out anything you’ve marked confidential.</p>
+</div>
+<div class="content-block" data-search-index="" id="fit">
+<h2>Is it a fit?</h2>
+<p><strong>Good fit:</strong> you’re about to replace a system, train new people or automate something, and the process lives in a few people’s heads.</p>
+<p><strong>Not a fit:</strong> you need a whole department mapped, software built, or legal or compliance sign-off.</p>
+</div>
+<div class="content-block" data-search-index="" id="sample">
+<div class="section-label">Sample</div>
+<h2>From the phone to the truck</h2>
+<p>This tent rental company is made up, and so are its people and their answers. The work is the kind you’d get.</p>
+<div class="content-screenshot">
+<a aria-label="Open the full-size picture: the whole process on one page" href="/assets/img/one-process-overview.png"><img alt="A process map with three rows. The order desk takes a phone order. If it is confirmed, the warehouse pulls it and the delivery crew loads the truck. If the customer changes the order while it is being pulled, the order desk checks what is free, updates the order and the calendar, voids the old ticket and the pulling starts again." decoding="async" height="1102" loading="lazy" src="/assets/img/one-process-overview.png" width="2414"/></a>
+</div>
+<p class="embed-note">Select a picture for its full size, or <a href="https://okhp3.github.io/mermaid-diagram-bpmn/playground?src=AY1WS28bNxC-61cMWBi9SIZXDzsRkBRJnJzSJGiM5jzandUS4pIsybUjGPrvxZD7kiw1vWhFzszHeXwz5NXVs9QyrOFZhIpqEmsQG_QkpiBKo8MnrKXa8-79n_AdtZ-C3_tA9ayRU_Co_cyTkyXrR4C_0UncKPKCMa2TNbr9B6OMY5DfyrLEcsXareiBfoZBfFNmd3Mcid8bV5AbFPLlLc5zVlBS07l9T7nRxfGhN7Sh1ZHw0rG9wuWDA7kgj_Fv6XVRjGWX4Dv5f6Gft9xgvts60-jiJKQapX6_255kV5uC0iEn-LlqfCDXWwyuy6BGCc3yBS6WLKBiS59xQ-r9WRcOh8PV1cQ6k5P3sxrtJCLBJ2dqCBWBrYwmCCYugmvy3QTz_IGV1r_SuiefuzW8gxoLmjUWAukAjnRABbmpLeo9BNyRB9QQ44XNPoFNwTZKeZABpI6wT-ioMo0nQF2AMlhEqdGA6chr-Ih5BT7glsBY0h6kDgZk8OADWX89mVxdwcdHcvtQSb2FihyB9NE_aOw1fDHgaHBuCnnjg6nJgXFgyXmjWb_gwOSGiuvJxBqjupjEw8sABTxPABRqAlOWMicQX2OkBfldEgL77MK6Ju_Zd5-B-NAdnKNSXiStZtNWKmYNxAP_cm4SV1qw9jTGP3dWfx6Em34joN-tG08OQgbih5OBoDBPKfMFBpoCFoXjozn7MlDdOnViPQfxoaJ8B08Vht89lI7YRQxQ4H6w-GkchAWId0qBKbmOrPjHWcgliK9lSQ4Q_BNaLgWCr1GpWBeO_Bg3W4zyl_glwym2J11AWIH4Hv9UBP80JiRyVUalrZM46ZF0mG0x0BPuIdz2AqkDuZoKiYH6MoY7EPdkjZcB0Dn5SCOoI4sgo6evQNxxmjxY9OfT-xrEtyakqpCSTGXuAF7nqIiH31m77AbEX6QIPZ0NjFOQZR1dcqNLyd6dasx7Qjlj7SA_tN9wA7PZW-ZQ_MzTZ9FJF2m9WoPYD8kIC3jz5i2E5ZonX7-7bKF66-yCedbaZ_NjgFVS76oUbtP6Ln1et_DZifhVu99FMp8MATK7LMriRZ5aclEcTD6A-GLGzBwK4agwZzpkCo3lLhuaOfKwK-kUHo1MjIzMlPmOAkMfutFSKmMciB_djOwHyzAyeJ4ye5S6ODLsr2eGPTczbAbim5M6EdPKfDfy8YXyEsS7LY-FOLp9s_FBhqZtvQuBjkmWXH2qzoTbn1SjblCBnbcRx2yapvXwhP2xrDyMdHsv1NJ7_hoHBda47Qv8Ap_nR7xvhsJt9nHBFxRjFMa44zayt9yLWOz5wmS10wBt4p5NXWRTF9muD2xqA7s8bgObusCujprALluobp2awt6OWL3hRwG6fT-48gr1lsZ3UNzwY94YHQk15qAzWPDEa8dS7ujpDA1V1PrMv_1j4YSGbHkBaCCiujlbEZV17TVqpS1K7VPpT3nJtVdzEPcm3hJQY8irC9VWyxeOHxVWrZL85VyMYan_RVnFl5dxjvIwDqGd-SMy9diJLSqxRc277UQbdUITNY80UYsjmqhFi9GtE23UakQTjnDLzzzxwKGDImxvtMNkAvxoiQOTnySRYiiLCaRxGdeNUoMrcTs6YnzoXWmJx-pxUHZ2bMBdHH3iAvAf9mVymPwL&amp;levels=0" rel="noopener noreferrer" target="_blank">open the live map ↗</a> and select a box to see inside it.</p>
+<p>Each row is the person or team doing the work. Diamonds are decisions, thin circles are starts and thick circles are ends. A box with a plus sign has its own drawing inside.</p>
+<p>The map is a text file, and the tool that draws it is free and open source. You can keep it current without me.</p>
+<p class="embed-note">Drawn with <a href="/projects/bpmn-for-mermaid/">BPMN for Mermaid</a></p>
+</div>
+<div class="content-block" data-search-index="" id="sample-answers">
+<h3>Where the three answers differed</h3>
+<div aria-label="What each person said and what they agreed" class="data-table-wrap" role="region" tabindex="0">
+<table class="data-table">
+<thead><tr><th scope="col">Question</th><th scope="col">Order desk</th><th scope="col">Warehouse</th><th scope="col">Delivery crew</th><th scope="col">What they agreed</th></tr></thead>
+<tbody>
+<tr><td><strong>When is an order real?</strong></td><td>When the deposit arrives</td><td>When the ticket prints, which is sometimes before the deposit</td><td>When it’s on the calendar</td><td>Deposit first, then the calendar, then the ticket</td></tr>
+<tr><td><strong>Who tells the warehouse about a change?</strong></td><td>I call them</td><td>Half the time I hear it from the driver</td><td>The customer calls my cell</td><td>The order desk checks what’s free, voids the old ticket and prints a new one</td></tr>
+<tr><td><strong>Who checks the load?</strong></td><td>The warehouse</td><td>The driver</td><td>The warehouse counted it, so I don’t</td><td>The crew checks it against the ticket before anything goes on the truck</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="content-block" data-search-index="" id="sample-steps">
+<h3>One box, opened</h3>
+<p>This is the inside of “Pull the order,” drawn and then written out.</p>
+<div class="content-screenshot">
+<a aria-label="Open the full-size picture: pulling the order" href="/assets/img/one-process-pull-the-order.png"><img alt="A process map with two rows. The order desk prints the pick ticket. The warehouse pulls and counts the items. If anything is missing or damaged, the order desk agrees on a substitute, voids the old ticket and prints a new one. If not, the warehouse stages the order by the loading door and it is ready to load." decoding="async" height="748" loading="lazy" src="/assets/img/one-process-pull-the-order.png" width="2088"/></a>
+</div>
+<p class="embed-note"><a href="https://okhp3.github.io/mermaid-diagram-bpmn/playground?src=AY1WS28bNxC-61cMWBi9SIZXDzsRkBRJnJzSJGiM5jzandUS4pIsybUjGPrvxZD7kiw1vWhFzszHeXwz5NXVs9QyrOFZhIpqEmsQG_QkpiBKo8MnrKXa8-79n_AdtZ-C3_tA9ayRU_Co_cyTkyXrR4C_0UncKPKCMa2TNbr9B6OMY5DfyrLEcsXareiBfoZBfFNmd3Mcid8bV5AbFPLlLc5zVlBS07l9T7nRxfGhN7Sh1ZHw0rG9wuWDA7kgj_Fv6XVRjGWX4Dv5f6Gft9xgvts60-jiJKQapX6_255kV5uC0iEn-LlqfCDXWwyuy6BGCc3yBS6WLKBiS59xQ-r9WRcOh8PV1cQ6k5P3sxrtJCLBJ2dqCBWBrYwmCCYugmvy3QTz_IGV1r_SuiefuzW8gxoLmjUWAukAjnRABbmpLeo9BNyRB9QQ44XNPoFNwTZKeZABpI6wT-ioMo0nQF2AMlhEqdGA6chr-Ih5BT7glsBY0h6kDgZk8OADWX89mVxdwcdHcvtQSb2FihyB9NE_aOw1fDHgaHBuCnnjg6nJgXFgyXmjWb_gwOSGiuvJxBqjupjEw8sABTxPABRqAlOWMicQX2OkBfldEgL77MK6Ju_Zd5-B-NAdnKNSXiStZtNWKmYNxAP_cm4SV1qw9jTGP3dWfx6Em34joN-tG08OQgbih5OBoDBPKfMFBpoCFoXjozn7MlDdOnViPQfxoaJ8B08Vht89lI7YRQxQ4H6w-GkchAWId0qBKbmOrPjHWcgliK9lSQ4Q_BNaLgWCr1GpWBeO_Bg3W4zyl_glwym2J11AWIH4Hv9UBP80JiRyVUalrZM46ZF0mG0x0BPuIdz2AqkDuZoKiYH6MoY7EPdkjZcB0Dn5SCOoI4sgo6evQNxxmjxY9OfT-xrEtyakqpCSTGXuAF7nqIiH31m77AbEX6QIPZ0NjFOQZR1dcqNLyd6dasx7Qjlj7SA_tN9wA7PZW-ZQ_MzTZ9FJF2m9WoPYD8kIC3jz5i2E5ZonX7-7bKF66-yCedbaZ_NjgFVS76oUbtP6Ln1et_DZifhVu99FMp8MATK7LMriRZ5aclEcTD6A-GLGzBwK4agwZzpkCo3lLhuaOfKwK-kUHo1MjIzMlPmOAkMfutFSKmMciB_djOwHyzAyeJ4ye5S6ODLsr2eGPTczbAbim5M6EdPKfDfy8YXyEsS7LY-FOLp9s_FBhqZtvQuBjkmWXH2qzoTbn1SjblCBnbcRx2yapvXwhP2xrDyMdHsv1NJ7_hoHBda47Qv8Ap_nR7xvhsJt9nHBFxRjFMa44zayt9yLWOz5wmS10wBt4p5NXWRTF9muD2xqA7s8bgObusCujprALluobp2awt6OWL3hRwG6fT-48gr1lsZ3UNzwY94YHQk15qAzWPDEa8dS7ujpDA1V1PrMv_1j4YSGbHkBaCCiujlbEZV17TVqpS1K7VPpT3nJtVdzEPcm3hJQY8irC9VWyxeOHxVWrZL85VyMYan_RVnFl5dxjvIwDqGd-SMy9diJLSqxRc277UQbdUITNY80UYsjmqhFi9GtE23UakQTjnDLzzzxwKGDImxvtMNkAvxoiQOTnySRYiiLCaRxGdeNUoMrcTs6YnzoXWmJx-pxUHZ2bMBdHH3iAvAf9mVymPwL&amp;page=pull&amp;levels=0" rel="noopener noreferrer" target="_blank">Open this box live ↗</a></p>
+<div aria-label="The steps for pulling the order" class="data-table-wrap" role="region" tabindex="0">
+<table class="data-table">
+<thead><tr><th scope="col">Step</th><th scope="col">Who</th><th scope="col">What happens</th></tr></thead>
+<tbody>
+<tr><td><strong>4.1</strong></td><td>Order desk</td><td>Print the pick ticket.</td></tr>
+<tr><td><strong>4.2</strong></td><td>Warehouse</td><td>Pull and count the items.</td></tr>
+<tr><td><strong>4.3</strong></td><td>Warehouse</td><td>Anything missing or damaged? If not, go to 4.5.</td></tr>
+<tr><td><strong>4.4</strong></td><td>Order desk</td><td>If so, agree on a substitute with the customer and void the old ticket. Then go back to 4.1.</td></tr>
+<tr><td><strong>4.5 and 4.6</strong></td><td>Warehouse</td><td>Stage the order by the loading door. It’s ready to load.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="content-block" data-search-index="" id="sample-gaps">
+<h3>Gaps for the owner to close</h3>
+<div aria-label="Gaps the owner has to close" class="data-table-wrap" role="region" tabindex="0">
+<table class="data-table">
+<thead><tr><th scope="col">Gap</th><th scope="col">Kind</th><th scope="col">What to decide</th></tr></thead>
+<tbody>
+<tr><td><strong>Nobody checks that returned items are back and clean before they’re promised again.</strong></td><td>No owner</td><td>Who does the check, and when an item counts as free</td></tr>
+<tr><td><strong>Nobody could say what happens when the customer changes an order that’s already staged or on the truck.</strong></td><td>No rule</td><td>The latest moment a customer can change an order</td></tr>
+<tr><td><strong>Something is missing or damaged, and the customer turns down the substitute. Everybody handles it differently.</strong></td><td>No rule</td><td>Who can cancel the order, and whether the deposit goes back</td></tr>
+<tr><td><strong>Quotes are held for 7 days. Nobody knows why it’s 7.</strong></td><td>Rule nobody can explain</td><td>Keep it, shorten it in the busy season, or drop it</td></tr>
+<tr><td><strong>The address and items are typed into the order system, then typed again into the delivery calendar.</strong></td><td>Typed twice</td><td>Whether one can feed the other, or which one wins when they disagree</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="content-block" data-search-index="" id="start">
+<h2>Start with the one that hurts</h2>
+<p>Tell me which process hurts, and I’ll tell you if this is the right way to fix it.</p>
+<p><a class="btn btn-primary" href="mailto:contact@overkillhill.com?subject=One%20process%2C%20agreed%20and%20drawn">Email the Hill</a></p>
+<p>If the button doesn’t open your mail app, write to contact@overkillhill.com.</p>
+</div>
+</div>
+
+  </main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-column">
+<h3>OverKill <wbr/>Hill P³™</h3>
+<p>Protocol-first AI systems design: local inference, multi-model coordination, and the governance layer the platforms forgot to build.</p>
+</div>
+<div class="footer-column">
+<h4>Navigation</h4>
+<ul>
+<li><a href="/#forge">The Forge</a></li>
+<li><a href="/universe/">P³ Universe</a></li>
+<li><a href="/manifesto/">The Manifesto</a></li>
+<li><a href="/projects/">Our Projects</a></li>
+<li><a href="/capability-transition/">Capability transition</a></li>
+<li><a href="/writings/">Writings</a></li>
+<li><a href="/about/">About OKH P³</a></li>
+<li><a href="/contact/">Contact OKH P³</a></li>
+<li><a href="/legal/">Legal</a></li>
+</ul>
+</div>
+<div class="footer-column">
+<h4>Connect</h4>
+<ul>
+<li><a href="mailto:contact@overkillhill.com">contact@<wbr/>overkillhill.com</a></li>
+<li><a href="https://ko-fi.com/overkillhillp3" rel="noopener noreferrer" target="_blank">Ko-fi</a></li>
+<li><a href="https://www.linkedin.com/company/overkillhillp3" rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
+<li><a href="https://facebook.com/OverKillHillP3/" rel="noopener noreferrer" target="_blank">Facebook</a></li>
+<li><a href="https://x.com/OverKillHillP3" rel="noopener noreferrer" target="_blank">X (Twitter)</a></li>
+<li><a href="https://www.youtube.com/@OverKillHillP3" rel="noopener noreferrer" target="_blank">YouTube</a></li>
+<li><a href="https://discord.gg/MKdcSgfYFZ" rel="noopener noreferrer" target="_blank">Discord</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span class="footer-built-with">Built with <a href="https://replit.com/refer/overkillhillp3/" rel="noopener noreferrer" target="_blank">Replit</a></span>
+<p class="footer-copyright">© <span id="current-year"></span> OverKill Hill P³™. All rights reserved.</p>
+<span></span>
+</div>
+</footer>
+
+    <script src="/assets/js/app.js?v=d056b90b"></script>
+<script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "OverKill Hill P³™",
+        "url": "https://overkillhill.com",
+        "description": "OverKill Hill P³™ is the digital forge for AI systems design: local inference, agentic coordination, and the protocols that make it hold.",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://overkillhill.com/search/?q={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
+      }
+    </script>
+<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "OverKill Hill P³™",
+        "item": "https://overkillhill.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "One Process, Agreed and Drawn",
+        "item": "https://overkillhill.com/one-process/"
+      }
+      ]
+    }
+    </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "One process, agreed and drawn",
+  "serviceType": "Business process mapping",
+  "description": "I talk to the people who do the work and give you one agreed process map, the steps in writing and a list of the gaps. One process, $2,400 fixed.",
+  "url": "https://overkillhill.com/one-process/",
+  "provider": {
+    "@id": "https://overkillhill.com/#organization"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "2400",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+</body>
+</html>
