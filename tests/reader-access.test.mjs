@@ -151,6 +151,50 @@ for (const colorScheme of ["light", "dark"]) {
   });
 }
 
+// Glee-fully shares theme.css. Its pages keep data-theme="light" and switch to
+// dark by the device setting or a saved data-color-scheme choice.
+const GLEE_FIXTURE = `<!doctype html><html lang="en"><head><title>Glee fixture</title>
+  <link rel="stylesheet" href="/assets/css/theme.css"></head><body class="glee-main">
+  <header class="site-header"><div class="site-specials--glee"><p>Sparkle text</p></div></header>
+  <main><section class="content-section"><h2>Page heading</h2><p>Page text <a href="#a">link</a></p>
+  <a class="btn btn-quiet" href="#b">Quiet button</a><a class="btn btn-secondary" href="#c">Second button</a>
+  <p class="arcade-embed-note">Note <a href="#d">note link</a></p>
+  <span class="okh-search-result-cat">Category</span></section>
+  <section class="ko-fi-section"><h2>Support heading</h2><p>Support text</p></section>
+  <section class="askjamie-hero--universe"><p class="eyebrow">Eyebrow</p><p class="hero-subtitle">Subtitle</p>
+  <p class="hero-tagline">Tagline</p></section><div class="askjamie-paper"></div></main></body></html>`;
+
+for (const [name, colorScheme, saved] of [
+  ["the device setting", "dark", ""], ["a saved choice", "light", "dark"],
+]) {
+  test(`Glee-fully text is readable in dark mode from ${name}`, async () => {
+    const { context, page } = await openPage({ colorScheme });
+    await page.route(`${base}/glee-fixture/`, (route) => route.fulfill({ contentType: "text/html", body: GLEE_FIXTURE }));
+    await page.goto(`${base}/glee-fixture/`);
+    await page.evaluate((scheme) => {
+      document.documentElement.dataset.theme = "light";
+      if (scheme) document.documentElement.dataset.colorScheme = scheme;
+    }, saved);
+    const body = await page.evaluate(() => getComputedStyle(document.body).backgroundImage);
+    assert.equal(body, "none", "the light page gradient is still behind the text");
+    const paper = await page.locator(".askjamie-paper").evaluate((node) => getComputedStyle(node).backgroundColor);
+    assert.equal(paper, "rgb(42, 39, 36)");
+    const { measured, failures } = await page.evaluate(measureContrast);
+    assert.ok(measured >= 14, `only ${measured} text runs were measured`);
+    assert.deepEqual(failures, []);
+    await context.close();
+  });
+}
+
+test("a saved light choice keeps Glee-fully light on a dark device", async () => {
+  const { context, page } = await openPage({ colorScheme: "dark" });
+  await page.route(`${base}/glee-fixture/`, (route) => route.fulfill({ contentType: "text/html", body: GLEE_FIXTURE }));
+  await page.goto(`${base}/glee-fixture/`);
+  await page.evaluate(() => Object.assign(document.documentElement.dataset, { theme: "light", colorScheme: "light" }));
+  assert.match(await page.evaluate(() => getComputedStyle(document.body).backgroundImage), /radial-gradient/);
+  await context.close();
+});
+
 test("header toggles show a focus ring to keyboard users", async () => {
   const { context, page } = await openPage();
   for (const selector of [".theme-toggle", ".lang-switch-toggle"]) {
