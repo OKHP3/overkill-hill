@@ -1007,6 +1007,57 @@ for (const dismissal of ['Escape', 'Close button']) {
   });
 }
 
+test('Back from open search at the article contents restores header keyboard navigation', async () => {
+  const browser = await chromium.launch({ headless: true });
+  const page = await browser.newPage({ viewport: { width: 844, height: 430 }, reducedMotion: 'no-preference' });
+  try {
+    await page.route('**/*', route => new URL(route.request().url()).origin === baseUrl ? route.continue() : route.abort('blockedbyclient'));
+    const article = `${baseUrl}/writings/first-diagram-is-a-liar/`;
+    await page.goto(article, { waitUntil: 'load' });
+    await dismissAnnouncement(page);
+    await page.evaluate(async () => {
+      document.documentElement.style.fontSize = '20px';
+      await document.fonts.ready;
+    });
+    await page.locator('a.okh-skip-link[href="#toc-widget"]').focus();
+    const start = await page.evaluate(() => scrollY);
+    await page.keyboard.press('Enter');
+    // The widget's top edge can sit behind the header at this text size.
+    const firstLink = '#toc-widget .toc-list > li:first-child > a';
+    await settleReadingGeometry(page, firstLink, { requireVisible: true });
+    await page.keyboard.press('Tab');
+    assert.equal(page.url(), article + '#toc-widget');
+    assert.ok(await page.locator(firstLink).evaluate(link => link === document.activeElement));
+    assert.ok(await page.evaluate(() => scrollY > innerHeight));
+    await openHistorySearch(page);
+
+    // There is no fragment to focus on return. Tab must continue in the header
+    // instead of following the offscreen contents list back down the article.
+    await page.goBack();
+    await settleReadingGeometry(page, 'header');
+    assert.equal(await page.locator('.okh-search-overlay').getAttribute('data-open'), 'false');
+    async function assertHeaderFocus(selector) {
+      assert.equal(page.url(), article);
+      const focus = await page.locator(selector).evaluate(control => {
+        const box = control.getBoundingClientRect();
+        const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+        const style = getComputedStyle(control);
+        const ring = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+        const visible = control === document.activeElement && control.matches(':focus-visible') &&
+          control.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && control.contains(hit) &&
+          parseFloat(style.outlineWidth) > 0 && box.top >= ring && box.left >= ring &&
+          box.right + ring <= innerWidth && box.bottom + ring <= innerHeight;
+        return { visible, y: scrollY };
+      });
+      assert.ok(focus.visible, `Expected visible keyboard focus on ${selector}`);
+      assert.ok(Math.abs(focus.y - start) < 1, `Unexpected scroll at ${selector}`);
+    }
+    await assertHeaderFocus('.okh-search-trigger');
+    await page.keyboard.press('Tab');
+    await assertHeaderFocus('.theme-toggle');
+  } finally { await browser.close(); }
+});
+
 test('search dismissal preserves native Back and Forward reading focus', async () => {
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 320, height: 844 }, reducedMotion: 'reduce' });
