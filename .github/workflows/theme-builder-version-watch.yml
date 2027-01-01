@@ -1,0 +1,50 @@
+name: Theme Builder Version Watch
+
+on:
+  schedule:
+    - cron: '11 15 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/theme-builder-version-watch.mjs
+      - tests/theme-builder-version-watch.test.mjs
+      - .github/workflows/theme-builder-version-watch.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: theme-builder-version-watch-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Test the version watch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: '.nvmrc'
+      - run: node --test tests/theme-builder-version-watch.test.mjs
+
+  watch:
+    name: Compare the project page with the app
+    if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Open, update or close the version issue
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+        with:
+          script: |
+            const { pathToFileURL } = require('node:url');
+            const file = `${process.env.GITHUB_WORKSPACE}/scripts/theme-builder-version-watch.mjs`;
+            const { watch } = await import(pathToFileURL(file).href);
+            core.info(`Result: ${await watch({ github, context, core })}`);

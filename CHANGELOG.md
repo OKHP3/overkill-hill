@@ -2,6 +2,12 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2027-01-01: An alert when the Theme Builder page falls behind the app
+
+- Compare the version on the Theme Builder project page with the app's main branch once a day. Open one issue when the page
+  is behind, and close it when the page catches up. The page had stayed on v0.16.1 after the app moved to v0.17.0. No page
+  changed.
+
 ## 2027-01-01: Mermaid Theme Builder v0.17.0, and research claims that hold up
 
 - Move the Theme Builder page, its status record and three regional status cards from v0.16.1 to v0.17.0, which the app has
@@ -28,6 +34,11 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   from the start of the principles.
 - Add a test that fails if a line on the sheet no longer matches the manifesto, and a script that rebuilds the PDF.
 - Correct the README: the locked `AutoCAD 10` wording is in the First Diagram article, not the manifesto.
+
+## 2027-01-01: The BPMN page names plugin version 0.4.1
+
+- Name 0.4.1, the version on npm since December 31, in the status box and the project facts of the BPMN for Mermaid page.
+  The syntax note says 0.4, because a patch release does not change the syntax.
 
 ## 2026-12-31: Shared file checks use current sister-site versions
 
