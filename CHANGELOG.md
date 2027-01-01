@@ -9,6 +9,19 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Describe in `replit.md` how Glee-fully and AskJamie copy the shared files, and that they are edited here only. No page
   changed.
 
+## 2027-01-01: Mermaid Theme Builder v0.17.0, and research claims that hold up
+
+- Move the Theme Builder page, its status record and three regional status cards from v0.16.1 to v0.17.0, which the app has
+  run since December 31. The installation examples stay on v0.14.0, the newest tag.
+- Replace the page's research section. "98 sources" and "9 rounds" of AI testing have no record behind them, and the article
+  it cited describes two rounds and says that it wasn't a controlled benchmark. The section now links public requests and says
+  what hasn't been measured.
+- Drop an uncounted "3-5 follow-up prompts" and the claim that every behavior has a passing test. Call the article an
+  article, not a research report.
+- Say what v0.14.0 lacks beside the installation examples: the drift check and the fix for harmful font names.
+- Match the app's own notes on which hosts apply theme variables and draw the Neo and Hand-Drawn looks. Drop two setup
+  times that nobody measured.
+
 ## 2027-01-01: A shorter AGENTS.md
 
 - Move the folder tree, folder descriptions, and folder inventory from Section 2 of `AGENTS.md` to

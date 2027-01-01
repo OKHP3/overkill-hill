@@ -294,8 +294,8 @@
       "route": "/projects/mermaid-theme-builder/",
       "kind": "detail",
       "availability": "Published project",
-      "maturity": "Release v0.16.1, December 2026",
-      "reviewed": "2026-12-24",
+      "maturity": "Release v0.17.0, December 2026",
+      "reviewed": "2027-01-01",
       "shelf": true,
       "shelf_exception": null,
       "evidence": {
@@ -303,8 +303,8 @@
         "summary": "Source description only.",
         "source": "site-src/pages/projects/mermaid-theme-builder/index.main.html",
         "delivery": "unknown",
-        "revision": "8ed5a179aa0c874b305dfee2118fd0c96f466f3f",
-        "url": "https://github.com/OKHP3/mermaid-theme-builder/blob/8ed5a179aa0c874b305dfee2118fd0c96f466f3f/CHANGELOG.md"
+        "revision": "aaeac73280576c7ff7d873939da324177eca2a36",
+        "url": "https://github.com/OKHP3/mermaid-theme-builder/blob/aaeac73280576c7ff7d873939da324177eca2a36/CHANGELOG.md"
       }
     },
     {
