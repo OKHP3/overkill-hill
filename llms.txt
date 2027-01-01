@@ -43,6 +43,7 @@ linkable, and safe to summarize or quote with attribution.
 
 ## Other
 
+- [One Process, Agreed and Drawn](https://overkillhill.com/one-process/): Fixed-price process mapping for one business process, with a made-up sample
 - [Capability Transition](https://overkillhill.com/capability-transition/): What happened to the Custom GPTs and what comes next
 - [Prompt Forge](https://overkillhill.com/prompt-forge/): Public protocol resource page
 - [Search](https://overkillhill.com/search/): Site search

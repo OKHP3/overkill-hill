@@ -1,7 +1,7 @@
 {
   "site": "https://overkillhill.com",
   "generated": "static",
-  "count": 241,
+  "count": 242,
   "entries": [
     {
       "url": "/",
@@ -1129,9 +1129,9 @@
       "url": "/projects/bpmn-for-mermaid/#related-resources",
       "title": "Related Resources — BPMN for Mermaid | OverKill Hill P³™",
       "category": "Project",
-      "description": "Related Cookies at Every Level Two Cookies, One Kitchen PathScrib‑R, where it started Mermaid Theme Builder ↗ Diagram Truth ↗ Mermaid.js Theming Docs ↗ BPMN.org ↗ OMG BPMN 2.0 Spec ↗ Mermaid GitHub ↗ All OverKill Hill…",
+      "description": "Related Cookies at Every Level Two Cookies, One Kitchen Have one of your processes mapped PathScrib‑R, where it started Mermaid Theme Builder ↗ Diagram Truth ↗ Mermaid.js Theming Docs ↗ BPMN.org ↗ OMG BPMN 2.0 Spec ↗…",
       "headings": [],
-      "body": "Related Cookies at Every Level Two Cookies, One Kitchen PathScrib‑R, where it started Mermaid Theme Builder ↗ Diagram Truth ↗ Mermaid.js Theming Docs ↗ BPMN.org ↗ OMG BPMN 2.0 Spec ↗ Mermaid GitHub ↗ All OverKill Hill Projects",
+      "body": "Related Cookies at Every Level Two Cookies, One Kitchen Have one of your processes mapped PathScrib‑R, where it started Mermaid Theme Builder ↗ Diagram Truth ↗ Mermaid.js Theming Docs ↗ BPMN.org ↗ OMG BPMN 2.0 Spec ↗ Mermaid GitHub ↗ All OverKill Hill Projects",
       "parent": "/projects/bpmn-for-mermaid/"
     },
     {
@@ -2980,6 +2980,24 @@
         "Prêt à construire le vôtre ?"
       ],
       "body": "Les projets de la colline Un aperçu des systèmes actuellement forgés chez OverKill Hill P³™ : certains peuvent déjà être ouverts et utilisés, d’autres sont encore en chantier, tous guidés par la même approche fondée sur les protocoles. Forgés sur la colline Des outils, des prototypes, des compléments aux écrits et des réalisations documentées. Chaque dossier distingue la disponibilité de la page, la maturité et les éléments probants sur le fonctionnement réel. Skillz Forge Construction active ; maturité variable selon les packages. Fonctionnement réel : non vérifié. État et source Disponibilité : Projet de catalogue publié."
+    },
+    {
+      "url": "/one-process/",
+      "title": "One Process, Agreed and Drawn | OverKill Hill P³™",
+      "category": "Page",
+      "description": "I talk to the people who do the work and give you one agreed process map, the steps in writing and a list of the gaps. One process, $2,400 fixed.",
+      "headings": [
+        "What you get",
+        "Price and time",
+        "What I need from you",
+        "Is it a fit?",
+        "From the phone to the truck",
+        "Start with the one that hurts",
+        "Where the three answers differed",
+        "One box, opened",
+        "Gaps for the owner to close"
+      ],
+      "body": "Process mapping · One fixed price One process, agreed and drawn Ask three people how an order gets from the phone to the truck and you’ll usually get three answers. Tell Me Which Process Hurts See a Sample What you get I talk to the people who do the work, write down what really happens, and give you one version your team has checked and agreed on. Up to three interviews, 45 minutes each, with the people who do the work A process map showing the usual path, the exceptions and every handoff The same process as numbered steps, for people who’d rather read a list than a diagram A short list of the gaps: steps nobody owns, rules nobody can explain, and work that gets typed twice One review call…"
     }
   ]
 }
