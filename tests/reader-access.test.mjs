@@ -8,13 +8,13 @@
  */
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { once } from "node:events";
 import { readFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { after, before, test } from "node:test";
 import { chromium } from "playwright";
-import { loadFunctionalPaths } from "../scripts/release-qa-inventory.mjs";
+import { loadFunctionalPaths, root } from "../scripts/release-qa-inventory.mjs";
 
-const root = new URL("..", import.meta.url).pathname;
 let server;
 let browser;
 let base;
@@ -30,9 +30,11 @@ const freePort = () => new Promise((resolve, reject) => {
 before(async () => {
   const port = await freePort();
   base = `http://127.0.0.1:${port}`;
-  server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], {
+  const python = process.env.PYTHON || (process.platform === "win32" ? "py" : "python3");
+  server = spawn(python, ["-m", "http.server", String(port), "--bind", "127.0.0.1"], {
     cwd: root, stdio: "ignore",
   });
+  await once(server, "spawn");
   for (let attempt = 0; ; attempt += 1) {
     try {
       if ((await fetch(base)).ok) break;
