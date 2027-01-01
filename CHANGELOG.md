@@ -2,6 +2,13 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2027-01-01: A shorter AGENTS.md
+
+- Move the folder tree, folder descriptions, and folder inventory from Section 2 of `AGENTS.md` to
+  `docs/site-repo-standard.md`, and put a short "where files go" table in their place. Agents load about 530 lines each
+  session, down from 882. The rules are unchanged.
+- Add the Abrahamic Reference Engine to the shared-rules table, and fill in the AskJamie FoundRy row. No page changed.
+
 ## 2026-12-31: Shared file checks use current sister-site versions
 
 - Compare `theme.css`, `app.js` and `mermaid-init.js` with the current Glee-fully and AskJamie versions in CI, not the
@@ -11,13 +18,6 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 
 - Remove the root `skills/` folder. Its nine files were identical to `.agents/skills/okhp3-skill-promotion/`, which stays.
   No page changed.
-
-## 2027-01-01: A shorter AGENTS.md
-
-- Move the folder tree, folder descriptions, and folder inventory from Section 2 of `AGENTS.md` to
-  `docs/site-repo-standard.md`, and put a short "where files go" table in their place. Agents load about 530 lines each
-  session, down from 882. The rules are unchanged.
-- List the AskJamie FoundRy and Abrahamic Reference Engine guides in the shared-rules table. No page changed.
 
 ## 2026-12-31: Square hero images on phones, and no unused Mermaid script
 

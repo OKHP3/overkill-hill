@@ -310,8 +310,8 @@ violation:
 
 ### 2. Where files go
 
-The three static site repos (OverKill Hill, AskJamie, Glee-fully Tools) share one
-top-level structure. The full folder tree, the purpose of each folder, and what
+Every OverKill Hill P³ static site repo, including AskJamie and Glee-fully Tools,
+shares one top-level structure. The full folder tree, the purpose of each folder, and what
 this repo's folders hold now are in
 [`docs/site-repo-standard.md`](https://github.com/OKHP3/OverKill-Hill/blob/main/docs/site-repo-standard.md).
 Read it before you add a folder or a new kind of file, or adapt a script for a
@@ -319,13 +319,13 @@ sibling site. For everyday edits, this table is enough.
 
 | What you are adding | Where it goes | Rule |
 |---|---|---|
-| Page | `site-src/` for English sources | `scripts/build-site.py` renders the published HTML |
+| Page | `site-src/` for English sources | `scripts/build-site.py` renders the published HTML. Translated pages are updated with the translation skills |
 | CSS | `assets/css/theme.css` | The only stylesheet. Extend it; do not add page or component files |
 | Shared design token | The `@forge-tokens` block in `theme.css` | The companion apps copy this block. Never edit their `forge-tokens.css` by hand |
 | Browser JavaScript | `assets/js/` | Served as is, with no build step. Node tools go in `scripts/` |
 | Third-party library | `assets/vendor/<name>/` | Pinned and self-hosted. The Mermaid pin is `assets/vendor/mermaid/VERSION`; follow the README's trust decision to change it |
-| Runtime data | `assets/data/` | Generated. Run the owning script; do not edit by hand |
-| Image | `assets/img/` | Favicons, `library/`, and `webp/` have their own subfolders |
+| Site data | `assets/data/` | Do not hand-edit a generated file, such as a search index. Run its script. `performance-budget.json` is edited by hand |
+| Image | `assets/img/` | Favicons, `library/`, and `webp/` have their own subfolders. `webp/` holds script output only |
 | Visitor download | `assets/downloads/` | Finished files only |
 | Page template | `assets/templates/` | `template--<page-type>.html`, never a published page |
 | Audit or evaluation report | `assets/docs/` | Markdown written by a person or agent |
