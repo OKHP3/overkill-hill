@@ -321,7 +321,7 @@ VoiceOver+Safari) session on the home, article, project, and utility pages.
 - **Brand name** is `OverKill Hill P³™` (Unicode `³`, not `P3`). The script will fail the build if `P3` slips into a title or meta tag.
 - **Tagline** is `Precision · Protocol · Promptcraft` — never `Precision. Power. Presence.` (the pre-2026 form).
 - **Sub-brands** (AskJamie™, Glee-fully Personalizable Tools™) are separate; do not collapse them into OverKill Hill copy.
-- **`AutoCAD 10`** is a deliberate locked literal in the First Diagram article — leave it alone.
+- **`AutoCAD 10`** is a deliberate locked literal in the First Diagram article. Leave it alone.
 - When adding an indexable page, also add a `<url>` entry to `sitemap.xml`.
   Redirects and WIP pages marked `noindex` stay out of the sitemap and are
   reported as intentional exclusions by `check-links.py`.

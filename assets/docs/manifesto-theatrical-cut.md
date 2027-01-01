@@ -2,15 +2,17 @@
 
 This file holds the words on the one-page sheet at
 `assets/downloads/overkill-hill-manifesto-one-page.pdf`. Every quoted line is
-copied from the published manifesto at `/manifesto/`. Nothing here is new copy.
+copied from the published manifesto at `/manifesto/`. The only added words are
+"The full climb:" before the page address.
 
 To change the sheet:
 
 1. Edit the quoted lines below. Keep them word for word as the manifesto has them.
-2. Run `python3 tests/test-manifesto-sheet.py`. It fails if a line no longer
-   matches `site-src/pages/manifesto/index.main.html`.
-3. Run `node scripts/build-manifesto-sheet.mjs` to rebuild the PDF. It stops if
+2. Run `node scripts/build-manifesto-sheet.mjs` to rebuild the PDF. It stops if
    the text runs past one page.
+3. Run `python3 tests/test-manifesto-sheet.py`. It fails if a line no longer
+   matches its principle in `site-src/pages/manifesto/index.main.html`, or if
+   the PDF was built from older wording.
 
 If the manifesto changes one of these lines, the same test fails. That is the
 signal to update this file and rebuild the sheet.

@@ -4,6 +4,7 @@
  * Run by hand after the wording changes: node scripts/build-manifesto-sheet.mjs
  * Needs the repository's Playwright dependency. Writes one file in assets/downloads/.
  */
+import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -41,8 +42,8 @@ header{height:240px;padding:30px 0 0 48px;color:#fff;background:#0a1f1b
 h1{font:400 50px/.98 "Alfa Slab One";margin:8px 0 12px;text-shadow:0 2px 0 #0a1f1b}
 .opening{width:330px;font-size:17px;line-height:1.35;text-shadow:0 1px 2px #0a1f1b}
 ol{flex:1;list-style:none;padding:24px 48px 0;display:grid;grid-template-columns:1fr 1fr;
-  grid-auto-flow:column;grid-template-rows:repeat(6,1fr);column-gap:40px}
-li{display:grid;grid-template-columns:42px 1fr;border-top:1.5px solid #c46a2c;padding-top:9px}
+  grid-auto-flow:column;grid-template-rows:repeat(6,auto);align-content:space-between;column-gap:40px}
+li{display:grid;align-content:start;padding-bottom:10px;grid-template-columns:42px 1fr;border-top:1.5px solid #c46a2c;padding-top:9px}
 .n{font:400 21px/1 "Alfa Slab One";color:#a8541d}
 li p{text-wrap:balance}
 h2{font:400 15.5px/1.2 "Alfa Slab One";margin-bottom:5px}
@@ -69,9 +70,10 @@ try {
     [document.body, ...document.querySelectorAll("header,ol,li")]
       .filter((el) => el.scrollHeight > el.clientHeight + 2).map((el) => el.tagName));
   if (over.length) throw new Error(`Text runs past its space in: ${over.join(", ")}`);
-  writeFileSync(OUT, await page.pdf({
-    preferCSSPageSize: true, printBackground: true, tagged: true,
-  }));
+  const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: true });
+  // A trailing PDF comment records which wording this file was built from.
+  const stamp = createHash("sha256").update(source).digest("hex");
+  writeFileSync(OUT, Buffer.concat([pdf, Buffer.from(`\n% source-sha256: ${stamp}\n`)]));
   console.log(`Wrote ${OUT}`);
 } finally {
   await browser.close();

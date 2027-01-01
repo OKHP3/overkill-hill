@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Keep the one-page manifesto sheet word for word with the published page."""
+import hashlib
 import html
 import re
 import unittest
@@ -21,18 +22,30 @@ class ManifestoSheetTests(unittest.TestCase):
         self.sheet = SHEET.read_text(encoding="utf-8")
         self.markup = PAGE.read_text(encoding="utf-8")
 
-    def test_every_quoted_line_is_on_the_page(self) -> None:
+    def test_opening_and_closing_are_on_the_page(self) -> None:
         page = words(self.markup)
-        quotes = re.findall(r"^> (.+)$", self.sheet, re.M)
-        self.assertEqual(len(quotes), 14)
-        for quote in quotes:
-            with self.subTest(quote=quote):
-                self.assertIn(quote, page)
+        for name in ("Opening", "Closing"):
+            quotes = re.findall(rf"^## {name}\n\n> (.+)$", self.sheet, re.M)
+            self.assertEqual(len(quotes), 1, name)
+            self.assertIn(quotes[0], page)
 
-    def test_principles_match_in_order(self) -> None:
+    def test_each_principle_quotes_its_own_section(self) -> None:
         living = self.markup[self.markup.index('id="not-minimalism"'):]
-        published = [words(m) for m in re.findall(r"<h3[^>]*>(.*?)</h3>", living, re.S)]
-        self.assertEqual(re.findall(r"^### (.+)$", self.sheet, re.M), published)
+        parts = re.split(r"<h3[^>]*>(.*?)</h3>", living, flags=re.S)[1:]
+        titles, bodies = [words(t) for t in parts[::2]], [words(b) for b in parts[1::2]]
+        quoted = re.findall(r"^### (.+)\n\n> (.+)$", self.sheet, re.M)
+        self.assertEqual(len(quoted), 12)
+        self.assertEqual([title for title, _ in quoted], titles)
+        for (title, quote), body in zip(quoted, bodies):
+            with self.subTest(title=title):
+                self.assertIn(quote, body)
+
+    def test_pdf_was_built_from_this_wording(self) -> None:
+        stamp = hashlib.sha256(self.sheet.encode("utf-8")).hexdigest()
+        self.assertTrue(
+            PDF.read_bytes().endswith(f"% source-sha256: {stamp}\n".encode()),
+            "Rebuild the PDF: node scripts/build-manifesto-sheet.mjs",
+        )
 
     def test_page_links_to_the_sheet(self) -> None:
         self.assertTrue(PDF.is_file())
