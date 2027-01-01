@@ -2,6 +2,13 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2027-01-01: A shorter AGENTS.md
+
+- Move the folder tree, folder descriptions, and folder inventory from Section 2 of `AGENTS.md` to
+  `docs/site-repo-standard.md`, and put a short "where files go" table in their place. Agents load about 530 lines each
+  session, down from 882. The rules are unchanged.
+- Add the Abrahamic Reference Engine to the shared-rules table, and fill in the AskJamie FoundRy row. No page changed.
+
 ## 2027-01-01: Readable dark mode on Glee-fully
 
 - Fix the shared stylesheet for Glee-fully pages in dark mode. A light page background had stayed behind light text, so
