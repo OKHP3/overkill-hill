@@ -2,10 +2,11 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
-## 2027-01-01: An offer page for mapping one process
+## 2027-01-01: An alert when the Theme Builder page falls behind the app
 
-- Add `/one-process/`, a fixed-price process mapping offer with a sample for a made-up tent rental company, and link it
-  from the BPMN for Mermaid page.
+- Compare the version on the Theme Builder project page with the app's main branch once a day. Open one issue when the page
+  is behind, and close it when the page catches up. The page had stayed on v0.16.1 after the app moved to v0.17.0. No page
+  changed.
 
 ## 2027-01-01: Mermaid Theme Builder v0.17.0, and research claims that hold up
 
@@ -19,6 +20,11 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Say what v0.14.0 lacks beside the installation examples: the drift check and the fix for harmful font names.
 - Match the app's own notes on which hosts apply theme variables and draw the Neo and Hand-Drawn looks. Drop two setup
   times that nobody measured.
+
+## 2027-01-01: An offer page for mapping one process
+
+- Add `/one-process/`, a fixed-price process mapping offer with a sample for a made-up tent rental company, and link it
+  from the BPMN for Mermaid page.
 
 ## 2027-01-01: A shorter AGENTS.md
 
