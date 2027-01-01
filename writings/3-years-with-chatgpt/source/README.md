@@ -1,7 +1,7 @@
 # Source files for "3 Years with ChatGPT"
 
 These ten files came from [OKHP3/3-years-with-chatgpt](https://github.com/OKHP3/3-years-with-chatgpt) at commit `e4999a7`. The eight pictures are unchanged.
-On January 1, 2027, one section of the essay was reworded: an abbreviation became the full name, "Framing Intelligent Futures". The PDF was made again from the Word file, so its page count and fonts differ from the first PDF.
+On January 1, 2027, one name was changed throughout the essay: an abbreviation became the full name, "Framing Intelligent Futures". The PDF was made again from the Word file, so its page count and fonts differ from the first PDF.
 The website does not serve this folder. The page uses the smaller WebP copies in `assets/img/webp/`.
 
 | File | What it is |
