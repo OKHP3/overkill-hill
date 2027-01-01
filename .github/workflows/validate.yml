@@ -281,6 +281,9 @@ jobs:
       - name: Run shared-foundation sync safety regressions
         run: python3 -m unittest tests/test-sync-foundation-files.py
 
+      - name: Check the shared-file release record and its script
+        run: python3 tests/test-record-foundation-release.py
+
       - name: Verify pinned cross-site foundation fingerprints
         id: foundation_verification
         run: |
