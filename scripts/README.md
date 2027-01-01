@@ -48,7 +48,7 @@ follows the same convention as `askjamie/scripts/README.md`.
 | `project-status.py` | active | Validate project-status records against authored project-page inventories |
 | `responsive-qa.mjs` | active | Responsive QA entry point |
 | `screen-reader-tree-audit.mjs` | active | Screen-reader accessibility tree audit (`npm run test:*`) |
-| `sync-foundation-files.py` | active | Read-only audit/verification and explicit-revision sync of theme.css/app.js/mermaid-init.js across the three sibling repos |
+| `sync-foundation-files.py` | active | Read-only comparison of theme.css/app.js/mermaid-init.js across the three sibling repos. It can also write, but the sites now take these files through their own `sync-theme-css.py` |
 | `test-check-banner.py` | active | Focused regression checks for localized construction-banner validation |
 | `validate-site.py` | active | Structural site validation |
 | `verify-live-edge.py` | active | Live-edge deployment verification |
