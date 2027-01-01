@@ -61,11 +61,11 @@
         },
         {
           "project": "mermaid-theme-builder",
-          "source_maturity": "Release v0.16.1, December 2026",
-          "target_brief": "Versión v0.16.1, diciembre de 2026. Entrega sin verificar.",
-          "target_text": "Disponibilidad: Proyecto publicado. Madurez: Versión v0.16.1, diciembre de 2026. Evidencia: Solo la descripción de la fuente. Entrega: desconocida.",
-          "source_link_href": "https://github.com/OKHP3/mermaid-theme-builder/blob/8ed5a179aa0c874b305dfee2118fd0c96f466f3f/CHANGELOG.md",
-          "reviewed": "2026-12-24"
+          "source_maturity": "Release v0.17.0, December 2026",
+          "target_brief": "Versión v0.17.0, diciembre de 2026. Entrega sin verificar.",
+          "target_text": "Disponibilidad: Proyecto publicado. Madurez: Versión v0.17.0, diciembre de 2026. Evidencia: Solo la descripción de la fuente. Entrega: desconocida.",
+          "source_link_href": "https://github.com/OKHP3/mermaid-theme-builder/blob/aaeac73280576c7ff7d873939da324177eca2a36/CHANGELOG.md",
+          "reviewed": "2027-01-01"
         },
         {
           "project": "bpmn-for-mermaid",
