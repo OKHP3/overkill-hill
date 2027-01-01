@@ -3,7 +3,8 @@
 This file holds the words on the one-page sheet at
 `assets/downloads/overkill-hill-manifesto-one-page.pdf`. Every quoted line is
 copied from the published manifesto at `/manifesto/`. The only added words are
-"The full climb:" before the page address.
+"The full climb:" before the page address. The script sets straight quotation
+marks and apostrophes as curly ones, which is the only change to the characters.
 
 To change the sheet:
 

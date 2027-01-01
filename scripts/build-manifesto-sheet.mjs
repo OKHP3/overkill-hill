@@ -71,9 +71,14 @@ try {
       .filter((el) => el.scrollHeight > el.clientHeight + 2).map((el) => el.tagName));
   if (over.length) throw new Error(`Text runs past its space in: ${over.join(", ")}`);
   const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: true });
-  // A trailing PDF comment records which wording this file was built from.
+  // A PDF comment records which wording this file was built from. It sits before the
+  // last startxref, after every indexed object, so no offset changes and %%EOF stays last.
   const stamp = createHash("sha256").update(source).digest("hex");
-  writeFileSync(OUT, Buffer.concat([pdf, Buffer.from(`\n% source-sha256: ${stamp}\n`)]));
+  const end = pdf.lastIndexOf("startxref");
+  if (end < 0) throw new Error("The PDF has no startxref marker");
+  writeFileSync(OUT, Buffer.concat([
+    pdf.subarray(0, end), Buffer.from(`% source-sha256: ${stamp}\n`), pdf.subarray(end),
+  ]));
   console.log(`Wrote ${OUT}`);
 } finally {
   await browser.close();

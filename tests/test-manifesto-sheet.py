@@ -42,8 +42,10 @@ class ManifestoSheetTests(unittest.TestCase):
 
     def test_pdf_was_built_from_this_wording(self) -> None:
         stamp = hashlib.sha256(self.sheet.encode("utf-8")).hexdigest()
-        self.assertTrue(
-            PDF.read_bytes().endswith(f"% source-sha256: {stamp}\n".encode()),
+        pdf = PDF.read_bytes()
+        self.assertTrue(pdf.rstrip().endswith(b"%%EOF"))
+        self.assertIn(
+            f"\n% source-sha256: {stamp}\nstartxref".encode(), pdf,
             "Rebuild the PDF: node scripts/build-manifesto-sheet.mjs",
         )
 
