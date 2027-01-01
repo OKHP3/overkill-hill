@@ -321,38 +321,23 @@ current metadata before acting on any historical item below.
 - `assets/js/app.js`
 - `assets/js/mermaid-init.js`
 
-**As of 2026-09-02 this is a 3-way sync of one shared superset, not a one-directional "OKH is source of truth" push.** A change made in glee-fully.tools or askjamie.bot flows into overkill-hill, and a change made in overkill-hill flows out to both siblings. OverKill Hill is the *hub* the other two sync through, not a permanent single source of truth to hand-edit-then-broadcast. The compatibility decision is recorded in [`docs/adr/0001-shared-runtime-compatibility.md`](docs/adr/0001-shared-runtime-compatibility.md).
+**Edit these files here only.** Glee-fully Tools and AskJamie hold copies. The runtime design is recorded in [`docs/adr/0001-shared-runtime-compatibility.md`](docs/adr/0001-shared-runtime-compatibility.md).
 
-### Propagation workflow
+### How the sites get a change
 
-Use this checkout's `scripts/sync-foundation-files.py`; its default mode audits
-all three sibling checkouts without writing. Writes require an explicitly
-selected source repository and its approved full 40-character commit SHA:
+Each site carries `scripts/sync-theme-css.py`. It copies the three files from one exact commit of this repository, renews
+that site's generated values, and records the commit. A weekly workflow in each site runs it and opens a draft pull
+request when something changed. To bring a site up to date sooner, start its "Sync shared files" workflow or run the script there.
 
-```bash
-python3 scripts/sync-foundation-files.py
-python3 scripts/sync-foundation-files.py --apply --source-repo overkill-hill --source-revision APPROVED_FULL_COMMIT_SHA
-python3 scripts/sync-foundation-files.py --commit --source-repo overkill-hill --source-revision APPROVED_FULL_COMMIT_SHA
-```
+- `mermaid-init.js` waits until the site uses the same Mermaid version as this repository.
+- `app.js` names the hash of Glee-fully's `glee-site-enhancements.js`. When that file changes, put the new hash in `app.js`
+  here first, then sync on the Glee-fully branch that changes it. Until both match, no shared file reaches that site.
 
-Replace `APPROVED_FULL_COMMIT_SHA` with the reviewed immutable revision.
-`--source-repo` also accepts `glee-fullytools` or `askjamie`. The source bytes
-come from that commit, not its working tree. The script never chooses a winner
-from commit timestamps, file modification times, or the hub designation.
-Inspect and reconcile differing legitimate work before choosing the source.
+To compare the three checkouts without writing, run `python3 scripts/sync-foundation-files.py`. Don't use its `--apply` or
+`--commit` options for these files. They don't update the sites' sync records, so the sites' tests would fail.
 
-Before writing, the script refuses dirty, staged, or untracked sibling work
-and Git locks; locks are reported, never removed. Missing sibling checkouts
-produce configuration status 3. Configured post-write generators run by
-default, and the report accounts for foundation and generated changes.
-A failed generator prevents all commits. A later commit failure can leave
-reported, recoverable writes; inspect the change account before continuing.
-`--commit` includes only accounted paths and does not push any repository.
-
-The three foundation files retain their byte-identical contract. Site-specific
-behavior belongs in the shared superset through `.glee-main`,
-`.askjamie-main`, `data-theme`, `data-color-scheme`, page data attributes, and
-optional markup. The compatibility ADR above defines the runtime design.
+The three files must stay byte-identical. Site-specific behavior belongs in the shared files through `.glee-main`,
+`.askjamie-main`, `data-theme`, `data-color-scheme`, page data attributes, and optional markup.
 
 ### Site-specific divergence is expressed via class hooks, not separate files
 
