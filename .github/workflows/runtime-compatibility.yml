@@ -49,6 +49,7 @@ jobs:
           python3 .agents/skills/okhp3-universe-map/tests/test-universe-map.py
           python3 scripts/test-seo-fixtures.py
           python3 tests/test-social-card-duplicates.py
+          python3 tests/test-manifesto-sheet.py
           python3 tests/test-release-entrypoints.py
           python3 tests/test-audit-site-portability.py
           python3 tests/test-public-page-boundary.py
