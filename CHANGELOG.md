@@ -74,6 +74,12 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Add a page at `/scorecard/` with dated speed and accessibility results, known faults, the checks every publish has to
   pass, and what GitHub Pages can't do. The accessibility statement links to it.
 
+## 2027-01-01: Project pages ask for questions, not paid work
+
+- Replace the offers of paid work at the end of six project pages with an invitation to ask about the project, and reword
+  the one on the Framing Intelligent Futures page. Drop the matching sentence from the project shelf. The contact
+  button stays.
+
 ## 2027-01-01: Smaller published site, shorter security policy, faster checks
 
 - Publish an image from `assets/img/library/` only when a page names it. The published site drops from 203 MB to 72 MB.
