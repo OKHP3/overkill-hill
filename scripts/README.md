@@ -35,6 +35,7 @@ follows the same convention as `askjamie/scripts/README.md`.
 | `check-locale-links.py` | active | Locale link check |
 | `check-duplicate-test-definitions.py` | active | Find duplicate Python test definitions and script class methods before discovery hides earlier definitions |
 | `check-mtb-version.py` | active | MTB version consistency (invoked by `post-merge.sh` and `validate-site.py`) |
+| `theme-builder-version-watch.mjs` | active | Daily issue when the Theme Builder project page names an older version than the app (run by `theme-builder-version-watch.yml`) |
 | `csp.py` | active | Canonical CSP policy generation module |
 | `generate-csp.py` | active | Apply CSP policies to every page |
 | `lint-voice.py` | active | Voice/style lint (invoked by `validate-site.py`) |
