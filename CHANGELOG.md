@@ -2,11 +2,10 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
-## 2027-01-01: One command records a shared file release
+## 2027-01-01: An alert when the Theme Builder page falls behind the app
 
-- Add `scripts/record-foundation-release.py`. It writes the dated record of the commits CI compares, and updates
-  `validate.yml` and `scripts/README.md` to match. CI now fails when they name different commits.
-- Describe in `replit.md` how Glee-fully and AskJamie copy the shared files, and that they are edited here only. No page
+- Compare the version on the Theme Builder project page with the app's main branch once a day. Open one issue when the page
+  is behind, and close it when the page catches up. The page had stayed on v0.16.1 after the app moved to v0.17.0. No page
   changed.
 
 ## 2027-01-01: Mermaid Theme Builder v0.17.0, and research claims that hold up
@@ -21,6 +20,13 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Say what v0.14.0 lacks beside the installation examples: the drift check and the fix for harmful font names.
 - Match the app's own notes on which hosts apply theme variables and draw the Neo and Hand-Drawn looks. Drop two setup
   times that nobody measured.
+
+## 2027-01-01: One command records a shared file release
+
+- Add `scripts/record-foundation-release.py`. It writes the dated record of the commits CI compares, and updates
+  `validate.yml` and `scripts/README.md` to match. CI now fails when they name different commits.
+- Describe in `replit.md` how Glee-fully and AskJamie copy the shared files, and that they are edited here only. No page
+  changed.
 
 ## 2027-01-01: A shorter AGENTS.md
 
