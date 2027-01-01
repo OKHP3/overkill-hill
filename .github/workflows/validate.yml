@@ -602,6 +602,17 @@ jobs:
             echo
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Verify reveal recovery, footer reflow and Ask compatibility styles
+        if: matrix.group == 'layout'
+        run: |
+          node tests/test-reveal-browser.mjs
+          node tests/test-footer-reflow-browser.mjs
+          node tests/test-project-focus-browser.mjs
+          node tests/test-ask-contrast-browser.mjs
+          node tests/test-brandguard-breadcrumb-browser.mjs
+          node tests/test-ask-transition-browser.mjs
+          node tests/test-ask-reflow-browser.mjs
+
       - name: Run route-wide CSP browser QA
         if: matrix.group == 'security-policy'
         run: |
@@ -681,17 +692,6 @@ jobs:
       - name: Check readable text, focus rings and live-demo loading panels
         if: matrix.group == 'reading'
         run: node --test tests/reader-access.test.mjs
-
-      - name: Verify reveal recovery, footer reflow and Ask compatibility styles
-        if: matrix.group == 'reading'
-        run: |
-          node tests/test-reveal-browser.mjs
-          node tests/test-footer-reflow-browser.mjs
-          node tests/test-project-focus-browser.mjs
-          node tests/test-ask-contrast-browser.mjs
-          node tests/test-brandguard-breadcrumb-browser.mjs
-          node tests/test-ask-transition-browser.mjs
-          node tests/test-ask-reflow-browser.mjs
 
       - name: Verify BrandGuard font arrival and enlarged text
         if: matrix.group == 'fonts'
