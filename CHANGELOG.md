@@ -34,6 +34,11 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Add a test that fails if a line on the sheet no longer matches the manifesto, and a script that rebuilds the PDF.
 - Correct the README: the locked `AutoCAD 10` wording is in the First Diagram article, not the manifesto.
 
+## 2027-01-01: The BPMN page names plugin version 0.4.1
+
+- Name 0.4.1, the version on npm since December 31, in the status box and the project facts of the BPMN for Mermaid page.
+  The syntax note says 0.4, because a patch release does not change the syntax.
+
 ## 2026-12-31: Shared file checks use current sister-site versions
 
 - Compare `theme.css`, `app.js` and `mermaid-init.js` with the current Glee-fully and AskJamie versions in CI, not the
