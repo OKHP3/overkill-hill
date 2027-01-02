@@ -52,6 +52,11 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Build it from the page with `scripts/build-manifesto-markdown.py`. A test fails if the two fall out of step or the file
   leaves out a paragraph.
 
+## 2027-01-01: First Diagram links back to the manifesto
+
+- Link the First Diagram article to manifesto principles 3, 5 and 6, where it covers the same ideas. The manifesto already
+  linked to the article.
+
 ## 2026-12-31: Shared file checks use current sister-site versions
 
 - Compare `theme.css`, `app.js` and `mermaid-init.js` with the current Glee-fully and AskJamie versions in CI, not the
