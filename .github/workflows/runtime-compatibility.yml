@@ -85,6 +85,7 @@ jobs:
           python3 tests/test_csp_page_discovery.py
           python3 tests/test-cache-bust-boundary.py
           python3 tests/test-template-conflict-markers.py
+          python3 tests/test-fold-changelog.py
           python3 tests/test-performance-budget.py
           python3 tests/test-search-sections.py
           python3 scripts/tests/test-search-index.py
