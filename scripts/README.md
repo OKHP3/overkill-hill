@@ -12,6 +12,7 @@ follows the same convention as `askjamie/scripts/README.md`.
 | --- | --- | --- |
 | `technology-inventory.py` | active | Read-only version inventory and publisher stable-release checks; JSON/Markdown reports for Technology Version Watch |
 | `build-murderbird-hero.py` | active | Hash-locked proportional delivery for six accepted still sources |
+| `build-manifesto-markdown.py` | active | Writes the manifesto page as one Markdown download; `--check` confirms it is current |
 | `build-manifesto-sheet.mjs` | active | One-page manifesto PDF, built by hand from `assets/docs/manifesto-theatrical-cut.md` |
 | `build-murderbird-story-social.mjs` | active | Full-art story social raster with real fonts; local-only review HTML |
 | `build-murderbird-site-assets.py` | active | Proportional PNG/WebP delivery copies of the corrected site-lineage images |

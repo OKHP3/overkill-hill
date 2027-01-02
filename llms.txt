@@ -11,6 +11,7 @@ linkable, and safe to summarize or quote with attribution.
 ## Brand
 
 - [Manifesto](https://overkillhill.com/manifesto/): Why the Hill exists and how it operates
+- [Manifesto, full text](https://overkillhill.com/assets/downloads/overkill-hill-manifesto.md): The whole manifesto as one Markdown file, made from the page
 - [About](https://overkillhill.com/about/): Who's on the Hill and how to use what's here
 - [Universe](https://overkillhill.com/universe/): The wider OverKill Hill ecosystem (Glee-fully, AskJamie, etc.)
 - [Found-Ry](https://overkillhill.com/projects/found-ry/): Browser-only workbench for building portable Agent Skills and recovering the method in existing GPTs
