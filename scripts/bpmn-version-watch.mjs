@@ -50,7 +50,7 @@ export function issueText(page, plugin) {
       '3. If more than the last number changed, also check the syntax note, the progress list and the "v0.x process-map" fact.',
       '4. Run `python3 scripts/build-site.py` and `python3 scripts/build-search-index.py`, then `python3 scripts/validate-site.py`.',
       '',
-      'This issue closes itself once the page catches up.',
+      'This issue closes itself once the page catches up. Closing it by hand brings a new one the next day.',
     ].join('\n'),
   };
 }
