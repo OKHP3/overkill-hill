@@ -386,6 +386,11 @@ jobs:
       - name: Check tracked site sources for unresolved merge markers
         run: python3 tests/test-template-conflict-markers.py
 
+      - name: Check the changelog notes
+        run: |
+          python3 tests/test-fold-changelog.py
+          python3 scripts/fold-changelog.py
+
       - name: Check representative first-party asset budgets
         run: |
           python3 scripts/check-performance-budget.py

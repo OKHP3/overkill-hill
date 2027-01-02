@@ -25,6 +25,7 @@ follows the same convention as `askjamie/scripts/README.md`.
 | `build-search-index.py` | active | Rebuild the generated search index |
 | `build-site.py` | active | Regenerate HTML from `site-src/` sources |
 | `generate-atom-feed.py` | active | Generate and freshness-check deterministic Atom XML from published English Article sources; packaged and SHA-bound in the GitHub Pages release |
+| `fold-changelog.py` | active | Check the changelog notes in `docs/changes/`; `--write` moves them into `CHANGELOG.md` |
 | `generate-theme-controls.py` | active | Generate browser theme constants from the reviewed brand contract |
 | `cache-bust.py` | active | Cache-busting query params |
 | `strip-google-fonts-links.py` | active | Remove legacy font links from tracked pages and authoring inputs; excludes recovery copies |
@@ -36,6 +37,7 @@ follows the same convention as `askjamie/scripts/README.md`.
 | `check-duplicate-test-definitions.py` | active | Find duplicate Python test definitions and script class methods before discovery hides earlier definitions |
 | `check-mtb-version.py` | active | MTB version consistency (invoked by `post-merge.sh` and `validate-site.py`) |
 | `theme-builder-version-watch.mjs` | active | Daily issue when the Theme Builder project page names an older version than the app (run by `theme-builder-version-watch.yml`) |
+| `bpmn-version-watch.mjs` | active | Daily issue when the BPMN for Mermaid project page names an older plugin version than npm (run by `bpmn-version-watch.yml`) |
 | `csp.py` | active | Canonical CSP policy generation module |
 | `generate-csp.py` | active | Apply CSP policies to every page |
 | `lint-voice.py` | active | Voice/style lint (invoked by `validate-site.py`) |
