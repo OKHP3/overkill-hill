@@ -52,6 +52,13 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Build it from the page with `scripts/build-manifesto-markdown.py`. A test fails if the two fall out of step or the file
   leaves out a paragraph.
 
+## 2027-01-01: Readable dark mode on Glee-fully
+
+- Fix the shared stylesheet for Glee-fully pages in dark mode. A light page background had stayed behind light text, so
+  headings and paragraphs outside cards nearly disappeared. The Sparkle banner, quiet buttons, search labels, the Ko-fi
+  panel and the Universe heading are readable too. OverKill Hill and AskJamie pages look the same as before.
+- Test Glee-fully's dark mode in `tests/reader-access.test.mjs`, from the device setting and from a saved choice.
+
 ## 2027-01-01: First Diagram links back to the manifesto
 
 - Link the First Diagram article to manifesto principles 3, 5 and 6, where it covers the same ideas. The manifesto already
