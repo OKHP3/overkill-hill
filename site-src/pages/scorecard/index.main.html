@@ -1,0 +1,78 @@
+<section class="hero forge-masthead forge-masthead--brand" aria-labelledby="page-title"><div aria-hidden="true" class="brand-stripes brand-stripes--okh"></div><div aria-hidden="true" class="hero-blueprint-bg"></div><div class="container hero-inner">
+  <p class="hero-eyebrow">Measured January 1, 2027</p>
+  <h1 id="page-title">The scorecard.</h1>
+  <p class="hero-sub">This site is hosted on GitHub Pages alone. Here is how it scores, what gets checked before anything publishes, and what the platform can't do.</p>
+</div></section>
+<section class="container content-section" aria-labelledby="speed">
+  <h2 id="speed">Speed and quality</h2>
+  <p>Lighthouse scores each page out of 100 on a simulated mid-range phone. These are the middle results of three runs on a sample of pages. Search scores 69 for SEO on purpose. It asks search engines not to list it.</p>
+  <p>These are lab numbers from one machine, not visitor data. Google Analytics and the embedded apps were blocked during the test, so a real visit loads more.</p>
+  <div aria-label="Lighthouse scores by page" class="data-table-wrap" role="region" tabindex="0">
+  <table class="data-table">
+  <thead><tr><th scope="col">Page</th><th scope="col">Speed</th><th scope="col">Accessibility</th><th scope="col">Best practices</th><th scope="col">SEO</th><th scope="col">Main content shown</th><th scope="col">Download</th></tr></thead>
+  <tbody>
+<tr><td><a href="/">Home</a></td><td>99</td><td>100</td><td>100</td><td>100</td><td>1.4 s</td><td>550 KB</td></tr>
+<tr><td><a href="/fr/">French home</a></td><td>97</td><td>100</td><td>100</td><td>100</td><td>2.2 s</td><td>289 KB</td></tr>
+<tr><td><a href="/writings/">Writings</a></td><td>99</td><td>100</td><td>100</td><td>100</td><td>1.4 s</td><td>239 KB</td></tr>
+<tr><td><a href="/writings/first-diagram-is-a-liar/">Long article with diagrams</a></td><td>99</td><td>99</td><td>100</td><td>100</td><td>1.7 s</td><td>299 KB</td></tr>
+<tr><td><a href="/writings/bpmn-for-cookies/">Article</a></td><td>100</td><td>98</td><td>100</td><td>100</td><td>1.4 s</td><td>262 KB</td></tr>
+<tr><td><a href="/projects/">Project shelf</a></td><td>98</td><td>100</td><td>100</td><td>100</td><td>1.4 s</td><td>263 KB</td></tr>
+<tr><td><a href="/projects/mermaid-theme-builder/">Project with a live demo</a></td><td>97</td><td>100</td><td>100</td><td>100</td><td>1.5 s</td><td>258 KB</td></tr>
+<tr><td><a href="/projects/murderbird-uncaged/">MurderBird Uncaged</a></td><td>100</td><td>100</td><td>100</td><td>100</td><td>1.4 s</td><td>740 KB</td></tr>
+<tr><td><a href="/skillz-forge/">Skillz Forge</a></td><td>100</td><td>100</td><td>100</td><td>100</td><td>1.5 s</td><td>258 KB</td></tr>
+<tr><td><a href="/universe/">Universe map</a></td><td>97</td><td>100</td><td>100</td><td>100</td><td>1.4 s</td><td>439 KB</td></tr>
+<tr><td><a href="/about/">About</a></td><td>98</td><td>100</td><td>100</td><td>100</td><td>1.4 s</td><td>240 KB</td></tr>
+<tr><td><a href="/contact/">Contact</a></td><td>99</td><td>100</td><td>100</td><td>100</td><td>2.2 s</td><td>295 KB</td></tr>
+<tr><td><a href="/legal/">Legal</a></td><td>99</td><td>100</td><td>100</td><td>100</td><td>2.2 s</td><td>290 KB</td></tr>
+<tr><td><a href="/search/">Search</a></td><td>100</td><td>99</td><td>100</td><td>69</td><td>1.4 s</td><td>281 KB</td></tr>
+  </tbody>
+  </table>
+  </div>
+</section>
+<section class="container content-section" aria-labelledby="faults">
+  <h2 id="faults">Known faults</h2>
+  <p>A scanner called axe read the 69 pages that were live when it ran, in light and dark themes, at phone and desktop widths. It can't catch everything a person would. This is what it found:</p>
+  <ul>
+    <li><strong>Diagram descriptions, 9 pages.</strong> The description sits on the frame around the diagram, and the scanner wants it on the drawing.</li>
+    <li><strong>Skipped heading levels, 11 pages.</strong> Advice, not a failure of the accessibility guidelines.</li>
+    <li><strong>Link names on the <a href="/universe/">Universe map</a>.</strong> Some links are announced with different words than the ones shown.</li>
+    <li><strong>Diagrams need JavaScript.</strong> With it off, the diagram area is an empty box. On a slow load, the light theme can briefly show the diagram's source in text too dark to read.</li>
+  </ul>
+</section>
+<section class="container content-section" aria-labelledby="gates">
+  <h2 id="gates">Checked before every publish</h2>
+  <p>A change that fails any of these doesn't go live.</p>
+  <ul>
+    <li>Every internal link leads to a real page, and the sitemap is complete.</li>
+    <li>Every page at phone width, so nothing runs off the side.</li>
+    <li>Text contrast on every page, plus focus outlines and keyboard use on a sample.</li>
+    <li>The security policy, by opening every page in a real browser and looking for anything it blocks.</li>
+    <li>File size limits on the home page, an article and a project page.</li>
+    <li>Search results, translated pages, and every diagram in both themes.</li>
+  </ul>
+  <p>After publishing, another check opens every page in the sitemap on the live site. It also confirms that the styles, scripts, search data, feed and sitemap match the versions that passed.</p>
+  <p>The Lighthouse and axe numbers above are not part of that. They are run by hand, which is why this page carries a date.</p>
+</section>
+<section class="container content-section" aria-labelledby="limits">
+  <h2 id="limits">Platform limits</h2>
+  <p>GitHub Pages serves files. That's the deal, and it has edges.</p>
+  <p>GitHub lists its own <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits" rel="noopener noreferrer" target="_blank">limits for Pages</a>.</p>
+  <div aria-label="GitHub Pages limits and how this site handles them" class="data-table-wrap" role="region" tabindex="0">
+  <table class="data-table">
+  <thead><tr><th scope="col">What it can't do</th><th scope="col">What this site does</th></tr></thead>
+  <tbody>
+  <tr><td>Send custom security headers</td><td>Puts the content security policy inside each page. That covers scripts, styles and connections.</td></tr>
+  <tr><td>Stop other sites from framing these pages</td><td>Nothing. That rule only works as a header, so the gap is open.</td></tr>
+  <tr><td>Set how long browsers keep files</td><td>Accepts the fixed ten minutes, and gives shared styles and scripts a new address whenever they change.</td></tr>
+  <tr><td>Redirect an old address from the server</td><td>Uses small redirect pages that search engines are told to skip.</td></tr>
+  <tr><td>Run code on the server</td><td>Searches in your browser, and takes messages by email instead of a form.</td></tr>
+  <tr><td>Publish more than 1 GB</td><td>Publishes 72 MB. Archive images that no page uses stay in the repository.</td></tr>
+  </tbody>
+  </table>
+  </div>
+</section>
+<section class="container content-section" aria-labelledby="verify">
+  <h2 id="verify">Don't take my word for it</h2>
+  <p>The site's code, checks and run history are public in the <a href="https://github.com/OKHP3/overkill-hill" rel="noopener noreferrer" target="_blank">overkill-hill repository</a>. The script behind these numbers is <a href="https://github.com/OKHP3/overkill-hill/blob/main/scripts/measure-quality.mjs" rel="noopener noreferrer" target="_blank"><code>measure-quality.mjs</code></a>.</p>
+  <p>Found something it missed? <a href="/contact/">Tell me.</a></p>
+</section>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- ========================================
+       METADATA: Core Document & Character Set
+       ======================================== -->
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="strict-origin-when-cross-origin" name="referrer"/><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-3Cackdtp7Do2OrDkhZ8HQxibdFsvQhw0sUCB/9aSLkI=' 'sha256-4rs1GhG4jH6g9YTwg6mvRmmHv7bjyUH7GvZnMekLv8k=' 'sha256-bQeG3wkgT3Z17xF+L0egnr+92D4uADxrE7UZvPoCz/E=' 'sha256-eoZKPPj7R1opAA3EaZUGTmO56gm1hhyiyo8phdpFl9c=' 'sha256-lF+ti2jwAVkclmfUfadvnIPEVg5xCxth9S+VP6+XGqw=' 'sha256-yUOkJaqPNIZARyYqMlDbRGTCmZ/C+wMChomy6GJP3QI=' 'sha256-z+kbhAfYnais1UUyDCDwulWuXH8+RLiV94ugXlzKRl8='; script-src-attr 'none'; style-src 'self' 'sha256-+/8l6fxQyrdundiK66ViWS5VlHiQUAi4V/Ir8XXFYh0=' 'sha256-02ObSVUox8Jemge0oiQ9C1xwK2uZrOMeqo8pLzcnFpU=' 'sha256-4ABrSkoP1/Af9jwER6ZHoKy+DIHE9hcdKtberkZwsQI=' 'sha256-4tOJl/LDQ37yihVDrOJTU8JF655RR92gpymrNA5hPak=' 'sha256-AC3CbEeLPJf2W6daVbkfUpWh5e6gLviBovIHzqhb7I4=' 'sha256-BVQwI1XMs+judwuBp6qTSKeBm7Qe/9Y0vierNK2EKW4=' 'sha256-Dw2yuZXpfLbQGVSS6+Dc1yQqtnkxA5bItx0dDpfEL7k=' 'sha256-G/EXI3nAn343k9zX00AXuWnDLIfGCfMFrLNYLazYwn4=' 'sha256-HNiWpXaWt2LIZnxwvhkuVd7Wm1LEyIXrCJ3LC4ED7jw=' 'sha256-JamKOmpIVQSPv+gDrYtzbxnVclnrvhrOMLmA+WaGPIE=' 'sha256-JkcUl1N8/ZqQ17T0hfO0ayOxtdvjh/bW1olXdBFpYew=' 'sha256-PcnIAdtr1NmNZcLFf5ftF5SvhkwLfoF+o79JrRr9ylA=' 'sha256-RCsCPlU52CtIRNNS7jAHKQnZEcAOjjd8Oeo0MPekLSw=' 'sha256-SZEeY3BjbbuYB9q7WMKkH+vVi//Im1FmD+bhHtViozw=' 'sha256-TOaIIZeh/Z50l+BRNbNisks9iBtnjrws592kTESLTN0=' 'sha256-XIBB7vkTmAUIJl44z0N7ywoeVnnl7kVsLHvhi2EwqUE=' 'sha256-cqi81knIZxngzyb4XrnqGdtxXgRacT17c5EgKXhc/BQ=' 'sha256-i2sZysJsK6bSduhXCopySYrSJWwkyofJX+CaFV8z00c=' 'sha256-o8nFr6pN4NzYV5vroc+6INvuMSqnMnjDaeyL6r9Khf0=' 'sha256-r7zPOqM+1h0txetMIbk4qyJDeS62YpiQ8jkhkzFtS2k=' 'sha256-y5obLVRChtKifE0CL62I5G9KcKibCbsobXYQpYejssY=' 'sha256-z+AkgkT28yIyST9LT2RBjr0JxOfBXijJkLuTEYGGKLg='; style-src-attr 'unsafe-hashes' 'sha256-+/8l6fxQyrdundiK66ViWS5VlHiQUAi4V/Ir8XXFYh0=' 'sha256-02ObSVUox8Jemge0oiQ9C1xwK2uZrOMeqo8pLzcnFpU=' 'sha256-4ABrSkoP1/Af9jwER6ZHoKy+DIHE9hcdKtberkZwsQI=' 'sha256-4tOJl/LDQ37yihVDrOJTU8JF655RR92gpymrNA5hPak=' 'sha256-AC3CbEeLPJf2W6daVbkfUpWh5e6gLviBovIHzqhb7I4=' 'sha256-BVQwI1XMs+judwuBp6qTSKeBm7Qe/9Y0vierNK2EKW4=' 'sha256-Dw2yuZXpfLbQGVSS6+Dc1yQqtnkxA5bItx0dDpfEL7k=' 'sha256-G/EXI3nAn343k9zX00AXuWnDLIfGCfMFrLNYLazYwn4=' 'sha256-HNiWpXaWt2LIZnxwvhkuVd7Wm1LEyIXrCJ3LC4ED7jw=' 'sha256-JamKOmpIVQSPv+gDrYtzbxnVclnrvhrOMLmA+WaGPIE=' 'sha256-JkcUl1N8/ZqQ17T0hfO0ayOxtdvjh/bW1olXdBFpYew=' 'sha256-PcnIAdtr1NmNZcLFf5ftF5SvhkwLfoF+o79JrRr9ylA=' 'sha256-RCsCPlU52CtIRNNS7jAHKQnZEcAOjjd8Oeo0MPekLSw=' 'sha256-SZEeY3BjbbuYB9q7WMKkH+vVi//Im1FmD+bhHtViozw=' 'sha256-TOaIIZeh/Z50l+BRNbNisks9iBtnjrws592kTESLTN0=' 'sha256-XIBB7vkTmAUIJl44z0N7ywoeVnnl7kVsLHvhi2EwqUE=' 'sha256-cqi81knIZxngzyb4XrnqGdtxXgRacT17c5EgKXhc/BQ=' 'sha256-i2sZysJsK6bSduhXCopySYrSJWwkyofJX+CaFV8z00c=' 'sha256-o8nFr6pN4NzYV5vroc+6INvuMSqnMnjDaeyL6r9Khf0=' 'sha256-r7zPOqM+1h0txetMIbk4qyJDeS62YpiQ8jkhkzFtS2k=' 'sha256-y5obLVRChtKifE0CL62I5G9KcKibCbsobXYQpYejssY=' 'sha256-z+AkgkT28yIyST9LT2RBjr0JxOfBXijJkLuTEYGGKLg='; font-src 'self' data:; img-src 'self' data: https://overkillhill.com https://*.github.io https://avatars.githubusercontent.com https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://okhp3.github.io; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests" /><meta content="English" name="language"/>
+<!-- ========================================
+       METADATA: Primary Title & Description
+       ======================================== -->
+<title>Scorecard: How This Site Measures Up | OverKill Hill P³™</title>
+<meta content="How overkillhill.com scores for speed and accessibility, what is checked before it publishes, and what GitHub Pages can and can’t do." name="description"/>
+<meta content="GitHub Pages, static site, Lighthouse, accessibility, content security policy, OverKill Hill" name="keywords"/>
+<meta content="OverKill Hill P³™" name="author"/>
+<meta content="OverKill Hill P³™" name="creator"/>
+<meta content="OverKill Hill P³™" name="publisher"/>
+<!-- ========================================
+       METADATA: Open Graph (Social Sharing)
+       ======================================== -->
+<meta content="Scorecard: How This Site Measures Up | OverKill Hill P³™" property="og:title"/>
+<meta content="How overkillhill.com scores for speed and accessibility, what is checked before it publishes, and what GitHub Pages can and can’t do." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://overkillhill.com/scorecard/" property="og:url"/>
+<meta content="https://overkillhill.com/assets/img/og/murderbird-v2-brand-share-1200x630.png" property="og:image"/>
+<meta content="OverKill Hill P³™: a bronze CRT computer against blueprint lines and forge colors." property="og:image:alt"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="image/png" property="og:image:type"/>
+<meta content="OverKill Hill P³™" property="og:site_name"/>
+<meta content="en_US" property="og:locale"/>
+
+<!-- ========================================
+       METADATA: Twitter Card (X Social)
+       ======================================== -->
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Scorecard: How This Site Measures Up | OverKill Hill P³™" name="twitter:title"/>
+<meta content="How overkillhill.com scores for speed and accessibility, what is checked before it publishes, and what GitHub Pages can and can’t do." name="twitter:description"/>
+<meta content="https://overkillhill.com/assets/img/og/murderbird-v2-brand-share-1200x630.png" name="twitter:image"/>
+<meta content="OverKill Hill P³™: a bronze CRT computer against blueprint lines and forge colors." name="twitter:image:alt"/>
+<meta content="@OverKillHillP3" name="twitter:site"/>
+<meta content="@OverKillHillP3" name="twitter:creator"/>
+<!-- ========================================
+       METADATA: Search & Crawling
+       ======================================== -->
+<meta content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" name="robots"/>
+<meta content="index, follow" name="googlebot"/>
+<meta content="index, follow" name="bingbot"/>
+<meta content="7 days" name="revisit-after"/>
+<link href="/humans.txt" rel="author"/>
+<link href="https://overkillhill.com/scorecard/" rel="canonical"/>
+<link href="https://overkillhill.com/scorecard/" hreflang="en" rel="alternate"/><link href="/feed.xml" rel="alternate" title="OverKill Hill P³™ writing feed" type="application/atom+xml"/>
+<!-- ========================================
+       METADATA: Color Scheme & Theme
+       ======================================== -->
+<meta content="#2a2320" name="theme-color"/>
+<meta content="dark light" name="color-scheme"/>
+<!-- ========================================
+       METADATA: Web App & PWA
+       ======================================== -->
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<!-- ========================================
+       FAVICONS: Multi-Format Icon Support
+       ======================================== -->
+<link href="/assets/img/favicons/murderbird-v2-icon-browser-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/assets/img/favicons/murderbird-v2-icon-browser-16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="/assets/img/favicons/murderbird-v2-icon-browser-48.png" rel="icon" sizes="48x48" type="image/png"/>
+<link href="/assets/img/favicons/murderbird-v2-icon-opaque-180.png" rel="apple-touch-icon" sizes="180x180" type="image/png"/>
+<link href="/assets/img/favicons/murderbird-v2-icon.ico" rel="icon" sizes="any"/>
+<link href="/site.webmanifest" rel="manifest"/>
+<!-- ========================================
+       STYLESHEETS & FONTS
+       ======================================== -->
+<!-- AUTOGEN:SELF-HOSTED-FONTS -->
+<!-- OverKill Hill P³ fonts are loaded by the shared theme stylesheet. -->
+<link href="https://www.googletagmanager.com" rel="dns-prefetch"/>
+<script>!function(){var s=null;try{s=localStorage.getItem("okh-theme")}catch(e){s=null}document.documentElement.setAttribute("data-theme",s==="dark"||(s!=="light"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light")}();</script>
+<link href="/assets/css/theme.css?v=ce97d5dc" rel="stylesheet"/>
+<script type="speculationrules">
+    {
+      "prefetch": [
+        { "source": "document", "where": { "and": [
+          { "href_matches": "/*" },
+          { "not": { "selector_matches": "[rel~=nofollow]" } },
+          { "not": { "href_matches": "/*.{png,jpg,jpeg,webp,svg,ico,gif,pdf,zip}" } }
+        ]}, "eagerness": "moderate" }
+      ]
+    }
+    </script>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-VJ1BKXS27H"></script>
+<script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-VJ1BKXS27H');
+    </script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://overkillhill.com/#organization",
+  "name": "OverKill Hill P³™",
+  "url": "https://overkillhill.com/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://overkillhill.com/assets/img/favicons/murderbird-v2-icon-1024.png",
+    "width": 1024,
+    "height": 1024
+  },
+  "sameAs": [
+    "https://www.linkedin.com/company/overkillhillp3",
+    "https://facebook.com/OverKillHillP3/",
+    "https://x.com/OverKillHillP3",
+    "https://www.youtube.com/@OverKillHillP3",
+    "https://ko-fi.com/overkillhillp3"
+  ]
+}
+</script>
+</head>
+
+<body>
+  <a class="okh-skip-link" href="#main">Skip to main content</a>
+<header class="site-header" id="top">
+<div class="container">
+<div class="logo">
+<a aria-label="OverKill Hill P³ home" href="/">
+<img alt="OverKill Hill P³" height="40" loading="eager" src="/assets/img/murderbird-v2-icon-nav-96.png" width="40"/>
+<span class="sr-only">OverKill Hill P³™ Home</span>
+</a>
+</div>
+<nav aria-label="Primary" class="primary-nav" id="navigation">
+<ul>
+<li><a href="/#forge">The Forge</a></li>
+<li class="has-submenu">
+<a href="/projects/">Our Projects</a>
+<ul class="submenu">
+<li><a href="/skillz-forge/">Skillz Forge</a></li>
+<li><a href="/skillz-forge/skillz-shield/">Skillz Shield</a></li>
+<li><a href="/projects/found-ry/">Found‑Rᵧ</a></li>
+<li><a href="/projects/mermaid-theme-builder/">Mermaid Theme Builder</a></li>
+<li><a href="/projects/bpmn-for-mermaid/">BPMN for Mermaid</a></li>
+<li><a href="/projects/bpmn-for-mermaid/two-cookies-one-kitchen/">Two Cookies, One Kitchen</a></li>
+<li><a href="/projects/diagram-truth/">Diagram Truth</a></li>
+<li><a href="/projects/refoldec/">ReFolDec</a></li>
+<li><a href="/projects/mac-studio-local-ai-workbench/">Mac Studio Local AI Workbench</a></li>
+<li><a href="/projects/safety-of-the-ai-shoal/">Safety of the [AI] Shoal</a></li>
+<li><a href="/projects/infusing-a-soul/">Infusing a Soul</a></li>
+<li><a href="/projects/agentic-endpoint-orchestration/">Agentic Endpoint Orchestration</a></li>
+<li><a href="/projects/abrahamic-reference-engine/">Abrahamic Reference Engine</a></li>
+<li><a href="/projects/murderbird-uncaged/">MurderBird: Uncaged</a></li>
+<li><a href="/projects/glee-fully-chai-chasers/">Glee-fully Chai Chasers</a></li>
+<li><a href="/projects/kierans-lifetrkr/">Kieran's LifeTrkr</a></li>
+<li><a href="/projects/telling-forward/">Telling Forward</a></li>
+</ul>
+</li>
+<!-- Writings cluster: Manifesto / MurderBird / Promptcraft / FDIAL -->
+<li class="has-submenu">
+<a href="/writings/">Writings</a>
+<ul class="submenu">
+<li><a href="/manifesto/">The Manifesto</a></li>
+<li><a href="/writings/murderbird/">The MurderBird</a></li>
+<li><a href="/prompt-forge/">The Prompt Forge</a></li>
+<li><a href="/writings/first-diagram-is-a-liar/">The First Diagram is a Liar</a></li>
+<li><a href="/writings/bpmn-for-cookies/">BPMN for Cookies</a></li>
+</ul>
+</li>
+<!-- About cluster: Universe / About / Contact / Legal -->
+<li class="has-submenu">
+<a href="/about/">About</a>
+<ul class="submenu">
+<li><a href="/universe/">OKHP³™ Universe</a></li>
+<li><a href="/about/">About OKHP³™</a></li>
+<li><a href="/contact/">Contact</a></li>
+<li><a href="/legal/">Legal</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+<button aria-controls="navigation" aria-expanded="false" class="nav-toggle">
+<span class="sr-only">Toggle navigation</span>
+<span class="bar"></span><span class="bar"></span><span class="bar"></span>
+</button>
+</div>
+<section aria-label="Forge update" class="site-specials site-specials--okh">
+<span class="site-specials-label">🔥Hot off the FORGE⚒️</span>
+<a class="site-specials-link" data-banner-release="v1.0" href="/writings/first-diagram-is-a-liar/#read-or-interact">The Final Cut is live: read the complete story or explore Diagram Truth, the interactive guide to more honest diagrams. Read or explore →</a>
+</section>
+</header>
+
+  <main id="main">
+<section class="hero forge-masthead forge-masthead--brand" aria-labelledby="page-title"><div aria-hidden="true" class="brand-stripes brand-stripes--okh"></div><div aria-hidden="true" class="hero-blueprint-bg"></div><div class="container hero-inner">
+  <p class="hero-eyebrow">Measured January 1, 2027</p>
+  <h1 id="page-title">The scorecard.</h1>
+  <p class="hero-sub">This site is hosted on GitHub Pages alone. Here is how it scores, what gets checked before anything publishes, and what the platform can't do.</p>
+</div></section>
+<section class="container content-section" aria-labelledby="speed">
+  <h2 id="speed">Speed and quality</h2>
+  <p>Lighthouse scores each page out of 100 on a simulated mid-range phone. These are the middle results of three runs on a sample of pages. Search scores 69 for SEO on purpose. It asks search engines not to list it.</p>
+  <p>These are lab numbers from one machine, not visitor data. Google Analytics and the embedded apps were blocked during the test, so a real visit loads more.</p>
+  <div aria-label="Lighthouse scores by page" class="data-table-wrap" role="region" tabindex="0">
+  <table class="data-table">
+  <thead><tr><th scope="col">Page</th><th scope="col">Speed</th><th scope="col">Accessibility</th><th scope="col">Best practices</th><th scope="col">SEO</th><th scope="col">Main content shown</th><th scope="col">Download</th></tr></thead>
+  <tbody>
+<tr><td><a href="/">Home</a></td><td>99</td><td>100</td><td>100</td><td>100</td><td>1.4 s</td><td>550 KB</td></tr>
+<tr><td><a href="/fr/">French home</a></td><td>97</td><td>100</td><td>100</td><td>100</td><td>2.2 s</td><td>289 KB</td></tr>
+<tr><td><a href="/writings/">Writings</a></td><td>99</td><td>100</td><td>100</td><td>100</td><td>1.4 s</td><td>239 KB</td></tr>
+<tr><td><a href="/writings/first-diagram-is-a-liar/">Long article with diagrams</a></td><td>99</td><td>99</td><td>100</td><td>100</td><td>1.7 s</td><td>299 KB</td></tr>
+<tr><td><a href="/writings/bpmn-for-cookies/">Article</a></td><td>100</td><td>98</td><td>100</td><td>100</td><td>1.4 s</td><td>262 KB</td></tr>
+<tr><td><a href="/projects/">Project shelf</a></td><td>98</td><td>100</td><td>100</td><td>100</td><td>1.4 s</td><td>263 KB</td></tr>
+<tr><td><a href="/projects/mermaid-theme-builder/">Project with a live demo</a></td><td>97</td><td>100</td><td>100</td><td>100</td><td>1.5 s</td><td>258 KB</td></tr>
+<tr><td><a href="/projects/murderbird-uncaged/">MurderBird Uncaged</a></td><td>100</td><td>100</td><td>100</td><td>100</td><td>1.4 s</td><td>740 KB</td></tr>
+<tr><td><a href="/skillz-forge/">Skillz Forge</a></td><td>100</td><td>100</td><td>100</td><td>100</td><td>1.5 s</td><td>258 KB</td></tr>
+<tr><td><a href="/universe/">Universe map</a></td><td>97</td><td>100</td><td>100</td><td>100</td><td>1.4 s</td><td>439 KB</td></tr>
+<tr><td><a href="/about/">About</a></td><td>98</td><td>100</td><td>100</td><td>100</td><td>1.4 s</td><td>240 KB</td></tr>
+<tr><td><a href="/contact/">Contact</a></td><td>99</td><td>100</td><td>100</td><td>100</td><td>2.2 s</td><td>295 KB</td></tr>
+<tr><td><a href="/legal/">Legal</a></td><td>99</td><td>100</td><td>100</td><td>100</td><td>2.2 s</td><td>290 KB</td></tr>
+<tr><td><a href="/search/">Search</a></td><td>100</td><td>99</td><td>100</td><td>69</td><td>1.4 s</td><td>281 KB</td></tr>
+  </tbody>
+  </table>
+  </div>
+</section>
+<section class="container content-section" aria-labelledby="faults">
+  <h2 id="faults">Known faults</h2>
+  <p>A scanner called axe read the 69 pages that were live when it ran, in light and dark themes, at phone and desktop widths. It can't catch everything a person would. This is what it found:</p>
+  <ul>
+    <li><strong>Diagram descriptions, 9 pages.</strong> The description sits on the frame around the diagram, and the scanner wants it on the drawing.</li>
+    <li><strong>Skipped heading levels, 11 pages.</strong> Advice, not a failure of the accessibility guidelines.</li>
+    <li><strong>Link names on the <a href="/universe/">Universe map</a>.</strong> Some links are announced with different words than the ones shown.</li>
+    <li><strong>Diagrams need JavaScript.</strong> With it off, the diagram area is an empty box. On a slow load, the light theme can briefly show the diagram's source in text too dark to read.</li>
+  </ul>
+</section>
+<section class="container content-section" aria-labelledby="gates">
+  <h2 id="gates">Checked before every publish</h2>
+  <p>A change that fails any of these doesn't go live.</p>
+  <ul>
+    <li>Every internal link leads to a real page, and the sitemap is complete.</li>
+    <li>Every page at phone width, so nothing runs off the side.</li>
+    <li>Text contrast on every page, plus focus outlines and keyboard use on a sample.</li>
+    <li>The security policy, by opening every page in a real browser and looking for anything it blocks.</li>
+    <li>File size limits on the home page, an article and a project page.</li>
+    <li>Search results, translated pages, and every diagram in both themes.</li>
+  </ul>
+  <p>After publishing, another check opens every page in the sitemap on the live site. It also confirms that the styles, scripts, search data, feed and sitemap match the versions that passed.</p>
+  <p>The Lighthouse and axe numbers above are not part of that. They are run by hand, which is why this page carries a date.</p>
+</section>
+<section class="container content-section" aria-labelledby="limits">
+  <h2 id="limits">Platform limits</h2>
+  <p>GitHub Pages serves files. That's the deal, and it has edges.</p>
+  <p>GitHub lists its own <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits" rel="noopener noreferrer" target="_blank">limits for Pages</a>.</p>
+  <div aria-label="GitHub Pages limits and how this site handles them" class="data-table-wrap" role="region" tabindex="0">
+  <table class="data-table">
+  <thead><tr><th scope="col">What it can't do</th><th scope="col">What this site does</th></tr></thead>
+  <tbody>
+  <tr><td>Send custom security headers</td><td>Puts the content security policy inside each page. That covers scripts, styles and connections.</td></tr>
+  <tr><td>Stop other sites from framing these pages</td><td>Nothing. That rule only works as a header, so the gap is open.</td></tr>
+  <tr><td>Set how long browsers keep files</td><td>Accepts the fixed ten minutes, and gives shared styles and scripts a new address whenever they change.</td></tr>
+  <tr><td>Redirect an old address from the server</td><td>Uses small redirect pages that search engines are told to skip.</td></tr>
+  <tr><td>Run code on the server</td><td>Searches in your browser, and takes messages by email instead of a form.</td></tr>
+  <tr><td>Publish more than 1 GB</td><td>Publishes 72 MB. Archive images that no page uses stay in the repository.</td></tr>
+  </tbody>
+  </table>
+  </div>
+</section>
+<section class="container content-section" aria-labelledby="verify">
+  <h2 id="verify">Don't take my word for it</h2>
+  <p>The site's code, checks and run history are public in the <a href="https://github.com/OKHP3/overkill-hill" rel="noopener noreferrer" target="_blank">overkill-hill repository</a>. The script behind these numbers is <a href="https://github.com/OKHP3/overkill-hill/blob/main/scripts/measure-quality.mjs" rel="noopener noreferrer" target="_blank"><code>measure-quality.mjs</code></a>.</p>
+  <p>Found something it missed? <a href="/contact/">Tell me.</a></p>
+</section>
+
+  </main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-column">
+<h3>OverKill <wbr/>Hill P³™</h3>
+<p>Protocol-first AI systems design: local inference, multi-model coordination, and the governance layer the platforms forgot to build.</p>
+</div>
+<div class="footer-column">
+<h4>Navigation</h4>
+<ul>
+<li><a href="/#forge">The Forge</a></li>
+<li><a href="/universe/">P³ Universe</a></li>
+<li><a href="/manifesto/">The Manifesto</a></li>
+<li><a href="/projects/">Our Projects</a></li>
+<li><a href="/capability-transition/">Capability transition</a></li>
+<li><a href="/writings/">Writings</a></li>
+<li><a href="/about/">About OKH P³</a></li>
+<li><a href="/contact/">Contact OKH P³</a></li>
+<li><a href="/legal/">Legal</a></li>
+</ul>
+</div>
+<div class="footer-column">
+<h4>Connect</h4>
+<ul>
+<li><a href="mailto:contact@overkillhill.com">contact@<wbr/>overkillhill.com</a></li>
+<li><a href="https://ko-fi.com/overkillhillp3" rel="noopener noreferrer" target="_blank">Ko-fi</a></li>
+<li><a href="https://www.linkedin.com/company/overkillhillp3" rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
+<li><a href="https://facebook.com/OverKillHillP3/" rel="noopener noreferrer" target="_blank">Facebook</a></li>
+<li><a href="https://x.com/OverKillHillP3" rel="noopener noreferrer" target="_blank">X (Twitter)</a></li>
+<li><a href="https://www.youtube.com/@OverKillHillP3" rel="noopener noreferrer" target="_blank">YouTube</a></li>
+<li><a href="https://discord.gg/MKdcSgfYFZ" rel="noopener noreferrer" target="_blank">Discord</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span class="footer-built-with">Built with <a href="https://replit.com/refer/overkillhillp3/" rel="noopener noreferrer" target="_blank">Replit</a></span>
+<p class="footer-copyright">© <span id="current-year"></span> OverKill Hill P³™. All rights reserved.</p>
+<span></span>
+</div>
+</footer>
+
+    <script src="/assets/js/app.js?v=d056b90b"></script>
+<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "OverKill Hill P³™",
+        "item": "https://overkillhill.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Scorecard",
+        "item": "https://overkillhill.com/scorecard/"
+      }
+      ]
+    }
+    </script>
+
+</body>
+</html>

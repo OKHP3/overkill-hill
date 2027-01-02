@@ -1,7 +1,7 @@
 {
   "site": "https://overkillhill.com",
   "generated": "static",
-  "count": 242,
+  "count": 243,
   "entries": [
     {
       "url": "/",
@@ -1049,7 +1049,7 @@
         "Open Source, MIT License",
         "15 Agent Skills -- BP-SKILL Suite",
         "Process Narrative Specification",
-        "Need process architecture built to spec?"
+        "Questions about BPMN for Mermaid?"
       ],
       "body": "Availability: Published project. Maturity: Pre-1.0 Mermaid plugin; syntax may still change. Evidence: Source description only. Delivery: unknown. overkillhill.com / projects / bpmn-for-mermaid BPMN for Mermaid Text-first BPMN diagramming and a companion suite of Business Process Agent Skills. Pre-1.0 Mermaid plugin; syntax may still change. Operation unverified. Status and source Availability: Published project. Maturity: Pre-1.0 Mermaid plugin; syntax may still change. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-12-24)."
     },
@@ -1531,7 +1531,7 @@
         "The gate has to be able to say no",
         "The specification leaves with you",
         "Nothing leaves the browser",
-        "Need an AI assistant that survives contact with real users?"
+        "Questions about Found-Ry?"
       ],
       "body": "Availability: Published project. Maturity: Browser workbench; maturity unverified. Evidence: Source description only. Delivery: unknown. Capability transition OpenAI retired Custom GPTs on December 11, 2026 for most accounts and workspaces. This workbench now helps you build portable Agent Skills. Its original Custom GPT studio is still available inside it. Read the transition plan → overkillhill.com / projects / found-ry Found‑Rᵧ A browser workbench for turning a useful AI method into a portable Agent Skill, or recovering the method from an old GPT. Browser workbench; maturity unverified. Operation unverified. Status and source Availability: Published project."
     },
@@ -2010,7 +2010,7 @@
         "Open WebUI ↗",
         "OpenClaw ↗",
         "LM Studio ↗",
-        "Need a local AI workbench designed for your workflow?"
+        "Questions about this workbench?"
       ],
       "body": "Availability: Published build journal. Maturity: Dated build record; current readiness unverified. Evidence: May 30 benchmark recorded; August 2 report leaves end-to-end RAG unverified. Delivery: unknown. OverKill Hill P³™ › Projects › Mac Studio Local AI Workbench May 2026 build journal Mac Studio Local AI Workbench A documented local AI build on Apple Silicon, from first boot to a restorable baseline. Dated build record; current readiness unverified. May 30 benchmark recorded; August 2 report leaves end-to-end RAG unverified. Status and source Availability: Published build journal. Maturity: Dated build record; current readiness unverified."
     },
@@ -2161,7 +2161,7 @@
         "Install in your AI coding assistant",
         "Full power-user experience",
         "Useful subset, honestly scoped",
-        "Need a Mermaid governance layer for your stack?"
+        "Questions about Mermaid Theme Builder?"
       ],
       "body": "Availability: Published project. Maturity: Release v0.17.0, December 2026. Evidence: Source description only. Delivery: unknown. overkillhill.com / projects / mermaid-theme-builder Mermaid Theme Builder A visual workbench for designing, previewing, and exporting Mermaid diagram themes. Release v0.17.0, December 2026. Operation unverified. Status and source Availability: Published project. Maturity: Release v0.17.0, December 2026. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2027-01-01). Community Tool Open Source ⤢ Launch Theme Builder Read the Article View Source on GitHub About the project Visual governance for AI-generated Mermaid diagrams."
     },
@@ -2476,7 +2476,7 @@
         "Ollama ↗",
         "Open WebUI ↗",
         "Tailscale ↗",
-        "Want a shoal for your home or office?"
+        "Questions about the shoal?"
       ],
       "body": "Availability: Published field guide. Maturity: Reference documentation; no hosted service. Evidence: Repository ships guides, reference builds and June 2026 research; the household reef is described from the owner's December 2026 account. Delivery: unknown. OverKill Hill P³™ › Projects › SHOAL Field guide · December 2026 SHOAL Shared Home/Office AI, Locally. One machine runs the models, and every screen in the house reaches it. Reference documentation; no hosted service. Delivery unverified. Status and source Availability: Published field guide. Maturity: Reference documentation; no hosted service."
     },
@@ -2712,7 +2712,7 @@
         "Static generated catalog",
         "GitHub Pages",
         "GitHub as source of truth",
-        "Need a custom Agent Skills system for your team?"
+        "Questions about Skillz Forge?"
       ],
       "body": "Availability: Published catalog project. Maturity: Active build; package maturity varies. Evidence: Source description only. Delivery: unknown. overkillhill.com / skillz-forge Skillz Forge A catalog of reusable, versioned Agent Skill contracts to discover, inspect, and install. Active build; package maturity varies. Operation unverified. Status and source Availability: Published catalog project. Maturity: Active build; package maturity varies. Evidence: Source description only. Delivery: unknown. Source record (reviewed 2026-12-24)."
     },
@@ -3001,6 +3001,20 @@
         "Gaps for the owner to close"
       ],
       "body": "Process mapping · One fixed price One process, agreed and drawn Ask three people how an order gets from the phone to the truck and you’ll usually get three answers. Tell Me Which Process Hurts See a Sample What you get I talk to the people who do the work, write down what really happens, and give you one version your team has checked. If they still disagree on something, I list it with who has to decide. Up to three interviews, 45 minutes each, with the people who do the work A process map showing the usual path, the exceptions and every handoff The same process as numbered steps, for people who’d rather read a list than a diagram A short list of the gaps: steps nobody owns, rules nobody…"
+    },
+    {
+      "url": "/scorecard/",
+      "title": "Scorecard: How This Site Measures Up | OverKill Hill P³™",
+      "category": "Page",
+      "description": "How overkillhill.com scores for speed and accessibility, what is checked before it publishes, and what GitHub Pages can and can’t do.",
+      "headings": [
+        "Speed and quality",
+        "Known faults",
+        "Checked before every publish",
+        "Platform limits",
+        "Don't take my word for it"
+      ],
+      "body": "Measured January 1, 2027 The scorecard. This site is hosted on GitHub Pages alone. Here is how it scores, what gets checked before anything publishes, and what the platform can't do. Speed and quality Lighthouse scores each page out of 100 on a simulated mid-range phone. These are the middle results of three runs on a sample of pages. Search scores 69 for SEO on purpose. It asks search engines not to list it. These are lab numbers from one machine, not visitor data. Google Analytics and the embedded apps were blocked during the test, so a real visit loads more."
     }
   ]
 }
