@@ -59,6 +59,11 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
   panel and the Universe heading are readable too. OverKill Hill and AskJamie pages look the same as before.
 - Test Glee-fully's dark mode in `tests/reader-access.test.mjs`, from the device setting and from a saved choice.
 
+## 2027-01-01: First Diagram links back to the manifesto
+
+- Link the First Diagram article to manifesto principles 3, 5 and 6, where it covers the same ideas. The manifesto already
+  linked to the article.
+
 ## 2026-12-31: Shared file checks use current sister-site versions
 
 - Compare `theme.css`, `app.js` and `mermaid-init.js` with the current Glee-fully and AskJamie versions in CI, not the
