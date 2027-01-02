@@ -1256,16 +1256,60 @@ esac
                  context(event_name='workflow_dispatch', run_id='101')]
         self.assertEqual(len({group(source, case) for case in cases}), 3)
 
-    def test_pr_required_name_and_latest_revision_are_preserved(self):
-        source = job(VALIDATE, 'validate')
-        self.assertIn('name: Validate site HTML, links, and structure', source)
-        self.assertIn('cancel-in-progress: true', source)
+    def test_only_the_latest_pull_request_revision_keeps_running(self):
         first = context(event_name='pull_request', ref='refs/pull/1/merge')
         second = dict(first, run_id='101')
         other = dict(first, ref='refs/pull/2/merge')
-        self.assertEqual(group(source, first), group(source, second))
-        self.assertNotEqual(group(source, first), group(source, other))
+        for name in ('validate', 'browser'):
+            # Each browser group needs its own slot, or the groups cancel each other.
+            source = job(VALIDATE, name).replace('${{ matrix.group }}', 'layout')
+            self.assertIn('cancel-in-progress: true', source)
+            self.assertEqual(group(source, first), group(source, second))
+            self.assertNotEqual(group(source, first), group(source, other))
+        self.assertRegex(job(VALIDATE, 'browser'), r'(?m)^      group: .*\$\{\{ matrix\.group \}\}')
         self.assertRegex(VALIDATE, r'(?m)^  pull_request:')
+
+    def test_required_check_keeps_its_name_and_waits_for_every_validation_job(self):
+        required = job(VALIDATE, 'required')
+        # Branch protection looks for this exact text.
+        self.assertEqual(VALIDATE.count('    name: Validate site HTML, links, and structure\n'), 1)
+        self.assertIn('    name: Validate site HTML, links, and structure\n', required)
+        # Without always(), a failed job would skip this check, and GitHub counts skipped as passed.
+        self.assertIn("    if: always() && github.event_name != 'schedule'\n", required)
+        jobs = set(re.findall(r'(?m)^  ([\w-]+):$', VALIDATE.split('\njobs:\n', 1)[1]))
+        validation = jobs - {'required', 'monitor-third-party-runtime', 'monitor-live-edge'}
+        needs = set(re.search(r'(?m)^    needs: \[(.+)\]$', required)[1].split(', '))
+        self.assertEqual(needs, validation)
+        for name in validation:
+            self.assertIn(f'${{{{ needs.{name}.result }}}}', required)
+            self.assertNotRegex(job(VALIDATE, name), r'(?m)^    continue-on-error:')
+
+    def test_required_check_passes_only_when_both_jobs_succeed(self):
+        gate = step(job(VALIDATE, 'required'), 'Require every validation job to pass')
+        script = textwrap.dedent(gate.split('        run: |\n', 1)[1])
+        states = ('success', 'failure', 'cancelled', 'skipped', '')
+        for static in states:
+            for browser in states:
+                with self.subTest(static=static, browser=browser):
+                    # Actions runs a step without an explicit shell as bash -e.
+                    result = run_bash('set -e\n' + script, cwd=ROOT,
+                                      env={**os.environ, 'STATIC_RESULT': static, 'BROWSER_RESULT': browser})
+                    self.assertEqual(result.returncode == 0, static == browser == 'success', result.stderr)
+
+    def test_every_browser_step_belongs_to_a_group_that_runs(self):
+        source = job(VALIDATE, 'browser')
+        groups = set(re.search(r'(?m)^        group: \[(.+)\]$', source)[1].split(', '))
+        setup = {'Checkout repository', 'Set up Python', 'Install Python validation dependencies',
+                 'Set up Node', 'Install browser test dependencies'}
+        used = set()
+        for name in re.findall(r'(?m)^      - name: (.+)$', source):
+            if name in setup:
+                continue
+            match = re.search(r"(?m)^        if: (?:.* && )?matrix\.group == '([\w-]+)'$", step(source, name))
+            self.assertIsNotNone(match, f'{name} must name its browser group')
+            used.add(match[1])
+        self.assertEqual(used, groups)
+        self.assertIn('fail-fast: false', source)
 
     def test_monitors_do_not_cancel_manual_validation_or_each_other(self):
         cases = [context(event_name='workflow_dispatch'),

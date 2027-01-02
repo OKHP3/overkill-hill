@@ -16,6 +16,13 @@ page-class policy to each production page. Its check mode now rejects a
 Report-Only header or a missing/multiple enforcing header, as well as missing
 or stale page metadata.
 
+Since January 1, 2027, the generator no longer hashes JSON-LD. A browser treats
+`application/ld+json` as data and never runs it, so
+[the policy check is never reached](https://html.spec.whatwg.org/multipage/scripting.html#prepare-the-script-element).
+Hashing it had put 38 script hashes in every standard page, where 7 are needed,
+and changed the policy on every page whenever one article's data changed. Every
+other inline script type is still hashed.
+
 ## Coverage review
 
 No committed CSP violation log was available, and the local report sink did
