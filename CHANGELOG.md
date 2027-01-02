@@ -69,17 +69,6 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Compare `theme.css`, `app.js` and `mermaid-init.js` with the current Glee-fully and AskJamie versions in CI, not the
   ones from September. The commits are listed in `docs/audit/foundation-release-2026-12-31.md`. No page changed.
 
-## 2027-01-01: Public scorecard
-
-- Add a page at `/scorecard/` with dated speed and accessibility results, known faults, the checks every publish has to
-  pass, and what GitHub Pages can't do. The accessibility statement links to it.
-
-## 2027-01-01: Project pages ask for questions, not paid work
-
-- Replace the offers of paid work at the end of six project pages with an invitation to ask about the project, and reword
-  the one on the Framing Intelligent Futures page. Drop the matching sentence from the project shelf. The contact
-  button stays.
-
 ## 2027-01-01: Smaller published site, shorter security policy, faster checks
 
 - Publish an image from `assets/img/library/` only when a page names it. The published site drops from 203 MB to 72 MB.
