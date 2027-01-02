@@ -981,7 +981,8 @@ async function assertVisibleReadingFocus(page, id) {
   assert.equal(state.overflow, 0);
 }
 
-const researchHref = 'https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1551-6708.1987.tb00863.x';
+// First link after the "cost of a tidy lie" heading. Update it when the article gains an earlier link.
+const firstSectionHref = '/manifesto/#diagrams-pay-rent';
 for (const dismissal of ['Escape', 'Close button']) {
   test(`search restores a transient article opener after ${dismissal}`, async () => {
     const browser = await chromium.launch({ headless: true });
@@ -1001,7 +1002,7 @@ for (const dismissal of ['Escape', 'Close button']) {
       assert.ok(Math.abs(await page.evaluate(() => scrollY) - before) < 1);
       assert.equal(await page.locator('.okh-search-input').inputValue(), 'first diagram');
       await page.keyboard.press('Tab');
-      assert.equal(await page.locator(':focus').getAttribute('href'), researchHref);
+      assert.equal(await page.locator(':focus').getAttribute('href'), firstSectionHref);
       assert.equal(await page.locator('#the-cost-of-a-tidy-lie').getAttribute('tabindex'), null);
     } finally { await browser.close(); }
   });
@@ -1137,12 +1138,12 @@ test('search dismissal preserves native Back and Forward reading focus', async (
     assert.equal(await page.locator('.okh-search-overlay').getAttribute('data-open'), 'false');
     await assertVisibleReadingFocus(page, 'the-cost-of-a-tidy-lie');
     await page.keyboard.press('Tab');
-    assert.equal(await page.locator(':focus').getAttribute('href'), researchHref);
+    assert.equal(await page.locator(':focus').getAttribute('href'), firstSectionHref);
   } finally { await browser.close(); }
 });
 
 for (const [alias, heading, nextHref] of [
-  ['roy', 'roy-what-did-the-words-buy', 'https://mermaid.js.org/intro/'],
+  ['roy', 'roy-what-did-the-words-buy', '/manifesto/#words-infrastructure'],
   ['scoring-model', 'how-the-council-experiment-was-run', 'https://github.com/OKHP3/first-diagram-is-a-liar/tree/main/archive/diagramming-shootout'],
   ['council-scoring', 'what-the-two-rounds-actually-reveal', 'https://raw.githubusercontent.com/OKHP3/first-diagram-is-a-liar/main/archive/diagramming-shootout/images/v1/etch-ai-sketch-using-a-council-to-design-at-velocity-copilot-v1.png'],
 ]) {
@@ -1330,7 +1331,7 @@ for (const scrollbarMode of ['native', 'overlay']) {
       await assertVisibleReadingFocus(page, 'the-cost-of-a-tidy-lie');
       assert.ok(Math.abs(await page.evaluate(() => scrollY) - initial.scroll) < 2, 'Search must not rewrite the section entry through scrollbar reflow');
       await page.keyboard.press('Tab');
-      assert.equal(await page.locator(':focus').getAttribute('href'), researchHref);
+      assert.equal(await page.locator(':focus').getAttribute('href'), firstSectionHref);
     } finally { await browser.close(); }
   });
 }
@@ -1357,7 +1358,7 @@ test('search preserves a preexisting important stable gutter through ordinary an
     assert.deepEqual(await styles(), initial);
     await assertVisibleReadingFocus(page, 'the-cost-of-a-tidy-lie');
     await page.keyboard.press('Tab');
-    assert.equal(await page.locator(':focus').getAttribute('href'), researchHref);
+    assert.equal(await page.locator(':focus').getAttribute('href'), firstSectionHref);
     const link = await page.locator(':focus').boundingBox();
     assert.ok(link && link.y >= 0 && link.y < 844);
     await openHistorySearch(page);
@@ -1381,7 +1382,7 @@ test('search dismissal keeps a newer gutter declaration from another controller'
     assert.deepEqual(await page.evaluate(() => ({ value: document.documentElement.style.getPropertyValue('scrollbar-gutter'), priority: document.documentElement.style.getPropertyPriority('scrollbar-gutter') })), { value: 'stable both-edges', priority: 'important' });
     await assertVisibleReadingFocus(page, 'the-cost-of-a-tidy-lie');
     await page.keyboard.press('Tab');
-    assert.equal(await page.locator(':focus').getAttribute('href'), researchHref);
+    assert.equal(await page.locator(':focus').getAttribute('href'), firstSectionHref);
   } finally { await browser.close(); }
 });
 
@@ -1412,7 +1413,7 @@ for (const scrollbarMode of ['native', 'overlay']) {
       await page.locator('.okh-search-input').press('Escape');
       await assertVisibleReadingFocus(page, 'the-cost-of-a-tidy-lie');
       await page.keyboard.press('Tab');
-      assert.equal(await page.locator(':focus').getAttribute('href'), researchHref);
+      assert.equal(await page.locator(':focus').getAttribute('href'), firstSectionHref);
     } finally { await browser.close(); }
   });
 }
