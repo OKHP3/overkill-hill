@@ -96,12 +96,10 @@ jobs:
                 per_page: 100,
               },
             );
-            const validationJob = jobs.find(
-              (job) => job.name === 'Validate site HTML, links, and structure',
-            );
-            const contrastStep = validationJob?.steps?.find(
-              (step) => step.name === 'Run WCAG contrast audit',
-            );
+            // Find the step, not the job, so the jobs can be split or renamed.
+            const contrastStep = jobs
+              .flatMap((job) => job.steps || [])
+              .find((step) => step.name === 'Run WCAG contrast audit');
             core.setOutput('contrast_outcome', contrastStep?.conclusion || 'unknown');
             core.info(
               `Upstream contrast audit outcome: ${contrastStep?.conclusion || 'unknown'}`,

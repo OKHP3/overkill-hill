@@ -461,6 +461,35 @@ class CspPageDiscoveryTests(unittest.TestCase):
                 self.assertEqual({p.relative_to(root).as_posix() for p in cache.iter_html_files(root)}, expected)
 
 
+class CspStructuredDataTests(unittest.TestCase):
+    def test_json_ld_is_not_hashed_but_everything_that_runs_is(self) -> None:
+        data = '<script type="application/ld+json">{"@type": "Article"}</script>'
+        runs = (
+            "<script>one()</script>",
+            '<script type="module">two()</script>',
+            '<script type="speculationrules">{"prefetch": []}</script>',
+            # An unknown type stays hashed, so a typo cannot hide a script.
+            '<script type="application/ld+jsonx">three()</script>',
+            '<script data-type="application/ld+json">four()</script>',
+            '<script type="module" type="application/ld+json">five()</script>',
+        )
+        self.assertEqual(csp.inline_script_hashes(data), set())
+        self.assertEqual(len(csp.inline_script_hashes(data + "".join(runs))), len(runs))
+
+    def test_changing_structured_data_leaves_every_policy_alone(self) -> None:
+        page = ROOT / "manifesto/index.html"
+        before = csp.build_policies()
+        original = csp.read_page_source
+
+        def edited(path: Path) -> str:
+            source = original(path)
+            return source.replace('"@context"', '"edited": true, "@context"') if path == page else source
+
+        self.assertNotEqual(edited(page), original(page))
+        with patch.object(csp, "read_page_source", edited):
+            self.assertEqual(csp.build_policies(), before)
+
+
 class CspMurderbirdMediaTests(unittest.TestCase):
     def test_song_allowance_is_limited_to_murderbird_routes(self) -> None:
         self.assertEqual(csp.page_class(ROOT / "writings/murderbird/index.html"), "murderbird")
