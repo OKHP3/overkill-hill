@@ -47,7 +47,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from csp import CspPageInventoryError, build_policies, page_class, sha256_source
+from csp import CspPageInventoryError, build_policies, inline_script_hashes, page_class
 from brand_theme import load_brand_theme_contract, validate_brand_theme_contract
 from public_page_boundary import PUBLIC_PAGE_EXCLUDED_DIRS, iter_public_html_files
 from sitemap_xml import parse_sitemap_xml
@@ -2305,15 +2305,7 @@ def _source_inline_script_hashes(page: Path) -> set[str]:
         if not source.is_file():
             continue
         text = source.read_text(encoding="utf-8", errors="replace")
-        hashes.update(
-            sha256_source(match.group(1))
-            for match in re.finditer(
-                r"<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)</script>",
-                text,
-                re.IGNORECASE,
-            )
-            if match.group(1).strip()
-        )
+        hashes.update(inline_script_hashes(text))
     return hashes
 
 

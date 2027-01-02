@@ -39,7 +39,7 @@ class RuntimeCoverageTests(unittest.TestCase):
         workflows = self.primary_workflows()
         counts = {name: len(python_selectors(text)) for name, text in workflows.items()
                   if python_selectors(text)}
-        self.assertEqual(counts, {"validate.yml": 2, "technology-watch.yml": 2,
+        self.assertEqual(counts, {"validate.yml": 3, "technology-watch.yml": 2,
                                   "i18n-page-sync.yml": 1, "translation-skill-tests.yml": 1})
         self.assertEqual(primary_selector_mismatches(workflows, "3.15.1"), {})
 
