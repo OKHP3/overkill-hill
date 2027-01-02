@@ -53,6 +53,7 @@ follows the same convention as `askjamie/scripts/README.md`.
 | `responsive-qa.mjs` | active | Responsive QA entry point |
 | `screen-reader-tree-audit.mjs` | active | Screen-reader accessibility tree audit (`npm run test:*`) |
 | `sync-foundation-files.py` | active | Read-only comparison of theme.css/app.js/mermaid-init.js across the three sibling repos. It can also write, but the sites now take these files through their own `sync-theme-css.py` |
+| `record-foundation-release.py` | active | Writes the dated record of the commits that hold the approved shared files, and updates `validate.yml` to match. `--check` only compares them |
 | `test-check-banner.py` | active | Focused regression checks for localized construction-banner validation |
 | `validate-site.py` | active | Structural site validation |
 | `verify-live-edge.py` | active | Live-edge deployment verification |
@@ -166,9 +167,10 @@ both `--source-repo` and an owner-reviewed, full 40-character
 working tree. It refuses all writes when any sibling repository has a Git lock,
 staged/unstaged change, or untracked file. It never moves or removes a lock.
 
-Use a dry run to inspect divergence, then only after R04 has produced the
-reviewed compatible superset, use `--apply` or `--commit` with that exact
-revision. Configured post-write generators run by default. Their changed paths
+Use a dry run to inspect divergence. Glee-fully and AskJamie now take the three
+files through their own `scripts/sync-theme-css.py`, so don't use `--apply` or
+`--commit` for them: those options don't update the sites' sync records.
+Configured post-write generators run by default. Their changed paths
 are reported as generated changes and included in a `--commit`; a generator
 failure prevents every commit and leaves the written paths reported for manual,
 reviewed recovery. `--no-hooks` is an explicit exceptional mode, not a default.
@@ -178,7 +180,15 @@ checkouts are not guaranteed to be mounted in every workspace. CI retains the
 accepted full-SHA foundation pins in `validate.yml`. The current release record
 is `docs/audit/foundation-release-2026-12-31.md`, and it must name the same
 commits. Older records stay as history. New source or sibling revisions need a
-new record and the owner's approval. The browser check reads each configured
+new record and the owner's approval.
+
+To write a new record, bring both sites level first, then run
+`python3 scripts/record-foundation-release.py`. It takes the latest `main` of
+the three checkouts, refuses sites whose files differ, and updates the record,
+`validate.yml` and the file name above together. With `--check` it only tests
+that they agree, which CI also does.
+
+The browser check reads each configured
 checkout's actual `index.html`, `assets/css/theme.css`, and `assets/js/app.js`,
 compares the foundation bytes, and reports the site and revision for every
 drift:
