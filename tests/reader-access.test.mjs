@@ -191,7 +191,8 @@ test("a saved light choice keeps Glee-fully light on a dark device", async () =>
   await page.route(`${base}/glee-fixture/`, (route) => route.fulfill({ contentType: "text/html", body: GLEE_FIXTURE }));
   await page.goto(`${base}/glee-fixture/`);
   await page.evaluate(() => Object.assign(document.documentElement.dataset, { theme: "light", colorScheme: "light" }));
-  assert.match(await page.evaluate(() => getComputedStyle(document.body).backgroundImage), /radial-gradient/);
+  const pageColor = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  assert.equal(pageColor, "rgb(246, 242, 238)", "Glee-fully shows its own cream page");
   await context.close();
 });
 
