@@ -3759,6 +3759,7 @@ html[data-theme="light"] body:has(#murderbird-genesis) .footer-built-with a {
 /* ── Light-mode overrides for dark-hardcoded components ─────────────────── */
 html[data-theme="light"] body .status-item .check         { color: #166534; }
 html[data-theme="light"] body .timeline-row-label.worked  { color: #166534; }
+html[data-theme="light"] body .phase-pill--active         { color: #854d0e; }
 html[data-theme="light"] body .timeline-row-label.broke   { color: #b91c1c; }
 html[data-theme="light"] body .bench-pass                 { color: #166534; }
 html[data-theme="light"] body .bench-warn                 { color: #92400e; }
