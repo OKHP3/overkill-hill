@@ -21,6 +21,13 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Match the app's own notes on which hosts apply theme variables and draw the Neo and Hand-Drawn looks. Drop two setup
   times that nobody measured.
 
+## 2027-01-01: One command records a shared file release
+
+- Add `scripts/record-foundation-release.py`. It writes the dated record of the commits CI compares, and updates
+  `validate.yml` and `scripts/README.md` to match. CI now fails when they name different commits.
+- Describe in `replit.md` how Glee-fully and AskJamie copy the shared files, and that they are edited here only. No page
+  changed.
+
 ## 2027-01-01: An offer page for mapping one process
 
 - Add `/one-process/`, a fixed-price process mapping offer with a sample for a made-up tent rental company, and link it
