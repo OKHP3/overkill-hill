@@ -898,6 +898,10 @@ test("allowlisted Pages package retains brand runtime values and a matching app.
       .digest("hex")
       .slice(0, 8);
     const sourceIndex = await readFile(join(repositoryRoot, "index.html"), "utf8");
+    // The package check wants every library image that these files name.
+    for (const [image] of (sourceIndex + sourceCss + sourceApp).matchAll(/assets\/img\/library\/[\w./-]+\.(?:png|webp)/g)) {
+      await writeSource(image, "fixture");
+    }
     await writeSource(
       "index.html",
       sourceIndex.replace(

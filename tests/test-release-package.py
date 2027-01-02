@@ -243,7 +243,9 @@ class ReleasePackageTests(unittest.TestCase):
         source.mkdir()
         paths = {
             "site-src/pages.json": json.dumps({"pages": [{"path": "index.html"}]}),
-            "index.html": "<!doctype html><title>Release boundary fixture</title>",
+            "index.html": "<!doctype html><title>Release boundary fixture</title>" + "".join(
+                f'<img src="/{path}" alt="">' for path in accepted_murderbird_media()
+            ) + '<img src="/assets/img/library/used-library-fixture.webp" alt=""><img src="/assets/img/webp/shared-name-fixture.webp" alt="">',
             "sitemap.xml": '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://overkillhill.com/</loc></url></urlset>',
             "feed.xml": '<?xml version="1.0" encoding="UTF-8"?><feed xmlns="http://www.w3.org/2005/Atom"><id>https://overkillhill.com/writings/</id></feed>\n',
             "assets/data/search-index.json": "{}",
@@ -256,7 +258,11 @@ class ReleasePackageTests(unittest.TestCase):
         for relative in policy["excludedLibraryPngs"] + accepted_murderbird_media():
             paths[relative] = "synthetic path-boundary fixture, not a production image"
         paths["assets/murderbird/v2/masters/01-maker.png"] = "historical fixture"
-        paths["assets/img/library/unrelated-library-fixture.png"] = "unrelated fixture"
+        paths["assets/img/library/used-library-fixture.webp"] = "used fixture"
+        paths["assets/img/library/unused-library-fixture.png"] = "unused fixture"
+        # Same filename in both folders; the page names only the webp/ copy.
+        paths["assets/img/webp/shared-name-fixture.webp"] = "served copy"
+        paths["assets/img/library/shared-name-fixture.webp"] = "archived copy"
         for relative, value in paths.items():
             target = source / relative
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -273,7 +279,7 @@ class ReleasePackageTests(unittest.TestCase):
                 self.assertFalse((output / relative).exists(), relative)
             self.assertFalse((output / "assets/murderbird/v2").exists())
             self.assertEqual(len(accepted_murderbird_media()), 25)
-            for relative in accepted_murderbird_media() + ["assets/img/library/unrelated-library-fixture.png"]:
+            for relative in accepted_murderbird_media() + ["assets/img/library/used-library-fixture.webp"]:
                 self.assertEqual((output / relative).read_bytes(), (source / relative).read_bytes())
             self.assertEqual(self.verify(output, source).returncode, 0)
 
@@ -287,6 +293,29 @@ class ReleasePackageTests(unittest.TestCase):
             rejected = self.verify(output, source)
             self.assertNotEqual(rejected.returncode, 0)
             self.assertIn("archived source file entered release", rejected.stderr)
+
+    def test_library_publishes_only_the_images_a_page_names(self) -> None:
+        used, unused = (f"assets/img/library/{name}" for name in ("used-library-fixture.webp", "unused-library-fixture.png"))
+        with tempfile.TemporaryDirectory() as temporary:
+            source, output = Path(temporary) / "source", Path(temporary) / "release"
+            self.archive_fixture(source)
+            built = self.build(output, source)
+            self.assertEqual(built.returncode, 0, built.stderr)
+            self.assertTrue((output / used).is_file())
+            self.assertFalse((output / unused).exists())
+            self.assertTrue((output / "assets/img/webp/shared-name-fixture.webp").is_file())
+            self.assertFalse((output / "assets/img/library/shared-name-fixture.webp").exists())
+
+            shutil.copy2(source / unused, output / unused)
+            rejected = self.verify(output, source)
+            self.assertNotEqual(rejected.returncode, 0)
+            self.assertIn("library images no page uses", rejected.stderr)
+
+            # A page that names a library image the repository lacks stops the build.
+            (source / used).unlink()
+            broken = self.build(Path(temporary) / "broken", source)
+            self.assertNotEqual(broken.returncode, 0)
+            self.assertIn("library images named by a page are missing", broken.stderr)
 
     def test_private_music_session_archives_are_excluded_and_public_downloads_remain(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
