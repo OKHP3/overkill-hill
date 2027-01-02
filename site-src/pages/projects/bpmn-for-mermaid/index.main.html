@@ -23,7 +23,7 @@
 </div>
 </div></section>
 <section class="container content-section project-introduction" aria-labelledby="project-introduction-title"><h2 id="project-introduction-title">About the project</h2><p class="hero-sub">Text-first. Standards-aware. Git-native. Agent-ready.</p><p>
-            Two things live in this project. First: <code style="font-family:'JetBrains Mono',monospace;font-size:0.92rem;color:var(--color-link-hover);">process-map</code>, a text language for business process diagrams, built as a Mermaid diagram plugin. It draws a documented BPMN 2.0 descriptive subset. No XML, no heavyweight tools, no bpmn-js. Second: BP-SKILL, a 15-skill Business Process Agent Skill Suite that uses process-map as its visual output layer, packaged in the Agent Skills open standard and compatible with Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, Cursor, and VS Code.
+            Two things live in this project. First: <code style="font-family:'JetBrains Mono',monospace;font-size:0.92rem;color:var(--color-link-hover);">process-map</code>, a text language for business process diagrams, built as a Mermaid diagram plugin. It draws a documented BPMN 2.0 descriptive subset. No XML, no heavyweight tools, no bpmn-js. Second: BP-SKILL, a 15-skill Business Process Agent Skill Suite that uses process-map as its visual output layer, packaged in the open Agent Skills format. So far the skills have been tested on requests in Claude only.
           </p>
 <p class="plain-lead"><strong>In plain terms:</strong> BPMN is a standard set of symbols for drawing how work moves from step to step. Mermaid is a text format that draws diagrams from what you type. This project lets you type out a process and see it drawn. <a href="/prompt-forge/#plain-terms">More terms in plain English</a>.</p>
 </section>
@@ -293,10 +293,14 @@
 </table>
 </div>
 <h3 style="font-size:1rem;margin:0 0 0.5rem;font-family:var(--font-body);">Install the suite</h3>
-<pre class="dsl-inline">git clone https://github.com/OKHP3/mermaid-diagram-bpmn \
-  &amp;&amp; mkdir -p skills &amp;&amp; cp -r mermaid-diagram-bpmn/skills/. ./skills/</pre>
+<p style="font-size:0.875rem;margin:0 0 0.5rem;">In Claude Code, type this in a session. It adds 18 process skills: the 15 core ones and three that read or compare existing records.</p>
+<pre class="dsl-inline">/plugin install bp-skill --marketplace OKHP3/mermaid-diagram-bpmn</pre>
+<p style="font-size:0.875rem;margin:0.75rem 0 0.5rem;">In GitHub Copilot CLI, run this in your shell:</p>
+<pre class="dsl-inline">copilot plugin marketplace add OKHP3/mermaid-diagram-bpmn
+copilot plugin install bp-skill@bpmn-for-mermaid</pre>
+<p style="font-size:0.875rem;margin-top:0.75rem;">For Codex, Cursor, Gemini CLI and VS Code, or a single skill, see the <a href="https://github.com/OKHP3/mermaid-diagram-bpmn/blob/main/docs/agent-skills-install.md" rel="noopener noreferrer" target="_blank">install guide</a>. Each agent reads its own folder.</p>
 <p style="font-size:0.875rem;color:var(--color-muted);margin-top:0.75rem;">
-                The skills browser also builds <code>bp-skill-suite-v0.3.zip</code>: the 15 core SKILL.md files, the context templates, and the PNS template:
+                The skills browser also builds a ZIP to read: the 15 core SKILL.md files, four worksheets, the context templates, and the PNS template. It leaves out the scripts.
 <a href="https://okhp3.github.io/mermaid-diagram-bpmn/skills" rel="noopener noreferrer" style="color:var(--color-link-hover);" target="_blank">okhp3.github.io/mermaid-diagram-bpmn/skills →</a>
 </p>
 </div>
@@ -317,7 +321,7 @@
 <li><span class="s-ok">✓</span> Every line of a file is understood or reported with its position.</li>
 <li><span class="s-ok">✓</span> Editor support through Mermaid's language server: errors while typing, hover, rename, completion, and outline.</li>
 <li><span class="s-warn">⚠</span> Pre-1.0. The syntax can still change.</li>
-<li><span class="s-ok">✓</span> BP-SKILL v0.3 agent skill suite: 15 core SKILL.md files, 9 variable layer templates, Process Narrative Specification schema, eval suite.</li>
+<li><span class="s-ok">✓</span> BP-SKILL v0.4 agent skill suite: 15 core SKILL.md files, 9 variable layer templates, Process Narrative Specification schema, eval suite.</li>
 <li><span class="s-ok">✓</span> Agent Skills browser at /skills in the playground app, with single-file and suite ZIP downloads.</li>
 <li><span class="s-ok">✓</span> A <a href="https://github.com/OKHP3/mermaid-diagram-bpmn/blob/main/docs/guide/README.md" rel="noopener noreferrer" target="_blank">user guide</a> for people, with one page that an AI agent can work from.</li>
 </ul>
@@ -484,7 +488,7 @@
 <div aria-hidden="true" class="feature-icon">⬡</div>
 <div>
 <h3>15 Agent Skills -- BP-SKILL Suite</h3>
-<p>Fifteen SKILL.md files package business process lifecycle guidance as portable agent instructions. Compatible with Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, Cursor, and VS Code. The suite references BABOK v3, BPM CBOK v4.0, APQC PCF v7.4, BPMN 2.0.2, DMN 1.4, and ISO 9001:2015.</p>
+<p>Fifteen SKILL.md files package business process lifecycle guidance as portable agent instructions. Tested on requests in Claude. The suite references BABOK v3, BPM CBOK v4.0, APQC PCF v7.4, BPMN 2.0.2, DMN 1.4, and ISO 9001:2015.</p>
 </div>
 </div>
 <div class="feature-item">
@@ -508,7 +512,8 @@
 <li><span class="scope-yes">✓</span> AI-generatable: designed for LLM authoring, with output validation still required.</li>
 <li><span class="scope-yes">✓</span> The visual output layer of the business process documentation methodology described by BP-SKILL.</li>
 <li><span class="scope-yes">✓</span> BP-SKILL is an independent suite in the open Agent Skills format (agentskills.io). It is not part of the standard.</li>
-<li><span class="scope-yes">✓</span> Compatible with Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, Cursor, VS Code, and all other Agent Skills-conformant platforms.</li>
+<li><span class="scope-yes">✓</span> Tested on requests in Claude. The suite also installs in GitHub Copilot CLI and loads in Codex CLI, but nobody has graded the skills' work there.</li>
+<li><span class="scope-no">✗</span> Not tested in Gemini CLI, Cursor, or VS Code. The format is shared, so the skills may work there.</li>
 <li><span class="scope-no">✗</span> Not executable BPMN: no process engine, no token simulation, no runtime semantics.</li>
 <li><span class="scope-no">✗</span> Not a BPMN XML tool: the plugin does not read or write BPMN 2.0 files. A script in the visual modeling skill converts between them and the text.</li>
 <li><span class="scope-no">✗</span> Not full BPMN 2.0 conformance: choreography, conversation, event sub-processes, transactions, and nested lanes are not supported.</li>
@@ -570,8 +575,8 @@
 <li class="progress-phase">
 <span class="progress-marker progress-marker--done">✓</span>
 <div class="progress-phase-content">
-<p class="progress-phase-title">BP-SKILL v0.3 -- 15-skill Agent Skill Suite <span class="phase-pill phase-pill--shipped">Shipped</span></p>
-<p class="progress-phase-desc">15 SKILL.md files, 9 variable layer templates, Process Narrative Specification schema, eval suite, agent skills browser in the React app, suite ZIP download, and installation by repository clone. Packaged in the open Agent Skills format.</p>
+<p class="progress-phase-title">BP-SKILL v0.4: 15-skill Agent Skill Suite <span class="phase-pill phase-pill--shipped">Shipped</span></p>
+<p class="progress-phase-desc">15 SKILL.md files, 9 variable layer templates, Process Narrative Specification schema, eval suite, agent skills browser in the React app, suite ZIP download, and a one-step plugin install. Packaged in the open Agent Skills format.</p>
 </div>
 </li>
 <li class="progress-phase">
@@ -700,7 +705,7 @@
 </ul>
 <div class="section-label" style="margin-top:1rem;">Not Supported</div>
 <p style="font-size:0.875rem;color:var(--color-muted);line-height:1.7;margin-top:0.5rem;">
-                    Event sub-processes · Transactions · Choreography diagrams · Conversation diagrams · BPMN XML import/export · Execution · Nested lanes · Vertical layout.
+                    Event sub-processes · Transactions · Choreography diagrams · Conversation diagrams · BPMN XML in the plugin · Execution · Nested lanes · Vertical layout.
                   </p>
 </div>
 </details>
@@ -718,7 +723,7 @@
 </div>
 <div class="faq-item">
 <p class="faq-q">Will this implement the full BPMN 2.0 spec?</p>
-<p class="faq-a">No. It draws a documented BPMN 2.0 descriptive subset. Execution, choreography, conversation diagrams, event sub-processes, transactions, and BPMN XML are out of scope.</p>
+<p class="faq-a">No. It draws a documented BPMN 2.0 descriptive subset. Execution, choreography, conversation diagrams, event sub-processes, and transactions are out of scope. So is BPMN XML in the plugin. A script in the visual modeling skill converts those files instead.</p>
 </div>
 <div class="faq-item">
 <p class="faq-q">Why not use bpmn.io or bpmn-js?</p>
@@ -756,7 +761,7 @@
 <div class="builder-note">
 <div class="section-label">Builder's Note</div>
 <blockquote>
-<p>Mermaid has flowcharts, sequence diagrams, Gantt charts, entity-relationship diagrams, state diagrams, mindmaps, and more. But if you need to show a business process to a process analyst, accurately and in a way they can read without you explaining your notation, Mermaid has nothing.</p>
+<p>Mermaid has flowcharts, sequence diagrams, Gantt charts, entity-relationship diagrams, state diagrams, mindmaps, and more. But if you need to show a business process to a process analyst, accurately and in a way they can read without you explaining your notation, Mermaid doesn't ship a diagram for that.</p>
 <p>BPMN is the standard. It has been since 2004. It has ISO status. It's taught in enterprise architecture programs. And it's conspicuously absent from Mermaid's diagram type library.</p>
 <p><em>Write a process in a <code>process-map</code> code fence. Use the playground or a host with this independent plugin registered to render it. Keep the text alongside the process it describes.</em></p>
 </blockquote>
