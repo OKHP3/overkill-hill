@@ -96,6 +96,13 @@ validation workflow changes.
 - Confirmed: `scripts/post-merge.sh` is an active rebuild and validation hook;
   its line-ending contract is recorded in `.gitattributes`.
 
+### Changelog entries
+
+- Don't edit `CHANGELOG.md` in a pull request. Add a small file to
+  `docs/changes/` instead; `docs/changes/README.md` shows the format. This keeps
+  open pull requests from clashing. `scripts/fold-changelog.py --write` moves
+  the notes into `CHANGELOG.md` in a pull request of its own.
+
 ### Guidance scope note
 
 The static-site rules in Sections 0 through 8 apply here. Sections 2B and 9
