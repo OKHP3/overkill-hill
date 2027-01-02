@@ -2169,9 +2169,9 @@
       "url": "/projects/mermaid-theme-builder/#features",
       "title": "What the builder does — Mermaid Theme Builder | OverKill Hill P³™",
       "category": "Project",
-      "description": "Features What the builder does ⚡ Live Diagram Preview Every color change reflects instantly across multiple diagram types: flowchart, sequence, class, Gantt, and more.",
+      "description": "Features What the builder does ⚡ Live Diagram Preview See each color change on one diagram, or choose Compare samples in Compose to check flowchart, sequence, class, Gantt, and more together.",
       "headings": [],
-      "body": "Features What the builder does ⚡ Live Diagram Preview Every color change reflects instantly across multiple diagram types: flowchart, sequence, class, Gantt, and more. ⟳ Diagram Family Detection Automatically identifies your diagram type and applies family-appropriate transformations. Not all Mermaid families behave the same; the tool knows the difference. </> Multi-Format Export Export as a complete themeVariables block, a Markdown style bootstrap you paste before any diagram, or a model-specific LLM prompt scaffold. ◎ Prompt Scaffold Generator Generates LLM-ready prompt prefixes with your theme embedded. The scaffold aims to reduce styling rework. Check the generated diagram in your target renderer; follow-up edits may still be needed.",
+      "body": "Features What the builder does ⚡ Live Diagram Preview See each color change on one diagram, or choose Compare samples in Compose to check flowchart, sequence, class, Gantt, and more together. ⟳ Diagram Family Detection Automatically identifies your diagram type and applies family-appropriate transformations. Not all Mermaid families behave the same; the tool knows the difference. </> Multi-Format Export Export as a complete themeVariables block, a Markdown style bootstrap you paste before any diagram, or a model-specific LLM prompt scaffold. ◎ Prompt Scaffold Generator Generates LLM-ready prompt prefixes with your theme embedded. The scaffold aims to reduce styling rework. Check the generated diagram in your target renderer; follow-up edits may still be needed.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
@@ -2270,7 +2270,7 @@
       "category": "Project",
       "description": "Why This Exists What you get here that you don't get from prompting an LLM ✗ Prompting an LLM Generates CSS variable blobs you paste and re-prompt until something looks right.",
       "headings": [],
-      "body": "Why This Exists What you get here that you don't get from prompting an LLM ✗ Prompting an LLM Generates CSS variable blobs you paste and re-prompt until something looks right. No live preview, no iteration feedback, result varies by model. No renderer awareness; you find out what breaks when you paste it. ✓ Mermaid Theme Builder Pick a color, see every diagram type update instantly. Export as a themeVariables block, a Markdown style bootstrap, or a renderer-aware prompt scaffold. The scaffold gives AI tools brand guidance before generation; check the result in your target renderer. Apply the same theme to one diagram, a Markdown document or a site running Mermaid 13.",
+      "body": "Why This Exists What you get here that you don't get from prompting an LLM ✗ Prompting an LLM Generates CSS variable blobs you paste and re-prompt until something looks right. No live preview, no iteration feedback, result varies by model. No renderer awareness; you find out what breaks when you paste it. ✓ Mermaid Theme Builder Pick a color and the preview updates, on one diagram or on many types side by side. Export as a themeVariables block, a Markdown style bootstrap, or a renderer-aware prompt scaffold. The scaffold gives AI tools brand guidance before generation; check the result in your target renderer. Apply the same theme to one diagram, a Markdown document or a site running Mermaid 13.",
       "parent": "/projects/mermaid-theme-builder/"
     },
     {
