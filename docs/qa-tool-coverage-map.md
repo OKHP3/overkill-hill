@@ -31,7 +31,7 @@ adding another slow CI step.
 | --- | --- |
 | Security policy | `csp.py`, `generate-csp.py`, `check-csp.py`, `csp-qa.mjs` |
 | Release and live site | `build-release.py`, `verify-live-edge.py`, `write-actions-summary.py`, `public_page_boundary.py` |
-| Shared files across three sites | `sync-foundation-files.py`, `check-foundation-pr-freshness.py`, `generate-theme-controls.py` |
+| Shared files across three sites | `sync-foundation-files.py`, `record-foundation-release.py`, `check-foundation-pr-freshness.py`, `generate-theme-controls.py` |
 | Generated content | `build-search-index.py`, `sync-universe-map.py`, `cache-bust.py`, `project-status.py`, `check-project-status.py` |
 | Languages | `check-locale-links.py`, `check-i18n-release.py`, `check-regional-drafts.py`, `build-locale-drafts.py` |
 | Voice and brand | `lint-voice.py`, `check-banner.py`, `check-mtb-version.py`, `check-stack-conformance.py` |
