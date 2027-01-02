@@ -6553,6 +6553,18 @@ html body .forge-masthead :focus-visible { outline: 3px solid #ffcf91; outline-o
   .glee-main .glee-transition-dialog .glee-transition-actions > * { width: 100%; }
 }
 
+/* ── Keep exploring: branch, previous, next, hub and search links ───────────
+   Sits at the end of every Tool-ette page. */
+.glee-main .keep-exploring { margin-top: 3rem; padding: 2rem 0; background: var(--color-surface-soft); border-top: 1px solid var(--color-border-subtle); }
+.glee-main .keep-exploring__heading { margin: 0 0 1rem; font-weight: 700; }
+.glee-main .keep-exploring__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.glee-main .keep-exploring__link { display: flex; flex-wrap: wrap; align-content: flex-start; gap: .15rem .4rem; height: 100%; min-height: 44px; box-sizing: border-box; padding: .7rem 1rem; background: var(--color-surface); border: 1px solid var(--color-border-subtle); border-radius: .6rem; }
+.glee-main .keep-exploring__link:hover { border-color: var(--color-accent); }
+.glee-main .keep-exploring__link:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+.glee-main .keep-exploring__label,
+.glee-main .keep-exploring__dir { color: var(--color-muted); font-size: .85rem; }
+.glee-main .keep-exploring__name { flex-basis: 100%; font-weight: 600; }
+
 /* Glee's controller opts in only elements outside the initial viewport.
    Initially visible content retains the readable, motionless base state. */
 @media (min-width: 1025px) and (prefers-reduced-motion: no-preference) {

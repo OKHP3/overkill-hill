@@ -2,6 +2,11 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2027-01-02: Styles for Glee-fully's "Keep exploring" links
+
+- Add `theme.css` rules for the links at the end of every Glee-fully Tool-ette page, which had no styles. They apply only
+  under `.glee-main`. This site and AskJamie look the same.
+
 ## 2027-01-01: An alert when the Theme Builder page falls behind the app
 
 - Compare the version on the Theme Builder project page with the app's main branch once a day. Open one issue when the page
