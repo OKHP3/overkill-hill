@@ -355,7 +355,7 @@ stale within days; list the directory instead.
 | `assets/css/` | `theme.css` (about 270 KB) | Single canonical stylesheet |
 | `assets/fonts/` | Twenty-eight self-hosted WOFF2 subsets, six upstream OFL license texts, provenance metadata | Canonical OKH: Alfa Slab One, DM Sans and JetBrains Mono. Seventeen additional subsets serve BrandGuard-only Baloo 2, Open Sans and Kalam aliases. Release includes font and license files; see `assets/fonts/font-provenance.md`. |
 | `assets/data/` | Generated search and runtime data | Rebuild with the owning script and verify with its `--check` mode |
-| `assets/downloads/` | `okh-prompt-protocol-template.md`, `overkill-hill-manifesto-one-page.pdf`, `save-your-ai-setup.txt`, `three-questions-for-any-diagram.pdf` | User-facing downloads: prompt protocol, one-page manifesto, AI setup template and one-page diagram check |
+| `assets/downloads/` | `okh-prompt-protocol-template.md`, `overkill-hill-manifesto.md`, `overkill-hill-manifesto-one-page.pdf`, `save-your-ai-setup.txt`, `three-questions-for-any-diagram.pdf` | User-facing downloads: prompt protocol, manifesto as Markdown, one-page manifesto, AI setup template and one-page diagram check |
 | `assets/docs/` | About 100 audit, acceptance, and closeout records | Mostly dated evidence; check the date before treating a record as current |
 | `assets/img/` | Images used across the site, plus subdirectories | Includes Sentinel, BirdPatrol, MurderBird, and blueprint assets |
 | `assets/img/favicons/` | 17 PNG, one ICO, provenance metadata, and subdirectories | Default set plus the MurderBird v2 icon set |
