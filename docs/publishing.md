@@ -15,6 +15,8 @@ validation checks that committed HTML, search data, and universe output are
 current. It then builds an allowlisted `site-release` artifact named
 `validated-site-<commit-sha>-<run-id>-<producer-attempt>` and exports its exact
 name as the reusable workflow output `release_artifact_name`.
+From `assets/img/library/`, the artifact takes only the images that a packaged
+page, stylesheet, script or data file names.
 The deploy job requires that output, downloads the named artifact, and verifies
 its commit identity and recorded file hashes and byte lengths with
 `scripts/build-release.py --verify` before uploading it to Pages. Schema 3
@@ -63,8 +65,10 @@ its destinations and behavior.
 
 ## Failure diagnosis
 
-- Validation failure: run the same commands from the `validate` job locally and
-  fix the reported file or generated artifact before retrying.
+- Validation failure: run the same commands from the failed `validate` or
+  `browser` job locally and fix the reported file or generated artifact before
+  retrying. "Re-run failed jobs" reuses the release artifact, which is kept for
+  three days. After that, rerun all jobs.
 - Pages failure: confirm the workflow has `pages: write` and `id-token: write`,
   then inspect the failed `upload-pages-artifact` or `deploy-pages` step.
 - Authentication failure: inspect the existing Git/GitHub session and report

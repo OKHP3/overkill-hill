@@ -1,13 +1,15 @@
 # Brand image library
 
-Generated brand-image variants and unused source renders, archived from the
-live tree on 2026-05-03 by `scripts/move-orphans-to-library.py`. None of
-these files are referenced by any production page.
+Source renders, alternate crops and WebP conversions. Most of these files are an
+archive that no page uses. A few are live: seven when this was written on
+January 1, 2027.
 
-**Disposition options:**
+`scripts/build-release.py` publishes a library image only when a published page,
+stylesheet, script or data file names it. To use one, link to it. To stop
+publishing one, remove the last link to it. Nothing needs moving.
 
-- Keep here as a media kit (current state).
-- Exclude from deploy by adding `assets/img/library/` to your build's
-  ignore list (Cloudflare Pages: `.cfignore`; Netlify: handled by
-  `_redirects` or build settings).
-- Delete entirely: `rm -rf assets/img/library/`.
+The build fails if a page names a library image that isn't here, or if an image
+no page names gets into the release.
+
+Before deleting a file, check that no page names it and that no other site links
+to it by its full address.
