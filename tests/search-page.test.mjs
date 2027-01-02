@@ -1007,6 +1007,25 @@ for (const dismissal of ['Escape', 'Close button']) {
   });
 }
 
+async function assertHistoryControl(locator, expectedScroll) {
+  const focus = await locator.evaluate(control => {
+    const style = getComputedStyle(control);
+    const ring = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+    const top = control.closest('header') ? 0 : Math.max(0, document.querySelector('header').getBoundingClientRect().bottom);
+    const boxes = [...control.getClientRects()];
+    const visible = control === document.activeElement && control.matches(':focus-visible') &&
+      control.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
+      parseFloat(style.outlineWidth) > 0 && boxes.length > 0 && boxes.every(box => {
+        const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+        return control.contains(hit) && box.top >= top + ring && box.left >= ring &&
+          box.right + ring <= innerWidth && box.bottom + ring <= innerHeight;
+      });
+    return { visible, y: scrollY };
+  });
+  assert.ok(focus.visible, `Expected visible keyboard focus on ${locator}`);
+  assert.ok(Math.abs(focus.y - expectedScroll) < 1, `Unexpected scroll at ${locator}`);
+}
+
 test('Back from open search at the article contents restores header keyboard navigation', async () => {
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 844, height: 430 }, reducedMotion: 'no-preference' });
@@ -1036,25 +1055,65 @@ test('Back from open search at the article contents restores header keyboard nav
     await page.goBack();
     await settleReadingGeometry(page, 'header');
     assert.equal(await page.locator('.okh-search-overlay').getAttribute('data-open'), 'false');
-    async function assertHeaderFocus(selector) {
-      assert.equal(page.url(), article);
-      const focus = await page.locator(selector).evaluate(control => {
-        const box = control.getBoundingClientRect();
-        const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
-        const style = getComputedStyle(control);
-        const ring = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
-        const visible = control === document.activeElement && control.matches(':focus-visible') &&
-          control.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && control.contains(hit) &&
-          parseFloat(style.outlineWidth) > 0 && box.top >= ring && box.left >= ring &&
-          box.right + ring <= innerWidth && box.bottom + ring <= innerHeight;
-        return { visible, y: scrollY };
-      });
-      assert.ok(focus.visible, `Expected visible keyboard focus on ${selector}`);
-      assert.ok(Math.abs(focus.y - start) < 1, `Unexpected scroll at ${selector}`);
-    }
-    await assertHeaderFocus('.okh-search-trigger');
+    assert.equal(page.url(), article);
+    await assertHistoryControl(page.locator('.okh-search-trigger'), start);
     await page.keyboard.press('Tab');
-    await assertHeaderFocus('.theme-toggle');
+    assert.equal(page.url(), article);
+    await assertHistoryControl(page.locator('.theme-toggle'), start);
+  } finally { await browser.close(); }
+});
+
+test('Back from open search respects a newer article focus choice before Forward', async () => {
+  const browser = await chromium.launch({ headless: true });
+  const page = await browser.newPage({ viewport: { width: 350, height: 640 }, reducedMotion: 'reduce' });
+  try {
+    await page.route('**/*', route => new URL(route.request().url()).origin === baseUrl ? route.continue() : route.abort('blockedbyclient'));
+    const article = `${baseUrl}/writings/first-diagram-is-a-liar/`;
+    await page.goto(article, { waitUntil: 'load' });
+    await dismissAnnouncement(page);
+    await page.evaluate(() => { document.documentElement.style.fontSize = '32px'; });
+    await settleReadingGeometry(page, 'header');
+
+    // Keep the shortcut focused while reading farther down the page.
+    const skip = page.locator('a.okh-skip-link[href="#toc-widget"]');
+    const links = page.locator('.article-jump-nav a');
+    await skip.focus();
+    await links.first().evaluate(link => scrollBy({ top: link.getBoundingClientRect().top - 48, behavior: 'instant' }));
+    await settleReadingGeometry(page, '.article-jump-nav');
+    const start = await page.evaluate(() => scrollY);
+    assert.ok(start > 0 && await page.locator('header').evaluate(header => header.getBoundingClientRect().bottom < 0));
+    assert.ok(await skip.evaluate(link => link === document.activeElement));
+    await page.keyboard.press('Enter');
+    const first = '#toc-widget .toc-list > li:first-child > a';
+    await settleReadingGeometry(page, first, { requireVisible: true });
+    await page.keyboard.press('Tab');
+    const contents = await page.evaluate(() => scrollY);
+    assert.ok(contents > start + 640);
+    assert.equal(page.url(), article + '#toc-widget');
+    await assertHistoryControl(page.locator(first), contents);
+    await openHistorySearch(page);
+
+    // A later history listener chooses a link before Search's deferred focus
+    // restoration. The contents list has the same hrefs in a different place.
+    await links.first().evaluate(link => {
+      window.addEventListener('popstate', () => link.focus({ preventScroll: true }), { once: true });
+    });
+    await page.goBack();
+    await settleReadingGeometry(page, '.article-jump-nav');
+    assert.equal(page.url(), article);
+    assert.equal(await page.locator('.okh-search-overlay').getAttribute('data-open'), 'false');
+    await assertHistoryControl(links.first(), start);
+    await page.keyboard.press('Tab');
+    await assertHistoryControl(links.nth(1), start);
+
+    await openHistorySearch(page);
+    await page.goForward();
+    await settleReadingGeometry(page, first, { requireVisible: true });
+    assert.equal(page.url(), article + '#toc-widget');
+    assert.equal(await page.locator('.okh-search-overlay').getAttribute('data-open'), 'false');
+    assert.equal(await page.locator('#toc-widget:focus').count(), 1);
+    await page.keyboard.press('Tab');
+    await assertHistoryControl(page.locator(first), contents);
   } finally { await browser.close(); }
 });
 
