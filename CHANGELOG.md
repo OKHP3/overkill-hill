@@ -45,6 +45,13 @@ All notable changes to the **OverKill Hill P³™** public repository should be 
 - Name 0.4.1, the version on npm since December 31, in the status box and the project facts of the BPMN for Mermaid page.
   The syntax note says 0.4, because a patch release does not change the syntax.
 
+## 2027-01-01: The manifesto as one Markdown file
+
+- Add the full text of the manifesto as a Markdown download, to attach to an AI assistant. Link it from the manifesto page
+  and `llms.txt`.
+- Build it from the page with `scripts/build-manifesto-markdown.py`. A test fails if the two fall out of step or the file
+  leaves out a paragraph.
+
 ## 2026-12-31: Shared file checks use current sister-site versions
 
 - Compare `theme.css`, `app.js` and `mermaid-init.js` with the current Glee-fully and AskJamie versions in CI, not the
