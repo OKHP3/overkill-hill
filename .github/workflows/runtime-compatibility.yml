@@ -64,6 +64,7 @@ jobs:
           python3 tests/test-foundation-pr-freshness.py
           python3 tests/test_verify_live_edge.py
           python3 tests/test-sync-foundation-files.py
+          python3 tests/test-record-foundation-release.py
           python3 tests/test-i18n-release.py
           python3 tests/test-locale-drafts.py
           python3 tests/test-cloudflare-header-proposal.py
