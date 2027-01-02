@@ -195,6 +195,18 @@ test("a saved light choice keeps Glee-fully light on a dark device", async () =>
   await context.close();
 });
 
+test("links in article text are underlined", async () => {
+  const { context, page } = await openPage();
+  for (const path of ["first-diagram-is-a-liar", "bpmn-for-cookies", "3-years-with-chatgpt"]) {
+    await page.goto(`${base}/writings/${path}/`);
+    const links = await page.locator(".article-body :is(p, figcaption) a:not([class])").evaluateAll((elements) => elements
+      .map((link) => ({ text: link.textContent.trim(), line: getComputedStyle(link).textDecorationLine })));
+    assert.ok(links.length > 0, `${path} has no article links to check`);
+    assert.deepEqual(links.filter(({ line }) => !line.includes("underline")), [], path);
+  }
+  await context.close();
+});
+
 test("header toggles show a focus ring to keyboard users", async () => {
   const { context, page } = await openPage();
   for (const selector of [".theme-toggle", ".lang-switch-toggle"]) {

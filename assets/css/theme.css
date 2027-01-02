@@ -6216,6 +6216,13 @@ html[data-theme="light"] :is(.family-chip--proposal, .mobile-mode-label--mobile)
 html[data-theme="light"] .sidebar-links .sidebar-tool-link { color: #b8134a; }
 html[data-theme="light"] .sidebar-links .sidebar-tool-link:is(:hover, :focus-visible) { color: #8f0f3a; }
 
+/* Links in article text match .link-amber. The base link style has no color or underline. */
+body:not(.glee-main):not(.askjamie-main) .article-body :is(p, figcaption) a:not([class]) {
+  color: var(--color-amber-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Color alone does not mark a link inside a sentence. */
 :is(.why-note, .relationship-card p, .family-tier p, .embed-note, .embed-disclosure, .dsl-note, .faq-a) a,
 main p > a[style*="color:"]:not(.btn) { text-decoration: underline; text-underline-offset: 3px; }

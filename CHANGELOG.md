@@ -2,6 +2,12 @@
 
 All notable changes to the **OverKill Hill P³™** public repository should be recorded here.
 
+## 2027-01-02: Article links look like links
+
+- Give links in article paragraphs and captions the amber link color and an underline. They had looked like plain text in
+  First Diagram, BPMN for Cookies and 3 Years with ChatGPT. Buttons and other styled links are unchanged.
+- Test the underline in `tests/reader-access.test.mjs`. AskJamie and Glee-fully pages don't use the new rule.
+
 ## 2027-01-01: An alert when the Theme Builder page falls behind the app
 
 - Compare the version on the Theme Builder project page with the app's main branch once a day. Open one issue when the page
